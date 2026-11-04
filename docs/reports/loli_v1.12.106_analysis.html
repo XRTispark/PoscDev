@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LoliCVi v1.12.106 应用程序分析报告</title>
+<style>
+:root {
+  --bg: #0d1117;
+  --bg-card: #161b22;
+  --bg-hover: #1c2330;
+  --border: #30363d;
+  --text: #c9d1d9;
+  --text-dim: #8b949e;
+  --text-bright: #f0f6fc;
+  --accent: #58a6ff;
+  --accent-dim: #1f6feb;
+  --green: #3fb950;
+  --red: #f85149;
+  --orange: #d29922;
+  --purple: #bc8cff;
+  --cyan: #39d2c0;
+  --pink: #f778ba;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, 'Segoe UI', 'Noto Sans SC', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  padding: 0;
+}
+.hero {
+  background: linear-gradient(135deg, #0d1117 0%, #161b22 40%, #1a0d2e 100%);
+  padding: 60px 40px 50px;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -50%; right: -10%;
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(88,166,255,0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: -30%; left: -5%;
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(188,140,255,0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-content { max-width: 1000px; margin: 0 auto; position: relative; z-index: 1; }
+.hero h1 {
+  font-size: 2.4rem;
+  color: var(--text-bright);
+  margin-bottom: 8px;
+  letter-spacing: -0.5px;
+}
+.hero .subtitle {
+  font-size: 1.05rem;
+  color: var(--text-dim);
+  margin-bottom: 24px;
+}
+.hero-badges { display: flex; flex-wrap: wrap; gap: 10px; }
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+}
+.badge.blue { color: var(--accent); border-color: rgba(88,166,255,0.3); }
+.badge.green { color: var(--green); border-color: rgba(63,185,80,0.3); }
+.badge.orange { color: var(--orange); border-color: rgba(210,153,34,0.3); }
+.badge.purple { color: var(--purple); border-color: rgba(188,140,255,0.3); }
+.badge.red { color: var(--red); border-color: rgba(248,81,73,0.3); }
+.badge.cyan { color: var(--cyan); border-color: rgba(57,210,192,0.3); }
+.badge.pink { color: var(--pink); border-color: rgba(247,120,186,0.3); }
+.container { max-width: 1000px; margin: 0 auto; padding: 40px 40px 80px; }
+section { margin-bottom: 50px; }
+section > h2 {
+  font-size: 1.5rem;
+  color: var(--text-bright);
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+section > h2 .icon { font-size: 1.3rem; }
+.grid { display: grid; gap: 16px; }
+.grid-2 { grid-template-columns: 1fr 1fr; }
+.grid-3 { grid-template-columns: 1fr 1fr 1fr; }
+@media (max-width: 768px) {
+  .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  .hero { padding: 40px 20px; }
+  .container { padding: 30px 20px 60px; }
+  .hero h1 { font-size: 1.7rem; }
+}
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  transition: border-color 0.2s, background 0.2s;
+}
+.card:hover { border-color: var(--accent-dim); background: var(--bg-hover); }
+.card h3 {
+  font-size: 1.05rem;
+  color: var(--text-bright);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.card .tag {
+  font-size: 0.7rem;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.card p { color: var(--text-dim); font-size: 0.9rem; margin-bottom: 8px; }
+.card ul { list-style: none; padding: 0; }
+.card ul li {
+  font-size: 0.85rem;
+  color: var(--text);
+  padding: 3px 0;
+  padding-left: 16px;
+  position: relative;
+}
+.card ul li::before {
+  content: '›';
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+}
+.info-table { width: 100%; border-collapse: collapse; }
+.info-table th, .info-table td {
+  padding: 10px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.88rem;
+}
+.info-table th {
+  color: var(--text-dim);
+  font-weight: 600;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  width: 180px;
+}
+.info-table td code {
+  background: rgba(110,118,129,0.15);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.82rem;
+  color: var(--accent);
+}
+.code-block {
+  background: #0d1117;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+  font-family: 'Cascadia Code', 'Fira Code', 'Consolas', monospace;
+  font-size: 0.82rem;
+  color: var(--text);
+  overflow-x: auto;
+  line-height: 1.6;
+}
+.code-block .kw { color: var(--purple); }
+.code-block .str { color: #7ee787; }
+.code-block .num { color: var(--orange); }
+.code-block .cmt { color: var(--text-dim); }
+.arch-diagram {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+  text-align: center;
+}
+.arch-layer {
+  margin: 0 auto 12px;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  max-width: 500px;
+  border: 1px solid;
+}
+.arch-layer.calc { background: rgba(248,81,73,0.1); border-color: rgba(248,81,73,0.3); color: var(--red); }
+.arch-layer.desktop { background: rgba(88,166,255,0.1); border-color: rgba(88,166,255,0.3); color: var(--accent); }
+.arch-layer.apps { background: rgba(63,185,80,0.1); border-color: rgba(63,185,80,0.3); color: var(--green); }
+.arch-layer.framework { background: rgba(188,140,255,0.1); border-color: rgba(188,140,255,0.3); color: var(--purple); }
+.arch-layer.engine { background: rgba(57,210,192,0.1); border-color: rgba(57,210,192,0.3); color: var(--cyan); }
+.arch-layer.native { background: rgba(210,153,34,0.1); border-color: rgba(210,153,34,0.3); color: var(--orange); }
+.arch-arrow { color: var(--text-dim); font-size: 1.2rem; margin: 2px 0; }
+.network-endpoint {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-bottom: 8px;
+  font-size: 0.83rem;
+}
+.network-endpoint .proto {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  min-width: 44px;
+  text-align: center;
+}
+.network-endpoint .proto.https { background: rgba(63,185,80,0.15); color: var(--green); }
+.network-endpoint .proto.http { background: rgba(248,81,73,0.15); color: var(--red); }
+.network-endpoint .proto.ws { background: rgba(88,166,255,0.15); color: var(--accent); }
+.network-endpoint .proto.wss { background: rgba(63,185,80,0.15); color: var(--green); }
+.network-endpoint .url { font-family: monospace; color: var(--text-bright); }
+.network-endpoint .desc { color: var(--text-dim); margin-left: auto; }
+.warn-box {
+  background: rgba(248,81,73,0.08);
+  border: 1px solid rgba(248,81,73,0.25);
+  border-radius: 10px;
+  padding: 16px 20px;
+  margin-bottom: 16px;
+}
+.warn-box .title { color: var(--red); font-weight: 700; font-size: 0.95rem; margin-bottom: 6px; }
+.warn-box p { font-size: 0.85rem; color: var(--text-dim); }
+.stat-row { display: flex; gap: 20px; flex-wrap: wrap; margin-bottom: 20px; }
+.stat {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 24px;
+  text-align: center;
+  min-width: 120px;
+}
+.stat .num { font-size: 1.8rem; font-weight: 700; color: var(--text-bright); }
+.stat .label { font-size: 0.78rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.5px; margin-top: 4px; }
+.stat .num.blue { color: var(--accent); }
+.stat .num.green { color: var(--green); }
+.stat .num.orange { color: var(--orange); }
+.stat .num.purple { color: var(--purple); }
+.stat .num.cyan { color: var(--cyan); }
+.stat .num.red { color: var(--red); }
+.restriction-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-bottom: 8px;
+}
+.restriction-item .marker {
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+.restriction-item .content { flex: 1; }
+.restriction-item .name { font-weight: 700; color: var(--text-bright); font-size: 0.9rem; }
+.restriction-item .files { font-size: 0.8rem; color: var(--text-dim); margin-top: 3px; }
+.restriction-item .files code { color: var(--orange); font-size: 0.78rem; }
+.callout {
+  border-left: 3px solid var(--accent);
+  background: rgba(88,166,255,0.05);
+  padding: 12px 16px;
+  border-radius: 0 8px 8px 0;
+  margin: 12px 0;
+  font-size: 0.88rem;
+}
+.callout.green { border-color: var(--green); background: rgba(63,185,80,0.05); }
+.callout.orange { border-color: var(--orange); background: rgba(210,153,34,0.05); }
+.callout.red { border-color: var(--red); background: rgba(248,81,73,0.05); }
+.file-tree {
+  font-family: 'Cascadia Code', 'Fira Code', monospace;
+  font-size: 0.8rem;
+  line-height: 1.8;
+  color: var(--text);
+}
+.file-tree .dir { color: var(--accent); font-weight: 600; }
+.file-tree .file { color: var(--text); }
+.file-tree .desc { color: var(--text-dim); }
+.file-tree .size { color: var(--orange); font-size: 0.75rem; }
+.toc {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px 24px;
+  margin-bottom: 40px;
+}
+.toc h3 { color: var(--text-dim); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px; }
+.toc ul { list-style: none; columns: 2; gap: 20px; }
+.toc ul li { padding: 3px 0; }
+.toc ul li a { color: var(--accent); text-decoration: none; font-size: 0.88rem; }
+.toc ul li a:hover { text-decoration: underline; }
+@media (max-width: 600px) { .toc ul { columns: 1; } }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-content">
+    <h1>LoliCVi v1.12.106</h1>
+    <div class="subtitle">有道词典笔 X7P 平台多功能 MiniApp 套件 — 完整逆向分析报告</div>
+    <div class="hero-badges">
+      <span class="badge blue">Vue.js + falcon-ui</span>
+      <span class="badge cyan">QuickJS 20200705</span>
+      <span class="badge green">.amr (ZIP)</span>
+      <span class="badge orange">3.93 MB</span>
+      <span class="badge purple">38 JS 模块</span>
+      <span class="badge red">伪装为计算器</span>
+      <span class="badge pink">15+ 应用</span>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+<div class="toc">
+  <h3>目录</h3>
+  <ul>
+    <li><a href="#overview">1. 应用概述</a></li>
+    <li><a href="#architecture">2. 架构设计</a></li>
+    <li><a href="#manifest">3. 清单文件</a></li>
+    <li><a href="#modules">4. 模块分析</a></li>
+    <li><a href="#apps">5. 应用模块</a></li>
+    <li><a href="#tools">6. 工具模块</a></li>
+    <li><a href="#network">7. 网络基础设施</a></li>
+    <li><a href="#restrictions">8. 限制机制</a></li>
+    <li><a href="#native">9. 原生库</a></li>
+    <li><a href="#files">10. 文件结构</a></li>
+    <li><a href="#summary">11. 总结</a></li>
+  </ul>
+</div>
+
+<!-- ============ 1. OVERVIEW ============ -->
+<section id="overview">
+  <h2><span class="icon">📋</span> 1. 应用概述</h2>
+
+  <div class="stat-row">
+    <div class="stat"><div class="num blue">38</div><div class="label">JS 模块</div></div>
+    <div class="stat"><div class="num green">73</div><div class="label">图片资源</div></div>
+    <div class="stat"><div class="num orange">1</div><div class="label">原生库</div></div>
+    <div class="stat"><div class="num purple">15+</div><div class="label">应用功能</div></div>
+    <div class="stat"><div class="num cyan">12+</div><div class="label">网络端点</div></div>
+    <div class="stat"><div class="num red">3</div><div class="label">限制机制</div></div>
+  </div>
+
+  <div class="warn-box">
+    <div class="title">⚠ 伪装应用</div>
+    <p>此应用在系统中伪装为「计算器」(appName: "计算器")，图标模仿 Apple 计算器样式。实际为一个功能完整的多应用平台，包含浏览器、媒体播放器、AI 助手、聊天系统等 15+ 子应用。</p>
+  </div>
+
+  <table class="info-table">
+    <tr><th>应用名称</th><td><code>计算器</code> (伪装名)</td></tr>
+    <tr><th>实际名称</th><td>LoliCVi</td></tr>
+    <tr><th>版本</th><td><code>1.12.106</code></td></tr>
+    <tr><th>AppID</th><td><code>8001687764241341</code></td></tr>
+    <tr><th>目标设备</th><td>有道词典笔 X7P (RK-GST 架构)</td></tr>
+    <tr><th>文件格式</th><td><code>.amr</code> (ZIP 压缩包)</td></tr>
+    <tr><th>总大小</th><td>3,928,381 字节 (≈3.93 MB)</td></tr>
+    <tr><th>JS 引擎</th><td>QuickJS (字节码版本 <code>20200705</code>)</td></tr>
+    <tr><th>UI 框架</th><td>falcon-ui (Vue.js 风格, 仅 div/text/image 组件)</td></tr>
+    <tr><th>原生桥接</th><td><code>libjsapi_bridge.so</code> (ARM64, 2.15 MB)</td></tr>
+  </table>
+
+  <div class="callout">
+    <strong>核心发现：</strong>LoliCVi 是一个针对有道词典笔 X7P（RK-GST 架构）深度定制的小型操作系统级应用。它以计算器为伪装入口，背后隐藏着一个完整的桌面环境，集成媒体消费、社交、AI 对话、系统管理等功能。应用通过 QuickJS 字节码编译 Vue.js 代码运行，利用 falcon-ui 框架渲染界面。代码中包含大量 GStreamer 和 Rockchip 相关路径，证实其运行于 RK-GST 架构平台。
+  </div>
+</section>
+
+<!-- ============ 2. ARCHITECTURE ============ -->
+<section id="architecture">
+  <h2><span class="icon">🏗️</span> 2. 架构设计</h2>
+
+  <div class="arch-diagram">
+    <div class="arch-layer calc">📱 计算器界面 (index.js.bin) — 伪装层 / 入口</div>
+    <div class="arch-arrow">▼</div>
+    <div class="arch-layer desktop">🖥️ 桌面环境 (desktop.js.bin) — 音乐播放器 / 通知 / 启动器</div>
+    <div class="arch-arrow">▼</div>
+    <div class="arch-layer apps">📦 应用模块层 (apps_*.js.bin ×15) — 各功能子应用</div>
+    <div class="arch-arrow">▼</div>
+    <div class="arch-layer apps">🔧 工具模块层 (tools_*.js.bin ×10) — 系统工具</div>
+    <div class="arch-arrow">▼</div>
+    <div class="arch-layer framework">🧩 falcon-ui 框架 (base-6b8d48b2.js.bin) — 状态管理 / 路由 / 事件</div>
+    <div class="arch-arrow">▼</div>
+    <div class="arch-layer engine">⚡ QuickJS 引擎 (字节码 20200705) — JavaScript 运行时</div>
+    <div class="arch-arrow">▼</div>
+    <div class="arch-layer native">🔩 libjsapi_bridge.so — 原生桥接 (Shell / 文件 / 网络 / 数据库)</div>
+  </div>
+
+  <div class="grid grid-2" style="margin-top: 20px;">
+    <div class="card">
+      <h3>🧩 falcon-ui 框架</h3>
+      <p>自定义 Vue.js 风格 UI 框架，针对嵌入式设备优化</p>
+      <ul>
+        <li>仅支持 <code>div</code> / <code>text</code> / <code>image</code> 三种组件</li>
+        <li>支持 <code>v-if</code> / <code>v-for</code> / <code>v-model</code> 等 Vue 指令</li>
+        <li>计算属性 <code>computed</code>、侦听器 <code>watch</code>、生命周期钩子</li>
+        <li>CSS 内联样式系统（无独立 CSS 文件）</li>
+        <li>主题系统 <code>themes.assign</code></li>
+        <li>页面路由 <code>pages/index/index.vue</code> → <code>pages/...</code></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>⚙️ 原生桥接 API</h3>
+      <p>通过 <code>bridge</code> 对象访问系统能力</p>
+      <ul>
+        <li><code>Shell</code> — 执行 shell 命令 (<code>execSafe</code>, <code>escapeShellDoubleQuoted</code>)</li>
+        <li><code>Datas</code> — 数据读写（键值存储）</li>
+        <li><code>Dbase</code> — 数据库操作（增删改查）</li>
+        <li><code>Fetch</code> — HTTP 请求</li>
+        <li><code>read</code> / <code>write</code> / <code>remove</code> / <code>list</code> — 文件系统</li>
+        <li><code>appendLog</code> — 日志记录</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout orange">
+    <strong>页面路由：</strong>应用使用 Vue.js 风格的页面路由，每个页面对应一个 <code>.js.bin</code> 模块。入口为 <code>pages/index/index.vue</code>（计算器），通过特定操作进入 <code>pages/index/desktop.vue</code>（桌面）。
+  </div>
+</section>
+
+<!-- ============ 3. MANIFEST ============ -->
+<section id="manifest">
+  <h2><span class="icon">📄</span> 3. 清单文件 (manifest.json)</h2>
+
+  <div class="card">
+    <h3>manifest.json 核心字段</h3>
+    <table class="info-table">
+      <tr><th>appName</th><td><code>计算器</code> — 伪装名称</td></tr>
+      <tr><th>version</th><td><code>1.12.106</code></td></tr>
+      <tr><th>appid</th><td><code>8001687764241341</code></td></tr>
+      <tr><th>icon</th><td><code>ios_icon.png</code> — Apple 计算器风格图标</td></tr>
+      <tr><th>quickjs.version</th><td><code>20200705</code></td></tr>
+      <tr><th>quickjs.bigNum</th><td><code>false</code></td></tr>
+      <tr><th>cert 条目数</th><td>115 个文件（38 JS + 1 SO + 73 图片 + manifest + icon）</td></tr>
+    </table>
+    <div class="callout">
+      清单文件包含所有文件的 MD5 校验和，用于完整性验证。修改任何文件后必须更新对应的 MD5 值，否则应用将无法启动。
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. MODULES ============ -->
+<section id="modules">
+  <h2><span class="icon">📦</span> 4. 模块依赖关系</h2>
+
+  <div class="card">
+    <h3>核心模块依赖图</h3>
+    <div class="code-block">
+<span class="cmt"># app.js.bin — 主入口，加载所有页面模块</span>
+app.js
+├── <span class="str">base-6b8d48b2.js</span>      <span class="cmt"># 基础框架 (状态/路由/事件)</span>
+├── <span class="str">index.js.bin</span>          <span class="cmt"># 计算器 (伪装入口)</span>
+├── <span class="str">desktop.js.bin</span>        <span class="cmt"># 桌面环境</span>
+│   ├── netease-eef63edf.js  <span class="cmt"># 网易云音乐 API</span>
+│   ├── qqbot-3ceb4219.js    <span class="cmt"># QQ机器人后端</span>
+│   ├── chaty-8105cae9.js     <span class="cmt"># Chaty聊天后端</span>
+│   ├── other-0ee7978e.js    <span class="cmt"># AI助手+B站下载</span>
+│   ├── version-8e08704b.js  <span class="cmt"># 版本号</span>
+│   └── bf-e0dac52c.js       <span class="cmt"># 背景图</span>
+├── apps_*.js.bin (×15)      <span class="cmt"># 各功能应用</span>
+├── tools_*.js.bin (×10)     <span class="cmt"># 系统工具</span>
+└── back-497c3cc6.js         <span class="cmt"># 返回按钮组件</span>
+    </div>
+  </div>
+
+  <div class="grid grid-3" style="margin-top: 16px;">
+    <div class="card">
+      <h3>framework</h3>
+      <ul>
+        <li><code>base-6b8d48b2.js</code> (7.5KB) — 核心框架</li>
+        <li><code>version-8e08704b.js</code> (90B) — 版本号</li>
+        <li><code>back-497c3cc6.js</code> (227B) — 返回组件</li>
+        <li><code>bf-e0dac52c.js</code> (225B) — 背景组件</li>
+        <li><code>refresh-240c2f88.js</code> (292B) — 刷新组件</li>
+        <li><code>trash-0f2aa3e4.js</code> (536B) — 删除组件</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>backend modules</h3>
+      <ul>
+        <li><code>netease-eef63edf.js</code> (11KB) — 网易云API</li>
+        <li><code>qqbot-3ceb4219.js</code> (45KB) — QQ机器人</li>
+        <li><code>chaty-8105cae9.js</code> (71KB) — Chaty后端</li>
+        <li><code>other-0ee7978e.js</code> (32KB) — AI+B站下载</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>page modules</h3>
+      <ul>
+        <li><code>index.js.bin</code> (20KB) — 计算器</li>
+        <li><code>desktop.js.bin</code> (63KB) — 桌面</li>
+        <li><code>apps_*.js.bin</code> ×15 — 应用</li>
+        <li><code>tools_*.js.bin</code> ×10 — 工具</li>
+        <li><code>apps_tools.js.bin</code> (63KB) — 资源管理</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5. APPS ============ -->
+<section id="apps">
+  <h2><span class="icon">📱</span> 5. 应用模块 (apps_*)</h2>
+
+  <div class="grid grid-2">
+
+    <div class="card">
+      <h3>📺 apps_bilis.js.bin <span class="tag" style="background:rgba(248,81,73,0.15);color:var(--red)">86KB</span></h3>
+      <p><strong>Bilibili 视频客户端</strong></p>
+      <ul>
+        <li>首页推荐、热门、动态流</li>
+        <li>视频搜索、历史记录、收藏夹</li>
+        <li>弹幕、评论、点赞、投币</li>
+        <li>用户信息、二维码登录</li>
+        <li>API: <code>api.bilibili.com</code> 全接口</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>🎵 apps_music.js.bin <span class="tag" style="background:rgba(63,185,80,0.15);color:var(--green)">50KB</span></h3>
+      <p><strong>音乐播放器 (网易云)</strong></p>
+      <ul>
+        <li>歌曲列表、播放队列管理</li>
+        <li>播放模式（单曲/循环/随机）</li>
+        <li>音质选择 (标准/较高/极高/无损/Hi-Res)</li>
+        <li>Cookie 刷新: <code>api.loliyc.com/music/cookie/refresh</code></li>
+        <li>QQ 凭证状态显示</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>☁️ apps_wyyyy.js.bin <span class="tag" style="background:rgba(63,185,80,0.15);color:var(--green)">42KB</span></h3>
+      <p><strong>网易云第三方客户端</strong></p>
+      <ul>
+        <li>独立音乐播放（通过代理服务器）</li>
+        <li>代理: <code>http://82.158.88.184:45678/</code></li>
+        <li>歌单、歌曲分页浏览</li>
+        <li>用户头像/昵称显示</li>
+        <li>后端: <code>netease-eef63edf.js</code></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>🤖 apps_qqbot.js.bin <span class="tag" style="background:rgba(88,166,255,0.15);color:var(--accent)">73KB</span></h3>
+      <p><strong>QQ 机器人客户端</strong></p>
+      <ul>
+        <li>WebSocket 长连接聊天</li>
+        <li>消息收发、引用、@提及</li>
+        <li>图片查看器（缩放/全屏）</li>
+        <li>语音消息播放</li>
+        <li>后台同步、数据库持久化</li>
+        <li>文件下载到 <code>/userdisk/Pictures</code></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>💬 apps_chaty.js.bin <span class="tag" style="background:rgba(247,120,186,0.15);color:var(--pink)">52KB</span></h3>
+      <p><strong>Chaty 聊天应用</strong></p>
+      <ul>
+        <li>WebSocket 连接: <code>ws://loli.tesbin.top:66/</code></li>
+        <li>表情图片支持（6种表情）</li>
+        <li>消息持久化、聊天列表管理</li>
+        <li>后台消息同步</li>
+        <li>桌面通知、弹窗通知</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>🧠 apps_assis.js.bin <span class="tag" style="background:rgba(188,140,255,0.15);color:var(--purple)">53KB</span></h3>
+      <p><strong>AI 助手 (Qwen)</strong></p>
+      <ul>
+        <li>AI 模型: <code>qwen3.6-plus</code> (flash), <code>qwen3.7-plus</code> (plus)</li>
+        <li>流式响应、推理过程显示</li>
+        <li>多轮对话、对话历史</li>
+        <li>图片上传、预设管理</li>
+        <li>API: <code>stc.loliyc.com/v1</code></li>
+        <li>搜索: <code>api.loliyc.com/search/web</code></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>💬 apps_chats.js.bin <span class="tag" style="background:rgba(188,140,255,0.15);color:var(--purple)">44KB</span></h3>
+      <p><strong>AI 对话客户端 (通用)</strong></p>
+      <ul>
+        <li>模型选择、模型切换</li>
+        <li>推理摘要定时器</li>
+        <li>消息编辑、复制、删除、分叉</li>
+        <li>图片上传、图库选择</li>
+        <li>预设保存/应用/删除</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>📚 apps_fanqie.js.bin <span class="tag" style="background:rgba(210,153,34,0.15);color:var(--orange)">37KB</span></h3>
+      <p><strong>番茄小说听书器</strong></p>
+      <ul>
+        <li>有声书播放、自动阅读</li>
+        <li>章节列表、书架管理</li>
+        <li>字号调节、阅读进度</li>
+        <li>自动阅读模式/速度调节</li>
+        <li>音色/语速设置</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>📖 apps_comic.js.bin <span class="tag" style="background:rgba(210,153,34,0.15);color:var(--orange)">35KB</span></h3>
+      <p><strong>漫画阅读器 (JM Comic)</strong></p>
+      <ul>
+        <li>漫画搜索、章节浏览</li>
+        <li>收藏、历史记录</li>
+        <li>图片阅读器（自适应宽度）</li>
+        <li>API 请求解析</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>🌐 apps_webui.js.bin <span class="tag" style="background:rgba(57,210,192,0.15);color:var(--cyan)">13KB</span></h3>
+      <p><strong>WPE WebKit 浏览器</strong></p>
+      <ul>
+        <li>下载 Debian 12 ARM64 chroot</li>
+        <li>下载地址: <code>https://sq.loliyo.cc/a/posc/a.tar</code></li>
+        <li>运行 WPE WebKit 引擎</li>
+        <li>路径: <code>/opt/wpe-hostabi/</code></li>
+        <li>SSL 证书: <code>/etc/ssl/certs/ca-certificates.crt</code></li>
+        <li>GStreamer 多媒体支持</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>🧅 apps_onion.js.bin <span class="tag" style="background:rgba(57,210,192,0.15);color:var(--cyan)">26KB</span></h3>
+      <p><strong>Onion 浏览器</strong></p>
+      <ul>
+        <li>视频浏览、搜索</li>
+        <li>订阅系统、过期管理</li>
+        <li>Token 认证、MAC 绑定</li>
+        <li>API: <code>http://oni.tyc.plus</code></li>
+        <li>观看历史、侧边栏导航</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>🎬 apps_xvids.js.bin <span class="tag" style="background:rgba(248,81,73,0.15);color:var(--red)">9KB</span></h3>
+      <p><strong>视频聚合搜索器</strong></p>
+      <ul>
+        <li>多源视频搜索</li>
+        <li>Pornhub / MissAV / XVideos / WeTV</li>
+        <li>源切换、视频播放</li>
+        <li>数据大小格式化</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>🎀 apps_iwara.js.bin <span class="tag" style="background:rgba(247,120,186,0.15);color:var(--pink)">12KB</span></h3>
+      <p><strong>Iwara 视频客户端</strong></p>
+      <ul>
+        <li>热门/最新/搜索</li>
+        <li>视频统计（播放/点赞）</li>
+        <li>缩略图代理</li>
+        <li>相关视频推荐</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>🏪 apps_shop.js.bin <span class="tag" style="background:rgba(63,185,80,0.15);color:var(--green)">30KB</span></h3>
+      <p><strong>应用商店</strong></p>
+      <ul>
+        <li>安装/管理 MiniApp</li>
+        <li>设备已装应用扫描</li>
+        <li>本地文件服务器</li>
+        <li>应用图标解析</li>
+        <li>本地文件安装 (<code>.amr</code>)</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>🎛️ apps_tools.js.bin <span class="tag" style="background:rgba(210,153,34,0.15);color:var(--orange)">63KB</span></h3>
+      <p><strong>资源管理面板</strong></p>
+      <ul>
+        <li>进程优先级调整 (<code>nice</code>)</li>
+        <li>MiniApp 进程管理</li>
+        <li>CPU 资源均衡</li>
+        <li>挂载状态检查/切换</li>
+        <li>系统资源监控</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ 6. TOOLS ============ -->
+<section id="tools">
+  <h2><span class="icon">🔧</span> 6. 工具模块 (tools_*)</h2>
+
+  <div class="grid grid-2">
+
+    <div class="card">
+      <h3>📁 tools_files.js.bin <span class="tag" style="background:rgba(88,166,255,0.15);color:var(--accent)">40KB</span></h3>
+      <p><strong>文件管理器</strong></p>
+      <ul>
+        <li>多窗口目录浏览</li>
+        <li>文件搜索（名称/类型/大小）</li>
+        <li>路径历史、窗口切换</li>
+        <li>索引系统（可用性/过期检查）</li>
+        <li>路径标准化/拼接</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>🖥️ tools_shell.js.bin <span class="tag" style="background:rgba(57,210,192,0.15);color:var(--cyan)">50KB</span></h3>
+      <p><strong>终端模拟器</strong></p>
+      <ul>
+        <li>远程 Shell: <code>http://103.40.14.174:27447</code></li>
+        <li>ANSI 转义序列解析</li>
+        <li>16色终端配色</li>
+        <li>光标闪烁、滚动缓冲区</li>
+        <li>T9 键盘输入、选择模式</li>
+        <li>Shift 切换、大小写</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>⌨️ tools_keyboard.js.bin <span class="tag" style="background:rgba(188,140,255,0.15);color:var(--purple)">74KB</span></h3>
+      <p><strong>虚拟键盘 (含OCR)</strong></p>
+      <ul>
+        <li>拼音输入、句子联想</li>
+        <li>OCR 识别结果输入</li>
+        <li>单词翻译集成</li>
+        <li>信号绑定系统</li>
+        <li>启用/禁用/刷新</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>📖 tools_reader.js.bin <span class="tag" style="background:rgba(210,153,34,0.15);color:var(--orange)">50KB</span></h3>
+      <p><strong>小说阅读器</strong></p>
+      <ul>
+        <li>分页/滚动模式</li>
+        <li>亮度调节、自动翻页</li>
+        <li>章节菜单、进度估计</li>
+        <li>交互设置持久化</li>
+        <li>缓存系统</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>⚙️ tools_settings.js.bin <span class="tag" style="background:rgba(248,81,73,0.15);color:var(--red)">63KB</span></h3>
+      <p><strong>系统设置</strong></p>
+      <ul>
+        <li>登录/登出、Cookie 管理</li>
+        <li>网络路由模式选择</li>
+        <li>设备信息（电池/存储/内存）</li>
+        <li>适配配置（桌面背景等）</li>
+        <li>ADB 开关、系统白名单</li>
+        <li>应用更新（下载/安装/日志）</li>
+        <li>密码修改入口（隐藏）</li>
+        <li>蓝牙启动画质</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>📷 tools_camera.js.bin <span class="tag" style="background:rgba(63,185,80,0.15);color:var(--green)">13KB</span></h3>
+      <p><strong>相机应用</strong></p>
+      <ul>
+        <li>视频设备: <code>/dev/video29</code>, <code>/dev/video30</code></li>
+        <li>拍照/录像功能</li>
+        <li>旋转滤镜（0°/90°/180°/270°/翻转）</li>
+        <li>16:9 居中裁剪</li>
+        <li>存储到 <code>/userdisk/Pictures</code></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>🎬 tools_fmpeg.js.bin <span class="tag" style="background:rgba(247,120,186,0.15);color:var(--pink)">13KB</span></h3>
+      <p><strong>FFmpeg 视频播放器</strong></p>
+      <ul>
+        <li>视频播放/暂停、进度调节</li>
+        <li>播放速率控制</li>
+        <li>静音/旋转/缩放模式</li>
+        <li>本地视频代理</li>
+        <li>加载超时处理</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>🖼️ tools_gallery.js.bin <span class="tag" style="background:rgba(247,120,186,0.15);color:var(--pink)">17KB</span></h3>
+      <p><strong>图片画廊</strong></p>
+      <ul>
+        <li>缩略图网格浏览</li>
+        <li>全屏预览/缩放</li>
+        <li>多格式支持 (jpeg/webp/webm)</li>
+        <li>选择模式、相机入口</li>
+        <li>关联应用上下文</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>🎥 tools_video.js.bin <span class="tag" style="background:rgba(248,81,73,0.15);color:var(--red)">33KB</span></h3>
+      <p><strong>视频播放器 (弹幕)</strong></p>
+      <ul>
+        <li>弹幕支持 (B站弹幕)</li>
+        <li>播放速率/旋转控制</li>
+        <li>相关视频推荐</li>
+        <li>本地/代理视频路径</li>
+        <li>系统播放器回退</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>🔐 tools_admin.js.bin <span class="tag" style="background:rgba(88,166,255,0.15);color:var(--accent)">8.6KB</span></h3>
+      <p><strong>设备管理面板</strong></p>
+      <ul>
+        <li>Token 认证</li>
+        <li>多设备列表查看</li>
+        <li>设备昵称/电池状态</li>
+        <li>HTTP 基础 URL 解析</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ 7. NETWORK ============ -->
+<section id="network">
+  <h2><span class="icon">🌐</span> 7. 网络基础设施</h2>
+
+  <div class="grid grid-2">
+    <div>
+      <h3 style="color:var(--text-bright);margin-bottom:14px;font-size:1.05rem;">后端服务 (loliyc.com)</h3>
+
+      <div class="network-endpoint">
+        <span class="proto https">HTTPS</span>
+        <span class="url">api.loliyc.com</span>
+        <span class="desc">主 API (AI/音乐/搜索)</span>
+      </div>
+      <div class="network-endpoint">
+        <span class="proto https">HTTPS</span>
+        <span class="url">stc.loliyc.com/v1</span>
+        <span class="desc">AI 模型 / 内容服务</span>
+      </div>
+      <div class="network-endpoint">
+        <span class="proto https">HTTPS</span>
+        <span class="url">auth.loliyc.com/api</span>
+        <span class="desc">认证服务</span>
+      </div>
+      <div class="network-endpoint">
+        <span class="proto https">HTTPS</span>
+        <span class="url">cdn-api.loliyc.com</span>
+        <span class="desc">CDN API</span>
+      </div>
+      <div class="network-endpoint">
+        <span class="proto wss">WSS</span>
+        <span class="url">cdn-ws.loliyc.com</span>
+        <span class="desc">WebSocket CDN</span>
+      </div>
+      <div class="network-endpoint">
+        <span class="proto https">HTTPS</span>
+        <span class="url">sq.loliyo.cc/a/posc/a.tar</span>
+        <span class="desc">WPE 浏览器包下载</span>
+      </div>
+    </div>
+
+    <div>
+      <h3 style="color:var(--text-bright);margin-bottom:14px;font-size:1.05rem;">直接 IP / 其他</h3>
+
+      <div class="network-endpoint">
+        <span class="proto http">HTTP</span>
+        <span class="url">103.40.14.174:27447</span>
+        <span class="desc">Shell 服务器</span>
+      </div>
+      <div class="network-endpoint">
+        <span class="proto ws">WS</span>
+        <span class="url">103.40.14.174:27448/ws</span>
+        <span class="desc">WebSocket 服务</span>
+      </div>
+      <div class="network-endpoint">
+        <span class="proto ws">WS</span>
+        <span class="url">loli.tesbin.top:66</span>
+        <span class="desc">Chaty 聊天服务</span>
+      </div>
+      <div class="network-endpoint">
+        <span class="proto http">HTTP</span>
+        <span class="url">82.158.88.184:45678</span>
+        <span class="desc">网易云代理</span>
+      </div>
+      <div class="network-endpoint">
+        <span class="proto http">HTTP</span>
+        <span class="url">oni.tyc.plus</span>
+        <span class="desc">Onion 浏览器</span>
+      </div>
+    </div>
+  </div>
+
+  <h3 style="color:var(--text-bright);margin:24px 0 14px;font-size:1.05rem;">第三方 API 集成</h3>
+  <div class="grid grid-2">
+    <div class="card">
+      <h3>媒体 API</h3>
+      <ul>
+        <li><code>api.bilibili.com</code> — B站全功能API</li>
+        <li><code>comment.bilibili.com</code> — 弹幕</li>
+        <li><code>passport.bilibili.com</code> — B站登录</li>
+        <li><code>i0.hdslb.com</code> — B站图片CDN</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>工具 API</h3>
+      <ul>
+        <li><code>q1.qlogo.cn</code> / <code>p.qlogo.cn</code> — QQ头像</li>
+        <li><code>api.qrserver.com</code> — 二维码生成</li>
+        <li><code>api.open-meteo.com</code> — 天气</li>
+        <li><code>v2.xxapi.cn/api/ip</code> — IP查询</li>
+        <li><code>images.unsplash.com</code> — 图床</li>
+        <li><code>img.icons8.com</code> — 图标</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout red">
+    <strong>安全提示：</strong>多个服务使用明文 HTTP 协议（非 HTTPS），包括 Shell 服务器、网易云代理和 Onion 浏览器。WPE 浏览器模块存在 SSL 证书问题，需要将 HTTPS 替换为 HTTP 才能正常工作。
+  </div>
+</section>
+
+<!-- ============ 8. RESTRICTIONS ============ -->
+<section id="restrictions">
+  <h2><span class="icon">🔒</span> 8. 限制机制</h2>
+
+  <div class="warn-box">
+    <div class="title">⚠ 三道访问限制</div>
+    <p>应用包含三道访问限制机制，需逐一绕过才能完整使用所有功能。</p>
+  </div>
+
+  <div class="restriction-item">
+    <span class="marker">1️⃣</span>
+    <div class="content">
+      <div class="name">enableShell — Shell 访问限制</div>
+      <div class="desc">控制终端 Shell 命令执行权限。位于 <code>desktop.js.bin</code> 和 <code>tools_settings.js.bin</code>。<br>绕过方法：将 <code>enableShell</code> 替换为 <code>constructor</code>（长度相同的原子引用）</div>
+    </div>
+  </div>
+
+  <div class="restriction-item">
+    <span class="marker">2️⃣</span>
+    <div class="content">
+      <div class="name">pageTestSecretEnabled — 测试模式限制</div>
+      <div class="desc">控制内测/测试功能访问。位于 <code>index.js.bin</code> 和 <code>tools_settings.js.bin</code>。<br>绕过方法：将 <code>pageTestSecretEnabled</code> 替换为 <code>constructor</code></div>
+    </div>
+  </div>
+
+  <div class="restriction-item">
+    <span class="marker">3️⃣</span>
+    <div class="content">
+      <div class="name">desktopEntrySecret — 桌面入口限制</div>
+      <div class="desc">控制从计算器进入桌面的入口。位于 <code>index.js.bin</code> 和 <code>tools_settings.js.bin</code>。<br>绕过方法：将 <code>desktopEntrySecret</code> 替换为 <code>constructor</code></div>
+    </div>
+  </div>
+
+  <div class="callout green">
+    <strong>绕过原理：</strong>QuickJS 字节码中的字符串通过原子索引引用。将限制标志的原子名替换为 <code>constructor</code>（JavaScript 内置属性，值始终为 true），可以在不改变文件大小的前提下使限制检查始终通过。修改后需更新 <code>manifest.json</code> 中对应文件的 MD5 值。
+
+    <br><br><strong>RK-GST 架构证据：</strong>代码中包含大量 Rockchip + GStreamer 路径，确认目标设备为有道词典笔 X7P（非 S6P 的 CVI 架构）：
+    <ul style="margin-top:6px;">
+      <li><code>/usr/lib/gstreamer-1.0</code> — GStreamer 插件目录</li>
+      <li><code>/usr/libexec/gstreamer-1.0/gst-plugin-scanner</code> — GST 插件扫描器</li>
+      <li><code>/opt/wpe-hostabi/lib/libWPEWebKit-1.1.so.0</code> — WPE WebKit (Rockchip 平台)</li>
+      <li><code>/opt/wpe-hostabi/etc/fonts/fonts.conf</code> — 字体配置</li>
+      <li><code>/opt/wpe-hostabi/share/glvnd/egl_vendor.d/50_mesa_hostabi.json</code> — Mesa EGL (RK GPU)</li>
+      <li>Debian 12 ARM64 chroot — RK 平台容器化运行环境</li>
+    </ul>
+  </div>
+
+  <div class="grid grid-2" style="margin-top:16px;">
+    <div class="card">
+      <h3>其他限制标志</h3>
+      <ul>
+        <li><code>developerUnlocked</code> — 开发者模式解锁</li>
+        <li><code>skipLoginSh</code> — 跳过登录</li>
+        <li><code>toggleDisableSystemWhitelist</code> — 系统白名单</li>
+        <li><code>toggleAdb</code> — ADB 开关</li>
+        <li><code>normalizeDesktopEntrySecret</code> — 入口密钥标准化</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>SSL 证书问题</h3>
+      <ul>
+        <li>WPE 浏览器引擎存在 SSL 证书验证问题</li>
+        <li>设备上 HTTPS 请求会失败</li>
+        <li>修复：将 JS 中的 HTTPS URL 替换为 HTTP</li>
+        <li>影响文件：<code>apps_webui.js.bin</code>, <code>base-*.js.bin</code></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 9. NATIVE ============ -->
+<section id="native">
+  <h2><span class="icon">🔩</span> 9. 原生库分析</h2>
+
+  <div class="card">
+    <h3>libjsapi_bridge.so — 原生桥接库</h3>
+    <table class="info-table">
+      <tr><th>文件</th><td><code>libs/libjsapi_bridge.so</code></td></tr>
+      <tr><th>大小</th><td>2,150,456 字节 (≈2.05 MB)</td></tr>
+      <tr><th>架构</th><td>ARM64 (AArch64)</td></tr>
+      <tr><th>格式</th><td>ELF 共享库</td></tr>
+      <tr><th>核心类</th><td><code>DatasBridge</code> — 继承 <code>jqutil_dist::JQBaseObject</code></td></tr>
+      <tr><th>框架</th><td>JQuick (自定义 C++ 框架)</td></tr>
+    </table>
+
+    <h3 style="margin-top:20px;color:var(--text-bright);">导出 API</h3>
+    <div class="code-block">
+<span class="cmt">// DatasBridge 类方法 (C++ 符号名修饰)</span>
+DatasBridge::read()       <span class="cmt"># 读取数据</span>
+DatasBridge::write()      <span class="cmt"># 写入数据</span>
+DatasBridge::remove()     <span class="cmt"># 删除数据</span>
+DatasBridge::list()       <span class="cmt"># 列出数据</span>
+DatasBridge::appendLog()  <span class="cmt"># 追加日志</span>
+DatasBridge::getFilePath()     <span class="cmt"># 获取文件路径</span>
+DatasBridge::getLogFilePath() <span class="cmt"># 获取日志路径</span>
+DatasBridge::ForceReleaseAll() <span class="cmt"># 强制释放所有资源</span>
+DatasBridge::CreateClass() <span class="cmt"># 创建 JS 类 (注册到 QuickJS)</span>
+
+<span class="cmt">// 底层依赖</span>
+JS_NewAtom / JS_FreeAtom          <span class="cmt"># QuickJS 原子操作</span>
+JS_ToCStringLen2 / JS_FreeCString <span class="cmt"># 字符串转换</span>
+JS_NewString                       <span class="cmt"># 创建 JS 字符串</span>
+jqutil_dist::JSValueToBson()       <span class="cmt"># JS值→BSON</span>
+jqutil_dist::bsonToJSValue()       <span class="cmt"># BSON→JS值</span>
+jqutil_dist::Bson::dump() / parse() <span class="cmt"># BSON 序列化</span>
+
+<span class="cmt"># 包含中文拼音字典 (用于输入法)</span>
+    </div>
+
+    <div class="callout">
+      原生库使用 JQuick C++ 框架封装 QuickJS 引擎，提供 <code>DatasBridge</code> 类作为 JS 与原生系统之间的桥梁。数据使用 BSON 格式序列化。库内包含大量中文拼音数据（用于虚拟键盘输入法）。
+    </div>
+  </div>
+</section>
+
+<!-- ============ 10. FILES ============ -->
+<section id="files">
+  <h2><span class="icon">📂</span> 10. 文件结构</h2>
+
+  <div class="card">
+    <h3>loli_v1.12.106.amr 解压结构</h3>
+    <div class="file-tree">
+<span class="dir">loli_v1.12.106.amr/</span>
+├── <span class="file">manifest.json</span>                          <span class="size">13.2KB</span>   <span class="desc"># 清单 (MD5 校验)</span>
+├── <span class="file">ios_icon.png</span>                            <span class="size">4.2KB</span>    <span class="desc"># 应用图标 (计算器伪装)</span>
+│
+├── <span class="dir">libs/</span>
+│   └── <span class="file">libjsapi_bridge.so</span>                   <span class="size">2.05MB</span>   <span class="desc"># 原生桥接库 (ARM64)</span>
+│
+├── <span class="dir">images/</span>                                    <span class="desc"># 73 个图片资源</span>
+│   ├── <span class="file">*.png</span> (56 个)                           <span class="size">1.5MB</span>    <span class="desc"># UI 图标/背景</span>
+│   └── <span class="file">*.jpg</span> (17 个)                           <span class="size">1.6MB</span>    <span class="desc"># 表情/壁纸</span>
+│
+├── <span class="file">app.js.bin</span>                               <span class="size">6.9KB</span>    <span class="desc"># 主入口</span>
+├── <span class="file">index.js.bin</span>                             <span class="size">20.1KB</span>   <span class="desc"># 计算器 (伪装)</span>
+├── <span class="file">desktop.js.bin</span>                           <span class="size">62.3KB</span>   <span class="desc"># 桌面环境</span>
+│
+├── <span class="file">base-6b8d48b2.js.bin</span>                    <span class="size">7.4KB</span>    <span class="desc"># 核心框架</span>
+├── <span class="file">version-8e08704b.js.bin</span>                  <span class="size">90B</span>      <span class="desc"># 版本号</span>
+├── <span class="file">back-497c3cc6.js.bin</span>                     <span class="size">227B</span>     <span class="desc"># 返回组件</span>
+├── <span class="file">bf-e0dac52c.js.bin</span>                       <span class="size">225B</span>     <span class="desc"># 背景组件</span>
+├── <span class="file">refresh-240c2f88.js.bin</span>                  <span class="size">292B</span>     <span class="desc"># 刷新组件</span>
+├── <span class="file">trash-0f2aa3e4.js.bin</span>                   <span class="size">536B</span>     <span class="desc"># 删除组件</span>
+│
+├── <span class="file">netease-eef63edf.js.bin</span>                 <span class="size">11.2KB</span>   <span class="desc"># 网易云后端</span>
+├── <span class="file">qqbot-3ceb4219.js.bin</span>                   <span class="size">44.4KB</span>   <span class="desc"># QQ机器人后端</span>
+├── <span class="file">chaty-8105cae9.js.bin</span>                   <span class="size">70.1KB</span>   <span class="desc"># Chaty后端</span>
+├── <span class="file">other-0ee7978e.js.bin</span>                   <span class="size">31.8KB</span>   <span class="desc"># AI+B站下载后端</span>
+│
+├── <span class="file">apps_bilis.js.bin</span>                       <span class="size">84.3KB</span>   <span class="desc"># B站</span>
+├── <span class="file">apps_qqbot.js.bin</span>                      <span class="size">71.8KB</span>   <span class="desc"># QQ机器人</span>
+├── <span class="file">apps_chaty.js.bin</span>                      <span class="size">51.7KB</span>   <span class="desc"># Chaty</span>
+├── <span class="file">apps_chats.js.bin</span>                      <span class="size">43.2KB</span>   <span class="desc"># AI对话</span>
+├── <span class="file">apps_assis.js.bin</span>                      <span class="size">52.5KB</span>   <span class="desc"># AI助手</span>
+├── <span class="file">apps_music.js.bin</span>                      <span class="size">49.5KB</span>   <span class="desc"># 音乐</span>
+├── <span class="file">apps_wyyyy.js.bin</span>                      <span class="size">41.1KB</span>   <span class="desc"># 网易云</span>
+├── <span class="file">apps_fanqie.js.bin</span>                     <span class="size">36.6KB</span>   <span class="desc"># 番茄听书</span>
+├── <span class="file">apps_comic.js.bin</span>                      <span class="size">34.7KB</span>   <span class="desc"># 漫画</span>
+├── <span class="file">apps_tools.js.bin</span>                      <span class="size">62.0KB</span>   <span class="desc"># 资源管理</span>
+├── <span class="file">apps_shop.js.bin</span>                       <span class="size">29.8KB</span>   <span class="desc"># 应用商店</span>
+├── <span class="file">apps_onion.js.bin</span>                      <span class="size">25.8KB</span>   <span class="desc"># Onion浏览器</span>
+├── <span class="file">apps_webui.js.bin</span>                      <span class="size">13.6KB</span>   <span class="desc"># WPE浏览器</span>
+├── <span class="file">apps_iwara.js.bin</span>                      <span class="size">12.0KB</span>   <span class="desc"># Iwara</span>
+├── <span class="file">apps_xvids.js.bin</span>                      <span class="size">8.9KB</span>    <span class="desc"># 视频聚合</span>
+│
+├── <span class="file">tools_keyboard.js.bin</span>                   <span class="size">72.6KB</span>   <span class="desc"># 键盘</span>
+├── <span class="file">tools_shell.js.bin</span>                     <span class="size">48.9KB</span>   <span class="desc"># 终端</span>
+├── <span class="file">tools_reader.js.bin</span>                     <span class="size">49.0KB</span>   <span class="desc"># 阅读器</span>
+├── <span class="file">tools_settings.js.bin</span>                   <span class="size">62.0KB</span>   <span class="desc"># 设置</span>
+├── <span class="file">tools_files.js.bin</span>                     <span class="size">40.0KB</span>   <span class="desc"># 文件管理</span>
+├── <span class="file">tools_video.js.bin</span>                     <span class="size">32.6KB</span>   <span class="desc"># 视频播放</span>
+├── <span class="file">tools_gallery.js.bin</span>                   <span class="size">17.5KB</span>   <span class="desc"># 画廊</span>
+├── <span class="file">tools_fmpeg.js.bin</span>                     <span class="size">13.0KB</span>   <span class="desc"># FFmpeg播放</span>
+├── <span class="file">tools_camera.js.bin</span>                    <span class="size">12.8KB</span>   <span class="desc"># 相机</span>
+└── <span class="file">tools_admin.js.bin</span>                      <span class="size">8.4KB</span>    <span class="desc"># 管理</span>
+    </div>
+  </div>
+
+  <div class="stat-row" style="margin-top:20px;">
+    <div class="stat"><div class="num blue">38</div><div class="label">JS 模块</div></div>
+    <div class="stat"><div class="num orange">2.05MB</div><div class="label">原生库</div></div>
+    <div class="stat"><div class="num green">73</div><div class="label">图片</div></div>
+    <div class="stat"><div class="num">1.18MB</div><div class="label">JS 总量</div></div>
+  </div>
+</section>
+
+<!-- ============ 11. SUMMARY ============ -->
+<section id="summary">
+  <h2><span class="icon">📊</span> 11. 总结</h2>
+
+  <div class="card">
+    <h3>应用定位</h3>
+    <p>LoliCVi v1.12.106 是一个针对有道词典笔 X7P（RK-GST 架构）深度定制的小型操作系统级应用套件。它以「计算器」为伪装，实际提供一个包含 15+ 应用和 10+ 工具的完整桌面环境，涵盖媒体消费（B站/音乐/视频/漫画/有声书）、社交（QQ机器人/Chaty聊天）、AI对话（Qwen模型）、系统管理（终端/文件/相机/设置）和网页浏览（WPE浏览器/Onion浏览器）等全方位功能。</p>
+  </div>
+
+  <div class="grid grid-2" style="margin-top:16px;">
+    <div class="card">
+      <h3>技术亮点</h3>
+      <ul>
+        <li>Vue.js → QuickJS 字节码编译，保护源码</li>
+        <li>falcon-ui 自定义框架，适配 320×480 低分辨率</li>
+        <li>原生 C++ 桥接库，BSON 数据序列化</li>
+        <li>WPE WebKit + Debian chroot 实现完整浏览器</li>
+        <li>WebSocket 实时通信（聊天/QQ机器人）</li>
+        <li>进程优先级管理（CPU资源均衡）</li>
+        <li>应用商店支持动态安装新 MiniApp</li>
+        <li>自动更新系统（版本检测/下载/安装）</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>安全关注点</h3>
+      <ul>
+        <li>3道限制机制（enableShell/pageTestSecret/desktopEntrySecret）</li>
+        <li>多个明文 HTTP 服务（Shell/网易云代理）</li>
+        <li>WPE 浏览器 SSL 证书问题</li>
+        <li>Shell 命令远程执行能力</li>
+        <li>系统白名单/ADB 开关</li>
+        <li>隐藏的密码修改入口</li>
+        <li>成人内容聚合（apps_xvids）</li>
+        <li>远程认证服务器（auth.loliyc.com）</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout green">
+    <strong>分析结论：</strong>LoliCVi 是一个技术成熟、功能丰富的嵌入式平台应用套件，运行于有道词典笔 X7P 的 RK-GST（Rockchip + GStreamer）架构上，展现了在嵌入式设备上构建复杂应用生态的能力。其架构设计（Vue.js 编译到 QuickJS 字节码、falcon-ui 轻量框架、原生桥接、WPE WebKit + Debian chroot 浏览器方案）在嵌入式前端开发领域具有参考价值。
+  </div>
+</section>
+
+</div>
+
+</body>
+</html>

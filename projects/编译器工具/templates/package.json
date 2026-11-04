@@ -1,0 +1,24 @@
+{
+  "name": "__NAME__",
+  "appid": "__APPID__",
+  "version": "__VERSION__",
+  "icon": "icon.png",
+  "description": "由编译器工具生成",
+  "quickjs": {
+    "version": "20200705",
+    "bigNum": false
+  },
+  "simulator": {
+    "path": "",
+    "page": ""
+  },
+  "single-js-bundle": true,
+  "scripts": {
+    "build": "aiot-cli -p",
+    "build:bin": "aiot-cli -q -p"
+  },
+  "devDependencies": {},
+  "dependencies": {
+    "falcon-ui": "^2.0.2"
+  }
+}

@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vue 浏览器</title>
+<script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #1a1a2e; color: #eee; height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+
+  .toolbar { display: flex; align-items: center; gap: 8px; padding: 10px 16px; background: #16213e; border-bottom: 1px solid #0f3460; flex-shrink: 0; }
+  .btn { background: #0f3460; border: none; color: #aee0ff; width: 36px; height: 36px; border-radius: 8px; font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background .15s; }
+  .btn:hover { background: #1a4a8a; }
+  .btn:disabled { opacity: .35; cursor: default; }
+  .url-bar { flex: 1; display: flex; align-items: center; background: #0d1b2a; border: 1px solid #0f3460; border-radius: 8px; padding: 0 12px; gap: 8px; }
+  .url-bar .icon { font-size: 14px; color: #6c7a96; }
+  .url-input { flex: 1; background: none; border: none; color: #e0e0e0; font-size: 14px; padding: 10px 0; outline: none; }
+  .go-btn { background: #e94560; border: none; color: #fff; padding: 8px 18px; border-radius: 8px; font-size: 13px; cursor: pointer; font-weight: 600; transition: background .15s; }
+  .go-btn:hover { background: #c73851; }
+
+  .bookmarks { display: flex; gap: 6px; padding: 6px 16px; background: #16213e; border-bottom: 1px solid #0f3460; flex-shrink: 0; overflow-x: auto; }
+  .bm { background: #0f3460; border: none; color: #8ecae6; padding: 5px 12px; border-radius: 6px; font-size: 12px; cursor: pointer; white-space: nowrap; transition: background .15s; }
+  .bm:hover { background: #1a4a8a; }
+
+  .content { flex: 1; position: relative; overflow: hidden; }
+  iframe { width: 100%; height: 100%; border: none; background: #fff; }
+
+  .newtab { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); color: #e0e0e0; }
+  .newtab h1 { font-size: 32px; margin-bottom: 8px; background: linear-gradient(90deg, #e94560, #8ecae6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .newtab p { color: #6c7a96; margin-bottom: 32px; font-size: 14px; }
+  .search-box { display: flex; gap: 8px; width: 460px; max-width: 90%; }
+  .search-box input { flex: 1; background: #0d1b2a; border: 1px solid #0f3460; border-radius: 10px; padding: 14px 18px; color: #e0e0e0; font-size: 15px; outline: none; }
+  .search-box input:focus { border-color: #e94560; }
+  .search-box button { background: #e94560; border: none; color: #fff; padding: 0 24px; border-radius: 10px; font-size: 14px; cursor: pointer; font-weight: 600; }
+  .shortcuts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 36px; width: 460px; max-width: 90%; }
+  .shortcut { background: #0d1b2a; border: 1px solid #0f3460; border-radius: 12px; padding: 16px 12px; text-align: center; cursor: pointer; transition: transform .15s, border-color .15s; }
+  .shortcut:hover { transform: translateY(-2px); border-color: #e94560; }
+  .shortcut .emoji { font-size: 28px; margin-bottom: 6px; }
+  .shortcut .name { font-size: 12px; color: #8ecae6; }
+
+  .error-overlay { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: #1a1a2e; flex-direction: column; gap: 12px; }
+  .error-overlay .icon { font-size: 48px; }
+  .error-overlay p { color: #6c7a96; font-size: 14px; text-align: center; max-width: 400px; line-height: 1.6; }
+  .error-overlay code { background: #0d1b2a; padding: 2px 8px; border-radius: 4px; color: #e94560; font-size: 13px; }
+
+  .loading-bar { position: absolute; top: 0; left: 0; height: 3px; background: #e94560; transition: width .3s; z-index: 10; }
+
+  .status-bar { display: flex; align-items: center; justify-content: space-between; padding: 4px 16px; background: #0d1b2a; border-top: 1px solid #0f3460; font-size: 11px; color: #6c7a96; flex-shrink: 0; }
+  .status-left { display: flex; align-items: center; gap: 6px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #2ecc71; }
+  .dot.loading { background: #f39c12; animation: pulse 1s infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .3; } }
+</style>
+</head>
+<body>
+
+<div id="app">
+
+  <!-- Toolbar -->
+  <div class="toolbar">
+    <button class="btn" @click="goBack" :disabled="historyIndex <= 0" title="后退">&#8592;</button>
+    <button class="btn" @click="goForward" :disabled="historyIndex >= history.length - 1" title="前进">&#8594;</button>
+    <button class="btn" @click="reload" title="刷新">&#8635;</button>
+    <button class="btn" @click="goHome" title="主页">&#8962;</button>
+    <div class="url-bar">
+      <span class="icon">{{ url.startsWith('https://') ? '🔒' : '🔓' }}</span>
+      <input class="url-input" v-model="url" @keyup.enter="navigate" placeholder="输入网址或搜索内容..." ref="urlInput">
+    </div>
+    <button class="go-btn" @click="navigate">前往</button>
+  </div>
+
+  <!-- Bookmarks -->
+  <div class="bookmarks">
+    <button v-for="bm in bookmarks" :key="bm.url" class="bm" @click="visitBookmark(bm.url)">{{ bm.name }}</button>
+  </div>
+
+  <!-- Content -->
+  <div class="content">
+    <div class="loading-bar" :style="{ width: loading ? '70%' : '0%' }"></div>
+
+    <!-- New Tab / Home -->
+    <div v-if="!currentUrl" class="newtab">
+      <h1>Vue 浏览器</h1>
+      <p>输入网址或搜索内容，按回车键访问</p>
+      <div class="search-box">
+        <input v-model="url" @keyup.enter="navigate" placeholder="搜索或输入网址..." autofocus>
+        <button @click="navigate">搜索</button>
+      </div>
+      <div class="shortcuts">
+        <div v-for="sc in shortcuts" :key="sc.url" class="shortcut" @click="visitBookmark(sc.url)">
+          <div class="emoji">{{ sc.emoji }}</div>
+          <div class="name">{{ sc.name }}</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Webview -->
+    <iframe v-else :src="currentUrl" ref="iframe" @load="onLoad" @error="onError"></iframe>
+
+    <!-- Error -->
+    <div v-if="error" class="error-overlay">
+      <div class="icon">⚠️</div>
+      <p>无法加载 <code>{{ currentUrl }}</code></p>
+      <p>该网站可能设置了 <code>X-Frame-Options</code> 或 CSP 策略，禁止被嵌入到 iframe 中。</p>
+      <button class="go-btn" @click="openInNewTab">在新标签页打开 ↗</button>
+    </div>
+  </div>
+
+  <!-- Status Bar -->
+  <div class="status-bar">
+    <div class="status-left">
+      <span class="dot" :class="{ loading }"></span>
+      <span>{{ loading ? '加载中...' : '就绪' }}</span>
+    </div>
+    <span>{{ currentUrl || '新标签页' }}</span>
+  </div>
+
+</div>
+
+<script>
+const { createApp, ref, onMounted } = Vue;
+
+createApp({
+  setup() {
+    const url = ref('');
+    const currentUrl = ref('');
+    const history = ref([]);
+    const historyIndex = ref(-1);
+    const loading = ref(false);
+    const error = ref(false);
+    const iframe = ref(null);
+    const urlInput = ref(null);
+
+    const bookmarks = [
+      { name: '百度', url: 'https://www.baidu.com' },
+      { name: 'Bing', url: 'https://www.bing.com' },
+      { name: 'GitHub', url: 'https://github.com' },
+      { name: 'Vue', url: 'https://vuejs.org' },
+      { name: 'MDN', url: 'https://developer.mozilla.org' },
+    ];
+
+    const shortcuts = [
+      { emoji: '🔍', name: '百度', url: 'https://www.baidu.com' },
+      { emoji: '💬', name: 'Bing', url: 'https://www.bing.com' },
+      { emoji: '🐙', name: 'GitHub', url: 'https://github.com' },
+      { emoji: '💚', name: 'Vue', url: 'https://vuejs.org' },
+    ];
+
+    function normalizeUrl(input) {
+      input = input.trim();
+      if (!input) return '';
+      if (/^https?:\/\//i.test(input)) return input;
+      if (/^[\w-]+(\.[\w-]+)+/.test(input)) return 'https://' + input;
+      return 'https://www.baidu.com/s?wd=' + encodeURIComponent(input);
+    }
+
+    function navigate() {
+      const target = normalizeUrl(url.value);
+      if (!target) return;
+      if (target === currentUrl.value) { reload(); return; }
+      // truncate forward history
+      if (historyIndex.value < history.value.length - 1) {
+        history.value = history.value.slice(0, historyIndex.value + 1);
+      }
+      history.value.push(target);
+      historyIndex.value = history.value.length - 1;
+      url.value = target;
+      currentUrl.value = target;
+      error.value = false;
+      loading.value = true;
+    }
+
+    function goBack() {
+      if (historyIndex.value > 0) {
+        historyIndex.value--;
+        const target = history.value[historyIndex.value];
+        url.value = target;
+        currentUrl.value = target;
+        loading.value = true;
+      }
+    }
+
+    function goForward() {
+      if (historyIndex.value < history.value.length - 1) {
+        historyIndex.value++;
+        const target = history.value[historyIndex.value];
+        url.value = target;
+        currentUrl.value = target;
+        loading.value = true;
+      }
+    }
+
+    function reload() {
+      if (currentUrl.value) {
+        loading.value = true;
+        error.value = false;
+        const u = currentUrl.value;
+        currentUrl.value = '';
+        setTimeout(() => { currentUrl.value = u; }, 50);
+      }
+    }
+
+    function goHome() {
+      currentUrl.value = '';
+      url.value = '';
+      error.value = false;
+      loading.value = false;
+    }
+
+    function visitBookmark(target) {
+      url.value = target;
+      navigate();
+    }
+
+    function onLoad() {
+      loading.value = false;
+      // detect block: try reading contentWindow title (throws if cross-origin and not blocked)
+      try {
+        if (iframe.value && iframe.value.contentWindow) {
+          const title = iframe.value.contentWindow.document.title;
+          if (title) url.value = currentUrl.value;
+        }
+      } catch (e) {
+        // cross-origin — page loaded fine, just can't read it
+      }
+    }
+
+    function onError() {
+      loading.value = false;
+      error.value = true;
+    }
+
+    function openInNewTab() {
+      if (currentUrl.value) window.open(currentUrl.value, '_blank');
+    }
+
+    return {
+      url, currentUrl, history, historyIndex, loading, error,
+      iframe, urlInput, bookmarks, shortcuts,
+      navigate, goBack, goForward, reload, goHome,
+      visitBookmark, onLoad, onError, openInNewTab,
+    };
+  }
+}).mount('#app');
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1557 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>移动版 QQ Bot 客户端</title>
+<style>
+:root {
+  --primary: #12B7F5;
+  --primary-dark: #0A8FCC;
+  --bg: #F5F5F5;
+  --card-bg: #FFFFFF;
+  --text: #333333;
+  --text-secondary: #999999;
+  --text-light: #CCCCCC;
+  --border: #E8E8E8;
+  --bubble-self: #95EC69;
+  --bubble-other: #FFFFFF;
+  --danger: #FA5151;
+  --success: #07C160;
+  --warning: #FF976A;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1A1A1A;
+    --card-bg: #2A2A2A;
+    --text: #E0E0E0;
+    --text-secondary: #888888;
+    --text-light: #555555;
+    --border: #3A3A3A;
+    --bubble-self: #2D5F2D;
+    --bubble-other: #3A3A3A;
+  }
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* ===== 配置页面 ===== */
+.config-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 24px;
+  gap: 20px;
+  overflow-y: auto;
+}
+
+.config-page.hidden {
+  display: none;
+}
+
+.logo {
+  width: 80px;
+  height: 80px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40px;
+  color: white;
+  flex-shrink: 0;
+  box-shadow: 0 4px 20px rgba(18, 183, 245, 0.3);
+}
+
+.title {
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: var(--text-secondary);
+  text-align: center;
+  margin-top: -8px;
+}
+
+.config-form {
+  width: 100%;
+  max-width: 360px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.input-label {
+  font-size: 13px;
+  color: var(--text-secondary);
+  padding-left: 4px;
+}
+
+.input-field {
+  width: 100%;
+  padding: 12px 16px;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  font-size: 16px;
+  background: var(--card-bg);
+  color: var(--text);
+  transition: border-color 0.2s;
+  outline: none;
+}
+
+.input-field:focus {
+  border-color: var(--primary);
+}
+
+.input-field::placeholder {
+  color: var(--text-light);
+}
+
+textarea.input-field {
+  resize: none;
+  min-height: 44px;
+}
+
+.btn {
+  padding: 13px 24px;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.1s;
+  -webkit-appearance: none;
+  touch-action: manipulation;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: white;
+}
+
+.btn-danger {
+  background: var(--danger);
+  color: white;
+}
+
+.btn-outline {
+  background: transparent;
+  border: 2px solid var(--border);
+  color: var(--text);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+}
+
+.config-hint {
+  font-size: 12px;
+  color: var(--text-light);
+  text-align: center;
+  line-height: 1.6;
+  max-width: 320px;
+}
+
+.config-hint a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+/* ===== 主界面 ===== */
+.main-page {
+  display: none;
+  flex-direction: column;
+  height: 100%;
+}
+
+.main-page.active {
+  display: flex;
+}
+
+/* 顶部导航栏 */
+.navbar {
+  display: flex;
+  align-items: center;
+  padding: 10px 12px;
+  background: var(--card-bg);
+  border-bottom: 1px solid var(--border);
+  gap: 8px;
+  flex-shrink: 0;
+  padding-top: env(safe-area-inset-top, 10px);
+  padding-top: max(10px, env(safe-area-inset-top));
+  height: calc(50px + env(safe-area-inset-top, 0px));
+}
+
+.nav-btn {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: none;
+  font-size: 22px;
+  color: var(--text);
+  cursor: pointer;
+  flex-shrink: 0;
+  border-radius: 8px;
+  transition: background 0.2s;
+}
+
+.nav-btn:active {
+  background: var(--border);
+}
+
+.nav-title {
+  flex: 1;
+  text-align: center;
+  font-size: 17px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--success);
+  flex-shrink: 0;
+}
+
+.status-dot.offline {
+  background: var(--danger);
+}
+
+.status-dot.connecting {
+  background: var(--warning);
+  animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+/* ===== 会话列表页 ===== */
+.session-list {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.session-list.hidden {
+  display: none;
+}
+
+.session-item {
+  display: flex;
+  align-items: center;
+  padding: 12px 16px;
+  gap: 12px;
+  background: var(--card-bg);
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.session-item:active {
+  background: var(--border);
+}
+
+.session-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 20px;
+  font-weight: 600;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.session-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.session-info {
+  flex: 1;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.session-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.session-name {
+  font-size: 16px;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.session-time {
+  font-size: 12px;
+  color: var(--text-light);
+  flex-shrink: 0;
+}
+
+.session-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.session-last {
+  font-size: 13px;
+  color: var(--text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+}
+
+.session-badge {
+  background: var(--danger);
+  color: white;
+  font-size: 11px;
+  min-width: 18px;
+  height: 18px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 5px;
+  flex-shrink: 0;
+}
+
+.session-badge.hidden {
+  display: none;
+}
+
+/* ===== 聊天页面 ===== */
+.chat-page {
+  display: none;
+  flex-direction: column;
+  flex: 1;
+  height: 100%;
+}
+
+.chat-page.active {
+  display: flex;
+}
+
+.message-list {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.message-item {
+  display: flex;
+  gap: 8px;
+  max-width: 85%;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.message-item.self {
+  flex-direction: row-reverse;
+  align-self: flex-end;
+}
+
+.message-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.message-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.message-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-width: calc(100% - 48px);
+}
+
+.message-sender {
+  font-size: 11px;
+  color: var(--text-light);
+  padding: 0 4px;
+}
+
+.message-item.self .message-sender {
+  text-align: right;
+}
+
+.message-bubble {
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 15px;
+  line-height: 1.5;
+  word-break: break-word;
+  background: var(--bubble-other);
+  box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+  position: relative;
+}
+
+.message-item.self .message-bubble {
+  background: var(--bubble-self);
+}
+
+.message-bubble::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  width: 0;
+  height: 0;
+  border: 6px solid transparent;
+}
+
+.message-item:not(.self) .message-bubble::before {
+  left: -12px;
+  border-right-color: var(--bubble-other);
+  border-left: 0;
+}
+
+.message-item.self .message-bubble::before {
+  right: -12px;
+  border-left-color: var(--bubble-self);
+  border-right: 0;
+}
+
+.message-image {
+  max-width: 200px;
+  max-height: 240px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.message-emoji {
+  font-size: 24px;
+}
+
+.message-system {
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-light);
+  padding: 4px 12px;
+  background: rgba(0,0,0,0.05);
+  border-radius: 8px;
+  align-self: center;
+  max-width: 90%;
+}
+
+.message-time {
+  text-align: center;
+  font-size: 11px;
+  color: var(--text-light);
+  padding: 4px 0;
+}
+
+/* 输入区域 */
+.input-bar {
+  display: flex;
+  align-items: flex-end;
+  padding: 8px 12px;
+  background: var(--card-bg);
+  border-top: 1px solid var(--border);
+  gap: 8px;
+  flex-shrink: 0;
+  padding-bottom: max(8px, env(safe-area-inset-bottom, 0px));
+}
+
+.input-btn {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: none;
+  font-size: 24px;
+  cursor: pointer;
+  flex-shrink: 0;
+  border-radius: 8px;
+  color: var(--text-secondary);
+  transition: background 0.2s;
+}
+
+.input-btn:active {
+  background: var(--border);
+}
+
+.message-input {
+  flex: 1;
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  padding: 9px 14px;
+  font-size: 16px;
+  background: var(--bg);
+  color: var(--text);
+  outline: none;
+  max-height: 100px;
+  min-height: 40px;
+  resize: none;
+  line-height: 1.4;
+  font-family: inherit;
+  transition: border-color 0.2s;
+}
+
+.message-input:focus {
+  border-color: var(--primary);
+}
+
+.send-btn {
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: var(--primary);
+  color: white;
+  font-size: 18px;
+  cursor: pointer;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.2s, transform 0.1s;
+}
+
+.send-btn:active {
+  transform: scale(0.92);
+}
+
+.send-btn:disabled {
+  opacity: 0.4;
+}
+
+/* 表情面板 */
+.emoji-panel {
+  display: none;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 4px;
+  padding: 12px;
+  background: var(--card-bg);
+  border-top: 1px solid var(--border);
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.emoji-panel.active {
+  display: grid;
+}
+
+.emoji-item {
+  text-align: center;
+  font-size: 24px;
+  padding: 6px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.emoji-item:active {
+  background: var(--border);
+}
+
+/* 设置弹窗 */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.4);
+  z-index: 100;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-overlay.active {
+  display: flex;
+}
+
+.modal {
+  background: var(--card-bg);
+  border-radius: 16px;
+  padding: 24px;
+  width: 100%;
+  max-width: 340px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.modal-title {
+  font-size: 18px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.modal-actions .btn {
+  flex: 1;
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(0,0,0,0.8);
+  color: white;
+  padding: 12px 24px;
+  border-radius: 12px;
+  font-size: 14px;
+  z-index: 200;
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+  white-space: nowrap;
+  max-width: 90vw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.toast.active {
+  opacity: 1;
+}
+
+/* 加载动画 */
+.loading-dots {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.loading-dots span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--text-light);
+  animation: bounce 1.4s infinite ease-in-out both;
+}
+
+.loading-dots span:nth-child(1) { animation-delay: -0.32s; }
+.loading-dots span:nth-child(2) { animation-delay: -0.16s; }
+
+@keyframes bounce {
+  0%, 80%, 100% { transform: scale(0); }
+  40% { transform: scale(1); }
+}
+
+/* 图片预览 */
+.image-preview-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.9);
+  z-index: 300;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.image-preview-overlay.active {
+  display: flex;
+}
+
+.image-preview-overlay img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+/* 空状态 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  gap: 12px;
+  color: var(--text-light);
+}
+
+.empty-state-icon {
+  font-size: 48px;
+  opacity: 0.5;
+}
+
+.empty-state-text {
+  font-size: 14px;
+  text-align: center;
+}
+
+</style>
+</head>
+<body>
+
+<!-- ===== 配置页面 ===== -->
+<div class="config-page" id="configPage">
+  <div class="logo">QQ</div>
+  <div class="title">移动版 QQ Bot 客户端</div>
+  <div class="subtitle">连接 OneBot 服务端，在手机上使用笔上 QQ</div>
+  
+  <div class="config-form">
+    <div class="input-group">
+      <label class="input-label">WebSocket 地址</label>
+      <input class="input-field" id="wsUrl" placeholder="ws://192.168.1.100:8080" value="">
+    </div>
+    <div class="input-group">
+      <label class="input-label">Access Token（可选）</label>
+      <input class="input-field" id="wsToken" type="password" placeholder="留空则不使用">
+    </div>
+    <div class="input-group">
+      <label class="input-label">机器人 QQ 号</label>
+      <input class="input-field" id="botUin" placeholder="机器人的QQ号" value="">
+    </div>
+    <button class="btn btn-primary" id="connectBtn" onclick="connect()">连接服务器</button>
+  </div>
+
+  <div class="config-hint">
+    需要先运行 OneBot 服务端（go-cqhttp / NapCat / LLOneBot）<br>
+    手机和服务器需在同一网络下<br>
+    地址填写服务端的 IP 和端口，使用 ws:// 协议
+  </div>
+</div>
+
+<!-- ===== 主界面 ===== -->
+<div class="main-page" id="mainPage">
+
+  <!-- 会话列表视图 -->
+  <div id="sessionListView" class="session-list">
+    <div class="navbar">
+      <div class="nav-title">消息</div>
+      <div class="status-dot" id="statusDot"></div>
+      <button class="nav-btn" onclick="openSettings()">⚙</button>
+    </div>
+    <div id="sessionList" class="session-list" style="padding-top:0">
+      <div class="empty-state" id="sessionEmpty">
+        <div class="empty-state-icon">💬</div>
+        <div class="empty-state-text">暂无消息<br>有人发消息给你时会显示在这里</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 聊天视图 -->
+  <div id="chatView" class="chat-page">
+    <div class="navbar">
+      <button class="nav-btn" onclick="backToSessionList()">‹</button>
+      <div class="nav-title" id="chatTitle">聊天</div>
+      <button class="nav-btn" onclick="toggleEmoji()">😊</button>
+    </div>
+    
+    <div class="message-list" id="messageList">
+    </div>
+
+    <div class="emoji-panel" id="emojiPanel">
+      <div class="emoji-item" onclick="insertEmoji('😀')">😀</div>
+      <div class="emoji-item" onclick="insertEmoji('😂')">😂</div>
+      <div class="emoji-item" onclick="insertEmoji('🥰')">🥰</div>
+      <div class="emoji-item" onclick="insertEmoji('😎')">😎</div>
+      <div class="emoji-item" onclick="insertEmoji('🤔')">🤔</div>
+      <div class="emoji-item" onclick="insertEmoji('😢')">😢</div>
+      <div class="emoji-item" onclick="insertEmoji('😡')">😡</div>
+      <div class="emoji-item" onclick="insertEmoji('👍')">👍</div>
+      <div class="emoji-item" onclick="insertEmoji('👎')">👎</div>
+      <div class="emoji-item" onclick="insertEmoji('❤️')">❤️</div>
+      <div class="emoji-item" onclick="insertEmoji('🎉')">🎉</div>
+      <div class="emoji-item" onclick="insertEmoji('🔥')">🔥</div>
+      <div class="emoji-item" onclick="insertEmoji('✨')">✨</div>
+      <div class="emoji-item" onclick="insertEmoji('🎁')">🎁</div>
+      <div class="emoji-item" onclick="insertEmoji('💯')">💯</div>
+      <div class="emoji-item" onclick="insertEmoji('🙏')">🙏</div>
+      <div class="emoji-item" onclick="insertEmoji('😴')">😴</div>
+      <div class="emoji-item" onclick="insertEmoji('🤝')">🤝</div>
+      <div class="emoji-item" onclick="insertEmoji('👋')">👋</div>
+      <div class="emoji-item" onclick="insertEmoji('💪')">💪</div>
+      <div class="emoji-item" onclick="insertEmoji('🌹')">🌹</div>
+      <div class="emoji-item" onclick="insertEmoji('☕')">☕</div>
+      <div class="emoji-item" onclick="insertEmoji('蛋糕')">🎂</div>
+      <div class="emoji-item" onclick="insertEmoji('音乐')">🎵</div>
+    </div>
+
+    <div class="input-bar">
+      <button class="input-btn" onclick="toggleEmoji()">😊</button>
+      <textarea class="message-input" id="messageInput" rows="1" placeholder="输入消息..." oninput="onInputChange()" onkeydown="onInputKeyDown(event)"></textarea>
+      <button class="send-btn" id="sendBtn" onclick="sendMessage()">↑</button>
+    </div>
+  </div>
+</div>
+
+<!-- 设置弹窗 -->
+<div class="modal-overlay" id="settingsModal">
+  <div class="modal">
+    <div class="modal-title">设置</div>
+    <div style="font-size:14px;color:var(--text-secondary);line-height:1.6;">
+      <div>连接状态：<span id="settingsStatus">--</span></div>
+      <div>服务器：<span id="settingsServer">--</span></div>
+      <div style="margin-top:8px;color:var(--text-light);font-size:12px;">
+        断开连接后需重新填写服务器信息
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-outline" onclick="closeSettings()">关闭</button>
+      <button class="btn btn-danger" onclick="disconnect()">断开连接</button>
+    </div>
+  </div>
+</div>
+
+<!-- 图片预览 -->
+<div class="image-preview-overlay" id="imagePreview" onclick="closeImagePreview()">
+  <img id="previewImage" src="">
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ===== 全局状态 =====
+let ws = null;
+let connected = false;
+let reconnectTimer = null;
+let heartbeatTimer = null;
+let currentView = 'session'; // 'session' or 'chat'
+let currentChatId = null;     // 当前聊天对象 ID
+let currentChatType = null;   // 'private' or 'group'
+let currentChatName = '';
+let botUin = '';
+let wsUrl = '';
+let wsToken = '';
+
+// 消息存储 { "type:id": { id, type, name, avatar, messages: [], unread, lastMessage, lastTime } }
+let sessions = {};
+
+// CQ 码解析
+function parseCQCode(text) {
+  const result = [];
+  let remaining = text;
+  
+  while (remaining.length > 0) {
+    const cqStart = remaining.indexOf('[CQ:');
+    if (cqStart === -1) {
+      if (remaining) result.push({ type: 'text', content: remaining });
+      break;
+    }
+    if (cqStart > 0) {
+      result.push({ type: 'text', content: remaining.substring(0, cqStart) });
+    }
+    const cqEnd = remaining.indexOf(']', cqStart);
+    if (cqEnd === -1) {
+      result.push({ type: 'text', content: remaining.substring(cqStart) });
+      break;
+    }
+    const cqContent = remaining.substring(cqStart + 4, cqEnd);
+    const typeEnd = cqContent.indexOf(',');
+    const cqType = typeEnd === -1 ? cqContent : cqContent.substring(0, typeEnd);
+    const params = {};
+    if (typeEnd !== -1) {
+      const paramStr = cqContent.substring(typeEnd + 1);
+      const pairs = paramStr.split(',');
+      for (const pair of pairs) {
+        const eq = pair.indexOf('=');
+        if (eq !== -1) {
+          params[pair.substring(0, eq)] = pair.substring(eq + 1)
+            .replace(/&amp;/g, '&')
+            .replace(/&#91;/g, '[')
+            .replace(/&#93;/g, ']')
+            .replace(/&#44;/g, ',');
+        }
+      }
+    }
+    result.push({ type: cqType, params });
+    remaining = remaining.substring(cqEnd + 1);
+  }
+  return result;
+}
+
+function escapeHtml(text) {
+  const div = document.createElement('div');
+  div.textContent = text;
+  return div.innerHTML;
+}
+
+function renderMessageContent(text) {
+  const parts = parseCQCode(text);
+  let html = '';
+  for (const part of parts) {
+    switch (part.type) {
+      case 'text':
+        html += escapeHtml(part.content);
+        break;
+      case 'face':
+        html += `<span class="message-emoji">[表情${part.params.id || ''}]</span>`;
+        break;
+      case 'image':
+        if (part.params.url) {
+          html += `<img class="message-image" src="${escapeHtml(part.params.url)}" onclick="previewImage('${escapeHtml(part.params.url)}')" alt="[图片]">`;
+        } else {
+          html += '[图片]';
+        }
+        break;
+      case 'record':
+        html += '[语音]';
+        break;
+      case 'video':
+        html += '[视频]';
+        break;
+      case 'at':
+        if (part.params.qq === 'all') {
+          html += '@全体成员 ';
+        } else {
+          html += `@${escapeHtml(part.params.name || part.params.qq || '')} `;
+        }
+        break;
+      case 'reply':
+        html += '';
+        break;
+      case 'forward':
+        html += '[合并转发]';
+        break;
+      case 'emoji':
+        if (part.params.url) {
+          html += `<img class="message-image" src="${escapeHtml(part.params.url)}" alt="[表情]" style="width:40px;height:40px;">`;
+        } else {
+          html += '[表情]';
+        }
+        break;
+      default:
+        html += `[${part.type}]`;
+    }
+  }
+  return html || '&nbsp;';
+}
+
+// ===== WebSocket 连接 =====
+function connect() {
+  wsUrl = document.getElementById('wsUrl').value.trim();
+  wsToken = document.getElementById('wsToken').value.trim();
+  botUin = document.getElementById('botUin').value.trim();
+
+  if (!wsUrl) {
+    showToast('请填写 WebSocket 地址');
+    return;
+  }
+  if (!wsUrl.startsWith('ws://') && !wsUrl.startsWith('wss://')) {
+    wsUrl = 'ws://' + wsUrl;
+    document.getElementById('wsUrl').value = wsUrl;
+  }
+
+  showToast('正在连接...');
+  updateStatus('connecting');
+
+  try {
+    const protocol = wsToken ? [wsToken] : undefined;
+    ws = new WebSocket(wsUrl, protocol);
+  } catch (e) {
+    showToast('连接失败：' + e.message);
+    updateStatus('offline');
+    return;
+  }
+
+  ws.onopen = function() {
+    connected = true;
+    showToast('连接成功');
+    updateStatus('online');
+    
+    // 保存配置
+    localStorage.setItem('qqbot_config', JSON.stringify({ wsUrl, wsToken, botUin }));
+    
+    // 切换到主界面
+    setTimeout(() => {
+      document.getElementById('configPage').classList.add('hidden');
+      document.getElementById('mainPage').classList.add('active');
+    }, 500);
+
+    // 启动心跳
+    startHeartbeat();
+    
+    // 请求初始化数据
+    sendAction('get_login_info', {});
+  };
+
+  ws.onmessage = function(event) {
+    handleWsMessage(event.data);
+  };
+
+  ws.onerror = function() {
+    showToast('连接错误');
+    updateStatus('offline');
+  };
+
+  ws.onclose = function() {
+    connected = false;
+    updateStatus('offline');
+    stopHeartbeat();
+    
+    if (currentView === 'main') {
+      showToast('连接已断开，5秒后重连...');
+      reconnectTimer = setTimeout(() => {
+        if (!connected) connect();
+      }, 5000);
+    }
+  };
+}
+
+function disconnect() {
+  if (reconnectTimer) {
+    clearTimeout(reconnectTimer);
+    reconnectTimer = null;
+  }
+  stopHeartbeat();
+  if (ws) {
+    ws.onclose = null;
+    ws.close();
+    ws = null;
+  }
+  connected = false;
+  sessions = {};
+  currentView = 'session';
+  
+  document.getElementById('settingsModal').classList.remove('active');
+  document.getElementById('mainPage').classList.remove('active');
+  document.getElementById('configPage').classList.remove('hidden');
+  document.getElementById('chatView').classList.remove('active');
+  document.getElementById('sessionListView').style.display = '';
+  
+  // 清空列表
+  renderSessionList();
+}
+
+function sendAction(action, params, echo) {
+  if (!ws || ws.readyState !== WebSocket.OPEN) return;
+  const msg = {
+    action: action,
+    params: params,
+    echo: echo || (action + '_' + Date.now())
+  };
+  ws.send(JSON.stringify(msg));
+}
+
+function handleWsMessage(data) {
+  let msg;
+  try {
+    msg = JSON.parse(data);
+  } catch (e) {
+    return;
+  }
+
+  // 事件消息
+  if (msg.post_type) {
+    switch (msg.post_type) {
+      case 'message':
+        handleIncomingMessage(msg);
+        break;
+      case 'notice':
+        handleNotice(msg);
+        break;
+      case 'request':
+        handleRequest(msg);
+        break;
+      case 'meta_event':
+        if (msg.meta_event_type === 'heartbeat') {
+          // 心跳响应
+        }
+        break;
+    }
+    return;
+  }
+
+  // API 响应
+  if (msg.echo && msg.data) {
+    handleApiResponse(msg);
+  }
+}
+
+function handleApiResponse(msg) {
+  if (msg.echo && msg.echo.startsWith('get_login_info')) {
+    if (msg.data.user_id) {
+      botUin = String(msg.data.user_id);
+      document.getElementById('botUin').value = botUin;
+      showToast('机器人QQ：' + msg.data.nickname + ' (' + botUin + ')');
+    }
+  }
+}
+
+// ===== 消息处理 =====
+function handleIncomingMessage(msg) {
+  const isGroup = msg.message_type === 'group';
+  const senderId = String(msg.sender?.user_id || msg.user_id || '');
+  const senderName = msg.sender?.nickname || msg.sender?.card || senderId;
+  const sessionId = isGroup ? String(msg.group_id) : senderId;
+  const sessionType = isGroup ? 'group' : 'private';
+  const sessionKey = sessionType + ':' + sessionId;
+  
+  // 创建会话
+  if (!sessions[sessionKey]) {
+    sessions[sessionKey] = {
+      id: sessionId,
+      type: sessionType,
+      name: isGroup ? (msg.group_name || '群' + sessionId) : senderName,
+      avatar: senderName.charAt(0).toUpperCase(),
+      messages: [],
+      unread: 0,
+      lastMessage: '',
+      lastTime: Date.now()
+    };
+  }
+
+  const session = sessions[sessionKey];
+  
+  // 构建消息内容
+  let content = '';
+  if (typeof msg.message === 'string') {
+    content = msg.message;
+  } else if (Array.isArray(msg.message)) {
+    content = msg.message.map(seg => {
+      if (seg.type === 'text') return seg.data.text || '';
+      if (seg.type === 'image') return `[CQ:image,url=${seg.data.url || ''}]`;
+      if (seg.type === 'face') return `[CQ:face,id=${seg.data.id || ''}]`;
+      if (seg.type === 'at') return `[CQ:at,qq=${seg.data.qq || ''},name=${seg.data.name || ''}]`;
+      if (seg.type === 'record') return '[CQ:record]';
+      if (seg.type === 'video') return '[CQ:video]';
+      if (seg.type === 'reply') return '';
+      return `[CQ:${seg.type}]`;
+    }).join('');
+  }
+
+  const messageObj = {
+    id: msg.message_id,
+    senderId: senderId,
+    senderName: senderName,
+    content: content,
+    isSelf: senderId === botUin,
+    time: msg.time ? msg.time * 1000 : Date.now()
+  };
+
+  session.messages.push(messageObj);
+  session.lastMessage = content.replace(/\[CQ:[^\]]+\]/g, m => {
+    if (m.includes('image')) return '[图片]';
+    if (m.includes('face')) return '[表情]';
+    if (m.includes('record')) return '[语音]';
+    if (m.includes('video')) return '[视频]';
+    if (m.includes('at')) return '@';
+    if (m.includes('reply')) return '';
+    return m;
+  }).substring(0, 40);
+  session.lastTime = messageObj.time;
+
+  // 未读计数
+  if (currentChatId !== sessionId || currentView !== 'chat') {
+    session.unread++;
+  }
+
+  renderSessionList();
+  
+  // 如果在当前聊天页面，追加消息
+  if (currentChatId === sessionId && currentView === 'chat') {
+    appendMessage(messageObj, session);
+  }
+}
+
+function handleNotice(msg) {
+  if (msg.notice_type === 'group_recall' || msg.notice_type === 'friend_recall') {
+    // 撤回消息
+  }
+}
+
+function handleRequest(msg) {
+  if (msg.request_type === 'friend') {
+    showToast('收到好友请求：' + (msg.comment || ''));
+  } else if (msg.request_type === 'group') {
+    showToast('收到加群请求');
+  }
+}
+
+// ===== 渲染 =====
+function renderSessionList() {
+  const list = document.getElementById('sessionList');
+  const empty = document.getElementById('sessionEmpty');
+  
+  const sessionKeys = Object.keys(sessions);
+  if (sessionKeys.length === 0) {
+    empty.style.display = '';
+    // 清除除空状态外的内容
+    const items = list.querySelectorAll('.session-item');
+    items.forEach(item => item.remove());
+    return;
+  }
+  
+  empty.style.display = 'none';
+  
+  // 清除现有列表项
+  const items = list.querySelectorAll('.session-item');
+  items.forEach(item => item.remove());
+  
+  // 按最后消息时间排序
+  const sorted = sessionKeys
+    .map(k => sessions[k])
+    .sort((a, b) => b.lastTime - a.time);
+  
+  for (const session of sorted) {
+    const item = document.createElement('div');
+    item.className = 'session-item';
+    item.onclick = () => openChat(session);
+    
+    const timeStr = formatTime(session.lastTime);
+    const lastMsg = session.lastMessage || '[暂无消息]';
+    
+    item.innerHTML = `
+      <div class="session-avatar">${escapeHtml(session.avatar)}</div>
+      <div class="session-info">
+        <div class="session-top">
+          <div class="session-name">${escapeHtml(session.name)}</div>
+          <div class="session-time">${timeStr}</div>
+        </div>
+        <div class="session-bottom">
+          <div class="session-last">${escapeHtml(lastMsg)}</div>
+          <div class="session-badge ${session.unread > 0 ? '' : 'hidden'}">${session.unread > 99 ? '99+' : session.unread}</div>
+        </div>
+      </div>
+    `;
+    
+    list.appendChild(item);
+  }
+}
+
+function openChat(session) {
+  currentChatId = session.id;
+  currentChatType = session.type;
+  currentChatName = session.name;
+  session.unread = 0;
+  
+  document.getElementById('chatTitle').textContent = session.name;
+  document.getElementById('sessionListView').style.display = 'none';
+  document.getElementById('chatView').classList.add('active');
+  document.getElementById('emojiPanel').classList.remove('active');
+  currentView = 'chat';
+  
+  // 渲染消息
+  const msgList = document.getElementById('messageList');
+  msgList.innerHTML = '';
+  
+  if (session.messages.length === 0) {
+    msgList.innerHTML = '<div class="empty-state"><div class="empty-state-icon">💬</div><div class="empty-state-text">发送一条消息开始对话</div></div>';
+  } else {
+    for (const msg of session.messages) {
+      appendMessage(msg, session, false);
+    }
+  }
+  
+  scrollToBottom();
+  renderSessionList();
+}
+
+function backToSessionList() {
+  currentView = 'session';
+  currentChatId = null;
+  document.getElementById('chatView').classList.remove('active');
+  document.getElementById('sessionListView').style.display = '';
+  document.getElementById('emojiPanel').classList.remove('active');
+}
+
+function appendMessage(msg, session, scroll = true) {
+  const list = document.getElementById('messageList');
+  
+  // 清除空状态
+  const empty = list.querySelector('.empty-state');
+  if (empty) empty.remove();
+
+  const item = document.createElement('div');
+  item.className = 'message-item' + (msg.isSelf ? ' self' : '');
+  
+  const avatarText = msg.isSelf ? '我' : (session.name || msg.senderName || '?').charAt(0).toUpperCase();
+  const senderName = msg.isSelf ? '' : (session.type === 'group' ? msg.senderName : '');
+  
+  const contentHtml = renderMessageContent(msg.content);
+  const timeStr = formatMessageTime(msg.time);
+  
+  item.innerHTML = `
+    <div class="message-avatar">${escapeHtml(avatarText)}</div>
+    <div class="message-content">
+      ${senderName ? `<div class="message-sender">${escapeHtml(senderName)}</div>` : ''}
+      <div class="message-bubble">${contentHtml}</div>
+    </div>
+  `;
+  
+  list.appendChild(item);
+  
+  if (scroll) {
+    scrollToBottom();
+  }
+}
+
+function scrollToBottom() {
+  const list = document.getElementById('messageList');
+  setTimeout(() => {
+    list.scrollTop = list.scrollHeight;
+  }, 50);
+}
+
+// ===== 发送消息 =====
+function sendMessage() {
+  const input = document.getElementById('messageInput');
+  const text = input.value.trim();
+  if (!text || !connected) return;
+  
+  if (currentChatType === 'private') {
+    sendAction('send_private_msg', {
+      user_id: parseInt(currentChatId),
+      message: text
+    });
+  } else if (currentChatType === 'group') {
+    sendAction('send_group_msg', {
+      group_id: parseInt(currentChatId),
+      message: text
+    });
+  }
+  
+  // 添加到消息列表
+  const sessionKey = currentChatType + ':' + currentChatId;
+  const session = sessions[sessionKey];
+  if (session) {
+    const msg = {
+      id: 'local_' + Date.now(),
+      senderId: botUin,
+      senderName: '我',
+      content: text,
+      isSelf: true,
+      time: Date.now()
+    };
+    session.messages.push(msg);
+    session.lastMessage = text.substring(0, 40);
+    session.lastTime = msg.time;
+    appendMessage(msg, session);
+    renderSessionList();
+  }
+  
+  input.value = '';
+  input.style.height = 'auto';
+  document.getElementById('sendBtn').disabled = true;
+  closeEmojiPanel();
+}
+
+function onInputChange() {
+  const input = document.getElementById('messageInput');
+  const sendBtn = document.getElementById('sendBtn');
+  sendBtn.disabled = !input.value.trim();
+  
+  // 自动调整高度
+  input.style.height = 'auto';
+  input.style.height = Math.min(input.scrollHeight, 100) + 'px';
+}
+
+function onInputKeyDown(e) {
+  if (e.key === 'Enter' && !e.shiftKey) {
+    e.preventDefault();
+    sendMessage();
+  }
+}
+
+// ===== 表情 =====
+const emojiList = ['😀','😂','🥰','😎','🤔','😢','😡','👍','👎','❤️','🎉','🔥','✨','🎁','💯','🙏','😴','🤝','👋','💪','🌹','☕','🎂','🎵','😭','🥳','😱','🤣','😇','🤪','😈','💀'];
+
+function toggleEmoji() {
+  const panel = document.getElementById('emojiPanel');
+  panel.classList.toggle('active');
+}
+
+function closeEmojiPanel() {
+  document.getElementById('emojiPanel').classList.remove('active');
+}
+
+function insertEmoji(emoji) {
+  const input = document.getElementById('messageInput');
+  input.value += emoji;
+  input.focus();
+  onInputChange();
+}
+
+// ===== 设置 =====
+function openSettings() {
+  document.getElementById('settingsStatus').textContent = connected ? '已连接' : '未连接';
+  document.getElementById('settingsServer').textContent = wsUrl || '--';
+  document.getElementById('settingsModal').classList.add('active');
+}
+
+function closeSettings() {
+  document.getElementById('settingsModal').classList.remove('active');
+}
+
+// ===== 状态 =====
+function updateStatus(status) {
+  const dot = document.getElementById('statusDot');
+  dot.className = 'status-dot' + (status === 'offline' ? ' offline' : status === 'connecting' ? ' connecting' : '');
+}
+
+// ===== 心跳 =====
+function startHeartbeat() {
+  stopHeartbeat();
+  heartbeatTimer = setInterval(() => {
+    if (connected) {
+      sendAction('get_login_info', {});
+    }
+  }, 30000);
+}
+
+function stopHeartbeat() {
+  if (heartbeatTimer) {
+    clearInterval(heartbeatTimer);
+    heartbeatTimer = null;
+  }
+}
+
+// ===== 工具函数 =====
+function formatTime(timestamp) {
+  const now = new Date();
+  const time = new Date(timestamp);
+  const diff = now - time;
+  
+  if (diff < 60000) return '刚刚';
+  if (diff < 3600000) return Math.floor(diff / 60000) + '分钟前';
+  
+  if (now.toDateString() === time.toDateString()) {
+    return time.getHours().toString().padStart(2, '0') + ':' + time.getMinutes().toString().padStart(2, '0');
+  }
+  
+  const yesterday = new Date(now);
+  yesterday.setDate(yesterday.getDate() - 1);
+  if (yesterday.toDateString() === time.toDateString()) return '昨天';
+  
+  return (time.getMonth() + 1) + '/' + time.getDate();
+}
+
+function formatMessageTime(timestamp) {
+  const time = new Date(timestamp);
+  return time.getHours().toString().padStart(2, '0') + ':' + time.getMinutes().toString().padStart(2, '0');
+}
+
+function showToast(text) {
+  const toast = document.getElementById('toast');
+  toast.textContent = text;
+  toast.classList.add('active');
+  setTimeout(() => toast.classList.remove('active'), 2500);
+}
+
+function previewImage(url) {
+  document.getElementById('previewImage').src = url;
+  document.getElementById('imagePreview').classList.add('active');
+}
+
+function closeImagePreview() {
+  document.getElementById('imagePreview').classList.remove('active');
+}
+
+// ===== 初始化 =====
+function init() {
+  // 加载保存的配置
+  const saved = localStorage.getItem('qqbot_config');
+  if (saved) {
+    try {
+      const config = JSON.parse(saved);
+      if (config.wsUrl) document.getElementById('wsUrl').value = config.wsUrl;
+      if (config.wsToken) document.getElementById('wsToken').value = config.wsToken;
+      if (config.botUin) document.getElementById('botUin').value = config.botUin;
+    } catch (e) {}
+  }
+  
+  // 初始化发送按钮状态
+  document.getElementById('sendBtn').disabled = true;
+  
+  // 阻止双击缩放
+  let lastTouch = 0;
+  document.addEventListener('touchend', function(e) {
+    const now = Date.now();
+    if (now - lastTouch <= 300) e.preventDefault();
+    lastTouch = now;
+  }, { passive: false });
+}
+
+init();
+</script>
+
+</body>
+</html>

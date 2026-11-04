@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>手机部署 OneBot 服务端指南 — 替代 NapCat</title>
+<style>
+:root {
+  --bg: #0F0F12;
+  --surface: #1A1A20;
+  --surface-2: #24242C;
+  --border: #33333D;
+  --text: #E8E8EC;
+  --text-dim: #8A8A96;
+  --text-muted: #5A5A66;
+  --accent: #12B7F5;
+  --accent-glow: rgba(18, 183, 245, 0.15);
+  --green: #07C160;
+  --orange: #FF9500;
+  --red: #FA5151;
+  --purple: #5856D6;
+  --radius: 10px;
+  --mono: 'SF Mono', 'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  font-size: 15px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.container { max-width: 860px; margin: 0 auto; padding: 0 20px 80px; }
+
+/* Header */
+header {
+  text-align: center;
+  padding: 60px 20px 40px;
+  background: linear-gradient(180deg, #15151880 0%, var(--bg) 100%);
+  border-bottom: 1px solid var(--border);
+}
+
+header h1 {
+  font-size: 28px;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--accent), var(--purple));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 12px;
+}
+
+header p { color: var(--text-dim); font-size: 15px; max-width: 600px; margin: 0 auto; }
+
+header .badges { margin-top: 20px; display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+
+.badge {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-dim);
+}
+
+.badge.green { color: var(--green); border-color: rgba(7, 193, 96, 0.3); background: rgba(7, 193, 96, 0.08); }
+.badge.orange { color: var(--orange); border-color: rgba(255, 149, 0, 0.3); background: rgba(255, 149, 0, 0.08); }
+.badge.blue { color: var(--accent); border-color: rgba(18, 183, 245, 0.3); background: rgba(18, 183, 245, 0.08); }
+
+/* Section */
+section { padding: 40px 0; border-bottom: 1px solid var(--border); }
+
+section:last-child { border-bottom: none; }
+
+h2 {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+h2 .num {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+h3 {
+  font-size: 17px;
+  font-weight: 600;
+  margin: 24px 0 10px;
+  color: var(--text);
+}
+
+h4 {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 16px 0 8px;
+  color: var(--accent);
+}
+
+p { margin-bottom: 12px; color: var(--text); }
+p.dim { color: var(--text-dim); }
+
+ul, ol { margin: 8px 0 16px 20px; }
+li { margin-bottom: 6px; }
+
+strong { color: var(--text); font-weight: 600; }
+
+code {
+  font-family: var(--mono);
+  font-size: 13px;
+  background: var(--surface-2);
+  padding: 2px 7px;
+  border-radius: 4px;
+  color: var(--accent);
+}
+
+pre {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  overflow-x: auto;
+  margin: 12px 0;
+  position: relative;
+}
+
+pre code {
+  background: none;
+  padding: 0;
+  color: var(--text);
+  font-size: 13.5px;
+  line-height: 1.6;
+  display: block;
+}
+
+pre .comment { color: var(--text-muted); }
+pre .kw { color: #FF7B72; }
+pre .str { color: #A5D6FF; }
+pre .num { color: #79C0FF; }
+
+/* Copy button */
+.copy-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 4px 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text-dim);
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: inherit;
+}
+
+.copy-btn:hover { background: var(--accent); color: white; border-color: var(--accent); }
+.copy-btn:active { transform: scale(0.95); }
+
+/* Cards */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin: 12px 0;
+}
+
+.card.highlight { border-left: 3px solid var(--accent); }
+.card.warning { border-left: 3px solid var(--orange); }
+.card.danger { border-left: 3px solid var(--red); }
+.card.success { border-left: 3px solid var(--green); }
+
+/* Table */
+.table-wrap { overflow-x: auto; margin: 16px 0; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+th, td {
+  text-align: left;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+th {
+  color: var(--text-dim);
+  font-weight: 600;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+td { color: var(--text); }
+
+tr:hover { background: var(--surface-2); }
+
+/* Callout */
+.callout {
+  display: flex;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: var(--radius);
+  margin: 12px 0;
+  font-size: 14px;
+}
+
+.callout.info { background: var(--accent-glow); border: 1px solid rgba(18, 183, 245, 0.2); }
+.callout.warn { background: rgba(255, 149, 0, 0.08); border: 1px solid rgba(255, 149, 0, 0.2); }
+.callout.tip { background: rgba(7, 193, 96, 0.08); border: 1px solid rgba(7, 193, 96, 0.2); }
+
+.callout .icon { font-size: 20px; flex-shrink: 0; line-height: 1.7; }
+.callout .content { flex: 1; }
+.callout .content strong { color: var(--text); }
+
+/* Tab switcher */
+.tabs {
+  display: flex;
+  gap: 4px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 4px;
+  margin: 16px 0;
+}
+
+.tab {
+  flex: 1;
+  padding: 10px 16px;
+  text-align: center;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-dim);
+  cursor: pointer;
+  transition: all 0.2s;
+  border: none;
+  background: none;
+  font-family: inherit;
+}
+
+.tab:hover { color: var(--text); }
+.tab.active { background: var(--accent); color: white; }
+
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+/* Architecture diagram */
+.arch {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  margin: 16px 0;
+  text-align: center;
+}
+
+.arch-box {
+  display: inline-block;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  margin: 4px;
+  border: 1px solid var(--border);
+}
+
+.arch-box.qq { background: rgba(18, 183, 245, 0.1); border-color: var(--accent); color: var(--accent); }
+.arch-box.bot { background: rgba(88, 86, 214, 0.1); border-color: var(--purple); color: var(--purple); }
+.arch-box.client { background: rgba(7, 193, 96, 0.1); border-color: var(--green); color: var(--green); }
+
+.arch-arrow { display: inline-block; margin: 4px 8px; color: var(--text-muted); font-size: 18px; }
+
+/* Steps */
+.step-list { counter-reset: step; }
+.step-list .step-item { position: relative; padding-left: 40px; margin-bottom: 20px; }
+.step-list .step-item::before {
+  content: counter(step);
+  counter-increment: step;
+  position: absolute;
+  left: 0; top: 0;
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 30px;
+  color: var(--text-muted);
+  font-size: 13px;
+  border-top: 1px solid var(--border);
+}
+
+footer a { color: var(--accent); text-decoration: none; }
+
+/* Responsive */
+@media (max-width: 600px) {
+  .container { padding: 0 14px 60px; }
+  header h1 { font-size: 22px; }
+  h2 { font-size: 18px; }
+  .arch-box { display: block; margin: 6px 0; }
+  .arch-arrow { transform: rotate(90deg); display: block; }
+  pre { font-size: 12px; padding: 12px; }
+  .tabs { flex-direction: column; }
+}
+
+</style>
+</head>
+<body>
+
+<header>
+  <h1>手机部署 OneBot 服务端指南</h1>
+  <p>在 Android 手机上运行 QQ Bot 服务端，替代电脑端 NapCat，让词典笔和手机客户端直接连接</p>
+  <div class="badges">
+    <span class="badge green">无需 Root</span>
+    <span class="badge blue">NapCat 官方支持</span>
+    <span class="badge orange">Termux 部署</span>
+  </div>
+</header>
+
+<div class="container">
+
+<!-- ===== 架构总览 ===== -->
+<section>
+  <h2><span class="num">0</span>架构总览</h2>
+  <p>你的目标是让<strong>手机成为 OneBot 服务端</strong>，替代电脑上运行的 NapCat。整体架构如下：</p>
+  
+  <div class="arch">
+    <div class="arch-box qq">QQ 服务器</div>
+    <span class="arch-arrow">↔</span>
+    <div class="arch-box bot">手机（OneBot 服务端）<br><small>NapCat / Lagrange / AstrBot</small></div>
+    <span class="arch-arrow">↔</span>
+    <div style="display:inline-block;vertical-align:middle;">
+      <div class="arch-box client">词典笔（LoliCVi）</div>
+      <div class="arch-box client">手机浏览器客户端</div>
+    </div>
+  </div>
+  
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>方案</th>
+          <th>需要 QQ 客户端</th>
+          <th>需要 Root</th>
+          <th>难度</th>
+          <th>维护状态</th>
+          <th>推荐</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>NapCat + Termux</strong></td>
+          <td>需要 LinuxQQ</td>
+          <td>不需要</td>
+          <td>中等</td>
+          <td><span style="color:var(--green)">活跃</span></td>
+          <td>★★★★★</td>
+        </tr>
+        <tr>
+          <td><strong>AstrBot APK</strong></td>
+          <td>不需要</td>
+          <td>不需要</td>
+          <td>简单</td>
+          <td><span style="color:var(--green)">活跃</span></td>
+          <td>★★★★☆</td>
+        </tr>
+        <tr>
+          <td><strong>Lagrange.OneBot</strong></td>
+          <td>不需要</td>
+          <td>不需要</td>
+          <td>较高</td>
+          <td><span style="color:var(--green)">活跃</span></td>
+          <td>★★★★☆</td>
+        </tr>
+        <tr>
+          <td>go-cqhttp</td>
+          <td>不需要</td>
+          <td>不需要</td>
+          <td>简单</td>
+          <td><span style="color:var(--red)">已停维</span></td>
+          <td>★★☆☆☆</td>
+        </tr>
+        <tr>
+          <td>Shamrock</td>
+          <td>需要 Android QQ</td>
+          <td>需要</td>
+          <td>高</td>
+          <td><span style="color:var(--orange)">需评估</span></td>
+          <td>★★★☆☆</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  
+  <div class="callout info">
+    <span class="icon">💡</span>
+    <div class="content">
+      <strong>推荐选择：</strong>
+      <ul>
+        <li><strong>怕命令行 →</strong> 用方案二（AstrBot APK），安装即用</li>
+        <li><strong>想要最稳定 →</strong> 用方案一（NapCat + Termux），官方支持 Termux</li>
+        <li><strong>不想装 QQ →</strong> 用方案三（Lagrange），纯协议实现</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 方案一 ===== -->
+<section>
+  <h2><span class="num">1</span>方案一：NapCat + Termux（推荐）</h2>
+  <p class="dim">NapCat 官方已明确支持 Android Termux 部署，提供一键安装脚本。这是目前最成熟、文档最全的方案。</p>
+  
+  <div class="card highlight">
+    <h4>原理</h4>
+    <p>在 Termux 中运行 LinuxQQ（NTQQ 内核）+ NapCat 适配层，NapCat 通过 hook NTQQ 内部接口实现 OneBot 协议。</p>
+    <p><strong>优势：</strong>官方支持、社区活跃、协议兼容性最好<br>
+    <strong>劣势：</strong>需要安装 LinuxQQ（约 1.5GB 存储）、Termux 保活需配置</p>
+  </div>
+
+  <h3>前置条件</h3>
+  <ul>
+    <li>Android 手机（ARM64 架构，绝大多数现代手机都是）</li>
+    <li>至少 2GB 可用存储空间</li>
+    <li>建议 Android 10+，至少 4GB 内存</li>
+    <li>不需要 Root</li>
+  </ul>
+
+  <h3>安装步骤</h3>
+  <div class="step-list">
+    <div class="step-item">
+      <h4>安装 Termux</h4>
+      <p>从 <strong>F-Droid</strong> 下载安装 Termux（不要用 Google Play 版，已过时）：</p>
+      <pre><button class="copy-btn" onclick="copyCode(this)">复制</button><code><span class="comment"># 在手机浏览器打开 F-Droid 下载页</span>
+<span class="comment"># https://f-droid.org/packages/com.termux/</span>
+
+<span class="comment"># 安装后打开 Termux，更新包</span>
+pkg update && pkg upgrade -y</code></pre>
+    </div>
+    
+    <div class="step-item">
+      <h4>运行 NapCat 一键安装脚本</h4>
+      <p>NapCat 官方提供 Termux 专用安装脚本，自动处理所有依赖：</p>
+      <pre><button class="copy-btn" onclick="copyCode(this)">复制</button><code><span class="comment"># 下载并运行官方安装脚本</span>
+curl -o napcat.termux.sh https://nclatest.znin.net/NapNeko/NapCat-Installer/main/script/install.termux.sh && bash napcat.termux.sh</code></pre>
+      <div class="callout warn">
+        <span class="icon">⚠️</span>
+        <div class="content">
+          <strong>安装过程中会自动：</strong>
+          <ul>
+            <li>安装 proot-distro 和 Debian 容器</li>
+            <li>在容器内安装 LinuxQQ（ARM64 版）</li>
+            <li>安装 NapCat 最新版</li>
+            <li>生成默认配置文件</li>
+          </ul>
+          整个过程约需 5-15 分钟，取决于网络速度。
+        </div>
+      </div>
+    </div>
+    
+    <div class="step-item">
+      <h4>配置 WebSocket 服务端</h4>
+      <p>安装完成后，编辑 NapCat 的 OneBot11 配置文件：</p>
+      <pre><button class="copy-btn" onclick="copyCode(this)">复制</button><code><span class="comment"># 进入 NapCat 配置目录（路径可能因版本不同）</span>
+<span class="comment"># 一般在 Debian 容器内</span>
+proot-distro login debian
+
+<span class="comment"># 编辑配置文件</span>
+nano /opt/QQ/resources/app/app_launcher/napcat/config/onebot11.json</code></pre>
+      <p>配置内容如下：</p>
+      <pre><button class="copy-btn" onclick="copyCode(this)">复制</button><code>{
+  <span class="str">"network"</span>: {
+    <span class="str">"httpServers"</span>: [],
+    <span class="str">"httpServers"</span>: [],
+    <span class="str">"websocketServers"</span>: [
+      {
+        <span class="str">"name"</span>: <span class="str">"ws-server"</span>,
+        <span class="str">"enable"</span>: true,
+        <span class="str">"host"</span>: <span class="str">"0.0.0.0"</span>,
+        <span class="str">"port"</span>: <span class="num">8080</span>,
+        <span class="str">"messagePostFormat"</span>: <span class="str">"string"</span>,
+        <span class="str">"reportForceMessage"</span>: false,
+        <span class="str">"token"</span>: <span class="str">""</span>,
+        <span class="str">"enableForcePushEvent"</span>: true,
+        <span class="str">"debug"</span>: false,
+        <span class="str">"heartInterval"</span>: <span class="num">30000</span>
+      }
+    ]
+  },
+  <span class="str">"musicSignUrl"</span>: <span class="str">""</span>,
+  <span class="str">"enableLocalFile2Url"</span>: false,
+  <span class="str">"parseMultMsg"</span>: false
+}</code></pre>
+      <div class="callout info">
+        <span class="icon">💡</span>
+        <div class="content">
+          <strong>关键配置项：</strong>
+          <ul>
+            <li><code>host</code> 必须为 <code>0.0.0.0</code>，否则外部设备无法连接</li>
+            <li><code>port</code> 默认 8080，可自定义</li>
+            <li><code>messagePostFormat</code> 设为 <code>string</code> 以使用 CQ 码格式（与笔上QQ兼容）</li>
+            <li><code>token</code> 留空则不需要 Access Token，填入则客户端需提供</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    
+    <div class="step-item">
+      <h4>启动 NapCat</h4>
+      <pre><button class="copy-btn" onclick="copyCode(this)">复制</button><code><span class="comment"># 在 Debian 容器内启动</span>
+cd /opt/QQ
+<span class="comment"># 启动 QQ + NapCat</span>
+./qq --no-sandbox -q 你的QQ号</code></pre>
+      <p>首次启动会显示<strong>二维码</strong>，用手机 QQ 扫码登录。</p>
+    </div>
+    
+    <div class="step-item">
+      <h4>获取手机 IP 地址</h4>
+      <pre><button class="copy-btn" onclick="copyCode(this)">复制</button><code><span class="comment"># 在 Termux 中查看（非容器内）</span>
+<span class="comment"># 方法1: 使用 ifconfig</span>
+pkg install net-tools -y
+ifconfig wlan0 | grep inet
+
+<span class="comment"># 方法2: 使用 ip 命令</span>
+ip addr show wlan0 | grep inet
+
+<span class="comment"># 方法3: 直接查询</span>
+termux-wifi-connectioninfo</code></pre>
+      <p>找到类似 <code>192.168.1.xxx</code> 的地址。</p>
+    </div>
+    
+    <div class="step-item">
+      <h4>配置保活</h4>
+      <p>防止手机系统杀掉 Termux 后台进程：</p>
+      <pre><button class="copy-btn" onclick="copyCode(this)">复制</button><code><span class="comment"># 1. 获取唤醒锁（防止 CPU 休眠）</span>
+termux-wake-lock
+
+<span class="comment"># 2. 使用 tmux 保持会话（推荐）</span>
+pkg install tmux -y
+tmux new -s napcat
+
+<span class="comment"># 在 tmux 内启动 NapCat，即使关闭 Termux 窗口也不中断</span>
+<span class="comment"># 重新进入：tmux attach -t napcat</span></code></pre>
+      <div class="callout warn">
+        <span class="icon">⚠️</span>
+        <div class="content">
+          <strong>手机系统设置（重要）：</strong>
+          <ul>
+            <li>设置 → 电池 → 关闭 Termux 的电池优化</li>
+            <li>设置 → 应用管理 → Termux → 允许后台运行 / 自启动</li>
+            <li>在最近任务列表中锁定 Termux（加锁图标）</li>
+            <li>部分手机需在「开发者选项」中关闭「后台进程限制」</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 方案二 ===== -->
+<section>
+  <h2><span class="num">2</span>方案二：AstrBot APK（最简单）</h2>
+  <p class="dim">一个打包了 NapCat + Ubuntu 容器 + Bot 框架的 Android 应用，安装 APK 即用，无需命令行。</p>
+  
+  <div class="card success">
+    <h4>适合人群</h4>
+    <p>不想敲命令行、想最快上手使用的用户。安装后图形化操作，扫码登录即可。</p>
+  </div>
+  
+  <h3>前置条件</h3>
+  <ul>
+    <li>Android 10+ 系统</li>
+    <li>ARM64 架构（arm-v8a）</li>
+    <li>至少 4GB 可用内存</li>
+    <li>约 2GB 存储空间</li>
+  </ul>
+  
+  <h3>安装步骤</h3>
+  <div class="step-list">
+    <div class="step-item">
+      <h4>下载 APK</h4>
+      <p>从 GitHub Releases 下载 AstrBot-Android-App：</p>
+      <pre><button class="copy-btn" onclick="copyCode(this)">复制</button><code><span class="comment"># 在手机浏览器打开：</span>
+<span class="comment"># https://github.com/zz6zz666/AstrBot-Android-App/releases</span>
+<span class="comment"># 下载最新的 .apk 文件</span></code></pre>
+    </div>
+    
+    <div class="step-item">
+      <h4>安装并打开</h4>
+      <p>安装 APK（需允许「未知来源应用」），打开后首次启动会初始化容器环境，等待 1-3 分钟。</p>
+    </div>
+    
+    <div class="step-item">
+      <h4>扫码登录 QQ</h4>
+      <p>应用内会显示二维码，用手机 QQ 扫码登录。登录成功后 NapCat 自动启动。</p>
+    </div>
+    
+    <div class="step-item">
+      <h4>配置 WebSocket 服务端</h4>
+      <p>在应用设置中找到 OneBot / WebSocket 配置项：</p>
+      <ul>
+        <li>启用正向 WebSocket 服务器</li>
+        <li>Host 设为 <code>0.0.0.0</code></li>
+        <li>Port 设为 <code>8080</code></li>
+        <li>消息格式选 <code>string</code>（CQ 码）</li>
+        <li>Token 可留空或自定义</li>
+      </ul>
+    </div>
+    
+    <div class="step-item">
+      <h4>连接客户端</h4>
+      <p>获取手机 IP 后，在词典笔或浏览器客户端中填写 <code>ws://手机IP:8080</code> 即可连接。</p>
+    </div>
+  </div>
+  
+  <div class="callout warn">
+    <span class="icon">⚠️</span>
+    <div class="content">
+      <strong>注意事项：</strong>
+      <ul>
+        <li>仅支持 ARM64（arm-v8a），32位手机不兼容</li>
+        <li>资源占用较高（容器 + QQ + Bot 框架），建议中高端手机</li>
+        <li>APK 内置容器，首次启动较慢</li>
+        <li>后台保活依赖 Android 系统通知权限，确保开启</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 方案三 ===== -->
+<section>
+  <h2><span class="num">3</span>方案三：Lagrange.OneBot（纯协议）</h2>
+  <p class="dim">纯协议实现，不依赖任何 QQ 客户端。体积小、资源占用低，但配置较复杂。</p>
+  
+  <div class="card highlight">
+    <h4>原理</h4>
+    <p>Lagrange.Core 是 QQNT 协议的逆向工程实现，Lagrange.OneBot 是其 OneBot 11 适配层。直接通过协议与 QQ 服务器通信，不需要安装任何 QQ 客户端。</p>
+    <p><strong>优势：</strong>无需 QQ 客户端、体积小（约 35MB）、资源占用低<br>
+    <strong>劣势：</strong>配置步骤多、协议更新可能导致临时不可用</p>
+  </div>
+  
+  <h3>安装步骤</h3>
+  <div class="step-list">
+    <div class="step-item">
+      <h4>安装 Termux 和 proot-distro</h4>
+      <pre><button class="copy-btn" onclick="copyCode(this)">复制</button><code><span class="comment"># 安装 Termux（从 F-Droid）</span>
+<span class="comment"># https://f-droid.org/packages/com.termux/</span>
+
+<span class="comment"># 更新并安装依赖</span>
+pkg update && pkg upgrade -y
+pkg install proot-distro wget tar -y
+
+<span class="comment"># 安装 Debian 容器</span>
+proot-distro install debian
+
+<span class="comment"># 进入容器</span>
+proot-distro login debian</code></pre>
+    </div>
+    
+    <div class="step-item">
+      <h4>下载 Lagrange.OneBot</h4>
+      <pre><button class="copy-btn" onclick="copyCode(this)">复制</button><code><span class="comment"># 在 Debian 容器内</span>
+apt update && apt install -y wget tar
+
+<span class="comment"># 下载 ARM64 SelfContained 版本</span>
+<span class="comment"># 从 GitHub Releases 获取最新 nightly：</span>
+<span class="comment"># https://github.com/LagrangeDev/Lagrange.Core/releases</span>
+cd /opt
+wget https://github.com/LagrangeDev/Lagrange.Core/releases/download/nightly/Lagrange.OneBot_linux-arm64_net9.0_SelfContained.tar.gz
+
+<span class="comment"># 解压</span>
+mkdir -p lagrange
+tar -xzf Lagrange.OneBot_linux-arm64_net9.0_SelfContained.tar.gz -C lagrange
+cd lagrange
+chmod +x Lagrange.OneBot</code></pre>
+    </div>
+    
+    <div class="step-item">
+      <h4>首次运行生成配置</h4>
+      <pre><button class="copy-btn" onclick="copyCode(this)">复制</button><code><span class="comment"># 首次运行会生成默认配置文件</span>
+./Lagrange.OneBot
+
+<span class="comment"># 按 Ctrl+C 停止，然后编辑配置</span>
+nano appsettings.json</code></pre>
+      <p>配置文件关键字段：</p>
+      <pre><button class="copy-btn" onclick="copyCode(this)">复制</button><code>{
+  <span class="str">"Implementations"</span>: [
+    {
+      <span class="str">"Type"</span>: <span class="str">"ForwardWebSocket"</span>,
+      <span class="str">"Host"</span>: <span class="str">"0.0.0.0"</span>,
+      <span class="str">"Port"</span>: <span class="num">8080</span>,
+      <span class="str">"Suffix"</span>: <span class="str">"/ws"</span>,
+      <span class="str">"ReconnectInterval"</span>: <span class="num">5000</span>,
+      <span class="str">"UseHeartBeat"</span>: true,
+      <span class="str">"AccessToken"</span>: <span class="str">""</span>
+    }
+  ],
+  <span class="str">"Account"</span>: {
+    <span class="str">"Uin"</span>: <span class="num">你的QQ号</span>,
+    <span class="str">"Password"</span>: <span class="str">""</span>,
+    <span class="str">"Protocol"</span>: <span class="str">"LinuxWatch"</span>,
+    <span class="str">"AutoReconnect"</span>: true,
+    <span class="str">"GetOptimumServer"</span>: true
+  },
+  <span class="str">"MessageFormat"</span>: <span class="str">"String"</span>
+}</code></pre>
+    </div>
+    
+    <div class="step-item">
+      <h4>启动并登录</h4>
+      <pre><button class="copy-btn" onclick="copyCode(this)">复制</button><code><span class="comment"># 启动</span>
+./Lagrange.OneBot
+
+<span class="comment"># 首次会要求扫码登录</span>
+<span class="comment"># 使用手机 QQ 扫描终端中显示的二维码</span>
+<span class="comment"># 登录成功后 WebSocket 服务自动启动</span></code></pre>
+    </div>
+    
+    <div class="step-item">
+      <h4>配置保活</h4>
+      <pre><button class="copy-btn" onclick="copyCode(this)">复制</button><code><span class="comment"># 退出容器回到 Termux</span>
+exit
+
+<span class="comment"># 获取唤醒锁</span>
+termux-wake-lock
+
+<span class="comment"># 使用 tmux 保持运行</span>
+pkg install tmux -y
+tmux new -s lagrange
+
+<span class="comment"># 在 tmux 内进入容器并启动</span>
+proot-distro login debian --bash -c "cd /opt/lagrange && ./Lagrange.OneBot"</code></pre>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 连接客户端 ===== -->
+<section>
+  <h2><span class="num">4</span>连接词典笔和手机客户端</h2>
+  <p>服务端启动后，需要让词典笔和手机浏览器客户端连接到手机上的 OneBot 服务。</p>
+  
+  <h3>网络拓扑</h3>
+  <div class="arch">
+    <div class="arch-box bot">手机（OneBot 服务端）<br><small>IP: 192.168.1.100 :8080</small></div>
+    <br><br>
+    <div class="arch-box client">词典笔 → ws://192.168.1.100:8080</div>
+    <br>
+    <div class="arch-box client">手机浏览器 → ws://127.0.0.1:8080</div>
+  </div>
+  
+  <h3>方案 A：词典笔连接手机</h3>
+  <div class="card">
+    <h4>前提</h4>
+    <p>词典笔和手机连接<strong>同一个 WiFi 网络</strong>。有两种方式：</p>
+    <ul>
+      <li><strong>方式1：</strong>手机和笔都连接家庭 WiFi 路由器</li>
+      <li><strong>方式2：</strong>手机开启热点，词典笔连接手机热点（手机自身 IP 通常为 <code>192.168.43.1</code> 或 <code>192.168.123.1</code>）</li>
+    </ul>
+    
+    <h4>在词典笔上配置</h4>
+    <p>在 LoliCVi 的笔上QQ 设置页面填写：</p>
+    <ul>
+      <li>WebSocket 地址：<code>ws://手机IP:8080</code></li>
+      <li>Access Token：与服务端配置一致（留空则不填）</li>
+    </ul>
+  </div>
+  
+  <h3>方案 B：手机浏览器客户端</h3>
+  <div class="card">
+    <p>使用之前创建的 <code>mobile_qq_client.html</code>，在手机浏览器中打开：</p>
+    <ul>
+      <li>WebSocket 地址：<code>ws://127.0.0.1:8080</code>（本机连接）</li>
+      <li>或 <code>ws://手机IP:8080</code>（其他设备连接）</li>
+    </ul>
+    <div class="callout tip">
+      <span class="icon">✅</span>
+      <div class="content">
+        <strong>提示：</strong>手机浏览器客户端和词典笔可以同时连接同一个 OneBot 服务端，实现多端同步收发消息。
+      </div>
+    </div>
+  </div>
+  
+  <h3>方案 C：手机开热点（完全移动）</h3>
+  <div class="card highlight">
+    <h4>最自由的方案</h4>
+    <ol>
+      <li>手机开启 WiFi 热点</li>
+      <li>词典笔连接手机热点</li>
+      <li>手机运行 OneBot 服务端（Termux 或 APK）</li>
+      <li>词典笔连接 <code>ws://热点网关IP:8080</code></li>
+    </ol>
+    <p class="dim">常见热点网关 IP：</p>
+    <ul>
+      <li>Android 原生热点：<code>192.168.43.1</code></li>
+      <li>部分品牌：<code>192.168.123.1</code> / <code>192.168.224.1</code></li>
+      <li>在 Termux 中执行 <code>ip addr show wlan0</code> 确认</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===== 防火墙 ===== -->
+<section>
+  <h2><span class="num">5</span>防火墙和端口设置</h2>
+  
+  <h3>Termux 内（不需要额外配置）</h3>
+  <p>Termux 直接使用 Android 网络栈，不需要额外配置防火墙。只要 NapCat/Lagrange 监听 <code>0.0.0.0</code> 即可。</p>
+  
+  <h3>proot-distro 容器内</h3>
+  <p>如果使用 Debian 容器（Lagrange 方案），端口通过 proot 网络映射直接暴露，通常无需额外配置。如果遇到连接问题：</p>
+  <pre><button class="copy-btn" onclick="copyCode(this)">复制</button><code><span class="comment"># 在容器内检查端口是否监听</span>
+apt install -y net-tools
+netstat -tlnp | grep 8080
+
+<span class="comment"># 应该看到 0.0.0.0:8080 LISTEN</span>
+<span class="comment"># 如果是 127.0.0.1:8080 则外部无法连接</span>
+<span class="comment"># 需要修改配置中的 host 为 0.0.0.0</span></code></pre>
+
+  <h3>Android 系统防火墙</h3>
+  <p>部分手机品牌内置防火墙或网络管理应用，可能阻止 Termux 的入站连接。如果外部设备无法连接：</p>
+  <ul>
+    <li>检查手机管家 / 安全中心 → 网络管理 → 允许 Termux</li>
+    <li>关闭「VPN」或「代理」应用（可能干扰本地连接）</li>
+    <li>部分 MIUI / EMUI 版本需要在「权限管理」中允许 Termux 的「附近设备」权限</li>
+  </ul>
+</section>
+
+<!-- ===== 保活 ===== -->
+<section>
+  <h2><span class="num">6</span>后台保活（关键）</h2>
+  <p>Android 系统会积极杀后台应用，这是手机部署最大的挑战。以下是完整的保活方案：</p>
+  
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab(this, 'tab-system')">系统设置</button>
+    <button class="tab" onclick="switchTab(this, 'tab-termux')">Termux 配置</button>
+    <button class="tab" onclick="switchTab(this, 'tab-autostart')">开机自启</button>
+  </div>
+  
+  <div id="tab-system" class="tab-content active">
+    <h4>各品牌设置</h4>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>品牌</th><th>设置路径</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>小米/Redmi</td>
+            <td>设置 → 应用设置 → Termux → 省电策略 → 无限制<br>最近任务 → 锁定 Termux</td>
+          </tr>
+          <tr>
+            <td>华为/荣耀</td>
+            <td>设置 → 电池 → 更多设置 → Termux → 不限制<br>手机管家 → 应用启动管理 → Termux → 手动管理</td>
+          </tr>
+          <tr>
+            <td>OPPO/realme</td>
+            <td>设置 → 电池 → Termux → 后台保持<br>最近任务 → 锁定 Termux</td>
+          </tr>
+          <tr>
+            <td>vivo</td>
+            <td>设置 → 电池 → 后台耗电管理 → Termux → 允许后台高耗电</td>
+          </tr>
+          <tr>
+            <td>三星</td>
+            <td>设置 → 电池和设备维护 → 电池 → 后台使用限制 → Termux → 不受限制</td>
+          </tr>
+          <tr>
+            <td>原生 Pixel</td>
+            <td>设置 → 应用 → Termux → 电池 → 不受限</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  
+  <div id="tab-termux" class="tab-content">
+    <h4>Termux 内保活</h4>
+    <pre><button class="copy-btn" onclick="copyCode(this)">复制</button><code><span class="comment"># 1. 唤醒锁（必须）</span>
+termux-wake-lock
+
+<span class="comment"># 2. 安装 tmux（持久会话）</span>
+pkg install tmux -y
+
+<span class="comment"># 3. 创建启动脚本</span>
+cat > ~/start_bot.sh << 'EOF'
+<span class="kw">#!/bin/bash</span>
+termux-wake-lock
+tmux new-session -d -s napcat 'proot-distro login debian -- bash -c "cd /opt/QQ && ./qq --no-sandbox -q 你的QQ号"'
+echo <span class="str">"Bot started in tmux session 'napcat'"</span>
+EOF
+chmod +x ~/start_bot.sh
+
+<span class="comment"># 4. 使用时执行</span>
+~/start_bot.sh
+
+<span class="comment"># 5. 查看运行状态</span>
+tmux attach -t napcat
+
+<span class="comment"># 6. 分离（不停止）：按 Ctrl+B 然后按 D</span></code></pre>
+    
+    <h4>Termux:Boot（开机自启）</h4>
+    <pre><button class="copy-btn" onclick="copyCode(this)">复制</button><code><span class="comment"># 安装 Termux:Boot（从 F-Droid）</span>
+<span class="comment"># https://f-droid.org/packages/com.termux.boot/</span>
+
+<span class="comment"># 创建开机启动脚本</span>
+mkdir -p ~/.termux/boot
+cat > ~/.termux/boot/start_bot.sh << 'EOF'
+<span class="kw">#!/bin/bash</span>
+termux-wake-lock
+sleep 10
+tmux new-session -d -s napcat 'proot-distro login debian -- bash -c "cd /opt/QQ && ./qq --no-sandbox -q 你的QQ号"'
+EOF
+chmod +x ~/.termux/boot/start_bot.sh</code></pre>
+  </div>
+  
+  <div id="tab-autostart" class="tab-content">
+    <h4>方案1：Termux:Boot 应用</h4>
+    <ol>
+      <li>从 F-Droid 安装 <strong>Termux:Boot</strong></li>
+      <li>打开一次 Termux:Boot（授权弹窗点允许）</li>
+      <li>在 Termux 中创建 <code>~/.termux/boot/</code> 目录</li>
+      <li>放入启动脚本（见左侧标签页）</li>
+      <li>手机重启后会自动执行</li>
+    </ol>
+    
+    <h4>方案2：Tasker / MacroDroid 自动化</h4>
+    <ol>
+      <li>安装 Tasker 或 MacroDroid</li>
+      <li>创建「开机」触发器</li>
+      <li>动作：发送 Intent 启动 Termux</li>
+      <li>在 Termux 中通过 <code>~/.bashrc</code> 检测并启动</li>
+    </ol>
+    
+    <div class="callout warn">
+      <span class="icon">⚠️</span>
+      <div class="content">
+        <strong>注意：</strong>即使配置了保活，Android 系统在极端内存不足时仍可能杀掉 Termux。建议：
+        <ul>
+          <li>手机保持至少 1GB 可用内存</li>
+          <li>不要同时运行太多后台应用</li>
+          <li>考虑使用备用手机专门运行 Bot</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 故障排查 ===== -->
+<section>
+  <h2><span class="num">7</span>故障排查</h2>
+  
+  <div class="card danger">
+    <h4>问题：外部设备无法连接 ws://手机IP:8080</h4>
+    <ol>
+      <li>确认服务端配置中 host 为 <code>0.0.0.0</code>（不是 <code>127.0.0.1</code>）</li>
+      <li>在手机浏览器访问 <code>http://127.0.0.1:8080</code> 确认服务端在运行</li>
+      <li>确认手机和客户端在<strong>同一 WiFi</strong>（或客户端连手机热点）</li>
+      <li>检查 IP 地址是否正确：<code>ifconfig wlan0</code></li>
+      <li>关闭手机 VPN / 代理应用</li>
+      <li>部分手机需要关闭「AP 隔离」（路由器设置）</li>
+    </ol>
+  </div>
+  
+  <div class="card danger">
+    <h4>问题：NapCat 安装脚本报错</h4>
+    <ol>
+      <li>确保 Termux 从 F-Droid 安装（非 Google Play）</li>
+      <li>执行 <code>pkg update && pkg upgrade -y</code> 更新所有包</li>
+      <li>确保存储空间充足（至少 2GB）</li>
+      <li>网络问题可尝试使用代理或更换网络</li>
+      <li>查看 NapCat-Termux 项目文档获取最新安装方式</li>
+    </ol>
+  </div>
+  
+  <div class="card danger">
+    <h4>问题：QQ 登录后频繁掉线</h4>
+    <ol>
+      <li>确保 <code>termux-wake-lock</code> 已执行</li>
+      <li>检查 tmux 会话是否存活：<code>tmux ls</code></li>
+      <li>查看 NapCat 日志确认掉线原因</li>
+      <li>QQ 账号可能被风控，尝试换号或在电脑端登录一次</li>
+      <li>Lagrange 用户可尝试切换 Protocol 为 <code>AndroidWatch</code></li>
+    </ol>
+  </div>
+  
+  <div class="card danger">
+    <h4>问题：Termux 被系统杀掉</h4>
+    <ol>
+      <li>执行电池优化白名单（见第 6 节）</li>
+      <li>最近任务列表中锁定 Termux</li>
+      <li>安装 Termux:Boot 实现开机自启</li>
+      <li>关闭省电模式</li>
+      <li>保持手机充电或电量充足</li>
+    </ol>
+  </div>
+  
+  <div class="card danger">
+    <h4>问题：连接提示 "address error"</h4>
+    <p>与之前在笔上QQ 遇到的问题相同，排查步骤：</p>
+    <ol>
+      <li>确认 WebSocket 地址以 <code>ws://</code> 开头（不是 <code>http://</code>）</li>
+      <li>IP 地址正确（不是 <code>localhost</code>，要用实际 IP）</li>
+      <li>端口号正确且未被占用</li>
+      <li>手机热点模式下确认网关 IP</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ===== 快速参考 ===== -->
+<section>
+  <h2><span class="num">8</span>快速参考卡</h2>
+  
+  <h3>一键启动命令</h3>
+  <pre><button class="copy-btn" onclick="copyCode(this)">复制</button><code><span class="comment"># === NapCat 方案 ===</span>
+termux-wake-lock
+tmux new -s napcat
+proot-distro login debian
+cd /opt/QQ && ./qq --no-sandbox -q 你的QQ号
+
+<span class="comment"># === Lagrange 方案 ===</span>
+termux-wake-lock
+tmux new -s lagrange
+proot-distro login debian -- cd /opt/lagrange && ./Lagrange.OneBot</code></pre>
+  
+  <h3>常用命令</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>操作</th><th>命令</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>查看 tmux 会话</td><td><code>tmux ls</code></td></tr>
+        <tr><td>进入 tmux 会话</td><td><code>tmux attach -t napcat</code></td></tr>
+        <tr><td>退出但不停止</td><td><code>Ctrl+B 然后 D</code></td></tr>
+        <tr><td>查看 IP 地址</td><td><code>ifconfig wlan0</code></td></tr>
+        <tr><td>检查端口监听</td><td><code>netstat -tlnp | grep 8080</code></td></tr>
+        <tr><td>获取唤醒锁</td><td><code>termux-wake-lock</code></td></tr>
+        <tr><td>释放唤醒锁</td><td><code>termux-wake-unlock</code></td></tr>
+        <tr><td>测试 WebSocket 连通</td><td><code>curl http://127.0.0.1:8080</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+  
+  <h3>各方案资源对比</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>维度</th><th>NapCat + Termux</th><th>AstrBot APK</th><th>Lagrange</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>存储占用</td><td>~1.5GB</td><td>~2GB</td><td>~40MB</td></tr>
+        <tr><td>内存占用</td><td>~200MB</td><td>~400MB</td><td>~50MB</td></tr>
+        <tr><td>QQ 客户端</td><td>需要 LinuxQQ</td><td>内置</td><td>不需要</td></tr>
+        <tr><td>Root</td><td>不需要</td><td>不需要</td><td>不需要</td></tr>
+        <tr><td>操作难度</td><td>中等</td><td>简单</td><td>较高</td></tr>
+        <tr><td>稳定性</td><td>★★★★★</td><td>★★★★☆</td><td>★★★★☆</td></tr>
+        <tr><td>适合设备</td><td>中高端手机</td><td>高端手机</td><td>旧手机也可</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div class="callout info">
+    <span class="icon">📋</span>
+    <div class="content">
+      <strong>总结建议：</strong>
+      <ul>
+        <li><strong>主力手机 + 想要稳定 →</strong> NapCat + Termux（方案一）</li>
+        <li><strong>怕麻烦 + 手机性能好 →</strong> AstrBot APK（方案二）</li>
+        <li><strong>旧手机复用 →</strong> Lagrange（方案三，资源占用最小）</li>
+        <li><strong>完全移动使用 →</strong> 手机开热点，词典笔连热点</li>
+      </ul>
+      手机服务端搭建完成后，配合 <code>mobile_qq_client.html</code> 可在手机浏览器上直接聊天，也可以让词典笔连接手机实现完整功能。
+    </div>
+  </div>
+</section>
+
+</div>
+
+<footer>
+  <p>OneBot 服务端手机部署指南 | 基于 NapCat v4.18+ / Lagrange Nightly / AstrBot v1.0+</p>
+  <p style="margin-top:8px;">
+    <a href="https://github.com/NapNeko/NapCatQQ" target="_blank">NapCat</a> · 
+    <a href="https://github.com/LagrangeDev/Lagrange.Core" target="_blank">Lagrange</a> · 
+    <a href="https://github.com/zz6zz666/AstrBot-Android-App" target="_blank">AstrBot APK</a>
+  </p>
+</footer>
+
+<script>
+function copyCode(btn) {
+  const code = btn.parentElement.querySelector('code');
+  const text = code.innerText;
+  
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = '已复制';
+    btn.style.background = 'var(--green)';
+    btn.style.color = 'white';
+    btn.style.borderColor = 'var(--green)';
+    setTimeout(() => {
+      btn.textContent = '复制';
+      btn.style.background = '';
+      btn.style.color = '';
+      btn.style.borderColor = '';
+    }, 2000);
+  }).catch(() => {
+    // Fallback
+    const textarea = document.createElement('textarea');
+    textarea.value = text;
+    document.body.appendChild(textarea);
+    textarea.select();
+    document.execCommand('copy');
+    document.body.removeChild(textarea);
+    btn.textContent = '已复制';
+    setTimeout(() => { btn.textContent = '复制'; }, 2000);
+  });
+}
+
+function switchTab(btn, targetId) {
+  const tabs = btn.parentElement.querySelectorAll('.tab');
+  tabs.forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  
+  const container = btn.parentElement.parentElement;
+  const contents = container.querySelectorAll('.tab-content');
+  contents.forEach(c => c.classList.remove('active'));
+  document.getElementById(targetId).classList.add('active');
+}
+</script>
+
+</body>
+</html>

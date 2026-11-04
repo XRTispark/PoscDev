@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LoliCVi CVI 移植 — 网络不兼容分析报告</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans CJK SC", sans-serif; background: #0f172a; color: #e2e8f0; line-height: 1.7; padding: 24px; }
+  .container { max-width: 1100px; margin: 0 auto; }
+  h1 { font-size: 28px; margin-bottom: 8px; color: #f1f5f9; }
+  h2 { font-size: 20px; margin-top: 36px; margin-bottom: 14px; color: #38bdf8; border-bottom: 1px solid #1e293b; padding-bottom: 8px; }
+  h3 { font-size: 16px; margin-top: 20px; margin-bottom: 10px; color: #a5f3fc; }
+  .subtitle { color: #94a3b8; margin-bottom: 24px; font-size: 14px; }
+  .card { background: #1e293b; border-radius: 12px; padding: 20px; margin-bottom: 16px; border: 1px solid #334155; }
+  .card-red { background: #450a0a; border-color: #991b1b; }
+  .card-yellow { background: #422006; border-color: #a16207; }
+  .card-green { background: #052e16; border-color: #15803d; }
+  .card-blue { background: #0c1929; border-color: #0369a1; }
+  .severity { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; margin-right: 8px; }
+  .sev-critical { background: #dc2626; color: white; }
+  .sev-high { background: #ea580c; color: white; }
+  .sev-medium { background: #ca8a04; color: black; }
+  .sev-low { background: #16a34a; color: white; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 14px; }
+  th { background: #0f172a; text-align: left; padding: 10px 12px; border-bottom: 2px solid #334155; color: #94a3b8; font-weight: 600; }
+  td { padding: 10px 12px; border-bottom: 1px solid #334155; }
+  tr:hover { background: #0f172a; }
+  code { background: #0f172a; padding: 2px 6px; border-radius: 4px; font-family: "JetBrains Mono", "Consolas", monospace; font-size: 13px; color: #fbbf24; }
+  pre { background: #0f172a; padding: 14px; border-radius: 8px; overflow-x: auto; margin: 10px 0; border: 1px solid #334155; }
+  pre code { background: none; padding: 0; color: #e2e8f0; }
+  .tag { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 500; margin-right: 4px; }
+  .tag-x7p { background: #4c1d95; color: #ddd6fe; }
+  .tag-cvi { background: #134e4a; color: #99f6e4; }
+  .fix-box { background: #052e16; border-left: 4px solid #22c55e; padding: 14px 18px; border-radius: 0 8px 8px 0; margin: 12px 0; }
+  .warn-box { background: #422006; border-left: 4px solid #eab308; padding: 14px 18px; border-radius: 0 8px 8px 0; margin: 12px 0; }
+  .danger-box { background: #450a0a; border-left: 4px solid #ef4444; padding: 14px 18px; border-radius: 0 8px 8px 0; margin: 12px 0; }
+  .arch-diagram { background: #0f172a; padding: 20px; border-radius: 8px; border: 1px solid #334155; margin: 12px 0; font-family: "JetBrains Mono", "Consolas", monospace; font-size: 13px; line-height: 1.8; }
+  .yes { color: #4ade80; }
+  .no { color: #f87171; }
+  .maybe { color: #fbbf24; }
+  ol.steps { padding-left: 24px; }
+  ol.steps li { margin-bottom: 10px; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>🔍 LoliCVi CVI 移植 — 网络不兼容深度分析</h1>
+<p class="subtitle">版本: loli_v1.12.113 → loli_cvi_v1.12.113 | 平台: X7P (RK-GST AArch64) → S6P (CVI ARM32) | 分析日期: 2026-08-22</p>
+
+<div class="card card-red">
+  <h3 style="color:#fca5a5;">⚠️ 核心结论</h3>
+  <p><strong>移植后无法访问网络的根本原因不是 JS 代码问题，而是 CVI 版 <code>libjsapi_bridge.so</code> 的网络实现方式与 X7P 不同。</strong></p>
+  <p style="margin-top:8px;">CVI 版使用<strong>动态加载 libcurl.so</strong> 的方式（<code>CurlRuntime</code> 包装类），如果设备上缺少 libcurl 或 SSL 证书路径不匹配，<code>FetchBridge</code> 会完全失效，导致所有 HTTP 请求和 WebSocket 连接失败。</p>
+</div>
+
+<h2>一、网络架构总览</h2>
+
+<div class="arch-diagram">
+<span style="color:#38bdf8;">LoliCVi 应用层 (JS 字节码)</span>
+│
+├─ <span style="color:#a5f3fc;">FetchBridge</span> (原生 .so 提供) ← 主要 HTTP/WebSocket 通道
+│   ├─ fetch()           → HTTP 请求
+│   ├─ fetchStream()     → 流式 HTTP 请求
+│   ├─ downloadFile()    → 文件下载
+│   └─ WebSocket         → WebSocket 连接
+│
+├─ <span style="color:#a5f3fc;">ShellBridge.exec()</span> → curl -k shell 命令 ← 大文件下载专用
+│   └─ curl -k -L URL -o file
+│
+└─ <span style="color:#a5f3fc;">WPE WebView</span> (系统级) ← 浏览器应用专用
+    └─ 自带完整网络栈
+</div>
+
+<h2>二、X7P vs CVI 网络实现差异</h2>
+
+<table>
+  <tr>
+    <th style="width:25%">对比项</th>
+    <th style="width:35%"><span class="tag tag-x7p">X7P (RK-GST)</span></th>
+    <th style="width:35%"><span class="tag tag-cvi">CVI (S6P)</span></th>
+  </tr>
+  <tr>
+    <td><strong>HTTP 引擎</strong></td>
+    <td>libcurl (直接链接)</td>
+    <td>libcurl (<span class="no">动态加载</span>)</td>
+  </tr>
+  <tr>
+    <td><strong>libcurl 加载方式</strong></td>
+    <td>静态链接 / 启动时加载</td>
+    <td><code>CurlRuntime</code> 类 dlopen 动态加载</td>
+  </tr>
+  <tr>
+    <td><strong>libcurl 失败提示</strong></td>
+    <td><code>curl init failed</code></td>
+    <td><code>Failed to load libcurl.so</code><br><code>curl runtime not loaded</code></td>
+  </tr>
+  <tr>
+    <td><strong>GStreamer 支持</strong></td>
+    <td><span class="yes">✓</span> souphttpsrc</td>
+    <td><span class="no">✗</span> 无</td>
+  </tr>
+  <tr>
+    <td><strong>异步模型</strong></td>
+    <td>pending 队列 + condvar</td>
+    <td>resultQueue + UpdateEv</td>
+  </tr>
+  <tr>
+    <td><strong>调试日志</strong></td>
+    <td>较少（精简版）</td>
+    <td>丰富（[Fetch] [Download] 等详细日志）</td>
+  </tr>
+  <tr>
+    <td><strong>API 接口</strong></td>
+    <td colspan="2" style="text-align:center;color:#4ade80;">完全一致 (FetchBridge/WebSocketSession 等)</td>
+  </tr>
+  <tr>
+    <td><strong>导出符号数</strong></td>
+    <td>170+ 网络相关</td>
+    <td>220+ 网络相关</td>
+  </tr>
+</table>
+
+<h2>三、不兼容点详细分析</h2>
+
+<div class="card card-red">
+  <h3><span class="severity sev-critical">严重</span>问题 1: libcurl 动态加载失败</h3>
+  
+  <p><strong>现象</strong>：所有通过 FetchBridge 的 HTTP 请求和 WebSocket 连接失败</p>
+  <p><strong>原因</strong>：CVI 版 <code>libjsapi_bridge.so</code> 使用 <code>CurlRuntime</code> 类在运行时 <code>dlopen("libcurl.so")</code> 动态加载 curl。如果 S6P 设备上没有安装 libcurl，或路径不在默认搜索路径中，FetchBridge 完全失效。</p>
+  
+  <div class="danger-box">
+    <strong>证据</strong>：CVI .so 中存在以下独有的字符串：
+    <ul style="margin-top:8px; padding-left:20px;">
+      <li><code>Failed to load libcurl.so</code></li>
+      <li><code>curl runtime not loaded</code></li>
+      <li><code>[Download] CURL init failed</code></li>
+      <li><code>_ZNK11CurlRuntime...</code> — CurlRuntime 包装类（X7P 中不存在）</li>
+    </ul>
+  </div>
+
+  <div class="fix-box">
+    <strong>修复方案 A（推荐）</strong>：在设备上安装 libcurl
+    <pre><code># 检查是否有 libcurl
+adb shell find / -name "libcurl*" 2>/dev/null
+
+# 如果没有，需要通过包管理器安装或手动推送
+# 先检查设备架构和系统
+adb shell uname -a
+adb shell cat /etc/os-release 2>/dev/null || cat /etc/build.prop 2>/dev/null</code></pre>
+  </div>
+
+  <div class="fix-box">
+    <strong>修复方案 B</strong>：将 JS 中的 fetch 请求改用 ShellBridge + curl 命令
+    <p style="margin-top:8px;">LoliCVi 已经有部分模块（音乐下载、应用商店）使用 <code>curl -k -L</code> shell 命令下载文件。可以将更多 HTTP 请求改为通过 shell curl 执行。</p>
+    <p style="margin-top:6px;">缺点：只支持简单的 GET/POST，不支持流式和 WebSocket，性能差。</p>
+  </div>
+</div>
+
+<div class="card card-yellow">
+  <h3><span class="severity sev-high">高</span>问题 2: SSL 证书验证失败</h3>
+  
+  <p><strong>现象</strong>：HTTP 请求可能成功，但 HTTPS 请求全部失败</p>
+  <p><strong>原因</strong>：</p>
+  <ol style="margin-top:8px; padding-left:24px;">
+    <li>CVI 设备可能缺少 CA 证书 bundle，或证书路径与 X7P 不同</li>
+    <li>X7P 的 WPE 浏览器使用 <code>/etc/ssl/certs/ca-certificates.crt</code>，但 S6P 证书路径可能不同</li>
+    <li>JS 代码中的 <code>verifySSL</code> 参数默认为 true，SSL 验证失败导致请求中止</li>
+  </ol>
+
+  <div class="warn-box">
+    <strong>涉及模块</strong>：
+    <ul style="margin-top:6px; padding-left:20px;">
+      <li><code>qqbot-ea0e17d7.js.bin</code> — QQ 机器人 WebSocket 连接</li>
+      <li><code>chaty-544b640f.js.bin</code> — Chaty 聊天 WebSocket</li>
+      <li><code>tools_settings.js.bin</code> — 用户信息获取</li>
+      <li><code>tools_admin.js.bin</code> — 设备管理 API</li>
+      <li><code>base-c3e32094.js.bin</code> — 基础 API（api.loliyc.com 等 HTTPS 接口）</li>
+    </ul>
+  </div>
+
+  <div class="fix-box">
+    <strong>修复方案 A（快速验证）</strong>：将 verifySSL 设为 false
+    <p style="margin-top:8px;">在 JS 字节码中搜索 <code>verifySSL</code> 附近的代码，将默认值从 true 改为 false。但这只是绕过验证，不安全。</p>
+  </div>
+
+  <div class="fix-box">
+    <strong>修复方案 B（推荐）</strong>：确认并修复证书路径
+    <pre><code># 检查 S6P 上的证书位置
+adb shell find / -name "ca-certificates*" 2>/dev/null
+adb shell find / -name "*.crt" -path "*ssl*" 2>/dev/null
+adb shell ls /etc/ssl/certs/ 2>/dev/null</code></pre>
+    <p style="margin-top:8px;">如果证书存在但路径不同，需要在 .so 启动时设置正确的 CURL_CA_BUNDLE 环境变量。</p>
+  </div>
+</div>
+
+<div class="card card-yellow">
+  <h3><span class="severity sev-high">高</span>问题 3: WebSocket 依赖 libcurl</h3>
+  
+  <p><strong>现象</strong>：QQ 机器人、Chaty 等 WebSocket 功能无法连接</p>
+  <p><strong>原因</strong>：WebSocketSession 也是基于 libcurl 实现的（<code>curl_easy_recv</code> / <code>curl_easy_send</code>）。如果 libcurl 加载失败，WebSocket 也一起失效。</p>
+  
+  <div class="warn-box">
+    <strong>涉及功能</strong>：
+    <ul style="margin-top:6px; padding-left:20px;">
+      <li>笔上 QQ（QQ Bot WebSocket）</li>
+      <li>Chaty 聊天（wss://ws.loliyc.com）</li>
+      <li>AI 助手流式响应（SSE/WebSocket）</li>
+    </ul>
+  </div>
+</div>
+
+<div class="card card-blue">
+  <h3><span class="severity sev-medium">中</span>问题 4: Shell curl 命令也可能缺库</h3>
+  
+  <p>LoliCVi 中有多个模块使用 shell 命令 <code>curl -k -L</code> 下载文件：</p>
+  <ul style="margin-top:8px; padding-left:20px;">
+    <li><code>desktop.js.bin</code> — 应用更新下载</li>
+    <li><code>apps_shop.js.bin</code> — 应用商店下载</li>
+    <li><code>apps_music.js.bin</code> — 音乐下载</li>
+    <li><code>apps_wyyyy.js.bin</code> — 网易云音乐下载</li>
+    <li><code>tools_settings.js.bin</code> — 设置中下载</li>
+  </ul>
+  
+  <p style="margin-top:10px;">如果 S6P 上没有系统级的 curl 命令，这些功能也会失败。但这和 FetchBridge 是两个独立的问题。</p>
+</div>
+
+<h2>四、设备端诊断步骤</h2>
+
+<p>请按顺序在设备上执行以下命令，确认具体是哪个问题：</p>
+
+<div class="card">
+  <h3>第一步：检查 libcurl 是否存在</h3>
+  <pre><code># 查找系统中的 libcurl
+adb shell find / -name "libcurl*" 2>/dev/null
+
+# 检查是否在标准库路径
+adb shell ls -la /usr/lib/libcurl* 2>/dev/null
+adb shell ls -la /lib/libcurl* 2>/dev/null
+adb shell ls -la /oem/YoudaoDictPen/output/libs/libcurl* 2>/dev/null
+
+# 检查 curl 命令
+adb shell which curl 2>/dev/null
+adb shell curl --version 2>/dev/null</code></pre>
+</div>
+
+<div class="card">
+  <h3>第二步：检查 SSL 证书</h3>
+  <pre><code># 查找 CA 证书
+adb shell find / -name "ca-certificates*" 2>/dev/null
+adb shell find /etc/ssl -type f 2>/dev/null
+adb shell ls /etc/ssl/certs/ 2>/dev/null | head -20
+
+# 检查证书 bundle
+adb shell find / -name "*.crt" -size +10k 2>/dev/null</code></pre>
+</div>
+
+<div class="card">
+  <h3>第三步：测试网络是否真的不通</h3>
+  <pre><code># 测试 HTTP（不加密）
+adb shell curl -v http://103.40.14.174:27447/ 2>&1 | head -20
+
+# 测试 HTTPS（加密）
+adb shell curl -v https://api.loliyc.com/ 2>&1 | head -30
+
+# 测试 HTTPS（跳过证书验证）
+adb shell curl -vk https://api.loliyc.com/ 2>&1 | head -30
+
+# 如果 curl 不存在，用 wget 或其他方式
+adb shell wget -O- http://103.40.14.174:27447/ 2>&1 | head -20</code></pre>
+</div>
+
+<div class="card">
+  <h3>第四步：检查 FetchBridge 是否初始化成功</h3>
+  <pre><code># 查看应用日志中是否有 curl 相关错误
+adb shell logcat -d | grep -i "curl\|fetch\|libcurl" 2>/dev/null | tail -30
+
+# 或者查看 LoliCVi 的日志文件
+adb shell find /userdisk -name "*.log" -path "*loli*" 2>/dev/null
+adb shell find /userdisk -name "*.log" -path "*miniapp*" 2>/dev/null</code></pre>
+</div>
+
+<h2>五、修复优先级</h2>
+
+<table>
+  <tr>
+    <th>优先级</th>
+    <th>问题</th>
+    <th>影响范围</th>
+    <th>修复难度</th>
+  </tr>
+  <tr>
+    <td><span class="severity sev-critical">P0</span></td>
+    <td>libcurl 动态加载失败</td>
+    <td>所有 HTTP + WebSocket</td>
+    <td>中（需在设备上装 libcurl）</td>
+  </tr>
+  <tr>
+    <td><span class="severity sev-high">P1</span></td>
+    <td>SSL 证书验证失败</td>
+    <td>所有 HTTPS + WSS</td>
+    <td>低（确认证书路径或跳过验证）</td>
+  </tr>
+  <tr>
+    <td><span class="severity sev-medium">P2</span></td>
+    <td>系统 curl 命令缺失</td>
+    <td>文件下载功能</td>
+    <td>低（装 curl 即可）</td>
+  </tr>
+  <tr>
+    <td><span class="severity sev-low">P3</span></td>
+    <td>GStreamer souphttpsrc 缺失</td>
+    <td>视频代理播放</td>
+    <td>高（CVI 架构本身无 GST）</td>
+  </tr>
+</table>
+
+<h2>六、JS 代码层面的潜在不兼容点</h2>
+
+<p>JS 字节码本身是架构无关的（QuickJS 字节码跨平台兼容），但以下代码逻辑可能需要调整：</p>
+
+<table>
+  <tr>
+    <th>模块</th>
+    <th>不兼容点</th>
+    <th>说明</th>
+  </tr>
+  <tr>
+    <td><code>base-c3e32094.js.bin</code></td>
+    <td>verifySSL 默认值</td>
+    <td>如果 SSL 验证失败，需要默认关闭</td>
+  </tr>
+  <tr>
+    <td><code>qqbot-ea0e17d7.js.bin</code></td>
+    <td>WebSocket SSL</td>
+    <td>wss:// 连接可能因证书问题失败</td>
+  </tr>
+  <tr>
+    <td><code>chaty-544b640f.js.bin</code></td>
+    <td>WebSocket SSL</td>
+    <td>同上</td>
+  </tr>
+  <tr>
+    <td><code>apps_webui.js.bin</code></td>
+    <td>WPE 路径硬编码</td>
+    <td><code>/opt/wpe-hostabi/</code>, <code>/usr/lib/gstreamer-1.0</code> 等路径是 X7P 的，CVI 上可能不同</td>
+  </tr>
+  <tr>
+    <td><code>tools_fmpeg.js.bin</code></td>
+    <td>ffmpeg 命令</td>
+    <td>视频转码依赖 ffmpeg，S6P 上可能没有</td>
+  </tr>
+  <tr>
+    <td><code>tools_video.js.bin</code></td>
+    <td>视频代理播放</td>
+    <td>依赖 GStreamer / VideoBridge 的代理功能</td>
+  </tr>
+</table>
+
+<h2>七、建议的修复路线</h2>
+
+<ol class="steps">
+  <li>
+    <strong>先在设备上执行诊断命令</strong>，确认 libcurl 和证书是否存在
+  </li>
+  <li>
+    <strong>如果缺 libcurl</strong>：
+    <ul style="margin-top:6px;">
+      <li>尝试从系统安装（opkg / apt 等）</li>
+      <li>或从其他 CVI 应用中提取 libcurl.so 推送到设备</li>
+      <li>设置 <code>LD_LIBRARY_PATH</code> 确保能找到</li>
+    </ul>
+  </li>
+  <li>
+    <strong>如果 SSL 证书有问题</strong>：
+    <ul style="margin-top:6px;">
+      <li>确认证书路径，设置 <code>CURL_CA_BUNDLE</code> 环境变量</li>
+      <li>或临时将 verifySSL 设为 false 快速验证</li>
+    </ul>
+  </li>
+  <li>
+    <strong>验证修复效果</strong>：打开需要网络的功能（AI助手、天气、QQ机器人）
+  </li>
+  <li>
+    <strong>处理次要问题</strong>：视频播放、ffmpeg 等功能的适配
+  </li>
+</ol>
+
+<div class="card card-green" style="margin-top:24px;">
+  <h3 style="color:#86efac;">💡 快速验证方法</h3>
+  <p>如果你想快速确认是不是 libcurl 的问题，可以这样测试：</p>
+  <pre><code># 1. 检查设备上有没有 libcurl
+adb shell find / -name "libcurl.so*" 2>/dev/null
+
+# 2. 如果没有，先看看系统里有什么包管理器
+adb shell which opkg apt dpkg 2>/dev/null
+
+# 3. 测试用 shell curl 是否能访问 HTTPS
+adb shell curl -vk https://api.loliyc.com/ 2>&1 | head -20</code></pre>
+  <p style="margin-top:10px;">把以上命令的输出告诉我，我就能帮你精准判断问题并给出修复方案。</p>
+</div>
+
+</div>
+</body>
+</html>

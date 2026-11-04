@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>最简方案：云服务器 NapCat + 手机浏览器</title>
+<style>
+:root {
+  --bg: #0D1117;
+  --surface: #161B22;
+  --surface-2: #21262D;
+  --border: #30363D;
+  --text: #E6EDF3;
+  --text-dim: #8B949E;
+  --text-muted: #6E7681;
+  --accent: #2F81F7;
+  --green: #3FB950;
+  --orange: #D29922;
+  --red: #F85149;
+  --radius: 8px;
+  --mono: 'SF Mono', 'Fira Code', Consolas, monospace;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  font-size: 15px;
+}
+
+.container { max-width: 760px; margin: 0 auto; padding: 0 16px 60px; }
+
+header {
+  text-align: center;
+  padding: 50px 16px 30px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 10px;
+}
+
+header h1 {
+  font-size: 24px;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--accent), #58A6FF);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 8px;
+}
+
+header p { color: var(--text-dim); font-size: 14px; }
+
+header .tags { margin-top: 16px; display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; }
+
+.tag {
+  padding: 3px 10px;
+  border-radius: 16px;
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-dim);
+}
+
+.tag.green { color: var(--green); border-color: rgba(63,185,80,0.3); }
+.tag.blue { color: var(--accent); border-color: rgba(47,129,247,0.3); }
+
+section { padding: 28px 0; border-bottom: 1px solid var(--border); }
+section:last-child { border-bottom: none; }
+
+h2 {
+  font-size: 19px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+h2 .step-num {
+  display: inline-flex;
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: white;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+h3 { font-size: 15px; font-weight: 600; margin: 16px 0 8px; color: var(--accent); }
+
+p { margin-bottom: 10px; }
+p.dim { color: var(--text-dim); font-size: 14px; }
+
+ul, ol { margin: 8px 0 14px 20px; }
+li { margin-bottom: 5px; }
+
+strong { color: var(--text); font-weight: 600; }
+
+code {
+  font-family: var(--mono);
+  font-size: 13px;
+  background: var(--surface-2);
+  padding: 2px 6px;
+  border-radius: 4px;
+  color: #79C0FF;
+}
+
+pre {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  overflow-x: auto;
+  margin: 10px 0;
+  position: relative;
+}
+
+pre code {
+  background: none;
+  padding: 0;
+  color: var(--text);
+  font-size: 13.5px;
+  line-height: 1.65;
+  display: block;
+  white-space: pre;
+}
+
+.cmt { color: var(--text-muted); }
+.kw { color: #FF7B72; }
+.str { color: #A5D6FF; }
+.num { color: #79C0FF; }
+
+.copy-btn {
+  position: absolute;
+  top: 6px; right: 6px;
+  padding: 3px 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  color: var(--text-dim);
+  font-size: 11px;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-family: inherit;
+}
+
+.copy-btn:hover { background: var(--accent); color: white; border-color: var(--accent); }
+.copy-btn:active { transform: scale(0.95); }
+
+.callout {
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  margin: 12px 0;
+  font-size: 14px;
+  display: flex;
+  gap: 10px;
+}
+
+.callout.info { background: rgba(47,129,247,0.1); border: 1px solid rgba(47,129,247,0.2); }
+.callout.warn { background: rgba(210,153,34,0.1); border: 1px solid rgba(210,153,34,0.2); }
+.callout.tip { background: rgba(63,185,80,0.1); border: 1px solid rgba(63,185,80,0.2); }
+.callout .icon { font-size: 18px; flex-shrink: 0; }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin: 12px 0;
+}
+
+.card.highlight { border-left: 3px solid var(--accent); }
+
+.arch-diagram {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  text-align: center;
+  margin: 14px 0;
+}
+
+.arch-box {
+  display: inline-block;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  margin: 4px;
+  border: 1px solid var(--border);
+}
+
+.arch-box.cloud { background: rgba(47,129,247,0.1); border-color: var(--accent); color: var(--accent); }
+.arch-box.phone { background: rgba(63,185,80,0.1); border-color: var(--green); color: var(--green); }
+.arch-box.pen { background: rgba(210,153,34,0.1); border-color: var(--orange); color: var(--orange); }
+
+.arch-arrow { color: var(--text-muted); margin: 0 4px; }
+
+.table-wrap { overflow-x: auto; margin: 12px 0; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--border); }
+th { color: var(--text-dim); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.4px; }
+tr:hover { background: var(--surface-2); }
+
+footer {
+  text-align: center;
+  padding: 24px;
+  color: var(--text-muted);
+  font-size: 12px;
+  border-top: 1px solid var(--border);
+}
+
+footer a { color: var(--accent); text-decoration: none; }
+
+@media (max-width: 600px) {
+  .container { padding: 0 12px 40px; }
+  header h1 { font-size: 20px; }
+  pre { font-size: 12px; padding: 12px; }
+  .arch-box { display: block; margin: 4px 0; }
+  .arch-arrow { transform: rotate(90deg); display: block; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>最简方案：云服务器 + 手机浏览器</h1>
+  <p>手机零安装，只需浏览器即可使用笔上 QQ 功能</p>
+  <div class="tags">
+    <span class="tag green">无需 Termux</span>
+    <span class="tag green">无需 APK</span>
+    <span class="tag green">无需 Root</span>
+    <span class="tag blue">免费云服务器</span>
+    <span class="tag blue">NapCat Docker</span>
+  </div>
+</header>
+
+<div class="container">
+
+<!-- 核心思路 -->
+<section>
+  <h2>核心思路</h2>
+  <p>既然手机上无法直接运行 OneBot 服务端（Termux/AstrBot APK/Lagrange 均不可用），那就<strong>把服务端放到免费云服务器上</strong>，手机只做客户端。</p>
+
+  <div class="arch-diagram">
+    <div class="arch-box cloud">☁️ 云服务器（免费）<br><small>NapCat Docker + WebSocket:8080</small></div>
+    <br><br>
+    <span class="arch-arrow">↕</span> WebSocket
+    <br><br>
+    <div class="arch-box phone">📱 手机浏览器<br><small>mobile_qq_client.html</small></div>
+    <span class="arch-arrow">&nbsp;&nbsp;</span>
+    <div class="arch-box pen">✏️ 词典笔<br><small>LoliCVi 笔上QQ</small></div>
+  </div>
+
+  <div class="callout info">
+    <span class="icon">💡</span>
+    <div>
+      <strong>为什么这是最简方案？</strong>
+      <ul style="margin-top:4px;">
+        <li>手机端<strong>零安装</strong>——只需用浏览器打开一个 HTML 文件</li>
+        <li>服务端用<strong>一条命令</strong>自动部署（NapCat 官方 Docker 安装脚本）</li>
+        <li>云服务器<strong>永久免费</strong>（Oracle Cloud Always Free）</li>
+        <li>24 小时在线，不受手机关机影响</li>
+        <li>词典笔和手机可<strong>同时连接</strong>同一个服务端</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 第一步 -->
+<section>
+  <h2><span class="step-num">1</span>获取免费云服务器</h2>
+
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab(this,'t-oracle')">Oracle Cloud（推荐）</button>
+    <button class="tab" onclick="switchTab(this,'t-other')">其他选项</button>
+  </div>
+
+  <div id="t-oracle" class="tab-content active">
+    <p><strong>Oracle Cloud Always Free</strong> 提供永久免费的 ARM64 虚拟机：</p>
+    <ul>
+      <li>4 核 CPU / 24GB 内存（Ampere A1）</li>
+      <li>200GB 存储</li>
+      <li>每月 10TB 流量</li>
+      <li><strong>永久免费</strong>，不是试用期</li>
+    </ul>
+
+    <h3>注册步骤</h3>
+    <ol>
+      <li>打开 <a href="https://www.oracle.com/cloud/free/" target="_blank" style="color:var(--accent)">oracle.com/cloud/free</a></li>
+      <li>点击「Start for free」</li>
+      <li>需要一张信用卡验证（<strong>不会扣费</strong>，仅验证身份）</li>
+      <li>选择区域（推荐日本大阪 <code>Japan East - Osaka</code> 或韩国首尔，延迟较低）</li>
+      <li>完成注册后进入控制台</li>
+    </ol>
+
+    <h3>创建 ARM 虚拟机</h3>
+    <ol>
+      <li>控制台 → 计算 → 创建实例</li>
+      <li>镜像选 <strong>Ubuntu 22.04</strong>（Canonical Ubuntu）</li>
+      <li>配置选 <strong>VM.Standard.A1.Flex</strong>（ARM64，免费）</li>
+      <li>CPU 设 4，内存设 24（最大化免费额度）</li>
+      <li>保存 SSH 密钥（<strong>务必下载</strong>，只能下载一次）</li>
+      <li>点击创建，等待 1-2 分钟</li>
+    </ol>
+
+    <div class="callout warn">
+      <span class="icon">⚠️</span>
+      <div>
+        <strong>注意事项：</strong>
+        <ul>
+          <li>ARM 实例有时提示「Out of capacity」，多试几次或换时间段</li>
+          <li>注册需信用卡，但 Always Free 资源<strong>不会产生费用</strong></li>
+          <li>选区域时注意：部分区域 ARM 资源紧张</li>
+          <li>记住你设置的 SSH 密钥密码或保存好私钥文件</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div id="t-other" class="tab-content">
+    <p>如果 Oracle Cloud 注册困难，其他免费选项：</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>平台</th><th>免费额度</th><th>限制</th><th>推荐</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Oracle Cloud</td><td>4C/24G 永久</td><td>需信用卡</td><td>★★★★★</td></tr>
+          <tr><td>Google Cloud</td><td>e2-micro 永久</td><td>1GB 内存，需信用卡</td><td>★★★☆☆</td></tr>
+          <tr><td>阿里云学生机</td><td>2C/2G 学生免费</td><td>需学生认证</td><td>★★★★☆</td></tr>
+          <tr><td>腾讯云轻量</td><td>新用户试用</td><td>仅 3 个月</td><td>★★☆☆☆</td></tr>
+          <tr><td>自己电脑</td><td>无限制</td><td>需保持开机</td><td>★★★☆☆</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout tip">
+      <span class="icon">✅</span>
+      <div>
+        <strong>最省事的替代方案：</strong>如果你有一台保持开机的电脑（Windows/Mac/Linux），直接在上面运行 NapCat，手机连 <code>ws://电脑IP:8080</code> 即可。无需云服务器。
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 第二步 -->
+<section>
+  <h2><span class="step-num">2</span>一条命令部署 NapCat</h2>
+
+  <p>SSH 连接到云服务器后，执行 NapCat 官方一键安装脚本（Docker 模式 + 正向 WebSocket）：</p>
+
+  <pre><button class="copy-btn" onclick="copyCode(this)">复制</button><code><span class="cmt"># 安装 Docker（如果尚未安装）</span>
+sudo apt update && sudo apt install -y docker.io docker-compose
+sudo systemctl enable docker && sudo systemctl start docker
+
+<span class="cmt"># 一键部署 NapCat（Docker + 正向 WebSocket 模式）</span>
+<span class="cmt"># 把 123456789 换成你的 QQ 号</span>
+curl -o napcat.sh \
+  https://nclatest.znin.net/NapNeko/NapCat-Installer/main/script/install.sh \
+  && bash napcat.sh \
+  --docker y \
+  --qq <span class="str">"123456789"</span> \
+  --mode ws \
+  --confirm</code></pre>
+
+  <div class="callout info">
+    <span class="icon">💡</span>
+    <div>
+      <strong>这条命令做了什么：</strong>
+      <ul>
+        <li>下载 NapCat 官方安装脚本</li>
+        <li>以 Docker 模式安装（自动处理无桌面环境）</li>
+        <li>配置为正向 WebSocket 模式（<code>--mode ws</code>）</li>
+        <li>预填 QQ 号，跳过交互确认</li>
+        <li>自动安装 LinuxQQ ARM64 + NapCat 到 Docker 容器中</li>
+      </ul>
+      整个过程约 5-10 分钟。
+    </div>
+  </div>
+
+  <h3>开放防火墙端口</h3>
+  <pre><button class="copy-btn" onclick="copyCode(this)">复制</button><code><span class="cmt"># 开放 8080 端口（WebSocket）和 6099 端口（WebUI）</span>
+sudo iptables -I INPUT -p tcp --dport 8080 -j ACCEPT
+sudo iptables -I INPUT -p tcp --dport 6099 -j ACCEPT
+sudo netfilter-persistent save
+
+<span class="cmt"># Oracle Cloud 还需在控制台开放安全组：</span>
+<span class="cmt"># VCN → Security Lists → Ingress Rules</span>
+<span class="cmt"># 添加 0.0.0.0/0 → TCP 8080 和 6099</span></code></pre>
+
+  <div class="callout warn">
+    <span class="icon">⚠️</span>
+    <div>
+      <strong>Oracle Cloud 用户特别注意：</strong>除了服务器系统防火墙，还需要在 Oracle 控制台的<strong>安全列表（Security List）</strong>中添加入站规则，允许 TCP 8080 和 6099 端口。否则外部无法连接。
+    </div>
+  </div>
+</section>
+
+<!-- 第三步 -->
+<section>
+  <h2><span class="step-num">3</span>扫码登录 QQ</h2>
+
+  <p>NapCat 启动后，需要扫码登录 QQ。有两种方式：</p>
+
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab(this,'t-webui')">方式一：WebUI（推荐）</button>
+    <button class="tab" onclick="switchTab(this,'t-ssh')">方式二：SSH 终端</button>
+  </div>
+
+  <div id="t-webui" class="tab-content active">
+    <p>NapCat 提供 Web 管理界面，在手机或电脑浏览器中操作：</p>
+    <ol>
+      <li>浏览器打开 <code>http://服务器IP:6099</code></li>
+      <li>输入 NapCat WebUI token（安装时终端会显示，或在配置文件中查看）</li>
+      <li>进入后点击「登录」→ 显示二维码</li>
+      <li>用手机 QQ 扫码登录</li>
+    </ol>
+    <pre><button class="copy-btn" onclick="copyCode(this)">复制</button><code><span class="cmt"># 查看 WebUI token</span>
+docker exec napcat cat /app/napcat/config/webui.json
+
+<span class="cmt"># 或查看完整配置</span>
+docker exec napcat cat /app/napcat/config/onebot11_<span class="num">123456789</span>.json</code></pre>
+  </div>
+
+  <div id="t-ssh" class="tab-content">
+    <p>通过 SSH 直接查看终端中的二维码：</p>
+    <pre><button class="copy-btn" onclick="copyCode(this)">复制</button><code><span class="cmt"># 查看 NapCat 容器日志</span>
+docker logs -f napcat
+
+<span class="cmt"># 终端会显示二维码（ASCII 格式）</span>
+<span class="cmt"># 用手机 QQ 扫码即可登录</span>
+
+<span class="cmt"># 如果二维码显示不全，调整终端窗口大小</span>
+<span class="cmt"># 或使用 WebUI 方式</span></code></pre>
+  </div>
+</section>
+
+<!-- 第四步 -->
+<section>
+  <h2><span class="step-num">4</span>配置 WebSocket 服务端</h2>
+
+  <p>登录成功后，确认正向 WebSocket 已正确配置：</p>
+
+  <pre><button class="copy-btn" onclick="copyCode(this)">复制</button><code><span class="cmt"># 查看当前 OneBot 配置</span>
+docker exec napcat cat /app/napcat/config/onebot11_<span class="num">123456789</span>.json
+
+<span class="cmt"># 如果没有正向 WebSocket，手动创建配置</span>
+docker exec napcat bash -c 'cat > /app/napcat/config/onebot11_<span class="num">123456789</span>.json << EOF
+{
+  "network": {
+    "websocketServers": [
+      {
+        "name": "ws-server",
+        "enable": true,
+        "host": "0.0.0.0",
+        "port": 8080,
+        "messagePostFormat": "string",
+        "reportForceMessage": false,
+        "token": "",
+        "enableForcePushEvent": true,
+        "debug": false,
+        "heartInterval": 30000
+      }
+    ]
+  },
+  "musicSignUrl": "",
+  "enableLocalFile2Url": false,
+  "parseMultMsg": false
+}
+EOF'
+
+<span class="cmt"># 重启容器使配置生效</span>
+docker restart napcat</code></pre>
+
+  <div class="callout info">
+    <span class="icon">💡</span>
+    <div>
+      <strong>关键配置说明：</strong>
+      <ul>
+        <li><code>host: "0.0.0.0"</code> — 必须是 0.0.0.0，不能用 127.0.0.1</li>
+        <li><code>port: 8080</code> — WebSocket 端口，可自定义</li>
+        <li><code>messagePostFormat: "string"</code> — 使用 CQ 码格式（与笔上QQ兼容）</li>
+        <li><code>token: ""</code> — 留空则不需要 Access Token</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>验证服务端运行</h3>
+  <pre><button class="copy-btn" onclick="copyCode(this)">复制</button><code><span class="cmt"># 在服务器上测试</span>
+curl http://127.0.0.1:8080
+<span class="cmt"># 返回 WebSocket 相关响应说明服务端正常</span>
+
+<span class="cmt"># 在本地电脑测试（替换 IP）</span>
+curl http://你的服务器IP:8080</code></pre>
+</section>
+
+<!-- 第五步 -->
+<section>
+  <h2><span class="step-num">5</span>手机连接使用</h2>
+
+  <h3>手机浏览器客户端</h3>
+  <ol>
+    <li>将之前创建的 <code>mobile_qq_client.html</code> 传到手机上</li>
+    <li>用手机浏览器打开</li>
+    <li>填写：
+      <ul>
+        <li>WebSocket 地址：<code>ws://服务器IP:8080</code></li>
+        <li>Access Token：留空（或在服务端配置中设一致）</li>
+        <li>机器人 QQ 号：你的 QQ 号</li>
+      </ul>
+    </li>
+    <li>点击「连接服务器」</li>
+  </ol>
+
+  <div class="card highlight">
+    <h3>传输 HTML 到手机的方法</h3>
+    <ol>
+      <li><strong>微信/QQ传自己：</strong>把 <code>mobile_qq_client.html</code> 发到自己的微信文件传输助手或 QQ</li>
+      <li><strong>网盘：</strong>上传到任意网盘，手机下载后用浏览器打开</li>
+      <li><strong>部署到服务器：</strong>上传到云服务器的 Nginx/Apache，直接用 URL 访问</li>
+      <li><strong>GitHub Pages：</strong>推送到 GitHub 仓库，开启 Pages，手机直接访问 URL</li>
+    </ol>
+  </div>
+
+  <h3>词典笔连接</h3>
+  <p>在词典笔的笔上 QQ 设置中填写：</p>
+  <ul>
+    <li>WebSocket 地址：<code>ws://服务器IP:8080</code></li>
+    <li>Token：与服务端一致</li>
+  </ul>
+
+  <div class="callout tip">
+    <span class="icon">✅</span>
+    <div>
+      <strong>多端同时在线：</strong>手机浏览器和词典笔可以同时连接同一个 NapCat 服务端，两端都能收发消息。QQ 账号只在一处登录（服务端），客户端只是 WebSocket 连接。
+    </div>
+  </div>
+</section>
+
+<!-- 可选 -->
+<section>
+  <h2>可选：设置为系统服务（开机自启）</h2>
+  <p>Docker 容器本身可以设置自重启，但如果你想确保服务器重启后一切自动恢复：</p>
+  <pre><button class="copy-btn" onclick="copyCode(this)">复制</button><code><span class="cmt"># 设置 Docker 容器自动重启</span>
+docker update --restart=always napcat
+
+<span class="cmt"># 验证</span>
+docker inspect napcat | grep RestartPolicy
+<span class="cmt"># 应显示 "always"</span></code></pre>
+</section>
+
+<!-- 故障排查 -->
+<section>
+  <h2>故障排查</h2>
+
+  <div class="card" style="border-left:3px solid var(--red);">
+    <h3 style="color:var(--red)">无法连接 ws://服务器IP:8080</h3>
+    <ol>
+      <li>服务器端测试：<code>curl http://127.0.0.1:8080</code> 是否有响应</li>
+      <li>检查 host 是否为 <code>0.0.0.0</code>（不是 127.0.0.1）</li>
+      <li>检查系统防火墙：<code>sudo iptables -L -n | grep 8080</code></li>
+      <li><strong>Oracle Cloud：</strong>检查控制台 VCN → Security Lists → 是否有 8080 入站规则</li>
+      <li>浏览器控制台（F12）查看 WebSocket 连接错误信息</li>
+    </ol>
+  </div>
+
+  <div class="card" style="border-left:3px solid var(--orange);">
+    <h3 style="color:var(--orange)">NapCat 容器启动失败</h3>
+    <pre><button class="copy-btn" onclick="copyCode(this)">复制</button><code><span class="cmt"># 查看容器日志</span>
+docker logs napcat
+
+<span class="cmt"># 检查容器状态</span>
+docker ps -a | grep napcat
+
+<span class="cmt"># 如果容器已退出，重新启动</span>
+docker start napcat
+
+<span class="cmt"># 如果配置有误，删除重建</span>
+docker rm -f napcat
+<span class="cmt"># 重新运行安装脚本</span></code></pre>
+  </div>
+
+  <div class="card" style="border-left:3px solid var(--orange);">
+    <h3 style="color:var(--orange)">QQ 登录后频繁掉线</h3>
+    <ul>
+      <li>查看日志：<code>docker logs --tail 50 napcat</code></li>
+      <li>海外服务器 IP 可能触发 QQ 风控，尝试先在手机 QQ 正常登录几天</li>
+      <li>检查 QQ 是否在其他设备被挤下线</li>
+      <li>尝试重新扫码登录：<code>docker restart napcat</code></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 总结 -->
+<section>
+  <div class="callout tip">
+    <span class="icon">📋</span>
+    <div>
+      <strong>完整流程总结（4 步）：</strong>
+      <ol style="margin-top:6px;">
+        <li>注册 Oracle Cloud → 创建 Ubuntu ARM 虚拟机</li>
+        <li>SSH 连接 → 执行 NapCat 一键安装命令</li>
+        <li>浏览器打开 <code>http://服务器IP:6099</code> → 扫码登录 QQ</li>
+        <li>手机浏览器打开 <code>mobile_qq_client.html</code> → 填 <code>ws://服务器IP:8080</code> → 连接</li>
+      </ol>
+      <p style="margin-top:8px;">手机上<strong>不安装任何 APP</strong>，只用浏览器。服务端在云端 24 小时运行，词典笔和手机随时连接。</p>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<footer>
+  <p>NapCat 官方文档：<a href="https://doc.napneko.icu" target="_blank">doc.napneko.icu</a> · 
+  安装脚本：<a href="https://github.com/NapNeko/NapCat-Installer" target="_blank">NapCat-Installer</a></p>
+</footer>
+
+<script>
+function copyCode(btn) {
+  const code = btn.parentElement.querySelector('code');
+  const text = code.innerText;
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = '已复制';
+    btn.style.background = 'var(--green)';
+    btn.style.color = 'white';
+    btn.style.borderColor = 'var(--green)';
+    setTimeout(() => {
+      btn.textContent = '复制';
+      btn.style.cssText = '';
+    }, 2000);
+  }).catch(() => {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    btn.textContent = '已复制';
+    setTimeout(() => { btn.textContent = '复制'; }, 2000);
+  });
+}
+
+function switchTab(btn, targetId) {
+  const tabs = btn.parentElement.querySelectorAll('.tab');
+  tabs.forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  const container = btn.parentElement.parentElement;
+  container.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+  document.getElementById(targetId).classList.add('active');
+}
+</script>
+
+</body>
+</html>

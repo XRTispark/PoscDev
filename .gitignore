@@ -1,0 +1,70 @@
+# ============================================================
+# LoliCVi —— 有道词典笔 App 移植 / 二次开发工程
+# 约定：仓库只存「源码、文档、脚本、体积很小的样本」；
+#       二进制包（*.amr）、原生库（*.so）、解包目录、工具链一律不入库。
+# ============================================================
+
+# ---------- 1. 词典笔安装包（含所有移植/修复产物）----------
+*.amr
+*.amr.bak
+
+# ---------- 2. 原生库与 ELF 二进制 --------------------------
+*.so
+*.so.*
+*.elf
+*.a
+*.dll
+*.dylib
+*.exe
+# PyInstaller / 交叉编译器下载包
+arm-gcc-installer.exe
+
+# ---------- 3. QuickJS 字节码产物 --------------------------
+# *.js.bin 是设备端 QuickJS 字节码，由构建脚本重新生成
+*.js.bin
+# qjsc 生成的中间 C 文件（含内嵌字节码数组）
+out*.c
+
+# ---------- 4. 解包 / 中间产物目录 -------------------------
+_extract_*/
+v136_extracted/
+_extracted_tmp/
+extracted_amr/
+*.amr_extracted/
+dist/
+build/
+_work_build/
+
+# ---------- 5. 工具链与第三方 SDK（体积大、可重下）--------
+quickjs-win64/
+quickjs-win64.zip
+qjs_all.zip
+node_modules/
+
+# ---------- 6. 例外：体积很小、需要入库的样本/资源 ---------
+!browser-miniapp/app_source.js
+!browser-miniapp/src/**
+
+# ---------- 7. Python -------------------------------------
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+
+# ---------- 8. 编辑器 / 系统 ------------------------------
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# ---------- 9. 本地私有配置 ------------------------------
+*.local.*
+.env
+.env.*

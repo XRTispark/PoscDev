@@ -1,0 +1,138 @@
+# CVI AMR 移植工具使用说明
+
+将有道词典笔 X7P (RK-GST/ARM64) 的 `.amr` 小程序移植到 S6P (CVI/ARM32) 架构的通用工具。
+
+## 文件说明
+
+| 文件 | 说明 |
+|------|------|
+| `CVI移植工具.exe` | 主程序 |
+| `installed_cvi_original.so` | CVI 版原生库（仓库内位于 `libs/`，移植工具运行时自动从该处取） |
+
+## 使用方法
+
+### 方式一：交互式（推荐，双击即用）
+
+双击 `CVI移植工具.exe`：
+
+1. 自动检测当前目录下的 `.amr` 文件并列出
+2. 输入编号选择文件，或直接输入文件路径
+3. 自动分析并显示包信息
+4. 确认输出路径（直接回车用默认）
+5. 自动完成移植并验证
+
+### 方式二：命令行
+
+打开命令提示符（cmd）或 PowerShell，进入工具目录：
+
+```bash
+# 分析文件（不移植）
+CVI移植工具.exe --analyze loli_v1.15.1.amr
+
+# 移植（自动生成输出文件名）
+CVI移植工具.exe loli_v1.15.1.amr
+
+# 移植（指定输出文件名）
+CVI移植工具.exe loli_v1.15.1.amr loli_cvi_v1.15.1.amr
+```
+
+### 方式三：拖拽
+
+将 `.amr` 文件拖拽到 `CVI移植工具.exe` 上即可直接开始移植。
+
+## 移植原理
+
+1. 读取原始 `.amr` 文件（ZIP 格式）
+2. 分析包结构：原生库架构、文件完整性、可移植性
+3. 替换 `libs/libjsapi_bridge.so` 为 CVI 版（32-bit ARM）
+4. 更新 `manifest.json` 中的大小和 MD5 校验信息
+5. 重建 ZIP 并验证所有文件完整性
+
+## 支持的应用
+
+- ✅ **LoliCVi 系列**（所有版本）
+- ✅ 任何使用 `libjsapi_bridge.so` 作为原生桥接的应用
+
+## 不支持的应用
+
+- ❌ 使用 `libjsapi_cloudbrowser.so` 的云浏览器应用
+- ❌ 使用 `libjsapi_browser.so` 的 WPE 浏览器
+- ❌ 依赖 `DeviceIdentity` 模块的应用（如 bixia-qq）
+- ❌ 包含多个 ARM64 原生库的应用
+
+## 注意事项
+
+1. **`installed_cvi_original.so` 必须可被工具找到**：仓库里放在 `libs/`，工具默认从该处读取；单文件分发时需与 exe 同目录
+2. 对于 ZIP 截断的文件，工具会自动切换到「截断模式」，需要安装 7-Zip
+3. 移植后的文件命名为 `原名_cvi.amr`，如 `loli_v1.15.1.amr` → `loli_v1.15.1_cvi.amr`
+4. 安装命令：
+   ```bash
+   adb push xxx_cvi.amr /tmp/tool_install.amr
+   adb shell "LD_LIBRARY_PATH=/oem/YoudaoDictPen/output/libs /usr/bin/miniapp_cli install /tmp/tool_install.amr"
+   ```
+
+## 常见问题
+
+**Q: 提示「未找到 installed_cvi_original.so」**
+A: 确认 `libs/installed_cvi_original.so` 存在；单文件分发时把它放在 exe 同目录。
+
+**Q: 提示「未找到 7-Zip」**
+A: 处理截断 ZIP 需要 7-Zip，请从 https://www.7-zip.org 下载安装。
+
+**Q: 双击后弹出的是黑窗口？**
+A: 正常。由于运行环境限制，工具使用交互式命令行界面，操作方式和图形界面一样简单。
+
+**Q: 安装失败 install failed: 2**
+A: 通常是 manifest 校验不通过，确认使用了正确的 CVI .so 文件。
+
+**Q: 安装后提示「设备身份模块不可用」**
+A: 该应用依赖 DeviceIdentity 原生模块，无法通过简单替换 .so 移植。
+
+**Q: 安装后网络不可用**
+A: 确认使用的是本工具内置的 CVI .so（9.04MB 完整版），不是精简版。
+
+**Q: 移植后输入法坏掉 / 提示「找不到 Spell」**
+A: 这是 CVI 库与 loli JS 的模块名配对问题：库注册的是 `RimeIme`，而 loli 的 JS 要 `Spell`。
+   用 `cvi_ime_fix.py` 修复（详见 `docs/输入法修复说明.md`）：
+
+   ```bash
+   python cvi_ime_fix.py loli_vX.X.X_cvi.amr
+   # -> loli_vX.X.X_cvi_imefix.amr
+   ```
+
+   该脚本只改 .so 里的 7 个字节（`RimeIme` -> `Spell`），JS 完全不动，
+   文件大小不变，所有 loli CVI 版本通用。
+
+---
+
+## 附：输入法修复（IME fix）
+
+CVI 库把输入法模块注册为 `RimeIme`，但 loli 各版本 JS 都用 `require("Spell")`，
+名字对不上导致输入法失效（键盘里显示「找不到 Spell」）。
+
+| 文件 | 说明 |
+|------|------|
+| `cvi_ime_fix.py` | 一键修复脚本（改 .so 模块名，JS 不动） |
+| `installed_cvi_spell.so` | 已修复的 CVI 库（`RimeIme`→`Spell`），可直接替换使用 |
+
+```bash
+# 修 amr 包
+python cvi_ime_fix.py  input_cvi.amr  [output.amr]
+
+# 只修库文件
+python projects/CVI移植工具/cvi_ime_fix.py --so libs/installed_cvi_original.so
+```
+
+修复前后：`0bc8ebefa1202e48df374217995d1a12` → `55c1e593fa371ee4735d10facb917c56`
+（大小仍是 9,477,652 B，只改 7 个字节）
+
+其它脚本（用于验证，非必需）：
+
+| 脚本 | 用途 |
+|------|------|
+| `ime_tables.py` | 从 .so 里提取各原生模块的方法表 |
+| `ime_pairs.py` | 扫描所有 .amr，比对 JS 要的模块名 vs 库注册的模块名 |
+| `final_proof.py` | 反汇编证明 3 处引用都指向改后的字符串 |
+| `scan_fixed.py` | PC 相对寻址扫描（验证字符串引用） |
+| `consistency_check.py` | 论证改名不会引入崩溃 |
+| `ime_fix2.py` / `build_js_variant.py` | 备选方案：改 JS 原子表而非改库 |

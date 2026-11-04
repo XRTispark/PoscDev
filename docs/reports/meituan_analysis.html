@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LoliCVi v1.13.38 美团外卖功能分析</title>
+<style>
+:root {
+  --bg: #0f1113;
+  --card: #1a1d23;
+  --border: #2a2e36;
+  --accent: #ffc300;
+  --accent2: #ff6b35;
+  --text: #e8eaed;
+  --dim: #8b9099;
+  --green: #4caf50;
+  --red: #f44336;
+  --blue: #2196f3;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  padding: 20px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+h1 {
+  text-align: center;
+  font-size: 26px;
+  margin: 20px 0;
+  color: var(--accent);
+  border-bottom: 2px solid var(--accent);
+  padding-bottom: 12px;
+}
+h2 {
+  font-size: 20px;
+  color: var(--accent2);
+  margin: 28px 0 12px;
+  padding-left: 12px;
+  border-left: 4px solid var(--accent2);
+}
+h3 {
+  font-size: 16px;
+  color: var(--accent);
+  margin: 20px 0 8px;
+}
+p { margin: 8px 0; }
+.code {
+  background: #121418;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 12px 16px;
+  font-family: 'Cascadia Code', 'Consolas', monospace;
+  font-size: 13px;
+  overflow-x: auto;
+  margin: 10px 0;
+  color: #c8d3e0;
+}
+.code .kw { color: var(--accent); }
+.code .str { color: #7ec699; }
+.code .cmt { color: var(--dim); }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0;
+  font-size: 13px;
+}
+th {
+  background: var(--card);
+  color: var(--accent);
+  padding: 10px 12px;
+  text-align: left;
+  border: 1px solid var(--border);
+  font-weight: 600;
+}
+td {
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+tr:nth-child(even) td { background: rgba(26,29,35,0.5); }
+.badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 600;
+}
+.badge-green { background: rgba(76,175,80,0.15); color: var(--green); border: 1px solid rgba(76,175,80,0.3); }
+.badge-blue { background: rgba(33,150,243,0.15); color: var(--blue); border: 1px solid rgba(33,150,243,0.3); }
+.badge-red { background: rgba(244,67,54,0.15); color: var(--red); border: 1px solid rgba(244,67,54,0.3); }
+.badge-yellow { background: rgba(255,195,0,0.15); color: var(--accent); border: 1px solid rgba(255,195,0,0.3); }
+.info-box {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px 20px;
+  margin: 12px 0;
+}
+.flow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0;
+}
+.flow-step {
+  background: var(--card);
+  border: 1px solid var(--accent2);
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 13px;
+  color: var(--text);
+}
+.flow-arrow {
+  color: var(--accent2);
+  font-size: 18px;
+  font-weight: bold;
+}
+.summary-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 16px 0;
+}
+.summary-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px;
+  text-align: center;
+}
+.summary-card .num {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--accent);
+}
+.summary-card .label {
+  font-size: 12px;
+  color: var(--dim);
+  margin-top: 4px;
+}
+@media (max-width: 700px) {
+  .summary-grid { grid-template-columns: 1fr 1fr; }
+  body { padding: 12px; }
+}
+</style>
+</head>
+<body>
+
+<h1>LoliCVi v1.13.38 — 美团外卖功能分析</h1>
+
+<div class="info-box">
+  <p><strong>来源文件：</strong><code>loli_v1.13.38.amr</code> → <code>apps_foods.js.bin</code>（403 KB）</p>
+  <p><strong>应用信息：</strong>计算器伪装应用 (appid: 8001687764241341, version: 1.13.38)</p>
+  <p><strong>功能定位：</strong>在词典笔上浏览美团外卖、点餐、下单的完整客户端</p>
+</div>
+
+<h2>1. 架构总览</h2>
+
+<p>美团外卖模块是 LoliCVi 中最大的功能模块（403KB），采用 <strong>代理服务器 + H5 页面抓取</strong> 架构，通过自有代理服务器中转美团外卖 H5 的数据和页面内容，适配到词典笔的 falcon-ui 界面。</p>
+
+<div class="flow">
+  <div class="flow-step">词典笔 UI</div>
+  <div class="flow-arrow">→</div>
+  <div class="flow-step">LoliCVi 代理服务器<br><small>loli.tesbin.top:64</small></div>
+  <div class="flow-arrow">→</div>
+  <div class="flow-step">美团外卖 H5<br><small>h5.waimai.meituan.com</small></div>
+  <div class="flow-arrow">→</div>
+  <div class="flow-step">美团外卖 API<br><small>i.waimai.meituan.com</small></div>
+</div>
+
+<h2>2. 核心数据</h2>
+
+<div class="summary-grid">
+  <div class="summary-card">
+    <div class="num">403</div>
+    <div class="label">模块大小 (KB)</div>
+  </div>
+  <div class="summary-card">
+    <div class="num">7</div>
+    <div class="label">API 端点</div>
+  </div>
+  <div class="summary-card">
+    <div class="num">20+</div>
+    <div class="label">方法/函数</div>
+  </div>
+  <div class="summary-card">
+    <div class="num">50+</div>
+    <div class="label">UI 组件类名</div>
+  </div>
+</div>
+
+<h2>3. API 端点</h2>
+
+<p>所有 API 请求通过代理服务器 <code>loli.tesbin.top:64</code>（<code>API_BASE</code>）转发，避免直接请求美团域名导致的跨域和风控问题。</p>
+
+<table>
+  <tr>
+    <th>端点</th>
+    <th>方法</th>
+    <th>功能</th>
+    <th>参数</th>
+  </tr>
+  <tr>
+    <td><code>/api/shops</code></td>
+    <td><code>loadShops</code></td>
+    <td>加载附近店铺列表</td>
+    <td>lat, lng, page</td>
+  </tr>
+  <tr>
+    <td><code>/api/menu</code></td>
+    <td><code>loadMenu</code></td>
+    <td>加载店铺菜单分类</td>
+    <td>poi_id_str</td>
+  </tr>
+  <tr>
+    <td><code>/api/menu_products</code></td>
+    <td><code>loadMenuProducts</code></td>
+    <td>加载分类下商品列表</td>
+    <td>poi_id_str, tag</td>
+  </tr>
+  <tr>
+    <td><code>/api/calc</code></td>
+    <td><code>doCalc</code></td>
+    <td>计算订单价格（含优惠）</td>
+    <td>calcCartList, activity_callback_Info</td>
+  </tr>
+  <tr>
+    <td><code>/api/preview</code></td>
+    <td>—</td>
+    <td>订单预览</td>
+    <td>—</td>
+  </tr>
+  <tr>
+    <td><code>/api/addresses</code></td>
+    <td><code>loadAddresses</code></td>
+    <td>加载收货地址列表</td>
+    <td>—</td>
+  </tr>
+  <tr>
+    <td><code>/api/suggest</code></td>
+    <td><code>doSearch (suggest)</code></td>
+    <td>搜索建议（联想）</td>
+    <td>keyword</td>
+  </tr>
+  <tr>
+    <td><code>/api/search</code></td>
+    <td><code>doSearch (search)</code></td>
+    <td>搜索商品/店铺</td>
+    <td>keyword, lat, lng</td>
+  </tr>
+</table>
+
+<h2>4. 功能流程</h2>
+
+<h3>4.1 店铺浏览</h3>
+<div class="code">
+<span class="cmt">// 加载店铺列表</span>
+loadShops(lat, lng, page) → GET /api/shops?lat=...&lng=...&page=1
+  → 返回: shops[], poi_list[], region_id
+
+<span class="cmt">// 每个店铺卡片包含：</span>
+shop-pic    店铺图片
+shop-name   店铺名称
+shop-score  评分 (poi_score)
+shop-dim    月销量 / 距离 / 配送时间
+shop-tag    店铺标签
+shop-time   配送时间 (delivery_time_tip)
+min_price   起送价 (min_price_tip)
+shipping_fee 配送费 (shipping_fee_tip)
+</div>
+
+<h3>4.2 菜单浏览</h3>
+<div class="code">
+<span class="cmt">// 点击店铺 → 加载菜单</span>
+openMenu(shop) →
+  loadMenu(poi_id_str)      → GET /api/menu?poi_id_str=xxx
+    → 返回: food_spu_tags[] (分类列表)
+  loadMenuProducts(poi_id_str, tag) → GET /api/menu_products?poi_id_str=xxx&tag=xxx
+    → 返回: spu_list[], skus[], origin_price, hasOrigin
+
+<span class="cmt">// 商品数据结构：</span>
+product {
+  sku_id, skuId,
+  origin_price, originPrice,    <span class="cmt">// 原价</span>
+  hasOrigin,                     <span class="cmt">// 是否有原价</span>
+  month_sales_tip,              <span class="cmt">// 月销量</span>
+  specName,                      <span class="cmt">// 规格名称</span>
+}
+</div>
+
+<h3>4.3 规格选择</h3>
+<div class="code">
+pickSpec(product) → 弹出规格选择面板
+  spec-group    规格组
+  spec-gname    规格组名
+  spec-vals     规格值列表
+  spec-val      单个规格值
+  spec-val-on   选中状态
+estimateSpecPrice() → 实时计算选中规格的价格
+confirmSpec() → 确认规格，加入购物车
+closeSpec()  → 关闭面板
+</div>
+
+<h3>4.4 购物车</h3>
+<div class="code">
+<span class="cmt">// 购物车操作</span>
+incCart(item)     <span class="cmt">// 加一件</span>
+decCart(item)     <span class="cmt">// 减一件</span>
+clearCart()       <span class="cmt">// 清空</span>
+openCartSheet()   <span class="cmt">// 展开购物车面板</span>
+closeCartSheet()  <span class="cmt">// 收起</span>
+
+<span class="cmt">// 购物车 UI 组件：</span>
+cart-bar      底部购物车栏
+cart-count    商品数量
+cart-total    总价 (cartTotalText)
+cart-go       去结算按钮
+cart-scroll   购物车商品滚动列表
+cart-row      购物车单行
+cart-name     商品名
+cart-price    商品价格
+
+<span class="cmt">// 价格计算</span>
+doCalc() → POST /api/calc
+  请求: calcCartList, activity_callback_Info
+  返回: total_price, origin_total_price, discount_price
+</div>
+
+<h3>4.5 地址与定位</h3>
+<div class="code">
+loadAddresses() → GET /api/addresses
+chooseAddr() → 选择收货地址
+inputKeyword() → 输入搜索关键词
+doSearch(keyword) →
+  GET /api/suggest?keyword=xxx    <span class="cmt">// 联想建议</span>
+  GET /api/search?keyword=xxx&lat=...&lng=...  <span class="cmt">// 搜索</span>
+pickSuggest() → 选择搜索建议
+switchView() → 切换视图
+refreshCurrent() → 刷新当前页
+</div>
+
+<h2>5. 代理服务器机制</h2>
+
+<div class="info-box">
+  <p><strong>代理地址：</strong><code>http://loli.tesbin.top:64</code> (API_BASE)</p>
+  <p><strong>美团 H5 源：</strong><code>https://h5.waimai.meituan.com/waimai/mindex/home</code></p>
+  <p><strong>美团 API 源：</strong><code>https://i.waimai.meituan.com/tsp/open/openh5/home/shopList</code></p>
+</div>
+
+<p>代理服务器的工作方式：</p>
+<ol>
+  <li>词典笔向 <code>loli.tesbin.top:64/api/*</code> 发送请求</li>
+  <li>代理服务器将请求转发到美团外卖 H5/API</li>
+  <li>美团返回的 HTML/JSON 被解析、提取关键字段</li>
+  <li>代理返回精简后的 JSON 数据给词典笔</li>
+  <li>词典笔用 falcon-ui 组件渲染为原生界面</li>
+</ol>
+
+<p>这种方式使得词典笔不需要运行完整的 WebKit 浏览器，只需要 HTTP 请求 + JSON 解析 + falcon-ui 渲染即可。</p>
+
+<h2>6. 美团域名白名单/黑名单</h2>
+
+<p>代码中内置了美团系域名管理列表，用于请求过滤和风控规避：</p>
+
+<table>
+  <tr>
+    <th>类型</th>
+    <th>域名</th>
+    <th>用途</th>
+  </tr>
+  <tr>
+    <td rowspan="3"><span class="badge badge-green">白名单</span></td>
+    <td>h5.waimai.meituan.com</td>
+    <td>外卖 H5 主站</td>
+  </tr>
+  <tr>
+    <td>i.waimai.meituan.com</td>
+    <td>外卖 API 接口</td>
+  </tr>
+  <tr>
+    <td>i.meituan.com</td>
+    <td>地址/用户 API</td>
+  </tr>
+  <tr>
+    <td rowspan="4"><span class="badge badge-red">黑名单</span></td>
+    <td>syncloud.meituan.com</td>
+    <td>商家管理后台</td>
+  </tr>
+  <tr>
+    <td>mlog.meituan.com / mlog.dianping.com</td>
+    <td>日志上报</td>
+  </tr>
+  <tr>
+    <td>peisong.meituan.com</td>
+    <td>配送监控</td>
+  </tr>
+  <tr>
+    <td>m.ads.meituan.com / ad.e.waimai.sankuai.com</td>
+    <td>广告</td>
+  </tr>
+</table>
+
+<h2>7. Cookie 与认证</h2>
+
+<div class="code">
+mtFetchText     <span class="cmt">// 自封装的 fetch，自动携带美团 Cookie</span>
+inputCookie()   <span class="cmt">// 用户手动输入美团 Cookie</span>
+url_backup      <span class="cmt">// 备用 URL</span>
+init_black_url  <span class="cmt">// 初始化黑名单 URL</span>
+init_white_url  <span class="cmt">// 初始化白名单 URL</span>
+</div>
+
+<p>美团外卖需要用户登录态（Cookie）才能正常使用。LoliCVi 通过 <code>inputCookie</code> 让用户手动输入从浏览器复制的美团 Cookie，之后所有请求通过 <code>mtFetchText</code> 自动携带。</p>
+
+<h2>8. UI 组件清单</h2>
+
+<table>
+  <tr>
+    <th>分类</th>
+    <th>组件类名</th>
+  </tr>
+  <tr>
+    <td>店铺卡片</td>
+    <td><code>shop-card</code>, <code>shop-pic</code>, <code>shop-info</code>, <code>shop-name</code>, <code>shop-row</code>, <code>shop-score</code>, <code>shop-dim</code>, <code>shop-tag</code>, <code>shop-time</code></td>
+  </tr>
+  <tr>
+    <td>菜单/商品</td>
+    <td><code>menu-body</code>, <code>prod-price-box</code>, <code>prod-price</code>, <code>prod-origin</code></td>
+  </tr>
+  <tr>
+    <td>规格选择</td>
+    <td><code>spec-group</code>, <code>spec-gname</code>, <code>spec-vals</code>, <code>spec-val</code>, <code>spec-val-on</code>, <code>spec-val-txt</code></td>
+  </tr>
+  <tr>
+    <td>底部面板</td>
+    <td><code>sheet</code>, <code>sheet-tall</code>, <code>sheet-head</code>, <code>sheet-title</code>, <code>sheet-foot</code>, <code>sheet-price</code></td>
+  </tr>
+  <tr>
+    <td>购物车</td>
+    <td><code>cart-bar</code>, <code>cart-left</code>, <code>cart-count</code>, <code>cart-total</code>, <code>cart-go</code>, <code>cart-scroll</code>, <code>cart-row</code>, <code>cart-mid</code>, <code>cart-name</code>, <code>cart-price</code></td>
+  </tr>
+  <tr>
+    <td>价格计算</td>
+    <td><code>calc-err</code>, <code>calc-line</code>, <code>calc-line-big</code>, <code>calc-k</code>, <code>calc-v</code>, <code>calc-v-pink</code>, <code>calc-v-dim</code></td>
+  </tr>
+  <tr>
+    <td>提示/加载</td>
+    <td><code>toast</code>, <code>toast-txt</code>, <code>locLoading</code>, <code>menuLoading</code>, <code>calcLoading</code>, <code>shopsTip</code>, <code>menuTip</code>, <code>calcTip</code></td>
+  </tr>
+</table>
+
+<h2>9. 方法清单</h2>
+
+<table>
+  <tr>
+    <th>方法名</th>
+    <th>功能</th>
+    <th>分类</th>
+  </tr>
+  <tr><td><code>loadShops</code></td><td>加载店铺列表</td><td><span class="badge badge-blue">数据加载</span></td></tr>
+  <tr><td><code>loadShopsRelay</code></td><td>中继加载更多店铺</td><td><span class="badge badge-blue">数据加载</span></td></tr>
+  <tr><td><code>openMenu</code></td><td>打开店铺菜单</td><td><span class="badge badge-blue">数据加载</span></td></tr>
+  <tr><td><code>loadMenu</code></td><td>加载菜单分类</td><td><span class="badge badge-blue">数据加载</span></td></tr>
+  <tr><td><code>loadMenuProducts</code></td><td>加载分类下商品</td><td><span class="badge badge-blue">数据加载</span></td></tr>
+  <tr><td><code>pickTag</code></td><td>选择菜单分类标签</td><td><span class="badge badge-yellow">交互</span></td></tr>
+  <tr><td><code>pickSpec</code></td><td>选择商品规格</td><td><span class="badge badge-yellow">交互</span></td></tr>
+  <tr><td><code>estimateSpecPrice</code></td><td>估算规格价格</td><td><span class="badge badge-green">计算</span></td></tr>
+  <tr><td><code>confirmSpec</code></td><td>确认规格加入购物车</td><td><span class="badge badge-yellow">交互</span></td></tr>
+  <tr><td><code>closeSpec</code></td><td>关闭规格面板</td><td><span class="badge badge-yellow">交互</span></td></tr>
+  <tr><td><code>incCart</code></td><td>购物车+1</td><td><span class="badge badge-yellow">交互</span></td></tr>
+  <tr><td><code>decCart</code></td><td>购物车-1</td><td><span class="badge badge-yellow">交互</span></td></tr>
+  <tr><td><code>clearCart</code></td><td>清空购物车</td><td><span class="badge badge-yellow">交互</span></td></tr>
+  <tr><td><code>openCartSheet</code></td><td>展开购物车面板</td><td><span class="badge badge-yellow">交互</span></td></tr>
+  <tr><td><code>closeCartSheet</code></td><td>收起购物车面板</td><td><span class="badge badge-yellow">交互</span></td></tr>
+  <tr><td><code>doCalc</code></td><td>计算订单价格</td><td><span class="badge badge-green">计算</span></td></tr>
+  <tr><td><code>closeCalc</code></td><td>关闭计算面板</td><td><span class="badge badge-yellow">交互</span></td></tr>
+  <tr><td><code>loadAddresses</code></td><td>加载收货地址</td><td><span class="badge badge-blue">数据加载</span></td></tr>
+  <tr><td><code>chooseAddr</code></td><td>选择地址</td><td><span class="badge badge-yellow">交互</span></td></tr>
+  <tr><td><code>inputKeyword</code></td><td>输入搜索关键词</td><td><span class="badge badge-yellow">交互</span></td></tr>
+  <tr><td><code>doSearch</code></td><td>执行搜索</td><td><span class="badge badge-blue">数据加载</span></td></tr>
+  <tr><td><code>pickSuggest</code></td><td>选择搜索建议</td><td><span class="badge badge-yellow">交互</span></td></tr>
+  <tr><td><code>switchView</code></td><td>切换视图</td><td><span class="badge badge-yellow">交互</span></td></tr>
+  <tr><td><code>refreshCurrent</code></td><td>刷新当前页</td><td><span class="badge badge-yellow">交互</span></td></tr>
+  <tr><td><code>initBridge</code></td><td>初始化原生桥接</td><td><span class="badge badge-red">系统</span></td></tr>
+  <tr><td><code>mtFetchText</code></td><td>美团请求（带Cookie）</td><td><span class="badge badge-red">系统</span></td></tr>
+  <tr><td><code>inputCookie</code></td><td>输入美团Cookie</td><td><span class="badge badge-red">系统</span></td></tr>
+</table>
+
+<h2>10. 完整功能流程</h2>
+
+<div class="flow" style="flex-direction:column; align-items:stretch;">
+  <div class="flow-step">1. 用户输入美团 Cookie (inputCookie)</div>
+  <div class="flow-arrow" style="text-align:center;">↓</div>
+  <div class="flow-step">2. 获取定位/地址 (loadAddresses / chooseAddr)</div>
+  <div class="flow-arrow" style="text-align:center;">↓</div>
+  <div class="flow-step">3. 加载附近店铺 (loadShops) → /api/shops</div>
+  <div class="flow-arrow" style="text-align:center;">↓</div>
+  <div class="flow-step">4. 浏览店铺卡片 (shop-card)</div>
+  <div class="flow-arrow" style="text-align:center;">↓</div>
+  <div class="flow-step">5. 打开菜单 (openMenu) → /api/menu + /api/menu_products</div>
+  <div class="flow-arrow" style="text-align:center;">↓</div>
+  <div class="flow-step">6. 选择规格 (pickSpec → estimateSpecPrice → confirmSpec)</div>
+  <div class="flow-arrow" style="text-align:center;">↓</div>
+  <div class="flow-step">7. 加入购物车 (incCart / decCart / clearCart)</div>
+  <div class="flow-arrow" style="text-align:center;">↓</div>
+  <div class="flow-step">8. 计算价格 (doCalc) → /api/calc</div>
+  <div class="flow-arrow" style="text-align:center;">↓</div>
+  <div class="flow-step">9. 查看优惠 (discount_price, total_price vs origin_total_price)</div>
+</div>
+
+<h2>11. 依赖关系</h2>
+
+<table>
+  <tr>
+    <th>依赖项</th>
+    <th>说明</th>
+  </tr>
+  <tr>
+    <td><code>base-e4e34d65.js.bin</code></td>
+    <td>基础模块（Vue 运行时、通用工具）</td>
+  </tr>
+  <tr>
+    <td><code>libjsapi_bridge.so</code></td>
+    <td>原生桥接库（网络请求、文件、Shell）</td>
+  </tr>
+  <tr>
+    <td><code>loli.tesbin.top:64</code></td>
+    <td>代理服务器（必须在线，否则功能不可用）</td>
+  </tr>
+  <tr>
+    <td>美团 Cookie</td>
+    <td>用户登录态（手动输入）</td>
+  </tr>
+  <tr>
+    <td>GPS/定位</td>
+    <td>默认坐标 39.923889, 116.5275（北京）</td>
+  </tr>
+</table>
+
+<h2>12. 安全与风控</h2>
+
+<div class="info-box">
+  <p><strong>美团域名管理：</strong>代码内置了完整的美团系域名白名单/黑名单，过滤掉日志上报、广告、配送监控等非必要请求。</p>
+  <p><strong>knb 桥接初始化：</strong>代码包含 <code>knbBridgeInitCallback</code>、<code>initBridgeInAndroidOrHarmony</code> 等美团 KNB 桥接协议的初始化逻辑，模拟美团 H5 环境。</p>
+  <p><strong>openHookedCount：</strong>跟踪被 hook 的窗口数量，用于反检测。</p>
+  <p><strong>chrome_runtime 检测：</strong>代码包含 <code>chrome_runtime_exists</code>、<code>chrome_runtime_send_has_proto</code> 等，用于检测是否运行在 Chrome 环境中（自动化检测规避）。</p>
+</div>
+
+<h2>13. 与其他模块的关系</h2>
+
+<p>LoliCVi v1.13.38 共包含 18 个应用模块，美团外卖是其中之一：</p>
+
+<table>
+  <tr>
+    <th>模块</th>
+    <th>大小</th>
+    <th>功能</th>
+  </tr>
+  <tr style="background:rgba(255,195,0,0.08);">
+    <td><strong>apps_foods.js.bin</strong></td>
+    <td><strong>403 KB</strong></td>
+    <td><strong>美团外卖（本模块）</strong></td>
+  </tr>
+  <tr><td>apps_qqbot.js.bin</td><td>98 KB</td><td>笔上QQ</td></tr>
+  <tr><td>apps_bilis.js.bin</td><td>178 KB</td><td>B站</td></tr>
+  <tr><td>apps_wyyyy.js.bin</td><td>42 KB</td><td>网易云音乐</td></tr>
+  <tr><td>apps_chaty.js.bin</td><td>68 KB</td><td>Chaty 聊天</td></tr>
+  <tr><td>apps_shop.js.bin</td><td>31 KB</td><td>商城</td></tr>
+  <tr><td>apps_comic.js.bin</td><td>36 KB</td><td>漫画</td></tr>
+  <tr><td>apps_fanqie.js.bin</td><td>39 KB</td><td>番茄小说</td></tr>
+  <tr><td>apps_rccws.js.bin</td><td>54 KB</td><td>社区</td></tr>
+  <tr><td>apps_music.js.bin</td><td>61 KB</td><td>音乐</td></tr>
+  <tr><td>apps_assis.js.bin</td><td>53 KB</td><td>助手</td></tr>
+  <tr><td>apps_tools.js.bin</td><td>63 KB</td><td>工具集</td></tr>
+  <tr><td>apps_onion.js.bin</td><td>26 KB</td><td>洋葱</td></tr>
+  <tr><td>apps_chats.js.bin</td><td>44 KB</td><td>聊天</td></tr>
+  <tr><td>apps_webui.js.bin</td><td>14 KB</td><td>WebUI</td></tr>
+</table>
+
+<h2>14. 使用前提</h2>
+
+<div class="info-box">
+  <p>1. <strong>代理服务器在线：</strong>loli.tesbin.top:64 必须可访问（CVI 移植版需正确 .so 支持网络）</p>
+  <p>2. <strong>美团 Cookie：</strong>用户需从浏览器登录美团后复制 Cookie 手动输入</p>
+  <p>3. <strong>网络连接：</strong>设备需联网（WiFi 或移动网络）</p>
+  <p>4. <strong>定位：</strong>默认使用北京坐标，可能需要手动设置实际地址</p>
+</div>
+
+</body>
+</html>

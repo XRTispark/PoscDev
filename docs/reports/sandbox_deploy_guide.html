@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>手机直接运行 NapCat — Android DIY Sandbox 方案</title>
+<style>
+:root {
+  --bg: #0D1117;
+  --surface: #161B22;
+  --surface-2: #21262D;
+  --border: #30363D;
+  --text: #E6EDF3;
+  --text-dim: #8B949E;
+  --text-muted: #6E7681;
+  --accent: #2F81F7;
+  --green: #3FB950;
+  --orange: #D29922;
+  --red: #F85149;
+  --radius: 8px;
+  --mono: 'SF Mono', Consolas, monospace;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.7; font-size: 15px;
+}
+.container { max-width: 760px; margin: 0 auto; padding: 0 16px 60px; }
+header { text-align:center; padding: 50px 16px 30px; border-bottom: 1px solid var(--border); margin-bottom: 10px; }
+header h1 { font-size: 24px; font-weight: 700; background: linear-gradient(135deg, var(--accent), #58A6FF); -webkit-background-clip:text; -webkit-text-fill-color:transparent; margin-bottom:8px; }
+header p { color: var(--text-dim); font-size: 14px; }
+header .tags { margin-top:16px; display:flex; gap:6px; justify-content:center; flex-wrap:wrap; }
+.tag { padding:3px 10px; border-radius:16px; font-size:12px; font-weight:600; background:var(--surface); border:1px solid var(--border); color:var(--text-dim); }
+.tag.green { color:var(--green); border-color:rgba(63,185,80,0.3); }
+.tag.blue { color:var(--accent); border-color:rgba(47,129,247,0.3); }
+section { padding: 28px 0; border-bottom: 1px solid var(--border); }
+section:last-child { border-bottom: none; }
+h2 { font-size: 19px; font-weight: 700; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+h2 .step-num { display:inline-flex; width:28px; height:28px; border-radius:50%; background:var(--accent); color:white; align-items:center; justify-content:center; font-size:14px; flex-shrink:0; }
+h3 { font-size: 15px; font-weight: 600; margin: 16px 0 8px; color: var(--accent); }
+p { margin-bottom: 10px; }
+p.dim { color: var(--text-dim); font-size: 14px; }
+ul, ol { margin: 8px 0 14px 20px; }
+li { margin-bottom: 5px; }
+strong { color: var(--text); font-weight: 600; }
+code { font-family: var(--mono); font-size: 13px; background: var(--surface-2); padding: 2px 6px; border-radius: 4px; color: #79C0FF; }
+pre { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; overflow-x: auto; margin: 10px 0; position: relative; }
+pre code { background: none; padding: 0; color: var(--text); font-size: 13.5px; line-height: 1.65; display: block; white-space: pre; }
+.cmt { color: var(--text-muted); }
+.callout { padding: 12px 14px; border-radius: var(--radius); margin: 12px 0; font-size: 14px; display: flex; gap: 10px; }
+.callout.info { background: rgba(47,129,247,0.1); border: 1px solid rgba(47,129,247,0.2); }
+.callout.warn { background: rgba(210,153,34,0.1); border: 1px solid rgba(210,153,34,0.2); }
+.callout.tip { background: rgba(63,185,80,0.1); border: 1px solid rgba(63,185,80,0.2); }
+.callout.danger { background: rgba(248,81,73,0.1); border: 1px solid rgba(248,81,73,0.2); }
+.callout .icon { font-size: 18px; flex-shrink: 0; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; margin: 12px 0; }
+.card.highlight { border-left: 3px solid var(--accent); }
+.table-wrap { overflow-x: auto; margin: 12px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--border); }
+th { color: var(--text-dim); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.4px; }
+tr:hover { background: var(--surface-2); }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+footer { text-align: center; padding: 24px; color: var(--text-muted); font-size: 12px; border-top: 1px solid var(--border); }
+footer a { color: var(--accent); text-decoration: none; }
+@media (max-width: 600px) { .container { padding: 0 12px 40px; } header h1 { font-size: 20px; } pre { font-size: 12px; padding: 12px; } }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>手机直接运行 NapCat</h1>
+  <p>安装一个 APK + 导入一个 zip，手机变 QQ Bot 服务端</p>
+  <div class="tags">
+    <span class="tag green">原生 Android 应用</span>
+    <span class="tag green">无需 Termux</span>
+    <span class="tag green">无需模拟器</span>
+    <span class="tag green">无需 Root</span>
+    <span class="tag green">无需云服务器</span>
+    <span class="tag blue">无需信用卡</span>
+  </div>
+</header>
+
+<div class="container">
+
+<!-- 原理 -->
+<section>
+  <h2>方案原理</h2>
+
+  <p><strong>Android DIY Sandbox</strong> 是一个原生 Android 应用（Flutter 开发），内置了 Ubuntu 容器（proot）。把 <strong>AstrBot 皮肤</strong> zip 导入后，它会自动在容器中部署 NapCat + AstrBot，提供完整的 OneBot WebSocket 服务端。</p>
+
+  <div class="arch-diagram" style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:20px;text-align:center;margin:14px 0;">
+    <div style="display:inline-block;padding:8px 16px;border-radius:6px;font-size:13px;font-weight:600;margin:4px;border:1px solid var(--border);background:rgba(47,129,247,0.1);border-color:var(--accent);color:var(--accent);">
+      Android DIY Sandbox APK<br><small>原生 Android 应用（Flutter）</small>
+    </div>
+    <div style="color:var(--text-muted);margin:4px;">↓ 内部包含</div>
+    <div style="display:inline-block;padding:8px 16px;border-radius:6px;font-size:13px;font-weight:600;margin:4px;border:1px solid var(--border);background:rgba(63,185,80,0.1);border-color:var(--green);color:var(--green);">
+      Ubuntu 容器（proot）<br><small>NapCat + LinuxQQ</small>
+    </div>
+    <div style="color:var(--text-muted);margin:4px;">+ 导入皮肤</div>
+    <div style="display:inline-block;padding:8px 16px;border-radius:6px;font-size:13px;font-weight:600;margin:4px;border:1px solid var(--border);background:rgba(210,153,34,0.1);border-color:var(--orange);color:var(--orange);">
+      AstrBot Lua 皮肤（zip）<br><small>图形化 UI + 管理面板</small>
+    </div>
+    <div style="color:var(--text-muted);margin:4px;">=</div>
+    <div style="display:inline-block;padding:8px 16px;border-radius:6px;font-size:13px;font-weight:600;margin:4px;border:1px solid var(--border);background:rgba(88,86,214,0.1);border-color:#5856D6;color:#5856D6;">
+      完整 QQ Bot 服务端<br><small>WebSocket :8080</small>
+    </div>
+  </div>
+
+  <div class="callout info">
+    <span class="icon">💡</span>
+    <div>
+      <strong>这不是模拟器。</strong>Sandbox 是原生 Android APK，直接安装在手机上。内部用 proot 运行 Linux 环境（和 Termux 的 proot 原理相同，但不需要安装 Termux）。proot 是用户态容器，不是硬件模拟器，性能开销极小。
+    </div>
+  </div>
+
+  <h3>手机要求</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>要求</th><th>最低</th><th>推荐</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>系统版本</td><td>Android 8.0</td><td>Android 10+</td></tr>
+        <tr><td>架构</td><td>ARM64（arm-v8a）</td><td>ARM64</td></tr>
+        <tr><td>内存</td><td>2GB</td><td>4GB+</td></tr>
+        <tr><td>存储</td><td>1GB</td><td>2GB+</td></tr>
+        <tr><td>Root</td><td>不需要</td><td>不需要</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout warn">
+    <span class="icon">⚠️</span>
+    <div>
+      <strong>32 位手机不支持。</strong>Sandbox 仅打包了 arm64-v8a。如果你的手机是 32 位 ARM（armeabi-v7a），无法安装。2017 年后的手机基本都是 64 位的。
+    </div>
+  </div>
+</section>
+
+<!-- 第一步 -->
+<section>
+  <h2><span class="step-num">1</span>下载 Sandbox APK</h2>
+
+  <p>从 GitHub Releases 下载 APK（二选一）：</p>
+
+  <div class="card highlight">
+    <h3>推荐：normal 版（86MB）</h3>
+    <p>使用手机系统自带的 WebView，体积小：</p>
+    <p><a href="https://github.com/zz6zz666/Android-DIY-Sandbox/releases/latest" target="_blank">→ 前往下载页面</a></p>
+    <p>下载文件名包含 <code>-normal-release.apk</code> 的那个</p>
+  </div>
+
+  <div class="card">
+    <h3>备选：chromium 版（279MB）</h3>
+    <p>内置 Chromium WebView 134 内核。如果 normal 版 WebView 显示异常，换这个：</p>
+    <p>下载文件名包含 <code>-x-chromium-release.apk</code> 的那个</p>
+  </div>
+
+  <h3>安装</h3>
+  <ol>
+    <li>下载 APK 文件到手机</li>
+    <li>点击安装（需要允许「未知来源应用」）</li>
+    <li>安装完成后打开</li>
+  </ol>
+</section>
+
+<!-- 第二步 -->
+<section>
+  <h2><span class="step-num">2</span>下载 AstrBot 皮肤 zip</h2>
+
+  <p>下载 AstrBot Android Lua 皮肤包（仅 48KB）：</p>
+
+  <div class="card highlight">
+    <p><a href="https://github.com/zz6zz666/AstrBot-android-lua/releases/latest" target="_blank">→ 前往下载页面</a></p>
+    <p>下载 <code>AstrBot-android-lua-0.2.1.zip</code>（47.8KB）</p>
+    <p><strong>不要解压</strong>，直接保留 zip 文件</p>
+  </div>
+</section>
+
+<!-- 第三步 -->
+<section>
+  <h2><span class="step-num">3</span>导入皮肤</h2>
+
+  <ol>
+    <li>打开已安装的 <strong>Android DIY Sandbox</strong> 应用</li>
+    <li>进入<strong>设置页</strong>（底部导航栏）</li>
+    <li>点击<strong>顶栏的载入按钮</strong>（导入图标）</li>
+    <li>选择刚下载的 <code>AstrBot-android-lua-0.2.1.zip</code></li>
+    <li>等待导入完成，应用界面会切换为 AstrBot 皮肤</li>
+  </ol>
+
+  <div class="callout info">
+    <span class="icon">💡</span>
+    <div>
+      导入后，Sandbox 应用会变成 AstrBot 界面。原来的 Demo 皮肤可以通过下载 <code>Sandbox_Default_Demo_Skin</code> zip 来恢复。
+    </div>
+  </div>
+</section>
+
+<!-- 第四步 -->
+<section>
+  <h2><span class="step-num">4</span>初始化容器并登录 QQ</h2>
+
+  <ol>
+    <li>首次打开 AstrBot 皮肤后，点击启动/初始化按钮</li>
+    <li>等待 Ubuntu 容器初始化（首次约 1-3 分钟，会自动下载 NapCat 和 LinuxQQ）</li>
+    <li>初始化完成后，会出现<strong>QQ 登录二维码</strong></li>
+    <li>用另一个设备（电脑 QQ 或其他手机）扫码登录</li>
+    <li>登录成功！NapCat 服务端自动启动</li>
+  </ol>
+
+  <div class="callout warn">
+    <span class="icon">⚠️</span>
+    <div>
+      <strong>首次初始化需要联网下载</strong> NapCat 和 LinuxQQ（约 300-500MB），确保手机有足够流量和存储空间。后续启动不需要重新下载。
+    </div>
+  </div>
+</section>
+
+<!-- 第五步 -->
+<section>
+  <h2><span class="step-num">5</span>配置 WebSocket 并连接</h2>
+
+  <h3>在 AstrBot 皮肤中配置</h3>
+  <p>AstrBot 皮肤内集成了 NapCat WebUI 管理。在应用内找到 NapCat / OneBot 配置：</p>
+  <ul>
+    <li>启用正向 WebSocket 服务器</li>
+    <li>Host：<code>0.0.0.0</code></li>
+    <li>Port：<code>8080</code></li>
+    <li>消息格式：<code>string</code>（CQ 码，与笔上QQ兼容）</li>
+    <li>Token：留空或自定义</li>
+  </ul>
+
+  <h3>连接手机浏览器客户端</h3>
+  <div class="card highlight">
+    <p>手机上打开 <code>mobile_qq_client.html</code>，填写：</p>
+    <ul>
+      <li>WebSocket 地址：<code>ws://127.0.0.1:8080</code>（本机连接，最快）</li>
+      <li>Access Token：留空</li>
+      <li>机器人 QQ 号：你的 QQ 号</li>
+    </ul>
+    <p>点击「连接服务器」即可在手机浏览器中收发 QQ 消息。</p>
+  </div>
+
+  <h3>连接词典笔</h3>
+  <p>词典笔和手机连同一个 WiFi，在笔上QQ 设置中填写：</p>
+  <ul>
+    <li>WebSocket 地址：<code>ws://手机WiFi_IP:8080</code></li>
+    <li>获取手机 IP：手机设置 → WLAN → 查看已连接网络 → IP 地址</li>
+    <li>常见格式：<code>192.168.x.x</code></li>
+  </ul>
+</section>
+
+<!-- 优缺点 -->
+<section>
+  <h2>方案对比</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>维度</th><th>Sandbox + AstrBot 皮肤</th><th>Termux + NapCat</th><th>云服务器</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>手机安装</td><td>1 个 APK + 1 个 zip</td><td>Termux + 命令行</td><td>不需要</td></tr>
+        <tr><td>命令行</td><td style="color:var(--green)">不需要</td><td>需要</td><td>需要 SSH</td></tr>
+        <tr><td>Root</td><td>不需要</td><td>不需要</td><td>不需要</td></tr>
+        <tr><td>信用卡</td><td>不需要</td><td>不需要</td><td>Oracle 需要 / 国内不需要</td></tr>
+        <tr><td>费用</td><td style="color:var(--green)">0 元</td><td style="color:var(--green)">0 元</td><td>0 元（免费额度）</td></tr>
+        <tr><td>24 小时在线</td><td>需保持手机不关机</td><td>需保持手机不关机</td><td style="color:var(--green)">服务器 24h 在线</td></tr>
+        <tr><td>手机性能</td><td>中等</td><td>较低</td><td>不占用手机</td></tr>
+        <tr><td>操作难度</td><td style="color:var(--green)">最简单</td><td>中等</td><td>中等</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 后台保活 -->
+<section>
+  <h2>后台保活</h2>
+  <p>和所有手机后台应用一样，需要防止系统杀掉 Sandbox：</p>
+  <ul>
+    <li>设置 → 电池 → 找到 Android DIY Sandbox → 选「无限制」/「不优化」</li>
+    <li>最近任务列表中锁定该应用（加锁图标）</li>
+    <li>设置 → 应用管理 → 允许自启动 / 后台运行</li>
+    <li>保持手机充电或电量充足</li>
+  </ul>
+
+  <div class="callout warn">
+    <span class="icon">⚠️</span>
+    <div>
+      <strong>手机关机或应用被杀后服务中断。</strong>如果需要 24 小时在线，还是建议用云服务器方案。手机方案适合白天使用时开启。
+    </div>
+  </div>
+</section>
+
+<!-- 故障排查 -->
+<section>
+  <h2>故障排查</h2>
+
+  <div class="card" style="border-left:3px solid var(--red);">
+    <h3 style="color:var(--red)">APK 无法安装 / 提示不兼容</h3>
+    <ul>
+      <li>确认手机是 ARM64 架构（设置 → 关于手机 → CPU）</li>
+      <li>确认 Android 版本 ≥ 8.0</li>
+      <li>如果是 32 位手机，此方案不支持，需用云服务器方案</li>
+    </ul>
+  </div>
+
+  <div class="card" style="border-left:3px solid var(--orange);">
+    <h3 style="color:var(--orange)">容器初始化失败 / 卡住</h3>
+    <ul>
+      <li>确保网络畅通，首次需要下载 NapCat 和 LinuxQQ</li>
+      <li>确保存储空间充足（至少 1GB 可用）</li>
+      <li>尝试清除应用数据后重新打开</li>
+      <li>加入 QQ 群 833540219 获取社区帮助</li>
+    </ul>
+  </div>
+
+  <div class="card" style="border-left:3px solid var(--orange);">
+    <h3 style="color:var(--orange)">QQ 登录掉线</h3>
+    <ul>
+      <li>检查后台保活设置（见上方）</li>
+      <li>确保手机内存足够（4GB+）</li>
+      <li>重启应用：关闭后重新打开</li>
+      <li>重新扫码登录</li>
+    </ul>
+  </div>
+
+  <div class="card" style="border-left:3px solid var(--red);">
+    <h3 style="color:var(--red)">浏览器无法连接 ws://127.0.0.1:8080</h3>
+    <ul>
+      <li>确认 Sandbox 应用在前台运行（首次测试时）</li>
+      <li>确认 NapCat 已启动并显示在线</li>
+      <li>检查 WebSocket 端口是否为 8080</li>
+      <li>手机浏览器用 <code>ws://</code> 不是 <code>wss://</code></li>
+    </ul>
+  </div>
+
+  <div class="card" style="border-left:3px solid var(--orange);">
+    <h3 style="color:var(--orange)">词典笔无法连接手机</h3>
+    <ul>
+      <li>确认手机和词典笔在同一 WiFi</li>
+      <li>用手机 IP 而不是 127.0.0.1</li>
+      <li>手机设置 → WLAN → 查看 IP 地址</li>
+      <li>关闭手机省电模式</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 总结 -->
+<section>
+  <div class="callout tip">
+    <span class="icon">📋</span>
+    <div>
+      <strong>完整流程（3 步）：</strong>
+      <ol style="margin-top:6px;">
+        <li>下载并安装 <a href="https://github.com/zz6zz666/Android-DIY-Sandbox/releases/latest" target="_blank">Android DIY Sandbox APK</a>（normal 版 86MB）</li>
+        <li>下载 <a href="https://github.com/zz6zz666/AstrBot-android-lua/releases/latest" target="_blank">AstrBot 皮肤 zip</a>（48KB）→ 在 Sandbox 设置页导入</li>
+        <li>等待初始化 → 扫码登录 QQ → 手机浏览器打开 <code>mobile_qq_client.html</code> 连接 <code>ws://127.0.0.1:8080</code></li>
+      </ol>
+      <p style="margin-top:8px;">
+        <strong>总费用 0 元，手机原生运行，无需 Termux/模拟器/Root/信用卡。</strong>
+        这是目前 Android 手机上运行 NapCat 最简单的方式。
+      </p>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<footer>
+  <p>Android DIY Sandbox：<a href="https://github.com/zz6zz666/Android-DIY-Sandbox" target="_blank">GitHub</a> ·
+  AstrBot 皮肤：<a href="https://github.com/zz6zz666/AstrBot-android-lua" target="_blank">GitHub</a> ·
+  社区 QQ 群：833540219</p>
+</footer>
+
+</body>
+</html>

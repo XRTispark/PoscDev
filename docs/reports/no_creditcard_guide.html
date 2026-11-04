@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>无信用卡方案：国内免费云服务器部署 NapCat</title>
+<style>
+:root {
+  --bg: #0D1117;
+  --surface: #161B22;
+  --surface-2: #21262D;
+  --border: #30363D;
+  --text: #E6EDF3;
+  --text-dim: #8B949E;
+  --text-muted: #6E7681;
+  --accent: #2F81F7;
+  --green: #3FB950;
+  --orange: #D29922;
+  --red: #F85149;
+  --radius: 8px;
+  --mono: 'SF Mono', Consolas, monospace;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.7; font-size: 15px;
+}
+.container { max-width: 760px; margin: 0 auto; padding: 0 16px 60px; }
+header { text-align:center; padding: 50px 16px 30px; border-bottom: 1px solid var(--border); margin-bottom: 10px; }
+header h1 { font-size: 24px; font-weight: 700; background: linear-gradient(135deg, var(--accent), #58A6FF); -webkit-background-clip:text; -webkit-text-fill-color:transparent; margin-bottom:8px; }
+header p { color: var(--text-dim); font-size: 14px; }
+header .tags { margin-top:16px; display:flex; gap:6px; justify-content:center; flex-wrap:wrap; }
+.tag { padding:3px 10px; border-radius:16px; font-size:12px; font-weight:600; background:var(--surface); border:1px solid var(--border); color:var(--text-dim); }
+.tag.green { color:var(--green); border-color:rgba(63,185,80,0.3); }
+.tag.blue { color:var(--accent); border-color:rgba(47,129,247,0.3); }
+section { padding: 28px 0; border-bottom: 1px solid var(--border); }
+section:last-child { border-bottom: none; }
+h2 { font-size: 19px; font-weight: 700; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+h2 .step-num { display:inline-flex; width:28px; height:28px; border-radius:50%; background:var(--accent); color:white; align-items:center; justify-content:center; font-size:14px; flex-shrink:0; }
+h3 { font-size: 15px; font-weight: 600; margin: 16px 0 8px; color: var(--accent); }
+p { margin-bottom: 10px; }
+p.dim { color: var(--text-dim); font-size: 14px; }
+ul, ol { margin: 8px 0 14px 20px; }
+li { margin-bottom: 5px; }
+strong { color: var(--text); font-weight: 600; }
+code { font-family: var(--mono); font-size: 13px; background: var(--surface-2); padding: 2px 6px; border-radius: 4px; color: #79C0FF; }
+pre { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; overflow-x: auto; margin: 10px 0; position: relative; }
+pre code { background: none; padding: 0; color: var(--text); font-size: 13.5px; line-height: 1.65; display: block; white-space: pre; }
+.cmt { color: var(--text-muted); }
+.kw { color: #FF7B72; }
+.str { color: #A5D6FF; }
+.num { color: #79C0FF; }
+.copy-btn { position: absolute; top: 6px; right: 6px; padding: 3px 10px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 5px; color: var(--text-dim); font-size: 11px; cursor: pointer; transition: all 0.15s; font-family: inherit; }
+.copy-btn:hover { background: var(--accent); color: white; border-color: var(--accent); }
+.callout { padding: 12px 14px; border-radius: var(--radius); margin: 12px 0; font-size: 14px; display: flex; gap: 10px; }
+.callout.info { background: rgba(47,129,247,0.1); border: 1px solid rgba(47,129,247,0.2); }
+.callout.warn { background: rgba(210,153,34,0.1); border: 1px solid rgba(210,153,34,0.2); }
+.callout.tip { background: rgba(63,185,80,0.1); border: 1px solid rgba(63,185,80,0.2); }
+.callout .icon { font-size: 18px; flex-shrink: 0; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; margin: 12px 0; }
+.card.highlight { border-left: 3px solid var(--accent); }
+.table-wrap { overflow-x: auto; margin: 12px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--border); }
+th { color: var(--text-dim); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.4px; }
+tr:hover { background: var(--surface-2); }
+.tabs { display: flex; gap: 4px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 4px; margin: 16px 0; }
+.tab { flex: 1; padding: 10px 16px; text-align: center; border-radius: 7px; font-size: 14px; font-weight: 500; color: var(--text-dim); cursor: pointer; transition: all 0.2s; border: none; background: none; font-family: inherit; }
+.tab:hover { color: var(--text); }
+.tab.active { background: var(--accent); color: white; }
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+footer { text-align: center; padding: 24px; color: var(--text-muted); font-size: 12px; border-top: 1px solid var(--border); }
+footer a { color: var(--accent); text-decoration: none; }
+@media (max-width: 600px) { .container { padding: 0 12px 40px; } header h1 { font-size: 20px; } pre { font-size: 12px; padding: 12px; } .tabs { flex-direction: column; } }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>无信用卡方案：国内免费云服务器</h1>
+  <p>手机号 + 实名认证即可，无需信用卡</p>
+  <div class="tags">
+    <span class="tag green">无需信用卡</span>
+    <span class="tag green">手机零安装</span>
+    <span class="tag blue">阿里云 3 个月</span>
+    <span class="tag blue">腾讯云 1 个月</span>
+  </div>
+</header>
+
+<div class="container">
+
+<!-- 对比 -->
+<section>
+  <h2>无信用卡的免费选项</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>平台</th><th>免费时长</th><th>配置</th><th>需要什么</th><th>是否够用</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>阿里云</strong></td>
+          <td>3 个月</td>
+          <td>2核4G 3M带宽</td>
+          <td>手机号 + 实名认证</td>
+          <td style="color:var(--green)">完全够用</td>
+        </tr>
+        <tr>
+          <td><strong>腾讯云</strong></td>
+          <td>1 个月</td>
+          <td>2核2G 3M带宽</td>
+          <td>手机号 + 实名认证</td>
+          <td style="color:var(--green)">够用</td>
+        </tr>
+        <tr>
+          <td><strong>百度智能云</strong></td>
+          <td>1 个月</td>
+          <td>1核2G</td>
+          <td>手机号 + 实名认证</td>
+          <td style="color:var(--green)">够用</td>
+        </tr>
+        <tr>
+          <td>Koyeb（海外）</td>
+          <td>永久</td>
+          <td>0.1核 512MB</td>
+          <td>GitHub 账号</td>
+          <td style="color:var(--red)">内存太小</td>
+        </tr>
+        <tr>
+          <td>自己电脑</td>
+          <td>永久</td>
+          <td>无限制</td>
+          <td>保持开机</td>
+          <td style="color:var(--green)">完全够用</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout tip">
+    <span class="icon">✅</span>
+    <div>
+      <strong>推荐：阿里云免费试用（3 个月）</strong><br>
+      只需手机号和身份证实名认证，无需信用卡。2核4G 完全够跑 NapCat。3 个月后可以换腾讯云继续免费。
+    </div>
+  </div>
+</section>
+
+<!-- 第一步 -->
+<section>
+  <h2><span class="step-num">1</span>领取阿里云免费服务器</h2>
+
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab(this,'t-aliyun')">阿里云（3个月）</button>
+    <button class="tab" onclick="switchTab(this,'t-tencent')">腾讯云（1个月）</button>
+    <button class="tab" onclick="switchTab(this,'t-pc')">自己电脑</button>
+  </div>
+
+  <div id="t-aliyun" class="tab-content active">
+    <h3>领取步骤</h3>
+    <ol>
+      <li>打开 <a href="https://free.aliyun.com/" target="_blank" style="color:var(--accent)">free.aliyun.com</a></li>
+      <li>点击「免费试用」</li>
+      <li>用手机号注册阿里云账号</li>
+      <li>完成实名认证（身份证拍照，<strong>不是信用卡</strong>）</li>
+      <li>选择「云服务器 ECS」免费试用</li>
+      <li>配置选择：
+        <ul>
+          <li>地域：选离你最近的（如华东1-杭州、华南1-深圳）</li>
+          <li>操作系统：<strong>Ubuntu 22.04</strong></li>
+          <li>CPU/内存：2核 4GB（免费额度内）</li>
+        </ul>
+      </li>
+      <li>设置登录密码（记住这个密码）</li>
+      <li>确认创建，等待 1-2 分钟</li>
+    </ol>
+
+    <div class="callout info">
+      <span class="icon">💡</span>
+      <div>
+        <strong>获取服务器公网 IP：</strong><br>
+        创建完成后，在 ECS 控制台找到实例的「公网 IP」，这就是你的服务器地址。
+      </div>
+    </div>
+
+    <h3>开放端口</h3>
+    <p>阿里云需要配置安全组规则才能让外部访问：</p>
+    <ol>
+      <li>ECS 控制台 → 点击你的实例 → 「安全组」</li>
+      <li>点击安全组 ID → 「入方向」→「手动添加」</li>
+      <li>添加两条规则：
+        <ul>
+          <li>端口范围 <code>8080/8080</code>，授权对象 <code>0.0.0.0/0</code></li>
+          <li>端口范围 <code>6099/6099</code>，授权对象 <code>0.0.0.0/0</code></li>
+        </ul>
+      </li>
+      <li>保存</li>
+    </ol>
+  </div>
+
+  <div id="t-tencent" class="tab-content">
+    <h3>领取步骤</h3>
+    <ol>
+      <li>打开 <a href="https://cloud.tencent.com/act/free" target="_blank" style="color:var(--accent)">cloud.tencent.com/act/free</a></li>
+      <li>手机号注册腾讯云账号</li>
+      <li>完成实名认证（身份证，无需信用卡）</li>
+      <li>选择「轻量应用服务器」免费试用</li>
+      <li>配置：Ubuntu 22.04，2核2G</li>
+      <li>设置密码，创建</li>
+    </ol>
+    <h3>开放端口</h3>
+    <p>轻量服务器 → 防火墙 → 添加规则：</p>
+    <ul>
+      <li>TCP 8080 端口，来源 0.0.0.0/0</li>
+      <li>TCP 6099 端口，来源 0.0.0.0/0</li>
+    </ul>
+  </div>
+
+  <div id="t-pc" class="tab-content">
+    <div class="callout tip">
+      <span class="icon">✅</span>
+      <div>
+        <strong>最省事的方案：用自己的电脑</strong><br>
+        如果你有一台保持开机的 Windows/Mac/Linux 电脑，直接在上面运行 NapCat：
+        <ol style="margin-top:6px;">
+          <li>Windows：下载 <a href="https://github.com/NapNeko/NapCatQQ/releases" target="_blank" style="color:var(--accent)">NapCat Shell Windows OneKey</a>，解压后双击运行</li>
+          <li>Mac：下载 NapCat Mac 安装工具</li>
+          <li>手机和电脑在同一 WiFi 下</li>
+          <li>手机连接 <code>ws://电脑IP:8080</code></li>
+        </ol>
+        <strong>缺点：</strong>电脑必须保持开机。关机后手机也无法使用。
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 第二步 -->
+<section>
+  <h2><span class="step-num">2</span>连接服务器并部署 NapCat</h2>
+
+  <h3>SSH 连接到服务器</h3>
+
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab(this,'t-ssh-win')">Windows</button>
+    <button class="tab" onclick="switchTab(this,'t-ssh-mac')">Mac / Linux</button>
+  </div>
+
+  <div id="t-ssh-win" class="tab-content active">
+    <p>Windows 10/11 自带 SSH 客户端，直接在 PowerShell 中连接：</p>
+    <pre><button class="copy-btn" onclick="copyCode(this)">复制</button><code><span class="cmt"># 打开 PowerShell，输入：</span>
+ssh root@你的服务器公网IP
+
+<span class="cmt"># 输入你创建服务器时设置的密码</span>
+<span class="cmt"># 连接成功后会看到命令行提示符</span></code></pre>
+    <p>或者用 <a href="https://mobaxterm.mobatek.net/" target="_blank" style="color:var(--accent)">MobaXterm</a> 等工具连接更方便。</p>
+  </div>
+
+  <div id="t-ssh-mac" class="tab-content">
+    <pre><button class="copy-btn" onclick="copyCode(this)">复制</button><code><span class="cmt"># 打开终端 Terminal</span>
+ssh root@你的服务器公网IP
+
+<span class="cmt"># 输入密码连接</span></code></pre>
+  </div>
+
+  <h3>执行 NapCat 一键安装</h3>
+  <p>连接成功后，复制粘贴以下命令（<strong>把 123456789 换成你的 QQ 号</strong>）：</p>
+
+  <pre><button class="copy-btn" onclick="copyCode(this)">复制</button><code><span class="cmt"># 1. 安装 Docker</span>
+apt update && apt install -y docker.io
+systemctl enable docker && systemctl start docker
+
+<span class="cmt"># 2. 一键部署 NapCat（Docker + 正向 WebSocket）</span>
+<span class="cmt">#    把 123456789 改成你的 QQ 号</span>
+curl -o napcat.sh \
+  https://nclatest.znin.net/NapNeko/NapCat-Installer/main/script/install.sh \
+  && bash napcat.sh \
+  --docker y \
+  --qq <span class="str">"123456789"</span> \
+  --mode ws \
+  --confirm</code></pre>
+
+  <div class="callout info">
+    <span class="icon">💡</span>
+    <div>
+      <strong>安装过程约 5-10 分钟</strong>，会自动完成：
+      <ul>
+        <li>下载并安装 LinuxQQ（x64 架构）</li>
+        <li>安装 NapCat 到 Docker 容器</li>
+        <li>配置正向 WebSocket（端口 8080）</li>
+        <li>配置 WebUI（端口 6099）</li>
+      </ul>
+      看到类似 <code>NapCat started</code> 即安装成功。
+    </div>
+  </div>
+
+  <h3>开放系统防火墙</h3>
+  <pre><button class="copy-btn" onclick="copyCode(this)">复制</button><code><span class="cmt"># 开放端口</span>
+ufw allow 8080/tcp
+ufw allow 6099/tcp
+ufw reload
+
+<span class="cmt"># 如果 ufw 没安装</span>
+apt install -y ufw && ufw enable && ufw allow 22/tcp && ufw allow 8080/tcp && ufw allow 6099/tcp</code></pre>
+</section>
+
+<!-- 第三步 -->
+<section>
+  <h2><span class="step-num">3</span>扫码登录 QQ</h2>
+
+  <p>NapCat 安装完成后，需要扫码登录。两种方式任选：</p>
+
+  <div class="card highlight">
+    <h3>方式一：WebUI 浏览器登录（推荐）</h3>
+    <ol>
+      <li>在你<strong>本地电脑或手机</strong>的浏览器中打开：<br>
+        <code>http://服务器公网IP:6099</code></li>
+      <li>输入 WebUI 密码（在服务器终端执行下方命令查看）</li>
+      <li>进入后点击「登录」→ 显示二维码</li>
+      <li>用<strong>手机 QQ</strong>扫描二维码</li>
+      <li>登录成功！</li>
+    </ol>
+    <pre><button class="copy-btn" onclick="copyCode(this)">复制</button><code><span class="cmt"># 在服务器 SSH 终端查看 WebUI 密码</span>
+docker exec napcat cat /app/napcat/config/webui.json | grep token</code></pre>
+  </div>
+
+  <div class="card">
+    <h3>方式二：SSH 终端查看二维码</h3>
+    <pre><button class="copy-btn" onclick="copyCode(this)">复制</button><code><span class="cmt"># 查看 NapCat 日志（会显示二维码）</span>
+docker logs -f napcat
+
+<span class="cmt"># 终端会显示 ASCII 二维码</span>
+<span class="cmt"># 用手机 QQ 扫描即可</span>
+<span class="cmt"># 登录成功后按 Ctrl+C 退出日志查看</span></code></pre>
+  </div>
+</section>
+
+<!-- 第四步 -->
+<section>
+  <h2><span class="step-num">4</span>验证 WebSocket 服务</h2>
+
+  <pre><button class="copy-btn" onclick="copyCode(this)">复制</button><code><span class="cmt"># 1. 检查 NapCat 容器状态</span>
+docker ps | grep napcat
+<span class="cmt"># 应显示 Up 状态</span>
+
+<span class="cmt"># 2. 检查 8080 端口监听</span>
+docker exec napcat netstat -tlnp | grep 8080
+<span class="cmt"># 应显示 0.0.0.0:8080 LISTEN</span>
+
+<span class="cmt"># 3. 在服务器本机测试</span>
+curl http://127.0.0.1:8080
+<span class="cmt"># 返回 WebSocket 响应即正常</span>
+
+<span class="cmt"># 4. 在你本地电脑浏览器测试</span>
+<span class="cmt"># 打开 http://服务器IP:8080</span>
+<span class="cmt"># 如果能访问说明端口已开放</span></code></pre>
+
+  <div class="callout warn">
+    <span class="icon">⚠️</span>
+    <div>
+      <strong>如果本地浏览器无法访问 8080 端口：</strong>
+      <ul>
+        <li>阿里云：检查 ECS → 安全组 → 入方向是否有 8080 规则</li>
+        <li>腾讯云：检查轻量服务器 → 防火墙 → 是否开放 8080</li>
+        <li>系统防火墙：执行 <code>ufw status</code> 确认 8080 已放行</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 第五步 -->
+<section>
+  <h2><span class="step-num">5</span>手机连接使用</h2>
+
+  <div class="card highlight">
+    <h3>手机浏览器客户端</h3>
+    <ol>
+      <li>将 <code>mobile_qq_client.html</code> 发到手机上
+        <ul>
+          <li>微信文件传输助手发送给自己 → 手机下载</li>
+          <li>或上传到服务器，手机浏览器直接访问 URL</li>
+        </ul>
+      </li>
+      <li>手机浏览器打开该 HTML 文件</li>
+      <li>填写连接信息：
+        <ul>
+          <li>WebSocket 地址：<code>ws://服务器公网IP:8080</code></li>
+          <li>Access Token：留空</li>
+          <li>机器人 QQ 号：你的 QQ 号</li>
+        </ul>
+      </li>
+      <li>点击「连接服务器」</li>
+      <li>连接成功后即可收发 QQ 消息！</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>词典笔连接（同一服务端）</h3>
+    <p>在词典笔的笔上 QQ 设置中填写：</p>
+    <ul>
+      <li>WebSocket 地址：<code>ws://服务器公网IP:8080</code></li>
+      <li>Token：留空（与服务端一致）</li>
+    </ul>
+    <div class="callout tip">
+      <span class="icon">✅</span>
+      <div>
+        <strong>手机和词典笔可同时连接</strong>同一个 NapCat 服务端，两端都能收发消息。
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 可选配置 -->
+<section>
+  <h2>可选：设置容器自启动</h2>
+  <pre><button class="copy-btn" onclick="copyCode(this)">复制</button><code><span class="cmt"># 服务器重启后自动启动 NapCat</span>
+docker update --restart=always napcat</code></pre>
+</section>
+
+<!-- 3个月后怎么办 -->
+<section>
+  <h2>免费期满后怎么办</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>方案</th><th>说明</th><th>费用</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>换另一家</td><td>阿里云到期后注册腾讯云，再到期换百度云</td><td>继续免费</td></tr>
+        <tr><td>续费轻量服务器</td><td>阿里云/腾讯云学生机续费</td><td>约 10 元/月</td></tr>
+        <tr><td>用自己的电脑</td><td>电脑运行 NapCat Windows 版</td><td>免费</td></tr>
+        <tr><td>最低配续费</td><td>阿里云 ECS 续费 1核1G</td><td>约 20-30 元/月</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout tip">
+    <span class="icon">💡</span>
+    <div>
+      <strong>最省钱策略：</strong>阿里云 3 个月 → 腾讯云 1 个月 → 百度云 1 个月 → 注册新账号继续。等于<strong>免费使用 5 个月以上</strong>，之后可以用家人手机号注册新账号。
+    </div>
+  </div>
+</section>
+
+<!-- 故障排查 -->
+<section>
+  <h2>故障排查</h2>
+
+  <div class="card" style="border-left:3px solid var(--red);">
+    <h3 style="color:var(--red)">安装脚本下载失败 / 很慢</h3>
+    <pre><button class="copy-btn" onclick="copyCode(this)">复制</button><code><span class="cmt"># 使用代理加速下载</span>
+curl -o napcat.sh \
+  https://nclatest.znin.net/NapNeko/NapCat-Installer/main/script/install.sh \
+  && bash napcat.sh --docker y --qq <span class="str">"123456789"</span> --mode ws --proxy 1 --confirm</code></pre>
+    <p>脚本支持 <code>--proxy 0-6</code> 选择不同的加速代理。</p>
+  </div>
+
+  <div class="card" style="border-left:3px solid var(--red);">
+    <h3 style="color:var(--red)">外部无法连接 ws://IP:8080</h3>
+    <ol>
+      <li>服务器端测试：<code>curl http://127.0.0.1:8080</code> 是否有响应</li>
+      <li>检查 NapCat 配置中 host 是否为 <code>0.0.0.0</code></li>
+      <li>检查系统防火墙：<code>ufw status</code></li>
+      <li>检查云平台安全组/防火墙规则（8080 入站）</li>
+    </ol>
+  </div>
+
+  <div class="card" style="border-left:3px solid var(--orange);">
+    <h3 style="color:var(--orange)">QQ 登录后掉线</h3>
+    <ul>
+      <li>查看日志：<code>docker logs --tail 50 napcat</code></li>
+      <li>国内服务器一般不会有风控问题</li>
+      <li>重启容器：<code>docker restart napcat</code></li>
+      <li>重新扫码登录</li>
+    </ul>
+  </div>
+
+  <div class="card" style="border-left:3px solid var(--orange);">
+    <h3 style="color:var(--orange)">WebUI 打不开（6099 端口）</h3>
+    <ul>
+      <li>检查安全组是否开放 6099 端口</li>
+      <li>检查 ufw：<code>ufw allow 6099/tcp</code></li>
+      <li>用 SSH 方式扫码登录，跳过 WebUI</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 总结 -->
+<section>
+  <div class="callout tip">
+    <span class="icon">📋</span>
+    <div>
+      <strong>完整流程（4 步，无需信用卡）：</strong>
+      <ol style="margin-top:6px;">
+        <li>阿里云注册（手机号+身份证）→ 创建 Ubuntu 2核4G 服务器</li>
+        <li>SSH 连接 → 执行 NapCat 一键安装命令</li>
+        <li>浏览器打开 <code>http://服务器IP:6099</code> → 扫码登录 QQ</li>
+        <li>手机浏览器打开 <code>mobile_qq_client.html</code> → 填 <code>ws://服务器IP:8080</code> → 连接</li>
+      </ol>
+      <p style="margin-top:8px;">
+        <strong>总费用：0 元。</strong>阿里云/腾讯云只需手机号和身份证实名认证，不需要信用卡。手机端不安装任何东西，只用浏览器。
+      </p>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<footer>
+  <p>NapCat 文档：<a href="https://doc.napneko.icu" target="_blank">doc.napneko.icu</a> ·
+  阿里云免费试用：<a href="https://free.aliyun.com/" target="_blank">free.aliyun.com</a> ·
+  腾讯云免费试用：<a href="https://cloud.tencent.com/act/free" target="_blank">cloud.tencent.com/act/free</a></p>
+</footer>
+
+<script>
+function copyCode(btn) {
+  const code = btn.parentElement.querySelector('code');
+  const text = code.innerText;
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = '已复制';
+    btn.style.background = 'var(--green)';
+    btn.style.color = 'white';
+    btn.style.borderColor = 'var(--green)';
+    setTimeout(() => { btn.textContent = '复制'; btn.style.cssText = ''; }, 2000);
+  }).catch(() => {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    btn.textContent = '已复制';
+    setTimeout(() => { btn.textContent = '复制'; }, 2000);
+  });
+}
+function switchTab(btn, targetId) {
+  const tabs = btn.parentElement.querySelectorAll('.tab');
+  tabs.forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  const container = btn.parentElement.parentElement;
+  container.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+  document.getElementById(targetId).classList.add('active');
+}
+</script>
+
+</body>
+</html>
