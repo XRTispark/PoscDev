@@ -120,6 +120,9 @@ python tools/analyze/analyze_1131.py
 | Node / npm / aiot-cli | ❌ 未安装，官方 `aiot-cli` 构建路线暂不可用，走 Python 打包脚本 |
 | adb | ❌ 未安装，安装到设备步骤需外接 platform-tools |
 
+> **控制台中文乱码**：`tools/` 下的分析脚本直接 `print` 中文，Windows 控制台默认代码页会显示为乱码
+> （文件内容本身是 UTF-8，不受影响）。查看输出前先执行 `chcp 65001`，或设 `$env:PYTHONIOENCODING='utf-8'`。
+
 ---
 
 ## 免责与来源说明
