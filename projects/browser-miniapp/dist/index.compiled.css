@@ -1,0 +1,248 @@
+
+@import "base.less";
+
+.browser {
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+  background-color: #0d1b2a;
+}
+
+/* ====== 顶部导航栏 ====== */
+.topbar {
+  flex-direction: row;
+  height: 50px;
+  background-color: #1b263b;
+  border-bottom: 2px solid #415a77;
+  align-items: center;
+}
+
+.nav-btn {
+  width: 90px;
+  height: 40px;
+  background-color: #415a77;
+  border-radius: 8px;
+  align-items: center;
+  justify-content: center;
+  margin-left: 8px;
+}
+
+.nav-btn:active {
+  background-color: #586d92;
+}
+
+.nav-btn-text {
+  font-size: 18px;
+  color: #e0e1dd;
+  font-weight: 600;
+}
+
+.url-bar {
+  flex: 1;
+  height: 36px;
+  background-color: #0d1b2a;
+  border-radius: 8px;
+  margin: 0 8px;
+  padding: 0 12px;
+  flex-direction: row;
+  align-items: center;
+}
+
+.url-text {
+  font-size: 16px;
+  color: #778da3;
+  flex: 1;
+  lines: 1;
+}
+
+/* ====== 内容区域 ====== */
+.content {
+  flex: 1;
+  background-color: #0d1b2a;
+}
+
+.section-header {
+  height: 30px;
+  background-color: #1b263b;
+  padding: 0 16px;
+  flex-direction: row;
+  align-items: center;
+}
+
+.section-title {
+  font-size: 18px;
+  color: #e0e1dd;
+  font-weight: 700;
+}
+
+/* ====== 书签列表 ====== */
+.bookmark-scroll {
+  flex: 1;
+}
+
+.bm-item {
+  flex-direction: row;
+  height: 42px;
+  background-color: #1b263b;
+  border-bottom: 1px solid #2a3a52;
+  align-items: center;
+}
+
+.bm-item:active {
+  background-color: #2a3a52;
+}
+
+.bm-label-box {
+  width: 56px;
+  height: 32px;
+  background-color: #415a77;
+  border-radius: 6px;
+  margin-left: 12px;
+  align-items: center;
+  justify-content: center;
+}
+
+.bm-label {
+  font-size: 16px;
+  color: #e0e1dd;
+  font-weight: 700;
+}
+
+.bm-info {
+  flex: 1;
+  margin-left: 12px;
+  flex-direction: row;
+  align-items: center;
+}
+
+.bm-name {
+  font-size: 16px;
+  color: #e0e1dd;
+  font-weight: 600;
+  width: 120px;
+}
+
+.bm-url {
+  font-size: 13px;
+  color: #778da3;
+  flex: 1;
+}
+
+.footer-hint {
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+}
+
+.footer-text {
+  font-size: 14px;
+  color: #415a77;
+}
+
+/* ====== 加载中 ====== */
+.loading-box {
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+}
+
+.loading-text {
+  font-size: 24px;
+  color: #e0e1dd;
+  margin-bottom: 12px;
+}
+
+.loading-url {
+  font-size: 14px;
+  color: #778da3;
+}
+
+/* ====== 网页内容 ====== */
+.page-scroll {
+  flex: 1;
+  padding: 12px 16px;
+}
+
+.page-content {
+  font-size: 16px;
+  color: #c9d1d9;
+  line-height: 24px;
+}
+
+/* ====== 错误提示 ====== */
+.error-box {
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  padding: 0 24px;
+}
+
+.error-title {
+  font-size: 24px;
+  color: #e94560;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.error-url {
+  font-size: 14px;
+  color: #778da3;
+  margin-bottom: 12px;
+}
+
+.error-detail {
+  font-size: 14px;
+  color: #a0a0a0;
+  line-height: 20px;
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.retry-btn {
+  width: 200px;
+  height: 50px;
+  background-color: #e94560;
+  border-radius: 10px;
+  align-items: center;
+  justify-content: center;
+}
+
+.retry-btn:active {
+  background-color: #c73851;
+}
+
+.retry-text {
+  font-size: 20px;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+/* ====== 底部快捷栏 ====== */
+.bottombar {
+  flex-direction: row;
+  height: 40px;
+  background-color: #1b263b;
+  border-top: 2px solid #415a77;
+  align-items: center;
+  padding: 0 4px;
+}
+
+.quick-btn {
+  flex: 1;
+  height: 32px;
+  background-color: #415a77;
+  border-radius: 6px;
+  margin: 0 4px;
+  align-items: center;
+  justify-content: center;
+}
+
+.quick-btn:active {
+  background-color: #586d92;
+}
+
+.quick-text {
+  font-size: 15px;
+  color: #e0e1dd;
+  font-weight: 600;
+}

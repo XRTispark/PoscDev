@@ -31,9 +31,11 @@ v136_extracted/
 _extracted_tmp/
 extracted_amr/
 *.amr_extracted/
-dist/
-build/
 _work_build/
+# PyInstaller 构建目录与打好的 exe 目录
+**/build/
+projects/cvi_port_tool/dist/
+projects/编译器工具/dist/
 
 # ---------- 5. 工具链与第三方 SDK（体积大、可重下）--------
 quickjs-win64/
@@ -41,9 +43,9 @@ quickjs-win64.zip
 qjs_all.zip
 node_modules/
 
-# ---------- 6. 例外：体积很小、需要入库的样本/资源 ---------
-!browser-miniapp/app_source.js
-!browser-miniapp/src/**
+# ---------- 6. 例外：需要入库的构建产物 ---------
+# browser-miniapp/dist 是 Vue 模板的编译结果，本机无 node 无法重新生成，必须入库
+!projects/browser-miniapp/dist/
 
 # ---------- 7. Python -------------------------------------
 __pycache__/
