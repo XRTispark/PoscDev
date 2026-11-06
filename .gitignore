@@ -79,3 +79,7 @@ work/device_*/
 work/analysis/
 work/port_penbili/
 work/port_penbili_*.amr
+
+# ---------- 12. penbili-port 构建产物 ---------
+projects/penbili-port/dist/
+releases/port/*.amr
