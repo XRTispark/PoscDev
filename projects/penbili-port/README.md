@@ -1,85 +1,137 @@
-# PenBili 播放器移植 —— 执行记录与结论
+# PenBili 播放器移植 —— 执行记录
 
-> 执行时间：2026-11-06/07　设备：S6P（CVI cv182x / Buildroot / armv7l）
-> 目标 appid：**`8002026091900005`**（= PenBili `8002026091900004` + 1，设备上原不存在，不覆盖任何应用）
+> 时间：2026-11-07　设备：S6P（CVI cv182x / Buildroot / armv7l）
+> 目标 appid：**`8002026091900005`**（= PenBili `8002026091900004` + 1）
 
-## 一、已完成（全部实测通过）
+---
+
+## 一、突破：设备端字节码编译器（关键成果）
+
+### 问题
+
+`qjsc -c` 一律产出 `tag=0x02`（MODULE），而设备只接受 `tag=0x01`（FUNCTION_BYTECODE）。
+强改首字节会破坏结构 → `SyntaxError: invalid atom index`。
+
+### 解法：让设备自己编译
+
+设备上有 `/usr/lib/libquickjs.so`（782,776 B，导出完整 QuickJS API），但没有编译器。
+于是交叉编译一个小程序到设备上跑：
+
+```
+tools/qjsc_cvi.c  →  zig cc -target arm-linux-gnueabihf.2.23  →  ARM32 ELF (4.9KB)
+                     ↓
+设备 /tmp/qjsc_cvi 调用 libquickjs.so 的 JS_Eval + JS_WriteObject
+                     ↓
+                    tag=0x01 ✔
+```
+
+**关键细节**（每一条都是踩过的坑）：
+
+| 坑 | 真相 |
+|---|---|
+| `zig` 交叉编译 | 用 `pip install ziglang`，无需管理员权限 |
+| glibc 版本 | 必须指定 `-target arm-linux-gnueabihf.2.23`，否则要求 GLIBC_2.34（设备只有 2.23）|
+| 运行时库缺失 | 需 `LD_LIBRARY_PATH=/usr/lib:/oem/YoudaoDictPen/output/libs`（`libquickjs.so` 依赖 `libyddal_base_log.so`）|
+| **手写结构体崩** | 自己定义的 `JSValue`/签名会导致 `JS_Eval` 段错误；**必须用官方 `quickjs.h`** |
+| flag | `JS_EVAL_TYPE_GLOBAL \| JS_EVAL_FLAG_COMPILE_ONLY` + `JS_WriteObject(..., JS_WRITE_OBJ_BYTECODE)` |
+
+验证输出：
+
+```
+[8] bc=0x43158 size=63 tag=0x01     ← 正是设备需要的格式
+```
+
+### 构建命令
+
+```bash
+# 1) 交叉编译设备端编译器（只需一次）
+zig cc -target arm-linux-gnueabihf.2.23 -Os \
+  -I vendor/quickjs-win64/include/quickjs \
+  -o projects/penbili-port/tools/qjsc_cvi \
+  projects/penbili-port/tools/qjsc_cvi.c \
+  libs/libquickjs_device.so
+
+# 2) 构建 + 安装（自动推送编译器、设备端编译、拉回、打包、安装）
+python projects/penbili-port/build_amr.py -v 2.0.4
+```
+
+---
+
+## 二、已验证成功
 
 | 步骤 | 结果 |
 |---|---|
-| 构建工具链 | `qjsc -c` 与 `ctypes + libquickjs.dll` 两条路都跑通 |
-| 打包 | `.amr` 生成成功，2.66 MB，5 个条目，cert 全过 |
-| **安装** | ✅ `install: {"appid": "8002026091900005", "ret": 0}` |
-| 落盘 | `/userdisk/secondary/miniapp/data/mini_app/pkg/8002026091900005/b/` |
-| **原生库加载** | ✅ 日志确认 `dynamic_load_jsapi .../b/libs/libjsapi_bridge_927555660.so` |
-| 应用识别 | ✅ `home-index===topAppId===from 8001687764241341 change to 8002026091900005` |
-| 版本校验 | ✅ `oldversion(1.0.0)` / `markUpToDate` |
+| 自定义 appid 安装 | ✅ `install: {"appid": "8002026091900005", "ret": 0}` |
+| 设备端编译字节码 | ✅ `tag=0x01`，6000~6385 B |
+| 自写 JS 被加载 | ✅ `console(8002026091900005).warn.0): [PROBE] app.js loaded` |
+| loli 10.3MB 库挂载 | ✅ `dynamic_load_jsapi .../libjsapi_bridge_*.so` |
+| **PenBili 原版在新 appid 跑通** | ✅ **`[bili] load rcmd ok n=20`（B 站接口正常拿到数据）** |
 
-**loli 的 10.3 MB `libjsapi_bridge.so` 能挂到新 appid 上并成功动态加载** —— 这是移植能成立的关键前提，已验证。
+最后一条是决定性验证：把 PenBili 原版 `app.js.bin` 原样换成 appid `...005`，
+**应用完整跑起来并成功调用 B 站推荐接口**。说明包结构、appid 替换、原生库加载全部正确。
 
-## 二、未突破的一步：JS 字节码格式
+---
 
-设备确实解析了我编译的字节码，报错为：
+## 三、未完成：自写 App 未被实例化
+
+自写的 `app.js` 能被加载（`[PROBE] app.js loaded ok, App=function`），导出也齐备
+（`__AppClazz=function loader=function indexComp=object`），但 **`onLaunch` 从未被调用**，
+并伴随 `TypeError: not a function`（来自框架的 `_performAppLifeCycle`）。
+
+结论：**falcon 框架的 App 实例化约定比 `__AppClazz` + `__loadModuleDefault` 两个全局符号更复杂**，
+还有未识别的必要条件（框架里可见相关标识 `$_appInfo` / `_pageMap` / `_modules` / `$meta`）。
+
+### 为什么不必再纠结这一点
+
+因为**原版 PenBili 的 app.js 在新 appid 上能跑** —— 它已经满足全部约定。
+自写 app.js 只是探针，不是目标。真正要移植的是**播放层**，而这在 `index.js` + `player-*.js` 里。
+
+---
+
+## 四、正确的下一步：在可运行的包上换播放层
 
 ```
-SyntaxError: invalid atom index (pos=4895)
-TypeError: not a function
-TypeError: cannot read property 'onShow' of undefined
+现状（可运行）                     目标
+PenBili 原版 @ appid ...005        同样可运行
+├── app.js.bin        ✔ 框架约定满足    ├── app.js.bin        （不动）
+├── base-page-*.js    ✔                ├── base-page-*.js    （不动）
+├── index.js.bin      ✔ B 站接口可用     ├── index.js.bin       ← 播放调用改指向 bridge.Video
+├── player-*.js       ✔ (但播不出)      └── libs/
+└── libs/libjsapi_player.so  ← 播不了        ├── libjsapi_bridge.so ← loli 播放器（已能挂载）
+                                            └── libjsapi_httpjson.so
 ```
 
-### 格式对比
+两条具体做法：
 
-| | tag | 第 2 字段 | 布局 |
-|---|---|---|---|
-| 设备包（PenBili/loli） | `0x01` FUNCTION_BYTECODE | atom_count（如 39） | atom 表后接 **函数字节码** |
-| `qjsc -c` 输出 | `0x02` MODULE | atom_count | atom 表后接 **import/export 表** |
-| `ctypes JS_WriteObject(BYTECODE)` | `0x02` | atom_count | 同上 |
+**A. 字节级补丁（推荐先试）**
+`player-*.js.bin` 里 `require('player')` 的原子名改成 `Video`，
+再把 `player.open(...)` 改成 `bridge.Video.play(...)` 等价调用。
+—— 纯字节替换，不重编字节码，风险最低。
+但接口语义差异仍需适配（PenBili 是会话式，loli 是命令式，14 个方法 0 个匹配）。
 
-**根因**：`qjsc -c` 无论加不加 `-m`，产出的都是 MODULE 格式；而设备只接受
-FUNCTION_BYTECODE。两者在 atom 表结束后的分支不同，**不是改一个 tag 字节就能换过去**（已实测：强改 tag 后报 `invalid atom index`）。
+**B. 重写 player 层并重编**
+用 `tools/qjsc_cvi` 在设备上编译新的 `player.js`（现在这条链路已经完全打通），
+内部把 `openSession/seek/pause` 翻译成 `bridge.Video.play/seekAudio/setRenderRect`。
+—— 这是**首次具备可行性**：字节码编译问题已彻底解决。
 
-### 已验证无效的做法
+---
 
-| 尝试 | 结果 |
+## 五、产物清单
+
+| 路径 | 说明 |
 |---|---|
-| `qjsc -c` 直接产出 | tag=0x02 ✗ |
-| `qjsc -c -m` | tag=0x02 ✗ |
-| `qjsc --script` | 该版本 qjsc 无此选项 ✗ |
-| 强改首字节 0x02→0x01 | 报 `invalid atom index` ✗ |
-| `JS_WriteObject(flags=0)` | 返回 NULL ✗ |
-| `JS_WriteObject(flags=BYTECODE)` | 仍是 tag=0x02 ✗ |
+| `projects/penbili-port/tools/qjsc_cvi.c` | 设备端字节码编译器源码 |
+| `projects/penbili-port/tools/qjsc_cvi` | 交叉编译产物（ARM32 ELF，4.9KB） |
+| `projects/penbili-port/build_amr.py` | 一键构建（设备端编译 + 打包 + 安装） |
+| `projects/penbili-port/src/` | app.js / index_page.js / base_page_es5.js |
+| `releases/port/PenBili-redirect.2.0.3.amr` | **PenBili 原版换 appid 的可运行包（已验证跑通）** |
+| `releases/port/PenBili-player.*.amr` | 自写 app 的实验包（JS 能加载，未实例化） |
 
-### 下一步可试
+## 六、环境备忘
 
-1. **用 `JS_Eval` 的 `JS_EVAL_TYPE_GLOBAL` 得到函数对象后，调 `JS_WriteObject` 时不要求 BYTECODE**，
-   而是让 QuickJS 以"对象图"模式写出——但该模式不写字节码，另有 flag 组合需摸索
-2. **改用 `qjsc` 的完整模式**（`-e` 输出 main+bytecode），从中提取 `qjsc_...[]` 数组，
-   该数组是**可执行入口的字节码**，可能 tag 不同
-3. **直接对现成 `.js.bin` 做字节补丁**：以 PenBili 或 loli 的 `app.js.bin` 为模板，
-   替换其中的字符串/常量来改逻辑（可行但极难维护）
-4. **改走 QuickJS 交叉编译**：用设备同版本源码（2020-07-05）+ ARM 工具链，
-   在设备侧或 Linux 侧调用 QuickJS 编译器直接产出 —— 这是最正统的路，
-   仓库里 `arm-gcc-installer.exe` 与 `quickjs-win64` 已备
-
-## 三、产物
-
-| 文件 | 说明 |
-|---|---|
-| `releases/port/PenBili-player.1.0.0~1.0.5.amr` | 逐步迭代的实验包（均已成功安装） |
-| `projects/penbili-port/` | 构建工程：`src/`（app.js / index_page.js / base_page_es5.js）、`build_amr.py`、`compile_bc.py` |
-
-构建命令：
-
-```bash
-python projects/penbili-port/build_amr.py -v 1.0.6
 ```
-
-## 四、重要收获
-
-即使 JS 还没跑起来，本次已实测确认三件事，这决定了后续所有方案的边界：
-
-1. **新 appid 可以合法安装**（`8002026091900005` 装上了，设备按 appid 隔离）
-2. **loli 的 10.3 MB 库能挂到任意 appid 上加载**（不要求与 loli 同 appid）
-3. **设备按 `libs/<name>_<hash>.so` 自动改名加载**，manifest 里写不带 hash 的名字即可
-
-这三点让「PenBili 接口 + loli 播放器」的方案在**工程上**成立，只剩字节码这一道坎。
+ADB        E:\A DL\adb.exe（认证：adb shell auth，密码 125493）
+zig        C:\Users\34784\AppData\Roaming\Python\Python314\site-packages\ziglang\zig.exe
+设备库路径  /usr/lib:/oem/YoudaoDictPen/output/libs
+字节码      tag=0x01 / QuickJS 2020-07-05 / 设备与 vendor/quickjs-win64 同版本
+```
