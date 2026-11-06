@@ -70,3 +70,7 @@ desktop.ini
 *.local.*
 .env
 .env.*
+
+# ---------- 10. 设备拉取记录 ---------
+# work/device_* 里是整包（含 .so / .js.bin），默认排除；只保留分析的结论文档
+work/device_*/
