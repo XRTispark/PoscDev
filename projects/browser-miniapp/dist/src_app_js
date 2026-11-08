@@ -1,93 +1,116 @@
-// ============================================================================
-// browser-miniapp — 浏览器小程序
-//
-// 实测确认的 falcon 约定（S6P / QuickJS 2020-07-05）：
-//   1. 必须挂 $falcon.__AppClazz（框架据此 new 实例并跑生命周期）
-//   2. $falcon.App 是 ES class，不能 .call()；用普通 function + Object.create 原型链
-//   3. 构造函数里不要碰 $data/$mvvmEnv 等保留字段（会触发框架内部 setter 报错）
-//   4. onLaunch 在本环境下会被框架的 launchOptions 合并挡住
-//      -> 所有初始化统一放在 onShow（已实测可执行）
-//   5. 页面映射用 __pages 全局对象
-//   6. 网络能力：$falcon.jsapi['http.request']（设备没有 curl，只有 busybox wget）
-// ============================================================================
+// 探针 v33：$mvvmEnv 挂在 App 实例 + $falcon 上（报错处可能是别的对象）
+function log(m) { try { console.warn('[BRW] ' + m); } catch (e) {} }
+log('v33 start');
 
-function log(m) {
-  try { if (typeof console !== 'undefined' && console.warn) console.warn('[browser] ' + m); } catch (e) {}
-}
-
-// ---- BasePage ------------------------------------------------------------------
 function BasePage() {}
 BasePage.prototype = Object.create($falcon.Page.prototype);
 BasePage.prototype.constructor = BasePage;
+BasePage.prototype.onLoad = function (o) { log('Page.onLoad'); };
+BasePage.prototype.onShow = function () { log('Page.onShow'); };
+BasePage.prototype.onHide = function () {};
+BasePage.prototype.onUnload = function () {};
+BasePage.prototype.setRootComponent = function (c) { this.$root = c; };
 
-BasePage.prototype.onLoad = function (options) {
-  this.options = options;
-  log('BasePage.onLoad');
-};
-
-BasePage.prototype.onShow = function () {
-  if (this.$root && this.$root.onShow) this.$root.onShow();
-};
-
-BasePage.prototype.onHide = function () {
-  if (this.$root && this.$root.onHide) this.$root.onHide();
-};
-
-BasePage.prototype.onUnload = function () {
-  if (this.$root && this.$root.onUnload) this.$root.onUnload();
-};
-
-BasePage.prototype.beforeVueInstantiate = function (Vue) {
-  try {
-    Vue.prototype.$workspace = (typeof globalThis !== 'undefined') ? globalThis.$workspace : undefined;
-    Vue.prototype.$appid = (typeof globalThis !== 'undefined') ? globalThis.$appid : undefined;
-  } catch (e) {}
-};
-
-// ---- App -----------------------------------------------------------------------
 function App() {
   log('App ctor');
+  this.$meta = { launch: 'onLaunch', show: 'onShow', hide: 'onHide', destroy: 'onDestroy' };
+  this.$mvvmEnv = { appId: '8001793132491307', debug: false, document: {}, frameworkVersion: '1.3.0' };
+  this.$nextTick = function (fn) { try { setTimeout(fn, 0); } catch (e) {} };
 }
 App.prototype = Object.create($falcon.App.prototype);
 App.prototype.constructor = App;
+App.prototype.onLaunch = function () {
+  log('*** onLaunch ***');
+  try { this.setViewPort(960); log('svp ok'); } catch (e) { log('svp ' + e); }
+  try { $falcon.useDefaultBasePageClass(BasePage); log('BasePage ok'); } catch (e) { log('reg ' + e); }
+};
+App.prototype.onShow = function () { log('*** onShow ***'); };
+App.prototype.onHide = function () {};
+App.prototype.onDestroy = function () {};
 
-App.prototype.onLaunch = function (options) {
-  log('onLaunch');
-  this.__boot();
+var __helloComponent = {
+  name: 'index',
+  data: function () { return { msg: '浏览器已启动' }; },
+  render: function () {
+    var h = this.$createElement || this._c;
+    if (!h) { log('render: no h'); return null; }
+    log('*** render CALLED ***');
+    return h('div', {
+      style: { width: '100%', height: '100%', backgroundColor: '#0d1b2a' }
+    }, [h('text', { style: { fontSize: '28px', color: '#e0e1dd' } }, this.msg)]);
+  }
 };
 
-App.prototype.onShow = function () {
-  log('onShow');
-  this.__boot();
-};
+function __loadModuleDefault(path) {
+  log('__loadModuleDefault("' + path + '")');
+  return { default: __helloComponent, __esModule: true, component: __helloComponent };
+}
 
-App.prototype.onHide = function () { log('onHide'); };
-App.prototype.onDestroy = function () { log('onDestroy'); };
+function __loadPage(mod, name, cfg, pageId, Vue, options) {
+  log('__loadPage name=' + name);
+  var page = new BasePage();
+  page.$pageName = name;
+  page.$pageId = pageId;
 
-App.prototype.__boot = function () {
-  if (this.__booted) return;
-  this.__booted = true;
+  var comp = (mod && (mod.default || mod.component || mod)) || __helloComponent;
 
-  var sw = ($falcon.env && $falcon.env.screenWidth) || 960;
-  var sh = ($falcon.env && $falcon.env.screenHeight) || 266;
+  if (typeof Vue === 'function') {
+    var env = {
+      appId: '8001793132491307',
+      appPath: ($falcon.$_appInfo && $falcon.$_appInfo.appPath) || '',
+      pageId: pageId,
+      pageName: name,
+      debug: false,
+      document: {},
+      frameworkVersion: '1.3.0',
+      env: (cfg && cfg.config && cfg.config.env) || {}
+    };
 
-  try { this.setViewPort(sw); log('viewPort=' + sw + 'x' + sh); } catch (e) { log('setViewPort err ' + e); }
-  try { $falcon.useDefaultBasePageClass(BasePage); log('BasePage ok'); } catch (e) { log('basePage err ' + e); }
+    // 多点注入，覆盖框架可能取用 $mvvmEnv 的所有位置
+    try { $falcon.$mvvmEnv = $falcon.$mvvmEnv || env; } catch (e) {}
+    try { if ($falcon.$app && !$falcon.$app.$mvvmEnv) $falcon.$app.$mvvmEnv = env; } catch (e) {}
+    try { if (!Vue.prototype.$mvvmEnv) Vue.prototype.$mvvmEnv = env; } catch (e) {}
+    try { page.$mvvmEnv = env; } catch (e) {}
 
-  // 探测网络 API
-  try {
-    var api = $falcon.jsapi || {};
-    var names = Object.getOwnPropertyNames(api);
-    log('jsapi(' + names.length + '): ' + names.join(','));
-  } catch (e) { log('jsapi probe err ' + e); }
-};
+    try {
+      var vm = new Vue({
+        name: 'PageRoot',
+        $mvvmEnv: env,
+        render: function (h) { return h(comp); }
+      });
+      vm.$mvvmEnv = env;
+      log('vm created, $mvvmEnv=' + (vm.$mvvmEnv ? 'yes' : 'no'));
 
-// ---- 注册 ----------------------------------------------------------------------
-$falcon.__AppClazz = App;
-if (typeof globalThis !== 'undefined') globalThis.__AppClazz = App;
-if (typeof globalThis !== 'undefined') globalThis.__pages = {};
+      try {
+        vm.$mount();
+        log('$mount ok');
+      } catch (e) {
+        log('$mount err: ' + e);
+      }
+      page.setRootComponent(vm);
+    } catch (e) {
+      log('vm err: ' + e);
+    }
+  }
+  return page;
+}
+
+var __AppClazz = App;
+try {
+  $falcon.__AppClazz = __AppClazz;
+  $falcon.__loadModuleDefault = __loadModuleDefault;
+  $falcon.__loadPage = __loadPage;
+} catch (e) {}
+try {
+  if (typeof globalThis !== 'undefined') {
+    globalThis.__AppClazz = __AppClazz;
+    globalThis.__loadModuleDefault = __loadModuleDefault;
+    globalThis.__loadPage = __loadPage;
+    globalThis.__pages = { 'pages/index/index': 'index' };
+    globalThis.isSingleJsBundle = true;
+  }
+} catch (e) {}
 
 log('registered');
-
-export default App;
-export { App, BasePage };
+export default __AppClazz;
+export { __AppClazz, __loadModuleDefault, __loadPage, __helloComponent, BasePage };

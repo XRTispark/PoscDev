@@ -152,9 +152,12 @@ def main():
     args = ap.parse_args()
 
     if args.probe:
-        sources = [('app.js', os.path.join(SRC, 'probe_app13.js'))]
+        sources = [('app.js', os.path.join(SRC, 'probe_app33.js'))]
     else:
-        sources = [('app.js', os.path.join(SRC, 'app_module.js'))]
+        sources = [
+            ('app.js', os.path.join(SRC, 'app_module.js')),
+            ('index.js', os.path.join(SRC, 'index_page.js')),
+        ]
 
     amr = build(args.appid, args.version, sources)
     if not args.no_install:
