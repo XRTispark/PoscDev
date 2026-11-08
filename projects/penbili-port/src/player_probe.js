@@ -1,48 +1,49 @@
-// player-13790b74.js — 探测 $falcon.jsapi 里的 core 模块
+// player-13790b74.js — 深挖 __JSAPI / _modules / _serviceMap
 var _log = function (m) {
   try { console.warn('[player-adapter] ' + m); } catch (e) {}
 };
 
-function _probe() {
+function _keysOf(o, label) {
   try {
-    var j = $falcon.jsapi;
-    _log('jsapi type=' + (typeof j));
-    if (j && typeof j === 'object') {
-      var ks = [];
-      for (var k in j) { ks.push(k); }
-      _log('jsapi keys(' + ks.length + '): ' + ks.join(','));
-    }
-  } catch (e) { _log('jsapi err ' + e); }
-
-  try {
-    var b = $falcon.jsapi && $falcon.jsapi.bridge;
-    _log('jsapi.bridge=' + (typeof b));
-    if (b && typeof b === 'object') {
-      var bk = [];
-      for (var k2 in b) { bk.push(k2); }
-      _log('bridge keys(' + bk.length + '): ' + bk.join(','));
-      var v = b.Video;
-      _log('bridge.Video=' + (typeof v));
-      if (v && typeof v === 'object') {
-        var vk = [];
-        for (var k3 in v) { vk.push(k3); }
-        _log('Video methods(' + vk.length + '): ' + vk.join(','));
-      }
-    }
-  } catch (e2) { _log('bridge err ' + e2); }
-
-  try {
-    var mm = $falcon._modules;
-    _log('_modules=' + (typeof mm));
-    if (mm && typeof mm === 'object') {
-      var mk = [];
-      for (var k4 in mm) { mk.push(k4); }
-      _log('_modules keys(' + mk.length + '): ' + mk.join(','));
-    }
-  } catch (e3) { _log('_modules err ' + e3); }
+    if (!o || typeof o !== 'object') { _log(label + ' = ' + (typeof o)); return; }
+    var ks = [];
+    for (var k in o) { ks.push(k); }
+    _log(label + ' keys(' + ks.length + '): ' + ks.join('|'));
+  } catch (e) { _log(label + ' err ' + e); }
 }
 
-_probe();
+function _dump() {
+  _log('=== deep dump ===');
+
+  _keysOf($falcon.__JSAPI, '__JSAPI');
+  _keysOf($falcon._modules, '_modules');
+  _keysOf($falcon._serviceMap, '_serviceMap');
+  _keysOf($falcon.$app, '$app');
+
+  // __JSAPI 里是否有 Video / bridge
+  try {
+    var j = $falcon.__JSAPI;
+    if (j && typeof j === 'object') {
+      _log('__JSAPI.Video=' + (typeof j.Video));
+      _log('__JSAPI.bridge=' + (typeof j.bridge));
+      _log('__JSAPI.player=' + (typeof j.player));
+    }
+  } catch (e) {}
+
+  // $app 里是否有 bridges
+  try {
+    var a = $falcon.$app;
+    if (a && typeof a === 'object') {
+      var ak = [];
+      for (var k2 in a) { ak.push(k2); }
+      _log('$app keys(' + ak.length + '): ' + ak.join('|'));
+    }
+  } catch (e) {}
+
+  _log('=== deep dump end ===');
+}
+
+_dump();
 
 var playerModule = {
   openSession: function () { return { id: 1 }; },
