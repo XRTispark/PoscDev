@@ -46,15 +46,19 @@ static char *read_file(const char *path, int *plen)
 int main(int argc, char **argv)
 {
     if (argc < 3) {
-        fprintf(stderr, "usage: %s <input.js> <output.bin>\n", argv[0]);
+        fprintf(stderr, "usage: %s <input.js> <output.bin> [module.name]\n", argv[0]);
         return 2;
     }
+
+    /* module name 必须与设备侧期望的模块文件名一致，
+       否则 __loadPage 会报 "could not load module filename 'xxx.js'" */
+    const char *modname = (argc >= 4) ? argv[3] : "app.js";
 
     int len = 0;
     char *src = read_file(argv[1], &len);
     if (!src)
         return 1;
-    fprintf(stderr, "source: %d bytes\n", len);
+    fprintf(stderr, "source: %d bytes, module: %s\n", len, modname);
 
     JSRuntime *rt = JS_NewRuntime();
     if (!rt) {
@@ -71,8 +75,10 @@ int main(int argc, char **argv)
         return 1;
     }
 
-    JSValue val = JS_Eval(ctx, src, (size_t)len, "app.js",
-                          JS_EVAL_TYPE_GLOBAL | JS_EVAL_FLAG_COMPILE_ONLY);
+    /* 设备侧模块字节码：用 MODULE 编译，才会把模块名写在 atom[0]，
+       与设备 __loadPage 的查找方式一致 */
+    JSValue val = JS_Eval(ctx, src, (size_t)len, modname,
+                          JS_EVAL_TYPE_MODULE | JS_EVAL_FLAG_COMPILE_ONLY);
     free(src);
 
     if (JS_IsException(val)) {
