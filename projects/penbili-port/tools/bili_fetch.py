@@ -93,18 +93,27 @@ def sign_wbi(params, img_key, sub_key):
 
 
 def get_view(bvid):
-    raw = http_get('https://api.bilibili.com/x/web-interface/view?bvid=' + bvid, tag='view')
+    """用 pagelist（约 400 字节）取必要信息。
+
+    view 接口返回约 1MB，且内容里有未转义字符，容易解析失败；
+    pagelist 足够拿到 cid / duration / dimension(含 rotate)。
+    """
+    raw = http_get('https://api.bilibili.com/x/player/pagelist?bvid=' + bvid, tag='pl')
     j = json.loads(raw)
     if j.get('code') != 0:
         raise SystemExit('取视频信息失败: %s' % raw[:200])
-    d = j['data']
+    p = j['data'][0]
+    dim = p.get('dimension') or {}
     return {
-        'bvid': d['bvid'],
-        'aid': d['aid'],
-        'cid': d['pages'][0]['cid'] if d.get('pages') else d.get('cid'),
-        'title': d.get('title', ''),
-        'duration': d.get('duration', 0),
-        'pic': d.get('pic', ''),
+        'bvid': bvid,
+        'aid': 0,
+        'cid': p['cid'],
+        'title': p.get('part', ''),
+        'duration': p.get('duration', 0),
+        'pic': '',
+        'width': dim.get('width'),
+        'height': dim.get('height'),
+        'rotate': dim.get('rotate'),
     }
 
 

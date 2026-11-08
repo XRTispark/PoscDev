@@ -152,7 +152,7 @@ def main():
     args = ap.parse_args()
 
     if args.probe:
-        sources = [('app.js', os.path.join(SRC, 'probe_app3.js'))]
+        sources = [('app.js', os.path.join(SRC, 'probe_app13.js'))]
     else:
         sources = [('app.js', os.path.join(SRC, 'app_module.js'))]
 

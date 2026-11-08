@@ -1,88 +1,93 @@
-// 探针 v2：探测框架全局与 $_appInfo 结构，并尝试多种导出方式
-function log(msg) {
-  try {
-    if (typeof console !== 'undefined' && console.warn) console.warn('[BR2] ' + msg);
-  } catch (e) {}
+// ============================================================================
+// browser-miniapp — 浏览器小程序
+//
+// 实测确认的 falcon 约定（S6P / QuickJS 2020-07-05）：
+//   1. 必须挂 $falcon.__AppClazz（框架据此 new 实例并跑生命周期）
+//   2. $falcon.App 是 ES class，不能 .call()；用普通 function + Object.create 原型链
+//   3. 构造函数里不要碰 $data/$mvvmEnv 等保留字段（会触发框架内部 setter 报错）
+//   4. onLaunch 在本环境下会被框架的 launchOptions 合并挡住
+//      -> 所有初始化统一放在 onShow（已实测可执行）
+//   5. 页面映射用 __pages 全局对象
+//   6. 网络能力：$falcon.jsapi['http.request']（设备没有 curl，只有 busybox wget）
+// ============================================================================
+
+function log(m) {
+  try { if (typeof console !== 'undefined' && console.warn) console.warn('[browser] ' + m); } catch (e) {}
 }
 
-function dump(obj, name, depth) {
-  depth = depth || 0;
-  if (depth > 1) return '{...}';
-  try {
-    if (obj === null || typeof obj !== 'object') return String(obj);
-    var out = [];
-    var n = 0;
-    for (var k in obj) {
-      n++;
-      if (n > 25) { out.push('...'); break; }
-      var v;
-      try { v = obj[k]; } catch (e) { v = '<err>'; }
-      var t = typeof v;
-      if (t === 'object' && v !== null) {
-        out.push(k + ':obj');
-      } else if (t === 'function') {
-        out.push(k + ':fn');
-      } else {
-        out.push(k + ':' + String(v).substring(0, 30));
-      }
-    }
-    return name + '{' + out.join(', ') + '}';
-  } catch (e) {
-    return name + '<err ' + e + '>';
-  }
-}
+// ---- BasePage ------------------------------------------------------------------
+function BasePage() {}
+BasePage.prototype = Object.create($falcon.Page.prototype);
+BasePage.prototype.constructor = BasePage;
 
-log('v2 start');
-
-try {
-  log(dump($falcon.$_appInfo, '$_appInfo'));
-} catch (e) { log('appInfo err ' + e); }
-
-try {
-  log('jsapi keys: ' + dump($falcon.jsapi, 'jsapi'));
-} catch (e) { log('jsapi err ' + e); }
-
-try {
-  var mk = [];
-  for (var k in $falcon._modules) mk.push(k);
-  log('_modules(' + mk.length + '): ' + mk.join(','));
-} catch (e) { log('modules err ' + e); }
-
-// 检查框架期望的全局名
-['__AppClazz', '__loadModuleDefault', '__loadPage', '__appInfo', 'App',
- 'useDefaultBasePageClass', 'launchApp', 'Page'].forEach(function (n) {
-  try {
-    log('typeof ' + n + ' = ' + typeof eval(n));
-  } catch (e) {
-    log('typeof ' + n + ' = <not defined>');
-  }
-});
-
-function App() {
-  log('App ctor called, this=' + (this ? 'obj' : 'undef'));
-  try { $falcon.App.call(this); } catch (e) { log('super err ' + e); }
-}
-try {
-  App.prototype = Object.create($falcon.App.prototype);
-  App.prototype.constructor = App;
-} catch (e) { log('proto err ' + e); }
-
-App.prototype.onLaunch = function (o) {
-  log('*** onLaunch CALLED ***');
-  try { $falcon.App.prototype.onLaunch.call(this, o); } catch (e) { log('super onLaunch ' + e); }
+BasePage.prototype.onLoad = function (options) {
+  this.options = options;
+  log('BasePage.onLoad');
 };
-App.prototype.onDestroy = function () { log('onDestroy'); };
-App.prototype.onShow = function () { log('onShow'); };
+
+BasePage.prototype.onShow = function () {
+  if (this.$root && this.$root.onShow) this.$root.onShow();
+};
+
+BasePage.prototype.onHide = function () {
+  if (this.$root && this.$root.onHide) this.$root.onHide();
+};
+
+BasePage.prototype.onUnload = function () {
+  if (this.$root && this.$root.onUnload) this.$root.onUnload();
+};
+
+BasePage.prototype.beforeVueInstantiate = function (Vue) {
+  try {
+    Vue.prototype.$workspace = (typeof globalThis !== 'undefined') ? globalThis.$workspace : undefined;
+    Vue.prototype.$appid = (typeof globalThis !== 'undefined') ? globalThis.$appid : undefined;
+  } catch (e) {}
+};
+
+// ---- App -----------------------------------------------------------------------
+function App() {
+  log('App ctor');
+}
+App.prototype = Object.create($falcon.App.prototype);
+App.prototype.constructor = App;
+
+App.prototype.onLaunch = function (options) {
+  log('onLaunch');
+  this.__boot();
+};
+
+App.prototype.onShow = function () {
+  log('onShow');
+  this.__boot();
+};
+
 App.prototype.onHide = function () { log('onHide'); };
+App.prototype.onDestroy = function () { log('onDestroy'); };
 
-// 多种导出方式全放上，看框架认哪个
-log('exporting: default + named App + __AppClazz');
+App.prototype.__boot = function () {
+  if (this.__booted) return;
+  this.__booted = true;
 
-try {
-  globalThis.__AppClazz = App;
-  globalThis.App = App;
-  log('globals set');
-} catch (e) { log('global set err ' + e); }
+  var sw = ($falcon.env && $falcon.env.screenWidth) || 960;
+  var sh = ($falcon.env && $falcon.env.screenHeight) || 266;
+
+  try { this.setViewPort(sw); log('viewPort=' + sw + 'x' + sh); } catch (e) { log('setViewPort err ' + e); }
+  try { $falcon.useDefaultBasePageClass(BasePage); log('BasePage ok'); } catch (e) { log('basePage err ' + e); }
+
+  // 探测网络 API
+  try {
+    var api = $falcon.jsapi || {};
+    var names = Object.getOwnPropertyNames(api);
+    log('jsapi(' + names.length + '): ' + names.join(','));
+  } catch (e) { log('jsapi probe err ' + e); }
+};
+
+// ---- 注册 ----------------------------------------------------------------------
+$falcon.__AppClazz = App;
+if (typeof globalThis !== 'undefined') globalThis.__AppClazz = App;
+if (typeof globalThis !== 'undefined') globalThis.__pages = {};
+
+log('registered');
 
 export default App;
-export { App };
+export { App, BasePage };
