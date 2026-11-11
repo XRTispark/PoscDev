@@ -124,28 +124,44 @@ def cmd_check(args):
 
 
 def cmd_clean(args):
+    """只删除「文件确实不存在」的条目。
+
+    注意：complete=false 只表示没有打完成标记，文件可能仍在、仍可播放，
+    不能作为删除依据。必须同时满足：文件缺失 才删。
+    """
     data, local = pull_db()
     paths = [it.get('videoFile', '') for it in data]
     sizes = stat_all(paths)
+
     keep, drop = [], []
+    no_complete_but_ok = 0
     for i, it in enumerate(data):
-        if it.get('complete') and sizes[i]:
+        if sizes[i]:
             keep.append(it)
+            if not it.get('complete'):
+                no_complete_but_ok += 1
         else:
             drop.append(it)
+
+    print('总 %d 条：文件存在 %d（其中 %d 条 complete=false 但文件在，保留），文件缺失 %d'
+          % (len(data), len(keep), no_complete_but_ok, len(drop)))
+
     if not drop:
         print('没有需要清理的条目')
         return 0
-    print('清理 %d 条，保留 %d 条' % (len(drop), len(keep)))
-    for it in drop[:15]:
-        print('  删除: %-16s %s' % (it.get('bvid'), (it.get('title') or '')[:36]))
-    if len(drop) > 15:
-        print('  ... 还有 %d 条' % (len(drop) - 15))
+
+    print('\n将删除以下 %d 条（文件缺失）：' % len(drop))
+    for it in drop[:20]:
+        print('  - %-16s %s' % (it.get('bvid'), (it.get('title') or '')[:40]))
+    if len(drop) > 20:
+        print('  ... 还有 %d 条' % (len(drop) - 20))
+
     if '--dry' in args:
-        print('（--dry 模式，未写入）')
+        print('\n（--dry 模式，未写入设备）')
         return 0
+
     push_db(keep, local)
-    print('已写回设备')
+    print('\n已写回设备：%d -> %d' % (len(data), len(keep)))
     return 0
 
 

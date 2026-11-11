@@ -1,12 +1,15 @@
 # browser-miniapp 开发记录（S6P / CVI）
 
 > 目标：在 S6P 词典笔（CVI cv182x / ARMv7 / Buildroot）上跑一个能取网页并显示文字的小程序。
-> appid `8001793132491307`　设备 `7EB0900008700970`　当前可用版本 **5.3.0**
+> appid `8001793132491307`　设备 `7EB0900008700970`　当前可用版本 **6.5.0**
 
-**状态：已跑通。** 书签页正常渲染，点选/自动抓取网页成功，Hacker News 首页渲染出 3009 字符正文。
+**状态：已跑通，支持分页。** 书签页正常渲染，抓取网页成功，长文自动分页（实测 592 字符 → 11 页），
+翻页按钮可用，网络失败有重试与错误提示。
 
 ![书签页](img/browser-home.png)
-![HN 渲染](img/browser-hn.png)
+![第 1 页](img/browser-page1.png)
+![第 2 页](img/browser-page2.png)
+![网络错误](img/browser-error.png)
 
 ---
 
@@ -69,6 +72,26 @@ export { PageIndex as default };
 | 12 | 设备**没有 curl** | `which curl` 空，只有 busybox `/usr/bin/wget` |
 | 13 | 网络用 **`$falcon.jsapi['http.request']`** | `$falcon.jsapi` 共 16 项：`http.request` / `downloadFile` / `downloadNoCache` / `downloadAndUnzip` / `storage.*` |
 | 14 | `http.request` 返回 **JSON 包装** | 形如 `{"result":"<html>…"}`，需解包后才是 HTML；且正文里有字面 `\n` 转义 |
+| 15 | 失败时返回 `{"error":3,"result":"{\"errorMessage\":\"curl … errorCode: 28\"}"}` | `error≠0` 必须当错误处理，否则会把错误信息当正文渲染；`28` = 超时，`3` = URL/域名问题 |
+| 16 | 设备网络对境外站点不稳 | 同一 HN 地址有时 35639 B、有时超时；已加自动重试一次 + 45s 超时 |
+
+---
+
+## 二·五、分页实现
+
+设备视口 960×266 逻辑像素，正文可用高度只有约 154px，靠滚动体验很差，因此采用**显式分页**：
+
+```js
+const PAGE_LINES = 6;     // 行高 24px，154/24 ≈ 6
+const LINE_UNITS = 118;   // 每视觉行容量（ASCII=1，中日韩=2）
+
+function paginateText(text) { … }   // 按视觉宽度折行，再按页切分
+```
+
+- `data` 里存 `pages[]` + `pageIndex`，翻页只改索引，不重新请求
+- `pageContent` 是 computed，render 用它
+- 底栏：`上一页` / `n / 总数` / `下一页`，到边界时按钮变暗（`pg-btn-off`）
+- 实测：阮一峰博客 592 字符 → 11 页，翻到第 2 页正文正确变化
 
 ---
 
@@ -76,10 +99,10 @@ export { PageIndex as default };
 
 ```bash
 # 编译 + 打包 + 安装 + 抓日志（一条命令）
-python projects/browser-miniapp/build_bc.py -v 5.3.0
+python projects/browser-miniapp/build_bc.py -v 6.5.0
 
 # 只打包
-python projects/browser-miniapp/build_bc.py -v 5.3.0 --no-install
+python projects/browser-miniapp/build_bc.py -v 6.5.0 --no-install
 ```
 
 产物：`releases/apps/browser-miniapp.<version>.amr`
@@ -118,7 +141,7 @@ adb pull /tmp/s.png
 ```
 [browser] onLaunch → setViewPort(960) ok → useDefaultBasePageClass ok
 [browser] BasePage.onLoad → index mounted → onShow → BasePage.onShow
-[browser] fetch https://… → raw response len=… → unwrapped json field #0 → rendered N chars
+[browser] fetch https://… → raw response len=… → unwrapped json field #0 → rendered N chars in M pages
 ```
 
 ---
@@ -162,6 +185,6 @@ adb pull /tmp/s.png
 ## 六、后续可做
 
 1. **输入框**：目前只有书签快捷入口，没有地址栏输入（需要键盘模块 `tools_keyboard` 的输入能力）
-2. **翻页**：长页面目前截断在 3000 字符，可用 `scroller` 或分页
-3. **回退栈**：`主页/刷新` 之外再加「后退」
+2. **回退栈**：`主页/刷新` 之外再加「后退」
+3. **跳页**：页数多时（如 11 页）逐页翻较慢，可加「首页/末页」或页码跳转
 4. **真·渲染 HTML**：当前是 HTML→纯文本。若要排版，可考虑复用 WPE 那套 `libjsapi_browser.so`（但那需要 ARM64 的 WPE WebKit，S6P 不适用）

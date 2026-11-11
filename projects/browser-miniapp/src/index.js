@@ -10,7 +10,7 @@ import { B as BasePage } from './base-page-bd62aef9.js';
 //   3. Page.onLoad 里调用 this.setRootComponent(IndexComponent)
 // ============================================================================
 
-const DEFAULT_URL = 'https://news.ycombinator.com/';
+const DEFAULT_URL = 'https://www.ruanyifeng.com/blog/';
 
 const BOOKMARKS = [
   { label: '百度', name: '百度', url: 'https://m.baidu.com/' },
@@ -75,6 +75,63 @@ function extractTitle(html) {
   return t ? t.substring(0, 60) : '';
 }
 
+// ---- 分页 ------------------------------------------------------------------
+// 视口 960x266 逻辑像素：顶栏 46 + 标题 28 + 翻页条 38 = 112，正文区约 154px
+// 行高 24px -> 每页 6 行；每视觉行按单元计（ASCII=1，中日韩=2），容量约 118 单元
+const PAGE_LINES = 6;
+const LINE_UNITS = 118;
+
+function charUnits(ch) {
+  return (ch.charCodeAt(0) >= 0x2e80) ? 2 : 1;
+}
+
+function paginateText(text) {
+  const lines = String(text || '').split('\n');
+  const pages = [];
+  let buf = [];
+  let used = 0;
+
+  function flush() {
+    if (buf.length) {
+      pages.push(buf.join('\n'));
+      buf = [];
+      used = 0;
+    }
+  }
+
+  for (let i = 0; i < lines.length; i++) {
+    let line = lines[i];
+
+    if (!line) {
+      buf.push('');
+      used += 1;
+      if (used >= PAGE_LINES) flush();
+      continue;
+    }
+
+    // 按视觉宽度折行
+    while (line.length) {
+      let units = 0;
+      let cut = 0;
+      for (; cut < line.length; cut++) {
+        const u = charUnits(line.charAt(cut));
+        if (units + u > LINE_UNITS) break;
+        units += u;
+      }
+      if (cut === 0) cut = 1;
+
+      buf.push(line.substring(0, cut));
+      line = line.substring(cut);
+      used += 1;
+      if (used >= PAGE_LINES) flush();
+    }
+  }
+
+  flush();
+  if (!pages.length) pages.push('');
+  return pages;
+}
+
 // ---- 组件选项 --------------------------------------------------------------
 var script = {
   name: 'index',
@@ -85,9 +142,27 @@ var script = {
       currentUrl: '',
       pageTitle: '',
       pageText: '',
+      pages: [],
+      pageIndex: 0,
       errorMsg: '',
       bookmarks: BOOKMARKS
     };
+  },
+
+  computed: {
+    // 当前页正文
+    pageContent() {
+      return this.pages.length ? this.pages[this.pageIndex] : '';
+    },
+    totalPages() {
+      return this.pages.length || 1;
+    },
+    hasPrev() {
+      return this.pageIndex > 0;
+    },
+    hasNext() {
+      return this.pageIndex < this.pages.length - 1;
+    }
   },
 
   mounted() {
@@ -99,6 +174,25 @@ var script = {
     }, 600);
   },
 
+  // 自检：自动翻页，用于无点击环境验证分页
+  __selftest() {
+    const self = this;
+    console.warn('[browser] selftest: pages=' + self.pages.length);
+    console.warn('[browser] p1 head=' + JSON.stringify(self.pages[0].substring(0, 36)));
+    let i = 0;
+    const timer = setInterval(function () {
+      i++;
+      self.nextPage();
+      if (i >= 2 || !self.hasNext) {
+        clearInterval(timer);
+        console.warn('[browser] selftest stop at page ' + (self.pageIndex + 1) + '/' + self.totalPages);
+        console.warn('[browser] p' + (self.pageIndex + 1) + ' head=' +
+                     JSON.stringify(self.pageContent.substring(0, 36)));
+        return;
+      }
+    }, 1200);
+  },
+
   onShow() {
     console.warn('[browser] index onShow');
   },
@@ -108,7 +202,23 @@ var script = {
       this.mode = 'home';
       this.currentUrl = '';
       this.pageText = '';
+      this.pages = [];
+      this.pageIndex = 0;
       this.errorMsg = '';
+    },
+
+    prevPage() {
+      if (this.pageIndex > 0) {
+        this.pageIndex = this.pageIndex - 1;
+        console.warn('[browser] page ' + (this.pageIndex + 1) + '/' + this.totalPages);
+      }
+    },
+
+    nextPage() {
+      if (this.pageIndex < this.pages.length - 1) {
+        this.pageIndex = this.pageIndex + 1;
+        console.warn('[browser] page ' + (this.pageIndex + 1) + '/' + this.totalPages);
+      }
     },
 
     open(item) {
@@ -126,10 +236,15 @@ var script = {
     },
 
     fetchPage(rawUrl) {
+      this.__doFetch(rawUrl, 0);
+    },
+
+    __doFetch(rawUrl, attempt) {
       const url = normalizeUrl(rawUrl);
       this.currentUrl = url;
       this.mode = 'loading';
-      this.pageText = '';
+      this.pages = [];
+      this.pageIndex = 0;
       this.errorMsg = '';
 
       let req = null;
@@ -140,29 +255,52 @@ var script = {
         return;
       }
 
-      console.warn('[browser] fetch ' + url);
+      console.warn('[browser] fetch ' + url + ' (attempt ' + (attempt + 1) + ')');
+
+      const self = this;
+      let settled = false;
+
+      function onResult(res) {
+        if (settled) return;
+        settled = true;
+        self.handleResponse(res, rawUrl, attempt);
+      }
 
       try {
         const ret = req({
           url: url,
           method: 'GET',
           headers: { 'User-Agent': 'Mozilla/5.0 (Linux; Android 10)' },
-          timeout: 20000
-        }, (res) => {
-          this.handleResponse(res);
-        });
+          timeout: 45000
+        }, onResult);
 
         if (ret && typeof ret.then === 'function') {
-          ret.then((res) => this.handleResponse(res))
-             .catch((e) => this.setError('请求失败: ' + e));
+          ret.then(onResult).catch(function (e) {
+            if (settled) return;
+            settled = true;
+            self.__retryOrFail(rawUrl, attempt, '请求失败: ' + e);
+          });
         }
       } catch (e) {
-        this.setError('请求异常: ' + e);
+        this.__retryOrFail(rawUrl, attempt, '请求异常: ' + e);
       }
     },
 
-    handleResponse(res) {
-      if (!res) { this.setError('空响应'); return; }
+    __retryOrFail(rawUrl, attempt, msg) {
+      if (attempt < 1) {
+        console.warn('[browser] retry after: ' + msg);
+        const self = this;
+        setTimeout(function () { self.__doFetch(rawUrl, attempt + 1); }, 1500);
+        return;
+      }
+      this.setError(msg);
+    },
+
+    handleResponse(res, rawUrl, attempt) {
+      if (!res) {
+        this.__retryOrFail(rawUrl, attempt, '空响应');
+        return;
+      }
 
       let body = '';
       if (typeof res === 'string') body = res;
@@ -175,11 +313,26 @@ var script = {
 
       console.warn('[browser] raw response len=' + body.length);
 
-      // http.request 可能返回 JSON 包装：{"result":"<html>..."} 之类
+      // http.request 可能返回 JSON 包装：{"result":"<html>…"} 或 {"error":3,"result":"…"}
       const trimmed = body.trim();
       if (trimmed.charAt(0) === '{' || trimmed.charAt(0) === '[') {
         try {
           const obj = JSON.parse(trimmed);
+
+          // 先判错：errorCode 28 = CURLE_OPERATION_TIMEDOUT，6 = 域名解析失败
+          if (obj.error && obj.error !== 0) {
+            let detail = '';
+            try {
+              const inner = JSON.parse(obj.result);
+              detail = inner.errorMessage || '';
+            } catch (e) {
+              detail = typeof obj.result === 'string' ? obj.result.substring(0, 120) : '';
+            }
+            console.warn('[browser] http error ' + obj.error + ' ' + detail);
+            this.__retryOrFail(rawUrl, attempt, '网络错误 ' + obj.error + '\n' + detail);
+            return;
+          }
+
           const cand = [obj.result, obj.body, obj.data, obj.content, obj.html, obj.text];
           for (let i = 0; i < cand.length; i++) {
             if (typeof cand[i] === 'string' && cand[i].length > 20) {
@@ -193,15 +346,20 @@ var script = {
         }
       }
 
-      if (!body || body.length < 20) { this.setError('响应过短或网络错误'); return; }
+      if (!body || body.length < 20) {
+        this.__retryOrFail(rawUrl, attempt, '响应过短或网络错误');
+        return;
+      }
 
       const text = htmlToText(body);
       if (!text) { this.setError('无法解析页面内容'); return; }
 
       this.pageTitle = extractTitle(body);
       this.pageText = text;
+      this.pages = paginateText(text);
+      this.pageIndex = 0;
       this.mode = 'page';
-      console.warn('[browser] rendered ' + text.length + ' chars');
+      console.warn('[browser] rendered ' + text.length + ' chars in ' + this.pages.length + ' pages');
     }
   }
 };
@@ -258,8 +416,26 @@ var style_0 = { '_': {
   },
   'big-text': { fontSize: '22px', color: '#e0e1dd' },
   'sub-text': { fontSize: '13px', color: '#778da3', marginTop: '10px' },
-  'page-title': { fontSize: '17px', color: '#e0e1dd', marginBottom: '8px' },
-  'page-text': { fontSize: '15px', color: '#c9d1d9', lineHeight: '24px' }
+  'page-title': { fontSize: '16px', color: '#e0e1dd', height: '26px', lines: 1 },
+  'page-body': { flex: 1, paddingLeft: '14px', paddingRight: '14px' },
+  'page-text': { fontSize: '15px', color: '#c9d1d9', lineHeight: '24px', lines: 6 },
+  'pager': {
+    display: 'flex', flexDirection: 'row',
+    height: '38px', alignItems: 'center',
+    backgroundColor: '#1b263b',
+    borderTopWidth: '2px', borderTopStyle: 'solid', borderTopColor: '#415a77'
+  },
+  'pg-btn': {
+    width: '92px', height: '30px',
+    backgroundColor: '#415a77', borderRadius: '6px',
+    marginLeft: '8px', marginRight: '8px',
+    display: 'flex', alignItems: 'center', justifyContent: 'center'
+  },
+  'pg-btn-off': { backgroundColor: '#2a3a52' },
+  'pg-btn-text': { fontSize: '15px', color: '#e0e1dd', textAlign: 'center' },
+  'pg-info': {
+    flex: 1, fontSize: '14px', color: '#778da3', textAlign: 'center'
+  }
 } };
 
 // ---- render ----------------------------------------------------------------
@@ -326,11 +502,32 @@ var render = function () {
       ])
     ]);
   } else {
+    var pager = _c('div', { staticClass: ['pager'] }, [
+      _c('div', {
+        staticClass: _vm.hasPrev ? ['pg-btn'] : ['pg-btn', 'pg-btn-off'],
+        on: { click: _vm.prevPage }
+      }, [_c('text', {
+        staticClass: ['pg-btn-text'],
+        on: { click: _vm.prevPage }
+      }, [_vm._v('上一页')])]),
+      _c('text', { staticClass: ['pg-info'] }, [
+        _vm._v(_vm._s(_vm.pageIndex + 1) + ' / ' + _vm._s(_vm.totalPages))
+      ]),
+      _c('div', {
+        staticClass: _vm.hasNext ? ['pg-btn'] : ['pg-btn', 'pg-btn-off'],
+        on: { click: _vm.nextPage }
+      }, [_c('text', {
+        staticClass: ['pg-btn-text'],
+        on: { click: _vm.nextPage }
+      }, [_vm._v('下一页')])])
+    ]);
+
     body = _c('div', { staticClass: ['content'] }, [
-      _c('scroller', { staticClass: ['scroll'] }, [
-        _c('text', { staticClass: ['page-title'] }, [_vm._v(_vm._s(_vm.pageTitle || '网页'))]),
-        _c('text', { staticClass: ['page-text'] }, [_vm._v(_vm._s(_vm.pageText))])
-      ])
+      _c('text', { staticClass: ['page-title'] }, [_vm._v(_vm._s(_vm.pageTitle || '网页'))]),
+      _c('div', { staticClass: ['page-body'] }, [
+        _c('text', { staticClass: ['page-text'] }, [_vm._v(_vm._s(_vm.pageContent))])
+      ]),
+      pager
     ]);
   }
 
