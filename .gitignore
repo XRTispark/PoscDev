@@ -84,6 +84,7 @@ desktop.ini
 # ---------- 10. 设备侧抓取记录 ---------------------------
 # work/device_* 里是从设备抓的 .so / .js.bin，默认排除，只留人类可读的分析文档
 work/device_*/
+work/device_randomimage/
 
 # ---------- 11. 分析输出与实验产物 -----------------------
 work/analysis/
