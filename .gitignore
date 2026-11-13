@@ -47,6 +47,7 @@ vendor/miniapp-upstream/_toolchains/
 vendor/miniapp-upstream/_versioninfo/
 vendor/penosext-toolchain/
 vendor/penosext-versioninfo/
+vendor/aiot-qjsc/
 # 上游仓库整份克隆（本机 github.com 被 hosts 屏蔽，按需自行拉取）
 vendor/penosext-miniapp/
 miniapp-main/
