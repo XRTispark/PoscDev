@@ -83,3 +83,6 @@ work/port_penbili_*.amr
 # ---------- 12. penbili-port 鏋勫缓浜х墿 ---------
 projects/penbili-port/dist/
 releases/port/*.amr
+
+# 嵌套的第三方仓库（自带 .git，作为普通目录使用，不作为 submodule）
+vendor/penosext-miniapp/
