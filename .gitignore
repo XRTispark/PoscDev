@@ -112,3 +112,8 @@ projects/miniapp-template/*.amr
 projects/miniapp-template/*.js.bin
 projects/miniapp-template/*.c
 work/ref_session/
+
+# ---------- 14. vendor/aiot-vue-cli 需连二进制一起入库 ----------
+# 它是 aiot-cli 构建工具本体，qjsc 可执行文件是核心；上游也是连二进制一起提交的
+!vendor/aiot-vue-cli/
+!vendor/aiot-vue-cli/cli-libs/aiot-qjsc-tool/assets/bin/**
