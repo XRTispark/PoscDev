@@ -47,7 +47,12 @@ def safe_name(s, limit=80):
 
 
 def main():
-    bvid = sys.argv[1] if len(sys.argv) > 1 else 'BV1ZCeb6NEyM'
+    args = [a for a in sys.argv[1:] if not a.startswith('-')]
+    if not args or args[0] in ('-h', '--help', 'help'):
+        print(__doc__)
+        return 0
+
+    bvid = args[0]
     do_dl = '--no-download' not in sys.argv
 
     print('=== 1. 取视频信息与直链 ===')
@@ -133,7 +138,8 @@ def main():
 
     print('\n完成。bvid=%s' % bvid)
     print('  mp4: %s' % mp4)
+    return 0
 
 
 if __name__ == '__main__':
-    main()
+    sys.exit(main())

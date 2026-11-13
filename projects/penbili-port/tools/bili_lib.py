@@ -205,6 +205,9 @@ def main():
         return 1
     cmd = sys.argv[1]
     rest = sys.argv[2:]
+    if cmd in ('-h', '--help', 'help'):
+        print(__doc__)
+        return 0
     table = {'list': cmd_list, 'check': cmd_check, 'clean': cmd_clean,
              'remove': cmd_remove, 'add': cmd_add}
     fn = table.get(cmd)

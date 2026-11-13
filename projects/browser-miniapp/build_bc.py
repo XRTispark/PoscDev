@@ -43,7 +43,7 @@ APP_NAME = '浏览器'
 MODULES = [
     ('app.js', 'app.js'),
     ('base-page-bd62aef9.js', 'base-page-bd62aef9.js'),
-    ('index.js', 'index.js'),
+    ('index.js', 'index_min.js'),
 ]
 
 

@@ -167,30 +167,8 @@ var script = {
 
   mounted() {
     console.warn('[browser] index mounted');
-    // 自动抓一次默认页，验证网络链路（设备无 input 命令，无法脚本点击）
-    const self = this;
-    setTimeout(function () {
-      try { self.fetchPage(DEFAULT_URL); } catch (e) { console.warn('[browser] auto fetch err ' + e); }
-    }, 600);
-  },
-
-  // 自检：自动翻页，用于无点击环境验证分页
-  __selftest() {
-    const self = this;
-    console.warn('[browser] selftest: pages=' + self.pages.length);
-    console.warn('[browser] p1 head=' + JSON.stringify(self.pages[0].substring(0, 36)));
-    let i = 0;
-    const timer = setInterval(function () {
-      i++;
-      self.nextPage();
-      if (i >= 2 || !self.hasNext) {
-        clearInterval(timer);
-        console.warn('[browser] selftest stop at page ' + (self.pageIndex + 1) + '/' + self.totalPages);
-        console.warn('[browser] p' + (self.pageIndex + 1) + ' head=' +
-                     JSON.stringify(self.pageContent.substring(0, 36)));
-        return;
-      }
-    }, 1200);
+    // 注意：这里不再自动抓取。自动跳转会让用户看到的主页一闪而过，
+    // 且难以判断「点书签没反应」到底是点击失效还是已经跳走了。
   },
 
   onShow() {
@@ -222,7 +200,18 @@ var script = {
     },
 
     open(item) {
-      this.fetchPage(item.url);
+      // 防御：item 可能是书签对象，也可能直接是 url 字符串
+      let url = '';
+      if (item && typeof item === 'object') url = item.url;
+      else if (typeof item === 'string') url = item;
+
+      console.warn('[browser] open -> ' + JSON.stringify(url));
+
+      if (!url) {
+        this.setError('书签地址为空');
+        return;
+      }
+      this.fetchPage(url);
     },
 
     reload() {
@@ -464,25 +453,25 @@ var render = function () {
   if (_vm.mode === 'home') {
     var items = [_c('text', { staticClass: ['section-title'] }, [_vm._v('书签')])];
     for (var i = 0; i < _vm.bookmarks.length; i++) {
-      items.push(_c('div', {
-        staticClass: ['bm-item'],
-        on: { click: function () { _vm.open(_vm.bookmarks[i]); } }
-      }, [
-        _c('div', {
-          staticClass: ['bm-badge'],
-          on: { click: function () { _vm.open(_vm.bookmarks[i]); } }
-        }, [_c('text', {
-          staticClass: ['bm-badge-text'],
-          on: { click: function () { _vm.open(_vm.bookmarks[i]); } }
-        }, [_vm._v(_vm._s(_vm.bookmarks[i].label))])]),
-        _c('div', { staticClass: ['bm-info'] }, [
-          _c('text', { staticClass: ['bm-name'] }, [_vm._v(_vm._s(_vm.bookmarks[i].name))]),
-          _c('text', { staticClass: ['bm-url'] }, [_vm._v(_vm._s(_vm.bookmarks[i].url))])
-        ])
-      ]));
+      // 注意：必须 IIFE 捕获当前索引。用 var 时所有回调共享同一个 i，
+      // 循环结束后 i === length，回调里 _vm.bookmarks[i] 会是 undefined。
+      items.push((function (bm) {
+        var onTap = function () { _vm.open(bm); };
+        return _c('div', { staticClass: ['bm-item'], on: { click: onTap } }, [
+          _c('div', { staticClass: ['bm-badge'], on: { click: onTap } }, [
+            _c('text', { staticClass: ['bm-badge-text'], on: { click: onTap } }, [
+              _vm._v(_vm._s(bm.label))
+            ])
+          ]),
+          _c('div', { staticClass: ['bm-info'], on: { click: onTap } }, [
+            _c('text', { staticClass: ['bm-name'], on: { click: onTap } }, [_vm._v(_vm._s(bm.name))]),
+            _c('text', { staticClass: ['bm-url'], on: { click: onTap } }, [_vm._v(_vm._s(bm.url))])
+          ])
+        ]);
+      })(_vm.bookmarks[i]));
     }
     body = _c('div', { staticClass: ['content'] }, [
-      _c('scroller', { staticClass: ['scroll'] }, items)
+      _c('div', { staticClass: ['scroll'] }, items)
     ]);
   } else if (_vm.mode === 'loading') {
     body = _c('div', { staticClass: ['content'] }, [
