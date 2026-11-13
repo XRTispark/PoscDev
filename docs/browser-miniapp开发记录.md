@@ -158,8 +158,9 @@ adb pull /tmp/s.png
 | 导出组件对象当页面 default | `index mounted` 不出现 |
 | 覆盖 `Object.assign` 拦截框架调用 | 框架内部持有引用，拦不到 |
 | 用 `console.log` 调试 | 不落盘（loglevel=0） |
-| `adb shell input tap` | 设备无 `input` 命令，无法脚本点击 |
+| `adb shell input tap` | 设备无 `input` 命令 |
 | 杀 `miniapp` 主进程 | 服务停止，`start` 报 `Error connect start failed` |
+| 用 `git show > file` 导出源码到 PowerShell | 写出 **UTF-16 LE**（BOM `FF FE`），设备端编译报 `SyntaxError: unexpected character` |
 
 ---
 
@@ -174,11 +175,51 @@ adb pull /tmp/s.png
 | `bc_local.py` | Windows 侧编译（仅格式对比，产物设备不认） |
 | `src/app.js` | App 入口：meta / __AppClazz / __loadModuleDefault |
 | `src/base-page-bd62aef9.js` | BasePage（class extends `$falcon.Page`） |
-| `src/index.js` | 浏览器页面：组件对象 + Page 子类 + render |
+| `src/index.js` | 浏览器页面：组件对象 + Page 子类 + render + 分页 |
 | `src/probes/probe_app*.js` | 33 个探针，逐步定位约定的过程记录 |
 | `tools/qjsc_mod.c` | 带模块加载器的设备端编译器源码 |
 | `tools/qjsc_mod` | 交叉编译产物（ARM32 ELF） |
 | `tools/bcdump_cvi.c` | 字节码 atom / 字符串查看器 |
+| `tools/tap_cvi.c` | 触摸注入工具（**注入未生效**，见下） |
+
+---
+
+## 五·五、书签点击 bug（已修复）
+
+### 症状
+
+主页点书签无任何反应。
+
+### 根因
+
+```js
+for (var i = 0; i < _vm.bookmarks.length; i++) {
+  items.push(_c('div', {
+    on: { click: function () { _vm.open(_vm.bookmarks[i]); } }   // ← 闭包捕获 var i
+  }, ...));
+}
+```
+
+`var i` 被所有回调**共享**，循环结束后 `i === bookmarks.length`，
+点击时 `_vm.bookmarks[i]` 是 `undefined`，`open(undefined)` 里访问 `.url` 抛异常 → 页面无反应。
+
+### 为什么一直没被发现
+
+之前 `mounted` 里有一段「自动抓取默认页」的调试代码，启动后 600ms 就跳到网页页，
+用户根本看不到书签列表，也就点不到。这个 bug 被那个调试逻辑**掩盖**了。
+
+### 修复
+
+1. 用 IIFE 捕获当前书签对象，每层（div/badge/text）绑同一个 `onTap`
+2. `open()` 增加防御：接受对象或字符串，地址为空时 `setError('书签地址为空')`，并打日志
+3. 移除 `mounted` 里的自动抓取（保留一个极短的 `setTimeout` 让框架推进生命周期）
+
+### 验证情况
+
+- ✅ `open()` 链路：在 `mounted` 里直接调 `open(bookmarks[0])`，日志完整走通
+  `open -> "https://m.baidu.com/"` → `fetch` → `rendered 54 chars`，证明点击处理逻辑本身正确
+- ⚠️ 触摸注入：`tools/tap_cvi` 向 `/dev/input/event2`（`axs_ts`，miniapp 正在读）写入
+  单点/MT 两种协议均未触发 `open`，**未能自动验证真实触摸点击**，需人工在设备上点一次确认
 
 ---
 

@@ -167,8 +167,29 @@ var script = {
 
   mounted() {
     console.warn('[browser] index mounted');
-    // 注意：这里不再自动抓取。自动跳转会让用户看到的主页一闪而过，
-    // 且难以判断「点书签没反应」到底是点击失效还是已经跳走了。
+    const self = this;
+    setTimeout(function () {
+      console.warn('[browser] ready, mode=' + self.mode + ' bookmarks=' + self.bookmarks.length);
+    }, 300);
+  },
+
+  // 自检：自动翻页，用于无点击环境验证分页
+  __selftest() {
+    const self = this;
+    console.warn('[browser] selftest: pages=' + self.pages.length);
+    console.warn('[browser] p1 head=' + JSON.stringify(self.pages[0].substring(0, 36)));
+    let i = 0;
+    const timer = setInterval(function () {
+      i++;
+      self.nextPage();
+      if (i >= 2 || !self.hasNext) {
+        clearInterval(timer);
+        console.warn('[browser] selftest stop at page ' + (self.pageIndex + 1) + '/' + self.totalPages);
+        console.warn('[browser] p' + (self.pageIndex + 1) + ' head=' +
+                     JSON.stringify(self.pageContent.substring(0, 36)));
+        return;
+      }
+    }, 1200);
   },
 
   onShow() {
@@ -200,7 +221,7 @@ var script = {
     },
 
     open(item) {
-      // 防御：item 可能是书签对象，也可能直接是 url 字符串
+      // 兼容传入书签对象或 URL 字符串；地址为空时明确报错，避免静默无反应
       let url = '';
       if (item && typeof item === 'object') url = item.url;
       else if (typeof item === 'string') url = item;
@@ -453,16 +474,21 @@ var render = function () {
   if (_vm.mode === 'home') {
     var items = [_c('text', { staticClass: ['section-title'] }, [_vm._v('书签')])];
     for (var i = 0; i < _vm.bookmarks.length; i++) {
-      // 注意：必须 IIFE 捕获当前索引。用 var 时所有回调共享同一个 i，
-      // 循环结束后 i === length，回调里 _vm.bookmarks[i] 会是 undefined。
+      // 必须用 IIFE 捕获当前书签：var 声明的 i 被所有回调共享，
+      // 循环结束后 i === length，点击时 _vm.bookmarks[i] 为 undefined。
       items.push((function (bm) {
         var onTap = function () { _vm.open(bm); };
-        return _c('div', { staticClass: ['bm-item'], on: { click: onTap } }, [
-          _c('div', { staticClass: ['bm-badge'], on: { click: onTap } }, [
-            _c('text', { staticClass: ['bm-badge-text'], on: { click: onTap } }, [
-              _vm._v(_vm._s(bm.label))
-            ])
-          ]),
+        return _c('div', {
+          staticClass: ['bm-item'],
+          on: { click: onTap }
+        }, [
+          _c('div', {
+            staticClass: ['bm-badge'],
+            on: { click: onTap }
+          }, [_c('text', {
+            staticClass: ['bm-badge-text'],
+            on: { click: onTap }
+          }, [_vm._v(_vm._s(bm.label))])]),
           _c('div', { staticClass: ['bm-info'], on: { click: onTap } }, [
             _c('text', { staticClass: ['bm-name'], on: { click: onTap } }, [_vm._v(_vm._s(bm.name))]),
             _c('text', { staticClass: ['bm-url'], on: { click: onTap } }, [_vm._v(_vm._s(bm.url))])
@@ -471,7 +497,7 @@ var render = function () {
       })(_vm.bookmarks[i]));
     }
     body = _c('div', { staticClass: ['content'] }, [
-      _c('div', { staticClass: ['scroll'] }, items)
+      _c('scroller', { staticClass: ['scroll'] }, items)
     ]);
   } else if (_vm.mode === 'loading') {
     body = _c('div', { staticClass: ['content'] }, [

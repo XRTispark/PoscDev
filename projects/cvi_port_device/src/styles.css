@@ -1,0 +1,252 @@
+/* =====================================================================
+   CVI 移植工具 —— 样式
+   视口 960x400 逻辑像素，深色主题，与设备文件管理器观感一致
+   ===================================================================== */
+
+.root {
+  display: flex;
+  flex-direction: column;
+  width: 960px;
+  height: 400px;
+  background-color: #0d1117;
+  padding: 0;
+}
+
+/* ---------- 顶部栏 ---------- */
+.topbar {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  height: 44px;
+  padding-left: 14px;
+  padding-right: 14px;
+  border-bottom-width: 1px;
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+.title {
+  font-size: 17px;
+  color: #e6edf3;
+}
+
+.title.mid {
+  flex: 1;
+  text-align: center;
+}
+
+.back-btn {
+  display: flex;
+  align-items: center;
+  height: 30px;
+  padding-left: 10px;
+  padding-right: 10px;
+  margin-right: 8px;
+  border-radius: 6px;
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+.back-txt {
+  font-size: 14px;
+  color: #8b949e;
+}
+
+/* ---------- 通用按钮 ---------- */
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  padding-left: 14px;
+  padding-right: 14px;
+  border-radius: 7px;
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.btn.primary {
+  background-color: rgba(30, 206, 155, 0.18);
+}
+
+.btn.disabled {
+  background-color: rgba(255, 255, 255, 0.04);
+}
+
+.btn-text {
+  font-size: 14px;
+  color: #e6edf3;
+}
+
+.btn.disabled .btn-text {
+  color: #484f58;
+}
+
+/* ---------- 主体 ---------- */
+.body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 10px 14px 8px 14px;
+}
+
+.summary {
+  font-size: 13px;
+  color: #8b949e;
+  margin-bottom: 8px;
+}
+
+/* ---------- 文件列表 ---------- */
+.list {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  height: 46px;
+  padding-left: 10px;
+  padding-right: 10px;
+  margin-bottom: 4px;
+  border-radius: 7px;
+  background-color: #161b22;
+}
+
+.row-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.row-name {
+  font-size: 14px;
+  color: #e6edf3;
+}
+
+.row-sub {
+  font-size: 12px;
+  color: #8b949e;
+  margin-top: 2px;
+}
+
+.row-go {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+.row-go-txt {
+  font-size: 15px;
+  color: #8b949e;
+}
+
+/* ---------- 体检信息 ---------- */
+.info {
+  display: flex;
+  flex-direction: column;
+  background-color: #161b22;
+  border-radius: 8px;
+  padding: 8px 12px;
+}
+
+.info-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  height: 26px;
+}
+
+.info-k {
+  width: 76px;
+  font-size: 13px;
+  color: #8b949e;
+}
+
+.info-v {
+  flex: 1;
+  font-size: 13px;
+  color: #e6edf3;
+}
+
+.verdict {
+  font-size: 13px;
+  color: #f0b429;
+  margin-top: 8px;
+  margin-bottom: 6px;
+}
+
+/* ---------- 进度条 ---------- */
+.prog-outer {
+  height: 8px;
+  border-radius: 4px;
+  background-color: rgba(255, 255, 255, 0.07);
+  margin-bottom: 6px;
+}
+
+.prog-inner {
+  height: 8px;
+  border-radius: 4px;
+  background-color: #1ece9b;
+}
+
+.prog-txt {
+  font-size: 12px;
+  color: #8b949e;
+  margin-bottom: 8px;
+}
+
+/* ---------- 日志 ---------- */
+.logbox {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  background-color: #0a0d12;
+  border-radius: 8px;
+  padding: 8px 10px;
+  margin-top: 8px;
+}
+
+.logline {
+  font-size: 12px;
+  color: #7d8590;
+  margin-bottom: 3px;
+}
+
+/* ---------- 完成页 ---------- */
+.done-ok {
+  font-size: 17px;
+  color: #3fb950;
+  margin-bottom: 6px;
+}
+
+.done-name {
+  font-size: 15px;
+  color: #e6edf3;
+  margin-bottom: 3px;
+}
+
+.done-path {
+  font-size: 12px;
+  color: #8b949e;
+  margin-bottom: 3px;
+}
+
+.done-meta {
+  font-size: 12px;
+  color: #8b949e;
+  margin-bottom: 10px;
+}
+
+.actions {
+  display: flex;
+  flex-direction: row;
+}
