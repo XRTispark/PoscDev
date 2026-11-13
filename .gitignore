@@ -117,3 +117,10 @@ work/ref_session/
 # 它是 aiot-cli 构建工具本体，qjsc 可执行文件是核心；上游也是连二进制一起提交的
 !vendor/aiot-vue-cli/
 !vendor/aiot-vue-cli/cli-libs/aiot-qjsc-tool/assets/bin/**
+
+projects/randompic/qjsc20200705.exe
+projects/randompic/*.dll
+projects/randompic/*.amr
+projects/randompic/*.js.bin
+projects/randompic/*.c
+work/rp179_*.txt

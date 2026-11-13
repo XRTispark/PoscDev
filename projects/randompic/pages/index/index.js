@@ -1,0 +1,1196 @@
+// ===== 随机图 v1.7.9 完整还原 - 页面 =====
+
+class PageRes extends $falcon.Page {
+  constructor() { super(); this.falconOnTokens = []; }
+  on(n, c) { var t = $falcon.on(n, c); this.falconOnTokens.push([t, n]); return t; }
+  off(n, c) { $falcon.off(n, c); }
+  release() {
+    for (var i = 0; i < this.falconOnTokens.length; i++) {
+      try { $falcon.off(this.falconOnTokens[i][1]); } catch (e) {}
+    }
+    this.falconOnTokens = [];
+  }
+}
+class BasePage extends PageRes {
+  constructor() { super(); }
+  onLoad(o) {}
+  onShow() {}
+  onHide() {}
+  onUnload() { this.release(); }
+  beforeVueInstantiate() {}
+}
+
+// ================= HTTP 返回解包 =================
+function unwrapHttp(r) {
+  var body = r;
+  for (var depth = 0; depth < 4; depth++) {
+    if (body === null || body === undefined) return '';
+    if (typeof body === 'string') return body;
+    if (typeof body !== 'object') return '' + body;
+
+    var next = null;
+    var keys = ['result', 'data', 'body', 'text', 'content'];
+    for (var i = 0; i < keys.length; i++) {
+      var v = body[keys[i]];
+      if (v !== undefined && v !== null) { next = v; break; }
+    }
+    if (next === null) {
+      try { return JSON.stringify(body); } catch (e) { return '' + body; }
+    }
+    body = next;
+  }
+  return typeof body === 'string' ? body : JSON.stringify(body);
+}
+
+// ================= 图片源定义（照 v1.7.9）=================
+var SOURCES = [
+  {
+    id: 'lolicon',
+    name: 'Lolicon',
+    short: 'Lolicon',
+    desc: 'Pixiv 随机插画（可按标签筛选）',
+    endpoint: 'https://api.lolicon.app/setu/v2',
+    type: 'json',
+    options: [
+      {
+        key: 'tag', label: '标签筛选', type: 'input',
+        placeholder: '留空=全随机，如 白丝|猫耳',
+        hint: '同参数内 | 表示 OR'
+      },
+      {
+        key: 'r18', label: '分级', type: 'select',
+        items: [
+          { value: '0', label: '仅 SFW' },
+          { value: '1', label: '仅 R18' },
+          { value: '2', label: '不限' }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'yuki',
+    name: 'Pixiv Yuki',
+    short: 'Yuki',
+    desc: '随机 Pixiv 插画（含作品信息）· 接口已停用',
+    endpoint: 'https://pixiv.yuki.sh/api/recommend',
+    type: 'json',
+    dead: true,
+    options: [
+      {
+        key: 'size', label: '图片尺寸', type: 'select',
+        items: [
+          { value: 'regular', label: '常规 regular' },
+          { value: 'small', label: '小图 small' },
+          { value: 'original', label: '原图 original' }
+        ]
+      },
+      {
+        key: 'proxy', label: '代理域名', type: 'input',
+        placeholder: '如 i.pixiv.re', hint: '图片代理域名',
+        value: 'i.pixiv.re'
+      }
+    ]
+  },
+  {
+    id: 'xjh-acg',
+    name: 'ACG 壁纸',
+    short: 'xjh',
+    desc: '直连上游图站（每次都是新图）',
+    endpoint: 'https://img.xjh.me/random_img.php?type=bg&ctype=acg&return=302',
+    type: 'img'
+  },
+  {
+    id: 'paugram',
+    name: 'paugram',
+    short: 'paugram',
+    desc: '两个站都实测返回 jpeg',
+    endpoint: 'https://api.paugram.com/wallpaper/',
+    type: 'img'
+  },
+  {
+    id: 'alcy',
+    name: 'alcy',
+    short: 'alcy',
+    desc: '直连上游图站（webp）',
+    endpoint: 'https://t.alcy.cc/pc',
+    type: 'img'
+  }
+];
+
+// 帮助文案（逐字还原）
+var HELP_LINES = [
+  'JSON 数据：先请求接口拿标题/作者/PID/标签，再显示图片；可以只取小档，实测快 5~10 倍。',
+  '图片直出：不请求接口，服务端直接跳到一张完整尺寸的图，没有作者信息。',
+  '实测直出给的是 392KB~855KB 原图，而这条跨境线只有约 10KB/s，所以明显更慢。',
+  '建议：日常用「JSON 数据」——有作品信息、也更快。',
+  '只想快速刷一张、不在意是谁画的，再切「图片直出」。',
+  '（旧版「图片直出」必失败：把图片字节当成 JSON 解析，本版已修）'
+];
+
+var SAVE_DIRS = ['/userdisk/picture', '/userdisk/Favorite', '/userdisk/favorite'];
+
+// ================= 组件 =================
+var script = {
+  name: 'index',
+
+  data: function () {
+    return {
+      // --- 源 ---
+      sources: SOURCES,
+      sourceIds: ['lolicon', 'yuki', 'xjh-acg', 'paugram', 'alcy'],
+      curIdx: 0,
+      cfgMap: {},
+      curCfg: { size: 'regular', proxy: 'i.pixiv.re', tag: '', r18: '0' },
+
+      // --- 图片 ---
+      imgUrl: '',
+      imgMeta: '',
+      imgHint: '点击「获取图片」开始',
+      imgKey: '',
+      remoteUrl: '',
+      bigUrl: '',
+      bigPath: '',
+      thumbPath: '',
+      fallbackUrl: '',
+      fellBack: false,
+      loading: false,
+      busy: false,
+
+      // --- 计时 ---
+      timer: null,
+      t0: 0,
+      localMs: 0,
+      durHist: [],
+      durBigHist: [],
+      etaMs: 0,
+      waitText: '',
+      waitSec: 0,
+      waiting: false,
+
+      // --- 大图升级 ---
+      upgrading: false,
+      bigShown: false,
+      pendingThumb: '',
+      pendingBig: '',
+
+      // --- 保存 ---
+      saveDir: SAVE_DIRS[0],
+      saveDirName: 'picture',
+      picture: false,
+      saveAsk: false,
+      saveAfterBig: false,
+      mixSeq: 0,
+
+      // --- 全屏 ---
+      fullscreen: false,
+      fsScale: 1,
+      fsX: 0,
+      fsY: 0,
+      fsTimer: null,
+      fsDrag: null,
+      fsSuppress: false,
+      fsZoomText: '100%',
+      fsCanIn: true,
+      fsCanOut: true,
+      fsCanvasStyle: '',
+
+      // --- 帮助 ---
+      helpShow: false,
+      helpLines: HELP_LINES,
+      noticeLines: [],
+
+      // --- 编辑 ---
+      editingKey: ''
+    };
+  },
+
+  computed: {
+    curSource: function () { return this.sources[this.curIdx]; }
+  },
+
+  created: function () {
+    console.warn('[RP] created');
+    this.loadAll();
+  },
+
+  beforeDestroy: function () {
+    if (this.timer) { clearInterval(this.timer); this.timer = null; }
+    if (this.fsTimer) { clearTimeout(this.fsTimer); this.fsTimer = null; }
+  },
+
+  mounted: function () {
+    var self = this;
+    console.warn('[RP] mounted, source=' + this.curSource.id);
+    // 首屏延迟取图，避免和渲染竞争
+    setTimeout(function () {
+      if (!self.imgUrl && !self.busy) self.fetchImage();
+    }, 600);
+  },
+
+  methods: {
+    // ============ 配置 ============
+    loadAll: function () {
+      var self = this;
+      // 读存储
+      this.storageGet('cfgMap', function (v) {
+        if (v) { try { self.cfgMap = JSON.parse(v); } catch (e) {} }
+        self.applySource();
+      });
+      this.storageGet('saveDirName', function (v) {
+        if (v) { self.saveDirName = v; self.saveDir = self.dirOf(v); }
+      });
+      this.storageGet('durHist', function (v) {
+        if (v) { try { self.durHist = JSON.parse(v) || []; } catch (e) {} }
+      });
+      this.storageGet('durBigHist', function (v) {
+        if (v) { try { self.durBigHist = JSON.parse(v) || []; } catch (e) {} }
+      });
+    },
+
+    dirOf: function (name) {
+      if (name === 'Favorite') return '/userdisk/Favorite';
+      if (name === 'favorite') return '/userdisk/favorite';
+      return '/userdisk/picture';
+    },
+
+    persist: function () {
+      var self = this;
+      this.storageSet('cfgMap', JSON.stringify(this.cfgMap));
+      this.storageSet('saveDirName', this.saveDirName);
+      this.storageSet('durHist', JSON.stringify(this.durHist.slice(-20)));
+      this.storageSet('durBigHist', JSON.stringify(this.durBigHist.slice(-20)));
+    },
+
+    applySource: function () {
+      var id = this.curSource.id;
+      var cfg = this.cfgMap[id];
+      if (!cfg) {
+        cfg = { size: 'regular', proxy: 'i.pixiv.re', tag: '', r18: '0' };
+        this.cfgMap[id] = cfg;
+      }
+      // 补齐默认
+      if (cfg.size === undefined) cfg.size = 'regular';
+      if (cfg.proxy === undefined) cfg.proxy = 'i.pixiv.re';
+      if (cfg.tag === undefined) cfg.tag = '';
+      if (cfg.r18 === undefined) cfg.r18 = '0';
+      this.curCfg = cfg;
+      console.warn('[RP] applySource ' + id + ' ' + JSON.stringify(cfg));
+    },
+
+    loadDur: function () {
+      return this.durHist.length > 0;
+    },
+
+    // ============ 源切换 ============
+    switchSource: function (i) {
+      if (this.busy) return;
+      this.curIdx = i;
+      this.applySource();
+      console.warn('[RP] switch -> ' + this.curSource.id);
+      this.fetchImage();
+    },
+
+    shortName: function (s) { return s.short || s.name; },
+
+    tabClass: function (i) {
+      return i === this.curIdx ? ['tab', 'tabOn'] : ['tab', 'tabOff'];
+    },
+
+    optClass: function (k, v) {
+      var cur = this.curCfg[k];
+      return ('' + cur) === ('' + v) ? ['opt', 'optOn'] : ['opt', 'optOff'];
+    },
+
+    optTextClass: function (k, v) {
+      var cur = this.curCfg[k];
+      return ('' + cur) === ('' + v) ? ['opt-text', 'optTextOn'] : ['opt-text', 'optTextOff'];
+    },
+
+    pickOption: function (k, v) {
+      this.curCfg[k] = v;
+      this.cfgMap[this.curSource.id] = this.curCfg;
+      this.persist();
+      console.warn('[RP] opt ' + k + '=' + v);
+    },
+
+    editField: function (k) {
+      var self = this;
+      this.editingKey = k;
+      var cur = this.curCfg[k] || '';
+      try {
+        if (this.$npage && this.$npage.startTextEdit) {
+          this.$npage.startTextEdit({
+            text: cur,
+            inputType: 'ZhCnPreferred',
+            enterButtonText: '确定'
+          });
+        }
+      } catch (e) {
+        console.warn('[RP] startTextEdit fail ' + e);
+      }
+    },
+
+    // ============ 计时 ============
+    startWait: function () {
+      var self = this;
+      this.t0 = Date.now();
+      this.waiting = true;
+      this.waitSec = 0;
+      this.waitText = '已等 0s';
+      if (this.timer) clearInterval(this.timer);
+      this.timer = setInterval(function () {
+        self.waitSec = Math.floor((Date.now() - self.t0) / 1000);
+        self.maybeStopWait();
+      }, 1000);
+    },
+
+    stopWait: function () {
+      if (this.timer) { clearInterval(this.timer); this.timer = null; }
+      this.waiting = false;
+      if (this.t0) this.localMs = Date.now() - this.t0;
+    },
+
+    recordDur: function (big) {
+      var arr = big ? this.durBigHist : this.durHist;
+      arr.push(this.localMs);
+      if (arr.length > 20) arr.shift();
+      this.persist();
+    },
+
+    maybeStopWait: function () {
+      var self = this;
+      var base = this.waitSec + 's';
+      var txt = '已等 ' + base;
+      if (this.durHist.length > 0) {
+        var sum = 0;
+        for (var i = 0; i < this.durHist.length; i++) sum += this.durHist[i];
+        var avg = Math.round(sum / this.durHist.length / 1000);
+        var left = avg - this.waitSec;
+        this.etaMs = avg * 1000;
+        txt += ' · 预计还需 ' + (left > 0 ? left : 0) + 's';
+      } else {
+        txt += ' · 首次取图，暂无历史可估';
+      }
+      this.waitText = txt;
+    },
+
+    // ============ 取图 ============
+    fetchImage: function () {
+      if (this.busy) return;
+      var self = this;
+      var src = this.curSource;
+
+      this.busy = true;
+      this.loading = true;
+      this.bigShown = false;
+      this.upgrading = false;
+      this.fellBack = false;
+      this.imgMeta = '';
+      this.noticeLines = [];
+      this.startWait();
+
+      console.warn('[RP] fetch ' + src.id + ' type=' + src.type);
+
+      if (src.type === 'json') {
+        this.fetchJson(src);
+      } else {
+        this.fetchImg(src);
+      }
+    },
+
+    fetchJson: function (src) {
+      var self = this;
+      var url = this.buildUrl(src);
+
+      this.httpGet(url).then(function (txt) {
+        console.warn('[RP] json ok len=' + txt.length);
+        var info = self.parseJson(src.id, txt);
+        if (!info || !info.url) {
+          self.onImgError('未解析出图片');
+          return;
+        }
+        self.imgMeta = info.meta || '';
+        if (info.notice) self.noticeLines = [info.notice];
+        self.setImg(info.url, src.name);
+      })['catch'](function (e) {
+        console.warn('[RP] json fail ' + e);
+        self.onImgError('' + e);
+      });
+    },
+
+    fetchImg: function (src) {
+      var self = this;
+      var url = this.proxyUrl(src.endpoint);
+      console.warn('[RP] direct ' + url);
+      this.setImg(url, src.name);
+    },
+
+    buildUrl: function (src) {
+      var url = src.endpoint;
+      var cfg = this.curCfg;
+      var parts = [];
+
+      if (src.id === 'yuki') {
+        if (cfg.size) parts.push('size=' + encodeURIComponent(cfg.size));
+      } else if (src.id === 'lolicon') {
+        if (cfg.tag) parts.push('tag=' + encodeURIComponent(cfg.tag));
+        if (cfg.r18) parts.push('r18=' + encodeURIComponent(cfg.r18));
+        parts.push('size=regular');
+        parts.push('num=1');
+      }
+      if (parts.length === 0) return url;
+      return url + (url.indexOf('?') >= 0 ? '&' : '?') + parts.join('&');
+    },
+
+    parseJson: function (id, txt) {
+      var obj = null;
+      try { obj = JSON.parse(txt); } catch (e) {
+        console.warn('[RP] not-json ' + e);
+        return null;
+      }
+
+      if (id === 'yuki') {
+        var u = '';
+        if (obj.urls) u = obj.urls.original || obj.urls.regular || obj.urls.small || '';
+        if (!u) u = obj.url || obj.original_url || '';
+        if (!u && obj.data) {
+          var d = obj.data;
+          if (d.urls) u = d.urls.original || d.urls.regular || '';
+          if (!u) u = d.url || '';
+        }
+        if (!u) return null;
+        var meta = [];
+        if (obj.title) meta.push(obj.title);
+        if (obj.author) meta.push(obj.author);
+        else if (obj.user) meta.push(obj.user);
+        if (obj.pid) meta.push('PID:' + obj.pid);
+        if (obj.tags && obj.tags.length) meta.push(obj.tags.slice(0, 3).join(','));
+        return { url: this.proxyUrl(u), meta: meta.join(' · ') };
+      }
+
+      if (id === 'lolicon') {
+        var arr = obj.data || [];
+        if (!arr.length) return null;
+        var o = arr[0];
+        var uu = '';
+        if (o.urls) uu = o.urls.original || o.urls.regular || '';
+        if (!uu) return null;
+        var m2 = [];
+        if (o.title) m2.push(o.title);
+        if (o.author) m2.push(o.author);
+        if (o.pid) m2.push('PID:' + o.pid);
+        if (o.tags && o.tags.length) m2.push(o.tags.slice(0, 3).join(','));
+        return { url: this.proxyUrl(uu), meta: m2.join(' · ') };
+      }
+
+      return null;
+    },
+
+    setImg: function (url, label) {
+      var self = this;
+      this.imgUrl = url;
+      this.remoteUrl = url;
+      this.imgHint = label + ' · ' + (Date.now() - this.t0) + 'ms';
+      this.loading = false;
+      this.busy = false;
+      this.stopWait();
+      this.recordDur(false);
+      console.warn('[RP] img ' + url.slice(0, 90));
+    },
+
+    proxyUrl: function (u) {
+      if (!u) return '';
+      var proxy = (this.curCfg && this.curCfg.proxy) || 'i.pixiv.re';
+      // 已经是代理域名：直接用
+      if (u.indexOf('i.pixiv.re') >= 0) return u;
+      // 非 pixiv 域名：直连
+      if (u.indexOf('pximg') < 0 && u.indexOf('pixiv') < 0) return u;
+      // pximg.net 等：换成代理域名
+      var m = /^https?:\/\/[^\/]+\/(.*)$/.exec(u);
+      if (m && proxy) return 'https://' + proxy + '/' + m[1];
+      return u;
+    },
+
+    // ============ 图片事件 ============
+    onImgLoad: function () {
+      console.warn('[RP] img loaded');
+      this.loading = false;
+      this.busy = false;
+      this.stopWait();
+      if (!this.upgrading) this.recordDur(false);
+    },
+
+    onImgError: function (msg) {
+      console.warn('[RP] img error ' + (msg || ''));
+      this.loading = false;
+      this.busy = false;
+      this.stopWait();
+      this.imgHint = '取图失败' + (msg ? '：' + msg : '');
+      this.imgUrl = '';
+    },
+
+    waitForPaint: function (cb) {
+      var done = false;
+      var fire = function () { if (!done) { done = true; cb(); } };
+      try { setTimeout(fire, 120); } catch (e) { fire(); }
+    },
+
+    // ============ 大图升级 ============
+    upgradeToBig: function () {
+      if (!this.bigUrl || this.bigShown || this.upgrading) return;
+      var self = this;
+      this.upgrading = true;
+      this.pendingBig = this.bigUrl;
+      console.warn('[RP] upgrade big');
+      this.waitForPaint(function () {
+        self.imgUrl = self.bigUrl;
+        self.bigShown = true;
+        self.upgrading = false;
+        if (self.saveAfterBig) {
+          self.saveAfterBig = false;
+          self.download();
+        }
+      });
+    },
+
+    // ============ HTTP ============
+    httpGet: function (url) {
+      return new Promise(function (resolve, reject) {
+        var api = $falcon.jsapi;
+        if (!api) { reject('no-http-request'); return; }
+
+        var fn = null, owner = null;
+        if (api.http && typeof api.http.request === 'function') {
+          fn = api.http.request; owner = api.http;
+        } else if (typeof api['http.request'] === 'function') {
+          fn = api['http.request']; owner = api;
+        }
+        if (!fn) { reject('no-http-request'); return; }
+
+        var p;
+        try {
+          p = fn.call(owner, { url: url, method: 'GET', timeout: 20000 });
+        } catch (e1) { reject('throw ' + e1); return; }
+
+        var settle = function (r) { resolve(unwrapHttp(r)); };
+        var fail = function (e2) { reject('throw ' + e2); };
+
+        if (p && typeof p.then === 'function') {
+          p.then(settle)['catch'](fail);
+        } else {
+          settle(p);
+        }
+      });
+    },
+
+    storageGet: function (k, cb) {
+      try {
+        var api = $falcon.jsapi;
+        var fn = (api.storage && api.storage.getStorage) || api['storage.getStorage'];
+        if (!fn) { cb && cb(null); return; }
+        var p = fn.call(api.storage || api, { key: k });
+        if (p && typeof p.then === 'function') {
+          p.then(function (r) {
+            var v = r;
+            if (v && typeof v === 'object' && v.data !== undefined) v = v.data;
+            cb && cb(v);
+          })['catch'](function () { cb && cb(null); });
+        } else {
+          cb && cb(p);
+        }
+      } catch (e) { cb && cb(null); }
+    },
+
+    storageSet: function (k, v) {
+      try {
+        var api = $falcon.jsapi;
+        var fn = (api.storage && api.storage.setStorage) || api['storage.setStorage'];
+        if (!fn) return;
+        fn.call(api.storage || api, { key: k, data: v });
+      } catch (e) {}
+    },
+
+    // ============ 保存 ============
+    toggleSaveDir: function () {
+      var i = SAVE_DIRS.indexOf(this.saveDir);
+      i = (i + 1) % SAVE_DIRS.length;
+      this.saveDir = SAVE_DIRS[i];
+      this.saveDirName = this.saveDir.split('/').pop();
+      this.persist();
+      console.warn('[RP] saveDir -> ' + this.saveDir);
+    },
+
+    download: function () {
+      this.saveAsk = true;
+      console.warn('[RP] saveAsk');
+    },
+
+    saveAskNow: function () {
+      this.saveAsk = false;
+      this.saveFrom(this.imgUrl);
+    },
+
+    saveAskWait: function () {
+      this.saveAsk = false;
+      this.saveAfterBig = true;
+      if (this.bigUrl && !this.bigShown) this.upgradeToBig();
+      else this.saveFrom(this.imgUrl);
+    },
+
+    saveAskCancel: function () {
+      this.saveAsk = false;
+      console.warn('[RP] save cancel');
+    },
+
+    saveFrom: function (url) {
+      var self = this;
+      if (!url) { console.warn('[RP] no-path'); return; }
+
+      var api = $falcon.jsapi;
+      var fn = null, owner = null;
+      if (api.http && typeof api.http.downloadFile === 'function') {
+        fn = api.http.downloadFile; owner = api.http;
+      } else if (typeof api['http.downloadFile'] === 'function') {
+        fn = api['http.downloadFile']; owner = api;
+      }
+      if (!fn) { console.warn('[RP] no-downloadFile'); return; }
+
+      var name = 'rp_' + Date.now() + '.jpg';
+      var dir = this.saveDir.charAt(0) === '/' ? this.saveDir : '/' + this.saveDir;
+
+      console.warn('[RP] dl -> ' + dir + '/' + name);
+      try {
+        fn.call(owner, {
+          url: url,
+          dir: dir,
+          name: name,
+          savePath: dir + '/' + name
+        }).then(function (r) {
+          console.warn('[RP] dl ok ' + JSON.stringify(r).slice(0, 120));
+        })['catch'](function (e) {
+          console.warn('[RP] dl fail ' + e);
+        });
+      } catch (e) {
+        console.warn('[RP] dl throw ' + e);
+      }
+    },
+
+    // ============ 全屏 ============
+    openFullscreen: function () {
+      if (!this.imgUrl) return;
+      this.fullscreen = true;
+      this.fsScale = 1;
+      this.fsX = 0;
+      this.fsY = 0;
+      this.updateFsText();
+      console.warn('[RP] fullscreen open');
+    },
+
+    closeFullscreen: function () {
+      this.fullscreen = false;
+      this.stopFsAnim();
+      console.warn('[RP] fullscreen close');
+    },
+
+    onStageClick: function () {
+      this.openFullscreen();
+    },
+
+    stopFsAnim: function () {
+      if (this.fsTimer) { clearTimeout(this.fsTimer); this.fsTimer = null; }
+    },
+
+    clampFs: function () {
+      if (this.fsScale < 1) this.fsScale = 1;
+      if (this.fsScale > 5) this.fsScale = 5;
+      this.fsCanIn = this.fsScale < 5;
+      this.fsCanOut = this.fsScale > 1;
+      this.updateFsText();
+    },
+
+    updateFsText: function () {
+      this.fsZoomText = Math.round(this.fsScale * 100) + '%';
+      this.fsCanvasStyle = 'transform: translate(' + Math.round(this.fsX) + 'px, ' +
+        Math.round(this.fsY) + 'px) scale(' + this.fsScale + '); transform-origin: center center;';
+    },
+
+    animateFs: function (toScale) {
+      var self = this;
+      this.stopFsAnim();
+      var from = this.fsScale;
+      var steps = 8;
+      var i = 0;
+      var tick = function () {
+        i++;
+        self.fsScale = from + (toScale - from) * (i / steps);
+        self.clampFs();
+        if (i < steps) self.fsTimer = setTimeout(tick, 16);
+      };
+      tick();
+    },
+
+    zoomIn: function () { this.animateFs(Math.min(5, this.fsScale + 0.5)); },
+    zoomOut: function () { this.animateFs(Math.max(1, this.fsScale - 0.5)); },
+    zoomReset: function () {
+      this.fsScale = 1; this.fsX = 0; this.fsY = 0;
+      this.clampFs();
+    },
+
+    onFsTouchStart: function (e) {
+      var ts = e.changedTouches || e.touches || [];
+      if (ts.length >= 2) {
+        var dx = ts[0].pageX - ts[1].pageX;
+        var dy = ts[0].pageY - ts[1].pageY;
+        this.fsDrag = { dist: Math.sqrt(dx * dx + dy * dy), scale: this.fsScale };
+      } else if (ts.length === 1) {
+        this.fsDrag = { x: ts[0].pageX, y: ts[0].pageY, sx: this.fsX, sy: this.fsY };
+      }
+    },
+
+    onFsTouchMove: function (e) {
+      if (!this.fsDrag) return;
+      var ts = e.changedTouches || e.touches || [];
+      if (ts.length >= 2 && this.fsDrag.dist) {
+        var dx = ts[0].pageX - ts[1].pageX;
+        var dy = ts[0].pageY - ts[1].pageY;
+        var d = Math.sqrt(dx * dx + dy * dy);
+        this.fsScale = this.fsDrag.scale * (d / this.fsDrag.dist);
+        this.clampFs();
+      } else if (ts.length === 1 && this.fsDrag.sx !== undefined) {
+        this.fsX = this.fsDrag.sx + (ts[0].pageX - this.fsDrag.x);
+        this.fsY = this.fsDrag.sy + (ts[0].pageY - this.fsDrag.y);
+        this.updateFsText();
+      }
+    },
+
+    onFsTouchEnd: function () {
+      this.fsDrag = null;
+    },
+
+    // ============ 帮助 ============
+    showHelp: function () { this.helpShow = true; },
+    closeHelp: function () { this.helpShow = false; },
+
+    noop: function () {}
+  }
+};
+
+// ================= 样式（逻辑宽 1020）=================
+var style_0 = { '_': {
+  root: { width: '1020px', height: '100%', backgroundColor: '#f5f6f8',
+          display: 'flex', flexDirection: 'column' },
+
+  // 顶栏
+  topbar: { width: '1020px', height: '44px', backgroundColor: '#2c3e50',
+            display: 'flex', flexDirection: 'row', alignItems: 'center',
+            paddingLeft: '12px', paddingRight: '12px' },
+  title: { fontSize: '20px', color: '#ffffff', fontWeight: 'bold', flex: 1 },
+
+  // 标签
+  tabs: { width: '1020px', height: '40px', backgroundColor: '#ffffff',
+          display: 'flex', flexDirection: 'row', alignItems: 'center',
+          paddingLeft: '10px' },
+  tab: { height: '28px', paddingLeft: '12px', paddingRight: '12px',
+         marginRight: '8px', borderRadius: '4px',
+         display: 'flex', alignItems: 'center', justifyContent: 'center' },
+  tabOn: { backgroundColor: '#41b883' },
+  tabOff: { backgroundColor: '#e8eaed' },
+  tabText: { fontSize: '14px' },
+  tabTextOn: { color: '#ffffff' },
+  tabTextOff: { color: '#44566b' },
+
+  // 主体
+  body: { width: '1020px', height: '196px', display: 'flex',
+          flexDirection: 'row', paddingTop: '10px',
+          paddingLeft: '10px', paddingRight: '10px' },
+  left: { width: '620px', height: '146px', marginRight: '10px' },
+  imgBox: { width: '604px', height: '146px', backgroundColor: '#e8eaed',
+            borderRadius: '5px', display: 'flex',
+            alignItems: 'center', justifyContent: 'center',
+            overflow: 'hidden' },
+  imgNotice: { width: '564px', fontSize: '13px', color: '#5b6b7c',
+               textAlign: 'center', lineHeight: '18px' },
+  noticeLine: { fontSize: '12px', color: '#8892a0', marginTop: '4px' },
+  imgPlaceholder: { fontSize: '15px', color: '#8892a0' },
+  loadingText: { fontSize: '13px', color: '#55606e', marginTop: '6px' },
+  metaText: { width: '564px', fontSize: '13px', color: '#55606e',
+              marginTop: '6px', overflow: 'ellipsis' },
+  waitWrap: { position: 'absolute', top: '58px', width: '200px',
+              backgroundColor: 'rgba(0,0,0,0.62)', borderRadius: '4px',
+              paddingTop: '4px', paddingBottom: '4px',
+              display: 'flex', alignItems: 'center', justifyContent: 'center' },
+  waitText: { fontSize: '13px', color: '#ffffff' },
+
+  // 右侧参数
+  right: { width: '240px', display: 'flex', flexDirection: 'column' },
+  fieldRow: { width: '240px', marginBottom: '8px', display: 'flex',
+              flexDirection: 'row', alignItems: 'center' },
+  fieldLabel: { width: '90px', fontSize: '15px', color: '#33404f' },
+  selectBox: { width: '140px', display: 'flex', flexDirection: 'row', flexWrap: 'wrap' },
+  opt: { height: '26px', paddingLeft: '8px', paddingRight: '8px',
+         marginRight: '4px', marginBottom: '4px', borderRadius: '4px',
+         borderWidth: '1px', borderStyle: 'solid',
+         display: 'flex', alignItems: 'center', justifyContent: 'center' },
+  optOn: { backgroundColor: '#41b883', borderColor: '#41b883' },
+  optOff: { backgroundColor: '#e0e4ea', borderColor: '#ccd2da' },
+  optText: { fontSize: '13px' },
+  optTextOn: { color: '#ffffff' },
+  optTextOff: { color: '#44566b' },
+  inputBox: { width: '140px', height: '26px', backgroundColor: '#ffffff',
+              borderWidth: '1px', borderStyle: 'solid', borderColor: '#ccd2da',
+              borderRadius: '4px', display: 'flex',
+              alignItems: 'center', paddingLeft: '8px' },
+  inputValue: { fontSize: '13px', color: '#33404f' },
+
+  // 按钮
+  actions: { width: '240px', display: 'flex', flexDirection: 'row',
+             marginTop: '6px' },
+  btn: { height: '44px', borderRadius: '5px', marginRight: '10px',
+         display: 'flex', alignItems: 'center', justifyContent: 'center',
+         paddingLeft: '16px', paddingRight: '16px' },
+  btnMain: { backgroundColor: '#5a8dee' },
+  btnSub: { backgroundColor: '#e67e22' },
+  btnText: { fontSize: '16px', color: '#ffffff', fontWeight: 'bold' },
+  helpBtn: { width: '44px', height: '44px', backgroundColor: '#cfd6df',
+             borderRadius: '5px', display: 'flex',
+             alignItems: 'center', justifyContent: 'center' },
+  helpQ: { fontSize: '20px', color: '#33404f', fontWeight: 'bold' },
+
+  // 帮助弹层
+  helpModal: { position: 'absolute', top: '0px', left: '0px',
+               width: '1020px', height: '100%',
+               backgroundColor: 'rgba(0,0,0,0.55)',
+               display: 'flex', alignItems: 'center', justifyContent: 'center' },
+  helpPanel: { width: '900px', backgroundColor: '#ffffff', borderRadius: '8px',
+               paddingTop: '14px', paddingLeft: '18px',
+               paddingRight: '18px', paddingBottom: '14px',
+               display: 'flex', flexDirection: 'column' },
+  helpTitle: { fontSize: '17px', color: '#2c3e50', fontWeight: 'bold',
+               marginBottom: '10px' },
+  helpBody: { display: 'flex', flexDirection: 'column', marginBottom: '12px' },
+  helpLine: { fontSize: '14px', color: '#33404f', lineHeight: '22px',
+              marginBottom: '4px' },
+  helpClose: { width: '338px', height: '40px', backgroundColor: '#4a90d9',
+               borderRadius: '5px', display: 'flex',
+               alignItems: 'center', justifyContent: 'center' },
+  helpCloseText: { fontSize: '16px', color: '#ffffff', fontWeight: 'bold' },
+
+  // 保存询问
+  askModal: { position: 'absolute', top: '0px', left: '0px',
+              width: '1020px', height: '100%',
+              backgroundColor: 'rgba(0,0,0,0.55)',
+              display: 'flex', alignItems: 'center', justifyContent: 'center' },
+  askPanel: { width: '760px', backgroundColor: '#ffffff', borderRadius: '8px',
+              paddingTop: '14px', paddingLeft: '18px',
+              paddingRight: '18px', paddingBottom: '14px',
+              display: 'flex', flexDirection: 'column' },
+  askTitle: { fontSize: '17px', color: '#2c3e50', fontWeight: 'bold',
+              marginBottom: '12px' },
+  askRow: { display: 'flex', flexDirection: 'row' },
+  askBtn: { height: '44px', borderRadius: '5px', marginRight: '12px',
+            display: 'flex', alignItems: 'center', justifyContent: 'center',
+            paddingLeft: '18px', paddingRight: '18px' },
+  askMain: { backgroundColor: '#4a90d9' },
+  askWait: { backgroundColor: '#95a5a6' },
+  askCancel: { backgroundColor: '#e74c3c' },
+  askText: { fontSize: '16px', color: '#ffffff', fontWeight: 'bold' },
+
+  // 全屏
+  fullscreenLayer: { position: 'absolute', top: '0px', left: '0px',
+                     width: '1020px', height: '100%', backgroundColor: '#000000',
+                     display: 'flex', flexDirection: 'column' },
+  fsBar: { height: '40px', backgroundColor: 'rgba(0,0,0,0.55)',
+           display: 'flex', flexDirection: 'row', alignItems: 'center',
+           justifyContent: 'space-between', paddingLeft: '12px',
+           paddingRight: '12px' },
+  fsZoomText: { fontSize: '15px', color: '#cccccc' },
+  fsBtns: { display: 'flex', flexDirection: 'row' },
+  fsBtn: { width: '44px', height: '28px', backgroundColor: '#3a3f46',
+           borderRadius: '4px', marginLeft: '6px',
+           display: 'flex', alignItems: 'center', justifyContent: 'center' },
+  fsBtnOn: { backgroundColor: '#3a3f46' },
+  fsBtnOff: { backgroundColor: '#26292d' },
+  fsBtnReset: { backgroundColor: '#3a3f46' },
+  fsBtnClose: { backgroundColor: '#4a4f57' },
+  fsBtnText: { fontSize: '13px', color: '#ffffff' },
+  fsStage: { width: '1020px', height: '100%', overflow: 'hidden',
+             display: 'flex', alignItems: 'center', justifyContent: 'center' },
+  fsCanvas: { width: '1020px', height: '100%',
+              display: 'flex', alignItems: 'center', justifyContent: 'center' },
+  fullscreenImg: { width: '100%', height: '100%' },
+
+  // 进度条
+  fsProg: { width: '200px', height: '6px', backgroundColor: 'rgba(255,255,255,0.3)' },
+  fsProgText: { fontSize: '13px', color: '#ffffff' }
+} };
+
+// ================= Vue 2 渲染函数 =================
+var render = function () {
+  var _vm = this;
+  var _h = _vm.$createElement;
+  var _c = _vm._self._c || _h;
+
+  // ---- 顶栏 ----
+  var topbar = _c('div', { staticClass: ['topbar'] }, [
+    _c('text', { staticClass: ['title'] }, [
+      _vm._v('随机图 · ' + _vm._s(_vm.curSource.name))
+    ]),
+    _c('div', { staticClass: ['btn', 'btnMain'],
+                on: { click: function () { _vm.fetchImage(); } } }, [
+      _c('text', { staticClass: ['btnText'],
+                   on: { click: function () { _vm.fetchImage(); } } },
+        [_vm._v('获取图片')])
+    ]),
+    _c('div', { staticClass: ['helpBtn'],
+                on: { click: function () { _vm.showHelp(); } } }, [
+      _c('text', { staticClass: ['helpQ'],
+                   on: { click: function () { _vm.showHelp(); } } }, [_vm._v('?')])
+    ])
+  ]);
+
+  // ---- 标签 ----
+  var tabs = [];
+  for (var i = 0; i < _vm.sources.length; i++) {
+    (function (idx) {
+      var on = idx === _vm.curIdx;
+      tabs.push(_c('div', {
+        staticClass: on ? ['tab', 'tabOn'] : ['tab', 'tabOff'],
+        on: { click: function () { _vm.switchSource(idx); } }
+      }, [
+        _c('text', {
+          staticClass: on ? ['tabText', 'tabTextOn'] : ['tabText', 'tabTextOff'],
+          on: { click: function () { _vm.switchSource(idx); } }
+        }, [_vm._v(_vm.sources[idx].name)])
+      ]));
+    })(i);
+  }
+  var tabsRow = _c('div', { staticClass: ['tabs'] }, tabs);
+
+  // ---- 左侧图片区 ----
+  var imgBoxChildren = [];
+  if (_vm.imgUrl) {
+    imgBoxChildren.push(_c('image', {
+      staticClass: ['fullscreenImg'],
+      attrs: { src: _vm.imgUrl, resize: 'contain' },
+      on: {
+        load: function () { _vm.onImgLoad(); },
+        error: function () { _vm.onImgError('load'); }
+      }
+    }));
+  } else if (_vm.loading) {
+    imgBoxChildren.push(_c('text', { staticClass: ['loadingText'] },
+      [_vm._v('加载中…')]));
+  } else {
+    imgBoxChildren.push(_c('text', { staticClass: ['imgPlaceholder'] },
+      [_vm._v(_vm.imgHint)]));
+  }
+  if (_vm.waiting) {
+    imgBoxChildren.push(_c('div', { staticClass: ['waitWrap'] }, [
+      _c('text', { staticClass: ['waitText'] }, [_vm._v(_vm.waitText)])
+    ]));
+  }
+
+  var imgBox = _c('div', {
+    staticClass: ['imgBox'],
+    on: { click: function () { _vm.onStageClick(); } }
+  }, imgBoxChildren);
+
+  var metaRow = _vm.imgMeta
+    ? _c('text', { staticClass: ['metaText'] }, [_vm._v(_vm.imgMeta)])
+    : _vm._e();
+
+  var left = _c('div', { staticClass: ['left'] }, [imgBox, metaRow]);
+
+  // ---- 右侧参数 ----
+  var rightChildren = [];
+
+  var opts = (_vm.curSource.options || []);
+  for (var oi = 0; oi < opts.length; oi++) {
+    (function (opt) {
+      var ctl;
+      if (opt.type === 'select') {
+        var items = [];
+        for (var ii = 0; ii < opt.items.length; ii++) {
+          (function (it) {
+            var on = ('' + _vm.curCfg[opt.key]) === ('' + it.value);
+            items.push(_c('div', {
+              staticClass: on ? ['opt', 'optOn'] : ['opt', 'optOff'],
+              on: { click: function () { _vm.pickOption(opt.key, it.value); } }
+            }, [
+              _c('text', {
+                staticClass: on ? ['optText', 'optTextOn'] : ['optText', 'optTextOff'],
+                on: { click: function () { _vm.pickOption(opt.key, it.value); } }
+              }, [_vm._v(it.label)])
+            ]));
+          })(opt.items[ii]);
+        }
+        ctl = _c('div', { staticClass: ['selectBox'] }, items);
+      } else {
+        ctl = _c('div', {
+          staticClass: ['inputBox'],
+          on: { click: function () { _vm.editField(opt.key); } }
+        }, [
+          _c('text', { staticClass: ['inputValue'] },
+            [_vm._v(_vm.curCfg[opt.key] || opt.placeholder || '')])
+        ]);
+      }
+      rightChildren.push(_c('div', { staticClass: ['fieldRow'] }, [
+        _c('text', { staticClass: ['fieldLabel'] }, [_vm._v(opt.label)]),
+        ctl
+      ]));
+    })(opts[oi]);
+  }
+
+  var actions = _c('div', { staticClass: ['actions'] }, [
+    _c('div', { staticClass: ['btn', 'btnMain'],
+                on: { click: function () { _vm.fetchImage(); } } }, [
+      _c('text', { staticClass: ['btnText'],
+                   on: { click: function () { _vm.fetchImage(); } } },
+        [_vm._v('获取图片')])
+    ]),
+    _c('div', { staticClass: ['btn', 'btnSub'],
+                on: { click: function () { _vm.download(); } } }, [
+      _c('text', { staticClass: ['btnText'],
+                   on: { click: function () { _vm.download(); } } },
+        [_vm._v('保存')])
+    ]),
+    _c('div', { staticClass: ['helpBtn'],
+                on: { click: function () { _vm.toggleSaveDir(); } } }, [
+      _c('text', { staticClass: ['helpQ'],
+                   on: { click: function () { _vm.toggleSaveDir(); } } },
+        [_vm._v('相')])
+    ])
+  ]);
+  rightChildren.push(actions);
+
+  var right = _c('div', { staticClass: ['right'] }, rightChildren);
+
+  var body = _c('div', { staticClass: ['body'] }, [left, right]);
+
+  var children = [topbar, tabsRow, body];
+
+  // ---- 帮助 ----
+  if (_vm.helpShow) {
+    var lines = [];
+    for (var li = 0; li < _vm.helpLines.length; li++) {
+      lines.push(_c('text', { staticClass: ['helpLine'] }, [_vm._v(_vm.helpLines[li])]));
+    }
+    children.push(_c('div', { staticClass: ['helpModal'],
+                              on: { click: function () { _vm.closeHelp(); } } }, [
+      _c('div', { staticClass: ['helpPanel'] }, [
+        _c('text', { staticClass: ['helpTitle'] }, [_vm._v('随机图 · 说明')]),
+        _c('div', { staticClass: ['helpBody'] }, lines),
+        _c('div', { staticClass: ['helpClose'],
+                    on: { click: function () { _vm.closeHelp(); } } }, [
+          _c('text', { staticClass: ['helpCloseText'],
+                       on: { click: function () { _vm.closeHelp(); } } },
+            [_vm._v('知道了')])
+        ])
+      ])
+    ]));
+  }
+
+  // ---- 保存询问 ----
+  if (_vm.saveAsk) {
+    children.push(_c('div', { staticClass: ['askModal'] }, [
+      _c('div', { staticClass: ['askPanel'] }, [
+        _c('text', { staticClass: ['askTitle'] }, [
+          _vm._v('保存到 ' + _vm._s(_vm.saveDir))
+        ]),
+        _c('div', { staticClass: ['askRow'] }, [
+          _c('div', { staticClass: ['askBtn', 'askMain'],
+                      on: { click: function () { _vm.saveAskNow(); } } }, [
+            _c('text', { staticClass: ['askText'],
+                         on: { click: function () { _vm.saveAskNow(); } } },
+              [_vm._v('立即保存')])
+          ]),
+          _c('div', { staticClass: ['askBtn', 'askWait'],
+                      on: { click: function () { _vm.saveAskWait(); } } }, [
+            _c('text', { staticClass: ['askText'],
+                         on: { click: function () { _vm.saveAskWait(); } } },
+              [_vm._v('等大图')])
+          ]),
+          _c('div', { staticClass: ['askBtn', 'askCancel'],
+                      on: { click: function () { _vm.saveAskCancel(); } } }, [
+            _c('text', { staticClass: ['askText'],
+                         on: { click: function () { _vm.saveAskCancel(); } } },
+              [_vm._v('取消')])
+          ])
+        ])
+      ])
+    ]));
+  }
+
+  // ---- 全屏 ----
+  if (_vm.fullscreen) {
+    children.push(_c('div', { staticClass: ['fullscreenLayer'] }, [
+      _c('div', { staticClass: ['fsBar'] }, [
+        _c('text', { staticClass: ['fsZoomText'] }, [_vm._v(_vm.fsZoomText)]),
+        _c('div', { staticClass: ['fsBtns'] }, [
+          _c('div', { staticClass: ['fsBtn', 'fsBtnOn'],
+                      on: { click: function () { _vm.zoomIn(); } } }, [
+            _c('text', { staticClass: ['fsBtnText'],
+                         on: { click: function () { _vm.zoomIn(); } } }, [_vm._v('+')])
+          ]),
+          _c('div', { staticClass: ['fsBtn', 'fsBtnOn'],
+                      on: { click: function () { _vm.zoomOut(); } } }, [
+            _c('text', { staticClass: ['fsBtnText'],
+                         on: { click: function () { _vm.zoomOut(); } } }, [_vm._v('-')])
+          ]),
+          _c('div', { staticClass: ['fsBtn', 'fsBtnReset'],
+                      on: { click: function () { _vm.zoomReset(); } } }, [
+            _c('text', { staticClass: ['fsBtnText'],
+                         on: { click: function () { _vm.zoomReset(); } } }, [_vm._v('1:1')])
+          ]),
+          _c('div', { staticClass: ['fsBtn', 'fsBtnClose'],
+                      on: { click: function () { _vm.closeFullscreen(); } } }, [
+            _c('text', { staticClass: ['fsBtnText'],
+                         on: { click: function () { _vm.closeFullscreen(); } } }, [_vm._v('×')])
+          ])
+        ])
+      ]),
+      _c('div', {
+        staticClass: ['fsStage'],
+        on: {
+          click: function () { _vm.closeFullscreen(); },
+          touchstart: function (e) { _vm.onFsTouchStart(e); },
+          touchmove: function (e) { _vm.onFsTouchMove(e); },
+          touchend: function (e) { _vm.onFsTouchEnd(e); }
+        }
+      }, [
+        _c('div', { staticClass: ['fsCanvas'], style: _vm.fsCanvasStyle }, [
+          _vm.imgUrl ? _c('image', {
+            staticClass: ['fullscreenImg'],
+            attrs: { src: _vm.imgUrl, resize: 'contain' }
+          }) : _vm._e()
+        ])
+      ])
+    ]));
+  }
+
+  return _c('div', { staticClass: ['root'] }, children);
+};
+
+var staticRenderFns = [];
+
+var _exports = script;
+_exports.render = render;
+_exports.staticRenderFns = staticRenderFns;
+_exports._compiled = true;
+_exports._scopeId = 'data-v-rp';
+_exports.themes = {};
+_exports.style = Object.assign({}, style_0['_']);
+_exports.__file = 'pages/index/index.vue';
+
+var IndexComponent = _exports;
+
+class PageIndex extends BasePage {
+  constructor() { super(); }
+  onLoad(options) {
+    super.onLoad(options);
+    console.warn('[RP] PageIndex onLoad');
+    this.setRootComponent(IndexComponent);
+  }
+}
+
+export { PageIndex as default };

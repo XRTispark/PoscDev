@@ -1,0 +1,88 @@
+// ===== 随机图 v1.7.9 完整还原 - App =====
+
+class PageRes extends $falcon.Page {
+  constructor() {
+    super();
+    this.falconOnTokens = [];
+    this.timeoutTokens = [];
+    this.intervalTokens = [];
+  }
+  on(n, c) {
+    var t = $falcon.on(n, c);
+    this.falconOnTokens.push([t, n]);
+    return t;
+  }
+  off(n, c) { $falcon.off(n, c); }
+  trigger(n, o) { $falcon.trigger(n, o); }
+  setTimeout(f, ms) {
+    var t = setTimeout(f, ms);
+    this.timeoutTokens.push(t);
+    return t;
+  }
+  clearTimeout(t) { clearTimeout(t); }
+  setInterval(f, ms) {
+    var t = setInterval(f, ms);
+    this.intervalTokens.push(t);
+    return t;
+  }
+  clearInterval(t) { clearInterval(t); }
+  release() {
+    for (var i = 0; i < this.falconOnTokens.length; i++) {
+      try { $falcon.off(this.falconOnTokens[i][1]); } catch (e) {}
+    }
+    this.falconOnTokens = [];
+    for (var j = 0; j < this.timeoutTokens.length; j++) {
+      try { clearTimeout(this.timeoutTokens[j]); } catch (e) {}
+    }
+    for (var k = 0; k < this.intervalTokens.length; k++) {
+      try { clearInterval(this.intervalTokens[k]); } catch (e) {}
+    }
+    this.timeoutTokens = [];
+    this.intervalTokens = [];
+  }
+}
+
+class BasePage extends PageRes {
+  constructor() { super(); }
+  onLoad(o) {}
+  onShow() {}
+  onHide() {}
+  onUnload() { this.release(); }
+  beforeVueInstantiate() {}
+}
+
+class App extends $falcon.App {
+  constructor() { super(); }
+  onLaunch(options) {
+    super.onLaunch(options);
+    var w = 1020;
+    try {
+      if ($falcon.env && $falcon.env.screenWidth) w = $falcon.env.screenWidth;
+    } catch (e) {}
+    try {
+      this.setViewPort(w);
+      console.warn('[RP] setViewPort ' + w);
+    } catch (e) {
+      console.warn('[RP] setViewPort fail: ' + e);
+    }
+  }
+  onShow() { super.onShow(); }
+  onHide() { super.onHide(); }
+  onDestroy() { super.onDestroy(); }
+}
+
+App.meta = {
+  pages: { index: 'pages/index/index.js' },
+  props: {},
+  options: { style: { lessPaths: ['styles'] } }
+};
+App.meta.isSingleJsBundle = false;
+
+$falcon.__AppClazz = App;
+
+$falcon.__loadModuleDefault = async function (fileName) {
+  var mod = await import('./' + fileName + '.js');
+  return mod.default;
+};
+
+console.warn('[RP] app ready');
