@@ -42,6 +42,15 @@ quickjs-win64/
 quickjs-win64.zip
 qjs_all.zip
 node_modules/
+# 上游工具链与设备依赖（70MB / 741KB，用 docs/upstream/README.md 里的命令拉取）
+vendor/miniapp-upstream/_toolchains/
+vendor/miniapp-upstream/_versioninfo/
+vendor/penosext-toolchain/
+# 上游仓库整份克隆（本机 github.com 被 hosts 屏蔽，按需自行拉取）
+vendor/penosext-miniapp/
+miniapp-main/
+*.tar.bz2
+*.tar.gz
 
 # ---------- 6. 例外：需要入库的构建产物 ---------
 # browser-miniapp/dist 是 Vue 模板的编译结果，本机无 node 无法重新生成，必须入库
@@ -71,18 +80,18 @@ desktop.ini
 .env
 .env.*
 
-# ---------- 10. 设备拉取记录 ---------
-# work/device_* 里是整包（含 .so / .js.bin），默认排除；只保留分析的结论文档
+# ---------- 10. 设备侧抓取记录 ---------------------------
+# work/device_* 里是从设备抓的 .so / .js.bin，默认排除，只留人类可读的分析文档
 work/device_*/
 
-# ---------- 11. 逆向分析解包与实验产物 ---------
+# ---------- 11. 分析输出与实验产物 -----------------------
 work/analysis/
 work/port_penbili/
 work/port_penbili_*.amr
 
-# ---------- 12. penbili-port 构建产物 ---------
+# ---------- 12. penbili-port 构建产物 --------------------
 projects/penbili-port/dist/
 releases/port/*.amr
 
-# Ƕ�׵ĵ������ֿ⣨�Դ� .git����Ϊ��ͨĿ¼ʹ�ã�����Ϊ submodule��
-vendor/penosext-miniapp/
+# ---------- 13. 项目内测试产物 ---------------------------
+projects/cvi_port_device/_test_out.amr
