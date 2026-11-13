@@ -104,3 +104,11 @@ releases/port/*.amr
 
 # ---------- 13. 项目内测试产物 ---------------------------
 projects/cvi_port_device/_test_out.amr
+
+# 模板里的编译器与产物
+projects/miniapp-template/qjsc20200705.exe
+projects/miniapp-template/*.dll
+projects/miniapp-template/*.amr
+projects/miniapp-template/*.js.bin
+projects/miniapp-template/*.c
+work/ref_session/
