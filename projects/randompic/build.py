@@ -32,6 +32,23 @@ SO_SRC = r'E:\A CODING\LoliCVi\work\loli_ref\libjsapi_bridge.so'
 SO_KEY = 'libs/libjsapi_bridge.so'
 WITH_SO = os.path.exists(SO_SRC)
 
+# 桌面图标必需：缺 props 时 packages.json 记 props=null，从桌面点击启动会黑屏
+PROPS = {
+    'addDesktop': {
+        'almond_platform': True, 'apollo_platform': True, 'cherry_platform': True,
+        'coco_platform': True, 'd2_platform': True, 'd3_platform': True,
+        'exam_platform': True, 'hermes_platform': True, 'hermes_plus_platform': True,
+        'kiwi_platform': True, 'mango_platform': True, 'melon_platform': True,
+        'olive_platform': True, 'orange_platform': True, 'p6_platform': True,
+        'peach_platform': True, 'pear_platform': True, 'pineapple_platform': True,
+        'plum_platform': True, 'popcorn_platform': True, 'x3s_platform': True,
+        'y02_1_platform': True, 'y02_platform': True, 'y03_platform': True,
+        'y05_platform': True, 'y06_platform': True, 'y07_platform': True,
+        'y08_platform': True, 'y09_platform': True, 'y09p_platform': True,
+        'y11_platform': True, 'y24_platform': True,
+    }
+}
+
 
 def compile_module(js_path, out_bin):
     """用 qjsc 编译单个 js 模块 -> .js.bin。必须在文件所在目录、用相对文件名。"""
@@ -81,6 +98,7 @@ def build():
         'appid': APPID,
         'icon': '',
         'quickjs': {'version': '20200705', 'bigNum': False},
+        'props': PROPS,
         'cert': cert,
     }
     out = os.path.join(ROOT, '%s.%s.amr' % (APPNAME, VERSION))
