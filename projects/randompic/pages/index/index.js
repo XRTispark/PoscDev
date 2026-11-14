@@ -20,6 +20,13 @@ class BasePage extends PageRes {
   beforeVueInstantiate() {}
 }
 
+// ================= 安全转字符串 =================
+function safeStr(v) {
+  if (v === null || v === undefined) return '';
+  if (typeof v === 'string') return v;
+  try { return JSON.stringify(v); } catch (e) { return '' + v; }
+}
+
 // ================= HTTP 返回解包 =================
 function unwrapHttp(r) {
   var body = r;
@@ -200,7 +207,9 @@ var script = {
       noticeLines: [],
 
       // --- 编辑 ---
-      editingKey: ''
+      editingKey: '',
+      lastSavePath: '',
+      fitMode: 'contain'
     };
   },
 
@@ -221,6 +230,7 @@ var script = {
   mounted: function () {
     var self = this;
     console.warn('[RP] mounted, source=' + this.curSource.id);
+
     // 首屏延迟取图，避免和渲染竞争
     setTimeout(function () {
       if (!self.imgUrl && !self.busy) self.fetchImage();
@@ -655,21 +665,35 @@ var script = {
       }
       if (!fn) { console.warn('[RP] no-downloadFile'); return; }
 
-      var name = 'rp_' + Date.now() + '.jpg';
-      var dir = this.saveDir.charAt(0) === '/' ? this.saveDir : '/' + this.saveDir;
+      // 设备行为（实测）：
+      //   downloadFile({url}) 只会把图下载到它自己的 LRU 缓存并返回缓存路径，
+      //   path / dir / savePath 等字段一律被忽略。
+      //   本机没有 fs 模块，无法把缓存复制到相册，因此这里只做「下载到缓存」，
+      //   并把缓存路径反馈给用户（可用 adb 手动导出）。
+      var t0 = Date.now();
+      console.warn('[RP] dl ' + url.slice(0, 80));
 
-      console.warn('[RP] dl -> ' + dir + '/' + name);
       try {
-        fn.call(owner, {
-          url: url,
-          dir: dir,
-          name: name,
-          savePath: dir + '/' + name
-        }).then(function (r) {
-          console.warn('[RP] dl ok ' + JSON.stringify(r).slice(0, 120));
-        })['catch'](function (e) {
-          console.warn('[RP] dl fail ' + e);
-        });
+        var r = fn.call(owner, { url: url });
+        if (r && typeof r.then === 'function') {
+          r.then(function (v) {
+            var p = safeStr(v);
+            try {
+              var o = JSON.parse(p);
+              if (o && o.result) p = o.result;
+            } catch (e) {}
+            var ms = Date.now() - t0;
+            console.warn('[RP] dl ok ' + ms + 'ms ' + p);
+            self.lastSavePath = p;
+            self.imgHint = '已缓存 ' + ms + 'ms';
+            self.saveAsk = false;
+          })['catch'](function (e) {
+            console.warn('[RP] dl fail ' + e);
+            self.imgHint = '下载失败';
+          });
+        } else {
+          console.warn('[RP] dl sync ' + safeStr(r).slice(0, 120));
+        }
       } catch (e) {
         console.warn('[RP] dl throw ' + e);
       }
@@ -771,6 +795,12 @@ var script = {
     showHelp: function () { this.helpShow = true; },
     closeHelp: function () { this.helpShow = false; },
 
+    // 点击图片切换填充方式：contain -> cover -> contain
+    toggleFit: function () {
+      this.fitMode = (this.fitMode === 'contain') ? 'cover' : 'contain';
+      console.warn('[RP] fit=' + this.fitMode);
+    },
+
     noop: function () {}
   }
 };
@@ -805,14 +835,15 @@ var style_0 = { '_': {
           paddingLeft: '10px', paddingRight: '10px' },
   left: { width: '620px', height: '146px', marginRight: '10px' },
   imgBox: { width: '604px', height: '146px', backgroundColor: '#e8eaed',
-            borderRadius: '5px', display: 'flex',
-            alignItems: 'center', justifyContent: 'center',
-            overflow: 'hidden' },
+            borderRadius: '5px', display: 'flex', overflow: 'hidden' },
   imgNotice: { width: '564px', fontSize: '13px', color: '#5b6b7c',
                textAlign: 'center', lineHeight: '18px' },
   noticeLine: { fontSize: '12px', color: '#8892a0', marginTop: '4px' },
-  imgPlaceholder: { fontSize: '15px', color: '#8892a0' },
-  loadingText: { fontSize: '13px', color: '#55606e', marginTop: '6px' },
+  imgPlaceholder: { fontSize: '15px', color: '#8892a0',
+                    width: '604px', height: '146px', textAlign: 'center' },
+  stageImg: { width: '604px', height: '146px' },
+  loadingText: { fontSize: '13px', color: '#55606e',
+                  width: '604px', height: '146px', textAlign: 'center' },
   metaText: { width: '564px', fontSize: '13px', color: '#55606e',
               marginTop: '6px', overflow: 'ellipsis' },
   waitWrap: { position: 'absolute', top: '58px', width: '200px',
@@ -992,7 +1023,7 @@ var render = function () {
 
   var imgBox = _c('div', {
     staticClass: ['imgBox'],
-    on: { click: function () { _vm.onStageClick(); } }
+    on: { click: function () { _vm.toggleFit(); } }
   }, imgBoxChildren);
 
   var metaRow = _vm.imgMeta
