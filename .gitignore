@@ -124,3 +124,23 @@ projects/randompic/*.amr
 projects/randompic/*.js.bin
 projects/randompic/*.c
 work/rp179_*.txt
+
+# ---------- 15. 笔上DSH 黑屏修复交付物 --------------------
+# 交付包 appid 仍是 8001891010070002，覆盖安装即可修复；qjsc 可随时重生成
+!work/dsh-fix/dsh_pen_fixed.amr
+# 但同目录的实验变体包 / 字节码 / 抓图 / 中间诊断脚本不入库
+work/dsh-fix/*.js.bin
+work/dsh-fix/*.c
+work/dsh-fix/*.png
+work/dsh-fix/dsh_C_bin_single.amr
+work/dsh-fix/dsh_D_src_multi.amr
+work/dsh-fix/dsh_E_bin_multi.amr
+work/dsh-fix/dsh_F_global.amr
+work/dsh-fix/js-framework.min.bin
+work/dsh-fix/jsfm-nvue.js.bin
+work/dsh-fix/analyze_log.py
+work/dsh-fix/check_*.py
+work/dsh-fix/probe_*.py
+work/dsh-fix/read_typeerr.py
+work/dsh-fix/show_probe_full.py
+work/dsh-fix/verify_visual.py

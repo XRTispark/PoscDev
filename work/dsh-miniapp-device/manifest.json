@@ -1,0 +1,17 @@
+{
+  "appName": "笔上DSH",
+  "version": "1.1.2",
+  "appid": "8001891010070002",
+  "icon": "ios_icon.png",
+  "quickjs": {
+    "version": "20200705",
+    "bigNum": false
+  },
+  "single-js-bundle": true,
+  "cert": {
+    "app.js": {
+      "size": 75957,
+      "md5": "589676adfb529b2c5210a28ba279ffd8"
+    }
+  }
+}
