@@ -27,6 +27,11 @@ MODULES = [
     ('index.js.bin', os.path.join(ROOT, 'pages', 'index', 'index.js')),
 ]
 
+# 可选：附带原生库（loli 的 bridge，提供文件操作与 shell）
+SO_SRC = r'E:\A CODING\LoliCVi\work\loli_ref\libjsapi_bridge.so'
+SO_KEY = 'libs/libjsapi_bridge.so'
+WITH_SO = os.path.exists(SO_SRC)
+
 
 def compile_module(js_path, out_bin):
     """用 qjsc 编译单个 js 模块 -> .js.bin。必须在文件所在目录、用相对文件名。"""
@@ -35,7 +40,7 @@ def compile_module(js_path, out_bin):
     cfile = os.path.join(d, name + '.c')
     cname = 'qjsc_' + re.sub(r'[^A-Za-z0-9_]', '_', name)
 
-    r = subprocess.run([QJSC, '-m', '-N', cname, '-o', cfile, '-c', name],
+    r = subprocess.run([QJSC, '-m', '-M', 'bridge', '-N', cname, '-o', cfile, '-c', name],
                        cwd=d, capture_output=True)
     if r.returncode != 0 or not os.path.exists(cfile):
         raise SystemExit('编译失败 %s:\n%s' % (name, r.stderr.decode('utf-8', 'replace')))
@@ -61,6 +66,12 @@ def build():
     files = {}
     for bin_name, src in MODULES:
         files[bin_name] = compile_module(src, os.path.join(ROOT, bin_name))
+
+    # 附带 loli 的 bridge 库（提供文件操作与 shell，用于保存图片）
+    if WITH_SO:
+        with open(SO_SRC, 'rb') as f:
+            files[SO_KEY] = f.read()
+        print('  %-20s %6d B (bridge)' % (SO_KEY, len(files[SO_KEY])))
 
     cert = {k: {'size': len(v), 'md5': hashlib.md5(v).hexdigest()}
             for k, v in files.items()}

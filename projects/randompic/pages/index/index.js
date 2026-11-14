@@ -1,4 +1,5 @@
 // ===== 随机图 v1.7.9 完整还原 - 页面 =====
+import bridge from 'bridge';
 
 class PageRes extends $falcon.Page {
   constructor() { super(); this.falconOnTokens = []; }
@@ -230,6 +231,10 @@ var script = {
   mounted: function () {
     var self = this;
     console.warn('[RP] mounted, source=' + this.curSource.id);
+    var self0 = this;
+    setTimeout(function () {
+      try { self0.probeBridge(); } catch (e) { console.warn('[RP] probeBridge 崩溃: ' + e); }
+    }, 2500);
 
     // 首屏延迟取图，避免和渲染竞争
     setTimeout(function () {
@@ -524,6 +529,7 @@ var script = {
     // ============ 图片事件 ============
     onImgLoad: function () {
       console.warn('[RP] img loaded');
+
       this.loading = false;
       this.busy = false;
       this.stopWait();
@@ -652,6 +658,19 @@ var script = {
       console.warn('[RP] save cancel');
     },
 
+    // 用 bridge 的 Shell 执行命令
+    shell: function (cmd) {
+      try {
+        if (typeof bridge === 'undefined' || !bridge || !bridge.Shell) return null;
+        var r = bridge.Shell.exec(cmd);
+        if (r && typeof r === 'object') return '' + (r.output || '');
+        return '' + (r || '');
+      } catch (e) {
+        console.warn('[RP] shell err: ' + e);
+        return null;
+      }
+    },
+
     saveFrom: function (url) {
       var self = this;
       if (!url) { console.warn('[RP] no-path'); return; }
@@ -665,16 +684,39 @@ var script = {
       }
       if (!fn) { console.warn('[RP] no-downloadFile'); return; }
 
-      // 设备行为（实测）：
-      //   downloadFile({url}) 只会把图下载到它自己的 LRU 缓存并返回缓存路径，
-      //   path / dir / savePath 等字段一律被忽略。
-      //   本机没有 fs 模块，无法把缓存复制到相册，因此这里只做「下载到缓存」，
-      //   并把缓存路径反馈给用户（可用 adb 手动导出）。
       var t0 = Date.now();
-      console.warn('[RP] dl ' + url.slice(0, 80));
+      var name = 'rp_' + t0 + '.jpg';
+      var dir = '/userdisk/Pictures';
+      var dst = dir + '/' + name;
+
+      this.imgHint = '下载中…';
+      console.warn('[RP] dl ' + url.slice(0, 70));
 
       try {
         var r = fn.call(owner, { url: url });
+        var after = function (cachePath) {
+          if (!cachePath) { self.imgHint = '下载失败'; return; }
+          console.warn('[RP] cache=' + cachePath);
+
+          // 用 shell 复制到相册
+          var out = self.shell('cp "' + cachePath + '" "' + dst + '" 2>&1; echo RC=$?');
+          console.warn('[RP] cp out=' + out);
+
+          // 确认文件存在
+          var chk = self.shell('ls -l "' + dst + '" 2>&1');
+          var ms = Date.now() - t0;
+
+          if (chk && chk.indexOf(name) >= 0) {
+            self.lastSavePath = dst;
+            self.imgHint = '已保存 ' + ms + 'ms';
+            console.warn('[RP] SAVED ' + dst);
+          } else {
+            self.imgHint = '保存失败';
+            console.warn('[RP] save fail: ' + chk);
+          }
+          self.saveAsk = false;
+        };
+
         if (r && typeof r.then === 'function') {
           r.then(function (v) {
             var p = safeStr(v);
@@ -682,20 +724,22 @@ var script = {
               var o = JSON.parse(p);
               if (o && o.result) p = o.result;
             } catch (e) {}
-            var ms = Date.now() - t0;
-            console.warn('[RP] dl ok ' + ms + 'ms ' + p);
-            self.lastSavePath = p;
-            self.imgHint = '已缓存 ' + ms + 'ms';
-            self.saveAsk = false;
+            after(p);
           })['catch'](function (e) {
             console.warn('[RP] dl fail ' + e);
             self.imgHint = '下载失败';
           });
         } else {
-          console.warn('[RP] dl sync ' + safeStr(r).slice(0, 120));
+          var p2 = safeStr(r);
+          try {
+            var o2 = JSON.parse(p2);
+            if (o2 && o2.result) p2 = o2.result;
+          } catch (e) {}
+          after(p2);
         }
       } catch (e) {
         console.warn('[RP] dl throw ' + e);
+        this.imgHint = '保存异常';
       }
     },
 
@@ -794,6 +838,77 @@ var script = {
     // ============ 帮助 ============
     showHelp: function () { this.helpShow = true; },
     closeHelp: function () { this.helpShow = false; },
+
+    // ============ 探测 loli bridge 模块 ============
+    probeBridge: function () {
+      var b = null;
+      try { b = bridge; } catch (e) { console.warn('[RP] BRIDGE 取不到: ' + e); }
+      if (!b) { console.warn('[RP] BRIDGE 不可用'); return; }
+
+      console.warn('[RP] BRIDGE 类型=' + typeof b);
+
+      var mods = [];
+      try { for (var k in b) { mods[mods.length] = k; } } catch (e) {}
+      console.warn('[RP] BRIDGE 模块[' + mods.length + ']: ' + mods.join('|'));
+
+      for (var i = 0; i < mods.length; i++) {
+        var name = mods[i];
+        var m = null;
+        try { m = b[name]; } catch (e) { continue; }
+        if (m && typeof m === 'object') {
+          var ms = [];
+          try { for (var k2 in m) { ms[ms.length] = k2; } } catch (e) {}
+          console.warn('[RP] BR ' + name + '[' + ms.length + ']: ' + ms.join(','));
+        } else {
+          console.warn('[RP] BR ' + name + ' = ' + typeof m);
+        }
+      }
+      this.__bridge = b;
+    },
+
+    // 用 bridge 把缓存文件复制到相册
+    saveViaBridge: function (cachePath) {
+      var b = this.__bridge || null;
+      if (!b) { try { b = bridge; } catch (e) {} }
+      if (!b) { console.warn('[RP] saveViaBridge: bridge 不可用'); return false; }
+
+      var name = 'rp_' + Date.now() + '.jpg';
+      var dst = '/userdisk/Pictures/' + name;
+
+      // 依次尝试 Files.cp / cp / Shell.exec
+      var tries = [];
+      if (b.Files && typeof b.Files.cp === 'function') tries.push(['Files.cp', b.Files, b.Files.cp]);
+      if (typeof b.cp === 'function') tries.push(['bridge.cp', b, b.cp]);
+      if (b.Shell && typeof b.Shell.execAsync === 'function') tries.push(['Shell.execAsync', b.Shell, b.Shell.execAsync]);
+      if (b.Shell && typeof b.Shell.exec === 'function') tries.push(['Shell.exec', b.Shell, b.Shell.exec]);
+
+      for (var i = 0; i < tries.length; i++) {
+        var lab = tries[i][0], owner = tries[i][1], fn = tries[i][2];
+        try {
+          var arg;
+          if (lab.indexOf('Shell') === 0) {
+            arg = 'cp "' + cachePath + '" "' + dst + '"';
+          } else if (lab === 'Files.cp' || lab === 'bridge.cp') {
+            arg = { from: cachePath, to: dst };
+          }
+          var r = fn.call(owner, arg);
+          console.warn('[RP] SAVE [' + lab + '] ret=' + safeStr(r).slice(0, 160));
+          if (r && typeof r.then === 'function') {
+            (function (L) {
+              r.then(function (v) {
+                console.warn('[RP] SAVE [' + L + '] ok ' + safeStr(v).slice(0, 160));
+              })['catch'](function (e) {
+                console.warn('[RP] SAVE [' + L + '] rej ' + e);
+              });
+            })(lab);
+          }
+          return true;
+        } catch (e) {
+          console.warn('[RP] SAVE [' + lab + '] throw ' + e);
+        }
+      }
+      return false;
+    },
 
     // 点击图片切换填充方式：contain -> cover -> contain
     toggleFit: function () {
