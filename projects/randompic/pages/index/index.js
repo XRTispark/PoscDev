@@ -72,6 +72,14 @@ var SOURCES = [
           { value: '1', label: '仅 R18' },
           { value: '2', label: '不限' }
         ]
+      },
+      {
+        key: 'size', label: '图片尺寸', type: 'select',
+        items: [
+          { value: 'small', label: '小图 small（约 40KB，快）' },
+          { value: 'regular', label: '常规 regular（约 600KB）' },
+          { value: 'original', label: '原图 original（数 MB，很慢）' }
+        ]
       }
     ]
   },
@@ -148,13 +156,19 @@ var script = {
       sourceIds: ['lolicon', 'yuki', 'xjh-acg', 'paugram', 'alcy'],
       curIdx: 0,
       cfgMap: {},
-      curCfg: { size: 'regular', proxy: 'i.pixiv.re', tag: '', r18: '0' },
+      // 默认 small：设备跨境线约 10KB/s，regular(master1200) 约 600KB 会超时不显示
+      curCfg: { size: 'small', proxy: 'i.pixiv.re', tag: '', r18: '0' },
 
       // --- 图片 ---
       imgUrl: '',
       imgMeta: '',
       imgHint: '点击「获取图片」开始',
-      imgKey: '',
+      // 变化 key：falcon 的 image 组件不响应 attrs.src 变化，
+      // 必须让 VNode 的 key 变化才会销毁重建、重新下载图片。
+      imgKey: 0,
+      // 请求序号：作废迟到的旧异步回调，避免切源后旧结果覆盖新图
+      reqSeq: 0,
+      loadTimer: null,
       remoteUrl: '',
       bigUrl: '',
       bigPath: '',
@@ -226,6 +240,7 @@ var script = {
   beforeDestroy: function () {
     if (this.timer) { clearInterval(this.timer); this.timer = null; }
     if (this.fsTimer) { clearTimeout(this.fsTimer); this.fsTimer = null; }
+    if (this.loadTimer) { clearTimeout(this.loadTimer); this.loadTimer = null; }
   },
 
   mounted: function () {
@@ -280,11 +295,11 @@ var script = {
       var id = this.curSource.id;
       var cfg = this.cfgMap[id];
       if (!cfg) {
-        cfg = { size: 'regular', proxy: 'i.pixiv.re', tag: '', r18: '0' };
+        cfg = { size: 'small', proxy: 'i.pixiv.re', tag: '', r18: '0' };
         this.cfgMap[id] = cfg;
       }
       // 补齐默认
-      if (cfg.size === undefined) cfg.size = 'regular';
+      if (cfg.size === undefined) cfg.size = 'small';
       if (cfg.proxy === undefined) cfg.proxy = 'i.pixiv.re';
       if (cfg.tag === undefined) cfg.tag = '';
       if (cfg.r18 === undefined) cfg.r18 = '0';
@@ -298,7 +313,12 @@ var script = {
 
     // ============ 源切换 ============
     switchSource: function (i) {
-      if (this.busy) return;
+      // 不再被 busy 挡住：切源永远允许，让新的请求作废旧的。
+      if (i === this.curIdx) {
+        // 点当前标签也视为刷新
+        this.fetchImage();
+        return;
+      }
       this.curIdx = i;
       this.applySource();
       console.warn('[RP] switch -> ' + this.curSource.id);
@@ -391,10 +411,16 @@ var script = {
 
     // ============ 取图 ============
     fetchImage: function () {
-      if (this.busy) return;
       var self = this;
       var src = this.curSource;
+      // 每次请求分配序号：迟到的旧异步回调一律作废，避免切源后旧结果覆盖新图。
+      var seq = ++this.reqSeq;
 
+      // 关键修复：设备上的 falcon image 组件会复用 VNode，不响应 attrs.src 变化，
+      // 表现为「切源/刷新后画面仍是第一张图」。先清空旧图并完成一次渲染，
+      // 再配合 imgKey 变化强制销毁重建组件。
+      this.imgUrl = '';
+      this.imgKey++;
       this.busy = true;
       this.loading = true;
       this.bigShown = false;
@@ -403,21 +429,40 @@ var script = {
       this.imgMeta = '';
       this.noticeLines = [];
       this.startWait();
+      this.armLoadTimeout(seq);
 
-      console.warn('[RP] fetch ' + src.id + ' type=' + src.type);
+      console.warn('[RP] fetch #' + seq + ' ' + src.id + ' type=' + src.type);
 
       if (src.type === 'json') {
-        this.fetchJson(src);
+        this.fetchJson(src, seq);
       } else {
-        this.fetchImg(src);
+        this.fetchImg(src, seq);
       }
     },
 
-    fetchJson: function (src) {
+    // image 组件在弱网下可能既不触发 load 也不触发 error（大图下载超时），
+    // 会让 busy 永久为 true、所有「刷新/切源」被挡住。兜底释放并给提示。
+    armLoadTimeout: function (seq) {
+      var self = this;
+      if (this.loadTimer) { clearTimeout(this.loadTimer); this.loadTimer = null; }
+      this.loadTimer = setTimeout(function () {
+        self.loadTimer = null;
+        if (seq !== self.reqSeq) return;
+        if (!self.loading && !self.busy) return;
+        console.warn('[RP] img timeout #' + seq + ' url=' + self.imgUrl.slice(0, 80));
+        self.loading = false;
+        self.busy = false;
+        self.stopWait();
+        self.imgHint = '图片加载超时，点「获取图片」重试';
+      }, 25000);
+    },
+
+    fetchJson: function (src, seq) {
       var self = this;
       var url = this.buildUrl(src);
 
       this.httpGet(url).then(function (txt) {
+        if (seq !== self.reqSeq) { console.warn('[RP] json stale #' + seq); return; }
         console.warn('[RP] json ok len=' + txt.length);
         var info = self.parseJson(src.id, txt);
         if (!info || !info.url) {
@@ -428,16 +473,25 @@ var script = {
         if (info.notice) self.noticeLines = [info.notice];
         self.setImg(info.url, src.name);
       })['catch'](function (e) {
+        if (seq !== self.reqSeq) return;
         console.warn('[RP] json fail ' + e);
         self.onImgError('' + e);
       });
     },
 
-    fetchImg: function (src) {
+    fetchImg: function (src, seq) {
       var self = this;
       var url = this.proxyUrl(src.endpoint);
-      console.warn('[RP] direct ' + url);
-      this.setImg(url, src.name);
+      // 直出源 endpoint 是固定 URL，刷新时 URL 不变会被缓存命中，
+      // 表现为「刷新无效」。加时间戳参数让每次都是新 URL。
+      url += (url.indexOf('?') >= 0 ? '&' : '?') + '_rp=' + Date.now() + '_' + seq;
+      console.warn('[RP] direct #' + seq + ' ' + url);
+      // 跨一个 tick 再设值，确保「清空 -> 重建」的中间态确实渲染出去。
+      var fire = function () {
+        if (seq !== self.reqSeq) return;
+        self.setImg(url, src.name);
+      };
+      try { setTimeout(fire, 60); } catch (e) { fire(); }
     },
 
     buildUrl: function (src) {
@@ -450,8 +504,11 @@ var script = {
       } else if (src.id === 'lolicon') {
         if (cfg.tag) parts.push('tag=' + encodeURIComponent(cfg.tag));
         if (cfg.r18) parts.push('r18=' + encodeURIComponent(cfg.r18));
-        parts.push('size=regular');
+        // size 决定 urls 里返回哪一档；small 约 40KB，跨境线可秒开
+        parts.push('size=' + encodeURIComponent(cfg.size || 'small'));
         parts.push('num=1');
+        // 接口结果也加扰动，避免 http 层缓存同一张图
+        parts.push('_rp=' + Date.now() + '_' + this.reqSeq);
       }
       if (parts.length === 0) return url;
       return url + (url.indexOf('?') >= 0 ? '&' : '?') + parts.join('&');
@@ -488,7 +545,17 @@ var script = {
         if (!arr.length) return null;
         var o = arr[0];
         var uu = '';
-        if (o.urls) uu = o.urls.original || o.urls.regular || '';
+        // lolicon 的 urls 只含当前 size 对应的一个键：
+        // small / mini / thumb / regular / original，不能只认 regular。
+        if (o.urls) {
+          var uk = ['small', 'mini', 'thumb', 'regular', 'original'];
+          for (var ui = 0; ui < uk.length; ui++) {
+            if (o.urls[uk[ui]]) { uu = o.urls[uk[ui]]; break; }
+          }
+          if (!uu) {
+            for (var kk in o.urls) { if (o.urls[kk]) { uu = o.urls[kk]; break; } }
+          }
+        }
         if (!uu) return null;
         var m2 = [];
         if (o.title) m2.push(o.title);
@@ -502,15 +569,16 @@ var script = {
     },
 
     setImg: function (url, label) {
-      var self = this;
       this.imgUrl = url;
       this.remoteUrl = url;
+      // 换图必换 key，强制销毁旧 image 组件，否则设备端不重新下载。
+      this.imgKey++;
       this.imgHint = label + ' · ' + (Date.now() - this.t0) + 'ms';
       this.loading = false;
       this.busy = false;
       this.stopWait();
       this.recordDur(false);
-      console.warn('[RP] img ' + url.slice(0, 90));
+      console.warn('[RP] img key=' + this.imgKey + ' ' + url.slice(0, 90));
     },
 
     proxyUrl: function (u) {
@@ -528,8 +596,8 @@ var script = {
 
     // ============ 图片事件 ============
     onImgLoad: function () {
-      console.warn('[RP] img loaded');
-
+      console.warn('[RP] img loaded key=' + this.imgKey);
+      if (this.loadTimer) { clearTimeout(this.loadTimer); this.loadTimer = null; }
       this.loading = false;
       this.busy = false;
       this.stopWait();
@@ -537,12 +605,14 @@ var script = {
     },
 
     onImgError: function (msg) {
-      console.warn('[RP] img error ' + (msg || ''));
+      console.warn('[RP] img error ' + (msg || '') + ' key=' + this.imgKey);
+      if (this.loadTimer) { clearTimeout(this.loadTimer); this.loadTimer = null; }
       this.loading = false;
       this.busy = false;
       this.stopWait();
       this.imgHint = '取图失败' + (msg ? '：' + msg : '');
       this.imgUrl = '';
+      this.imgKey++;
     },
 
     waitForPaint: function (cb) {
@@ -560,6 +630,7 @@ var script = {
       console.warn('[RP] upgrade big');
       this.waitForPaint(function () {
         self.imgUrl = self.bigUrl;
+        self.imgKey++;
         self.bigShown = true;
         self.upgrading = false;
         if (self.saveAfterBig) {
@@ -1116,6 +1187,7 @@ var render = function () {
   var imgBoxChildren = [];
   if (_vm.imgUrl) {
     imgBoxChildren.push(_c('image', {
+      key: 'img_' + _vm.imgKey,
       staticClass: ['fullscreenImg'],
       attrs: { src: _vm.imgUrl, resize: 'contain' },
       on: {
@@ -1306,6 +1378,7 @@ var render = function () {
       }, [
         _c('div', { staticClass: ['fsCanvas'], style: _vm.fsCanvasStyle }, [
           _vm.imgUrl ? _c('image', {
+            key: 'fs_img_' + _vm.imgKey,
             staticClass: ['fullscreenImg'],
             attrs: { src: _vm.imgUrl, resize: 'contain' }
           }) : _vm._e()
