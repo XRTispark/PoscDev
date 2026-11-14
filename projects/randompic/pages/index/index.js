@@ -72,14 +72,6 @@ var SOURCES = [
           { value: '1', label: '仅 R18' },
           { value: '2', label: '不限' }
         ]
-      },
-      {
-        key: 'size', label: '图片尺寸', type: 'select',
-        items: [
-          { value: 'small', label: '小图 small（约 40KB，快）' },
-          { value: 'regular', label: '常规 regular（约 600KB）' },
-          { value: 'original', label: '原图 original（数 MB，很慢）' }
-        ]
       }
     ]
   },
