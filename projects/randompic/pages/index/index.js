@@ -50,6 +50,81 @@ function unwrapHttp(r) {
   return typeof body === 'string' ? body : JSON.stringify(body);
 }
 
+// ============ downloadFile 返回值解析 ============
+// 设备 http.downloadFile 返回 QuickJS 原生对象，JSON.stringify 可能抛异常；
+// 绝不能先转字符串再 JSON.parse（会退化成 "[object Object]"），必须直接读对象字段。
+function cachePathOf(v) {
+  var cur = v;
+  for (var d = 0; d < 6; d++) {
+    if (cur === null || cur === undefined) return '';
+    if (typeof cur === 'string') {
+      var s = cur.replace(/^\s+|\s+$/g, '');
+      if (s === '[object Object]' || s === 'undefined' || s === 'null' || s === '') return '';
+      var c = s.charAt(0);
+      // 字符串本身可能是一段 JSON：{"result":"/.../cache/lru/<hash>"}
+      if (c === '{' || c === '[') {
+        try { cur = JSON.parse(s); continue; } catch (e) { return s; }
+      }
+      return s;
+    }
+    if (typeof cur !== 'object') return '';
+    var keys = ['result', 'data', 'body', 'text', 'content', 'path', 'filePath', 'savePath', 'file'];
+    var picked = null;
+    for (var i = 0; i < keys.length; i++) {
+      var x = null;
+      try { x = cur[keys[i]]; } catch (e) { x = null; }
+      if (x !== undefined && x !== null && x !== '' && x !== false) { picked = x; break; }
+    }
+    if (picked === null) {
+      // 常见字段都没有：扫一遍可枚举属性，找第一个像本地绝对路径的字符串
+      var kk = [];
+      try { for (var k in cur) { kk.push(k); } } catch (e) {}
+      for (var j = 0; j < kk.length && j < 20; j++) {
+        var yv = null;
+        try { yv = cur[kk[j]]; } catch (e) { yv = null; }
+        if (typeof yv === 'string' && yv.indexOf('/') === 0) { picked = yv; break; }
+      }
+    }
+    if (picked === null) return '';
+    cur = picked;
+  }
+  var out = (typeof cur === 'string') ? cur : '';
+  return out.replace(/^\s+|\s+$/g, '');
+}
+
+function isGoodCache(p) {
+  if (!p || typeof p !== 'string') return false;
+  if (p.indexOf('/') !== 0) return false;                 // 必须是本地绝对路径
+  if (p.indexOf('[object') >= 0 || p.indexOf('undefined') >= 0 || p.indexOf(' ') >= 0) return false;
+  if (p.length < 8 || p.length > 512) return false;
+  return true;
+}
+
+function describeDownload(v) {
+  try {
+    if (v === null) return 'null';
+    if (v === undefined) return 'undefined';
+    var t = typeof v;
+    if (t === 'string') return 'string(' + v.length + ')=' + v.slice(0, 140);
+    if (t !== 'object') return t + '(' + v + ')';
+    var fields = [];
+    var keys = ['result', 'data', 'body', 'text', 'content', 'path', 'filePath', 'savePath', 'file', 'url'];
+    for (var i = 0; i < keys.length; i++) {
+      var x = null;
+      try { x = v[keys[i]]; } catch (e) { x = null; }
+      if (x !== undefined && x !== null) {
+        fields.push(keys[i] + '=' + (typeof x === 'object' ? '<obj>' : ('' + x).slice(0, 90)));
+      }
+    }
+    var all = [];
+    try { for (var k in v) { all.push(k); } } catch (e) { all.push('<for-in throw>'); }
+    var js = '';
+    try { js = JSON.stringify(v); } catch (e) { js = '<stringify throw>'; }
+    return 'object keys=[' + all.slice(0, 16).join(',') + '] fields={' + fields.join(', ') +
+      '} json=' + (js || '').slice(0, 180);
+  } catch (e) { return '<describe throw ' + e + '>'; }
+}
+
 // ================= 图片源定义（照 v1.7.9）=================
 var SOURCES = [
   {
@@ -135,7 +210,9 @@ var HELP_LINES = [
   '（旧版「图片直出」必失败：把图片字节当成 JSON 解析，本版已修）'
 ];
 
-var SAVE_DIRS = ['/userdisk/picture', '/userdisk/Favorite', '/userdisk/favorite'];
+// 设备上真实存在的目录：/userdisk/Pictures（相册）与 /userdisk/Favorite（收藏）
+// 旧值 '/userdisk/picture' / '/userdisk/favorite' 均为小写、设备不存在，会导致保存落空
+var SAVE_DIRS = ['/userdisk/Pictures', '/userdisk/Favorite'];
 
 // ================= 组件 =================
 var script = {
@@ -189,7 +266,7 @@ var script = {
 
       // --- 保存 ---
       saveDir: SAVE_DIRS[0],
-      saveDirName: 'picture',
+      saveDirName: 'Pictures',
       picture: false,
       saveAsk: false,
       saveAfterBig: false,
@@ -270,9 +347,8 @@ var script = {
     },
 
     dirOf: function (name) {
-      if (name === 'Favorite') return '/userdisk/Favorite';
-      if (name === 'favorite') return '/userdisk/favorite';
-      return '/userdisk/picture';
+      if (name === 'Favorite' || name === 'favorite') return '/userdisk/Favorite';
+      return '/userdisk/Pictures';
     },
 
     persist: function () {
@@ -739,70 +815,109 @@ var script = {
       if (!url) { console.warn('[RP] no-path'); return; }
 
       var api = $falcon.jsapi;
+      var t0 = Date.now();
+      var name = 'rp_' + t0 + '.jpg';
+      // 用 UI 里显示并被用户切换的目录（已修正为设备真实存在的目录）
+      var dir = this.saveDir;
+      if (!dir || typeof dir !== 'string' || dir.indexOf('/userdisk/') !== 0) {
+        dir = '/userdisk/Pictures';
+        this.saveDir = dir;
+        this.saveDirName = 'Pictures';
+      }
+      var dst = dir + '/' + name;
+
+      this.imgHint = '下载中…';
+      console.warn('[RP] dl ' + url.slice(0, 70) + ' -> ' + dst);
+
+      // ---- 落盘复制 + 严格校验 ----
+      // 旧版 bug：ls 报错行里也含文件名，光 indexOf(name) 会误判成功。
+      // 现在要求 cp 的 RC=0 且目标文件确实存在、为普通文件且字节数 > 0。
+      var sizeOf = function (path) {
+        var chk = self.shell('test -f "' + path + '" && wc -c < "' + path + '" || echo NOFILE');
+        var n = parseInt(('' + (chk || '')).replace(/[^0-9]/g, '').slice(0, 12), 10);
+        return isNaN(n) ? 0 : n;
+      };
+      var report = function (how, size) {
+        self.lastSavePath = dst;
+        self.imgHint = '已保存 ' + (Date.now() - t0) + 'ms';
+        console.warn('[RP] SAVED ' + dst + ' size=' + size + ' via=' + how);
+        self.saveAsk = false;
+      };
+      var mkDir = function () { self.shell('mkdir -p "' + dir + '" 2>/dev/null; echo DIR=$?'); };
+      var finalize = function (src, how) {
+        // 清理可能的历史残留（旧逻辑曾把 dst 当目录创建过），保证 dst 是普通文件
+        self.shell('rm -rf "' + dst + '" 2>/dev/null');
+        var out = self.shell('cp "' + src + '" "' + dst + '" 2>&1; echo RC=$?');
+        console.warn('[RP] cp(' + how + ') out=' + out);
+        var size = sizeOf(dst);
+        if (size > 0) report(how, size);
+        else {
+          self.imgHint = '保存失败（cp 未落地）';
+          console.warn('[RP] save fail: size=0 cp=' + out);
+          self.saveAsk = false;
+        }
+      };
+
+      var fallbackCurl = function (reason) {
+        console.warn('[RP] fallback curl: ' + reason);
+        // downloadFile 拿不到缓存路径时，直接用设备 curl 下载到目标目录
+        var tmp = '/tmp/' + name;
+        var c = self.shell('curl -k -sS -L --max-time 60 -o "' + tmp + '" "' + url + '" 2>&1; echo RC=$?');
+        var ts = sizeOf(tmp);
+        if (ts > 0) {
+          mkDir();
+          finalize(tmp, 'curl');
+        } else {
+          self.imgHint = '保存失败（下载失败）';
+          console.warn('[RP] curl fail: ' + c + ' / ts=' + ts);
+          self.saveAsk = false;
+        }
+      };
+
+      var handle = function (v) {
+        console.warn('[RP] dl ret ' + describeDownload(v));
+        var p = cachePathOf(v);
+        console.warn('[RP] cache=' + p);
+        // 实测：downloadFile 把 savePath 当「目录」，result 是落盘的真实文件路径
+        // （形如 <savePath>/<hash>）。只要它是个非空文件就 cp 到 dst。
+        // 这样无论它落到临时目录、LRU 缓存、还是直接写文件，逻辑都成立。
+        if (isGoodCache(p) && sizeOf(p) > 0) {
+          mkDir();
+          finalize(p, 'downloadFile');
+          return;
+        }
+        // 万一它直接把完整文件写到了 dst
+        if (sizeOf(dst) > 0) { report('direct', sizeOf(dst)); return; }
+        fallbackCurl('downloadFile bad result: ' + describeDownload(v));
+      };
+
       var fn = null, owner = null;
       if (api.http && typeof api.http.downloadFile === 'function') {
         fn = api.http.downloadFile; owner = api.http;
       } else if (typeof api['http.downloadFile'] === 'function') {
         fn = api['http.downloadFile']; owner = api;
       }
-      if (!fn) { console.warn('[RP] no-downloadFile'); return; }
+      if (!fn) { fallbackCurl('no downloadFile'); return; }
 
-      var t0 = Date.now();
-      var name = 'rp_' + t0 + '.jpg';
-      var dir = '/userdisk/Pictures';
-      var dst = dir + '/' + name;
-
-      this.imgHint = '下载中…';
-      console.warn('[RP] dl ' + url.slice(0, 70));
-
+      // downloadFile 实测需要 savePath（不传则 error:3 "savePath is empty!"），
+      // 且 savePath 是「目录」而非文件路径：返回 result = <savePath>/<hash>。
+      // 用独立临时目录，避免把 dst 变成目录；handle 里再把真实文件 cp 到 dst。
+      var dlDir = '/tmp/rp_dl_' + t0;
+      self.shell('mkdir -p "' + dlDir + '" 2>/dev/null; echo DLDIR=$?');
+      mkDir();
       try {
-        var r = fn.call(owner, { url: url });
-        var after = function (cachePath) {
-          if (!cachePath) { self.imgHint = '下载失败'; return; }
-          console.warn('[RP] cache=' + cachePath);
-
-          // 用 shell 复制到相册
-          var out = self.shell('cp "' + cachePath + '" "' + dst + '" 2>&1; echo RC=$?');
-          console.warn('[RP] cp out=' + out);
-
-          // 确认文件存在
-          var chk = self.shell('ls -l "' + dst + '" 2>&1');
-          var ms = Date.now() - t0;
-
-          if (chk && chk.indexOf(name) >= 0) {
-            self.lastSavePath = dst;
-            self.imgHint = '已保存 ' + ms + 'ms';
-            console.warn('[RP] SAVED ' + dst);
-          } else {
-            self.imgHint = '保存失败';
-            console.warn('[RP] save fail: ' + chk);
-          }
-          self.saveAsk = false;
-        };
-
+        var r = fn.call(owner, { url: url, savePath: dlDir });
         if (r && typeof r.then === 'function') {
-          r.then(function (v) {
-            var p = safeStr(v);
-            try {
-              var o = JSON.parse(p);
-              if (o && o.result) p = o.result;
-            } catch (e) {}
-            after(p);
-          })['catch'](function (e) {
+          r.then(function (v) { handle(v); })['catch'](function (e) {
             console.warn('[RP] dl fail ' + e);
-            self.imgHint = '下载失败';
+            fallbackCurl('promise reject');
           });
         } else {
-          var p2 = safeStr(r);
-          try {
-            var o2 = JSON.parse(p2);
-            if (o2 && o2.result) p2 = o2.result;
-          } catch (e) {}
-          after(p2);
+          handle(r);
         }
       } catch (e) {
         console.warn('[RP] dl throw ' + e);
-        this.imgHint = '保存异常';
+        fallbackCurl('throw ' + e);
       }
     },
 
