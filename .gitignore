@@ -144,3 +144,21 @@ work/dsh-fix/probe_*.py
 work/dsh-fix/read_typeerr.py
 work/dsh-fix/show_probe_full.py
 work/dsh-fix/verify_visual.py
+
+# ---------- 16. 外部克隆与分析工作区 ----------------------
+# dictpen-vm 是 penosext/dictpen-vm 的独立克隆（QEMU 固件模拟器，约 24GB）
+# 文档见 docs/接力开发交接文档.md §5.9；需要时自行 git clone，勿混入本仓库
+dictpen-vm/
+# .analysis 是可重跑的分析中间产物（解包、原子表导出、会话快照、包清单）
+.analysis/
+
+# ---------- 17. Loli3 重写工程 ----------------------------
+# 只提交源码：src/、package.json、build-inject.js、images/、verify_*.py
+# 不提交：安装依赖、构建中间目录、构建产物（可由 build-inject.js 重建）
+work/loli3-rewrite/ui/node_modules/
+work/loli3-rewrite/ui/.falcon_/
+work/loli3-rewrite/ui/.falcon_tmp/
+work/loli3-rewrite/ui/*.amr
+work/loli3-rewrite/artifacts/
+# 注意：pnpm-lock.yaml 要入库 —— 它把 typescript 钉在 5.6.3，
+# 不提交会导致换机器 pnpm install 装到 7.x 后 rollup 插件崩
