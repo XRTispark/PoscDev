@@ -177,3 +177,10 @@ work/_gallery_diff.txt
 # 两个探索/构建工作区（可从文档与脚本重建）
 work/_vm_research/
 work/penosext-build/
+
+# ---------- 19. vendor/ 里重复的 aiot-vue-cli 克隆 ------------
+# vendor/penosext-aiot-vue-cli 是 19MB 的 aiot-vue-cli 克隆（自带 .git，
+# origin = github.com/penosext/aiot-vue-cli），与已入库的 vendor/aiot-vue-cli
+# 逐文件 MD5 完全一致（155/155）。Loli3 的 file: 依赖已指向后者，
+# 这里仅忽略以保持 git status 干净；磁盘副本保留，随时可重新 clone。
+vendor/penosext-aiot-vue-cli/
