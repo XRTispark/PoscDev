@@ -5,6 +5,10 @@
 
 核心目标：让原本为 **X7P（RK-GST / ARM64）** 编译的小程序，能在 **S6P（CVI / ARM32）** 上跑起来。
 
+> 📌 **接手开发请先读 [`docs/接力开发交接文档.md`](docs/接力开发交接文档.md)** —— 它覆盖了 2026-11-16 之后的全部进展
+> （字节码 v1 格式破解、qjsc 链路、随机图还原、Loli3 重写、笔上 DSH、同步工具链、QEMU 模拟器），
+> 并给出产物清单、未提交改动分类与按优先级排的待办。**本 README 只反映到 11-13，冲突时以交接文档为准。**
+
 ---
 
 ## 目录结构
@@ -34,22 +38,32 @@ LoliCVi/
 ├── libs/                      原生库（二进制，不入库）
 │   ├── installed_cvi_original.so   CVI 9.4MB 原版（模块名 RimeIme）
 │   ├── installed_cvi_spell.so      CVI 9.4MB 修复版（模块名 Spell）⭐ 新版首选
+│   ├── installed_cvi_v2089.so      v2.0.89 提取的 10.3MB 新版
 │   └── libquickjs_device.so        设备端 QuickJS
 │
 ├── releases/                  移植前后安装包（不入库，按 .so 架构归类）
 │   ├── x7p/                    X7P 原版（64-bit AArch64）
-│   └── cvi/                    S6P 可用版（32-bit ARM）
+│   ├── cvi/                    S6P 可用版（32-bit ARM）
+│   ├── apps/                   自研 browser-miniapp 60+ 版
+│   └── port/                   PenBili 全系列
 │
 ├── vendor/                    可重新下载的工具链（不入库）
 │   ├── quickjs-win64/          QuickJS 2020-07-05（qjs / qjsc）
-│   ├── quickjs-win64.zip, qjs_all.zip, arm-gcc-installer.exe
+│   ├── aiot-qjsc/              qjsc20200705.exe ⭐ 产设备可用的 tag=0x01
+│   ├── aiot-vue-cli/ penosext-aiot-vue-cli/   官方 SDK 与 fork
+│   └── quickjs-win64.zip, qjs_all.zip, arm-gcc-installer.exe
 │
-└── work/                      解包与中间产物（不入库，可随时重建）
-    ├── _extract_800177/        WPE 云浏览器包解包（含 100MB libWPEWebKit）
-    ├── v136_extracted/         v1.12.136 完整解包（逆向基线）
-    ├── extracted_amr/          早期样本
-    └── samples/                独立的 .js.bin / 字节码 C 样本
+├── work/                      解包与中间产物（不入库，可随时重建）
+│   ├── loli3-rewrite/          ⭐ Loli3 纯 JS 重写工程（当前主线）
+│   ├── dsh-fix/                笔上 DSH 黑屏修复实验（A-F 六变体）
+│   ├── _extract_800177/        WPE 云浏览器包解包（含 100MB libWPEWebKit）
+│   ├── v136_extracted/         v1.12.136 完整解包（逆向基线）
+│   └── samples/                独立的 .js.bin / 字节码 C 样本
+│
+└── dictpen-vm/                QEMU 词典笔固件模拟器（外部克隆，24.2GB，不入库）
 ```
+
+> 更细的目录说明、每个子项目的状态、产物与欠账见 [`docs/接力开发交接文档.md`](docs/接力开发交接文档.md)。
 
 ---
 
@@ -89,6 +103,21 @@ python tools/rebuild/rebuild_117.py
 
 # 4) 分析包结构 / 校验完整性
 python tools/analyze/analyze_1131.py
+
+# 5) 随机图重新构建（工程内自带 qjsc，不依赖 vendor）
+python projects/randompic/build.py
+
+# 6) Loli3 重写工程（2026-11 新增主线）
+cd work/loli3-rewrite/ui
+node build-inject.js          # 绕过 aiot-cli，直接调 deviceBuild
+python verify_amr.py          # ZIP/manifest/cert/tag 校验
+
+# 7) 设备端移植工具
+python projects/cvi_port_device/build.py            # 只构建
+python projects/cvi_port_device/build.py --install  # 构建 + adb 安装
+
+# 8) PenBili 自动同步（发现 → 取流 → 下载 → 注册）
+python projects/penbili-port/tools/bili_sync.py
 ```
 
 脚本会在启动时自动 `chdir` 到仓库根（向上查找 `.git`），因此**必须在仓库内任意目录运行都可**，
@@ -117,8 +146,9 @@ python tools/analyze/analyze_1131.py
 | Python 3.14 | `C:\Program Files\Thonny\python.exe`（PATH 上的 `python` 是失效的商店别名） |
 | 7-Zip 26.05 | `C:\Program Files\7-Zip\7z.exe`（截断 ZIP 修复用） |
 | QuickJS | `vendor/quickjs-win64/bin/qjs.exe`（`qjsc -c` 可出 C，但不能直接出 exe） |
-| Node / npm / aiot-cli | ❌ 未安装，官方 `aiot-cli` 构建路线暂不可用，走 Python 打包脚本 |
-| adb | ❌ 未安装，安装到设备步骤需外接 platform-tools |
+| Node / pnpm | ✅ v24.21.0，`C:\Users\34784\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\node\bin`（需手动加 PATH）。⚠️ Node 24 已移除 `process.binding('http_parser')`，`aiot-cli` 原命令跑不了，Loli3 改用 `build-inject.js` 直调 `deviceBuild` |
+| qjsc 20200705 | `vendor/aiot-qjsc/qjsc20200705.exe` —— 官方版，**直接产 device 认的 `tag=0x01`**，纯 JS 包在 Windows 上即可构建 |
+| adb | `E:\A DL\adb.exe`（35.0.2），认证 `adb shell auth` → 密码 `125493` |
 
 > **控制台中文乱码**：`tools/` 下的分析脚本直接 `print` 中文，Windows 控制台默认代码页会显示为乱码
 > （文件内容本身是 UTF-8，不受影响）。查看输出前先执行 `chcp 65001`，或设 `$env:PYTHONIOENCODING='utf-8'`。
