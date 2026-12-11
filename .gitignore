@@ -162,3 +162,18 @@ work/loli3-rewrite/ui/*.amr
 work/loli3-rewrite/artifacts/
 # 注意：pnpm-lock.yaml 要入库 —— 它把 typescript 钉在 5.6.3，
 # 不提交会导致换机器 pnpm install 装到 7.x 后 rollup 插件崩
+
+# ---------- 18. work/ 下的抓屏、转储与临时产物 ------------
+# work/ 里保留「可读的脚本」；抓屏帧、raw 帧缓冲、一次性分析转储一律不入库
+# （对应的分析结论已写进 docs/，转储本身可随时重跑生成）
+work/*.png
+work/*.raw
+work/*.tmp
+work/*.bin
+work/*.txt
+work/**/*.png
+work/_save_log.tmp
+work/_gallery_diff.txt
+# 两个探索/构建工作区（可从文档与脚本重建）
+work/_vm_research/
+work/penosext-build/
