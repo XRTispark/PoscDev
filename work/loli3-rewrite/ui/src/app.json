@@ -1,0 +1,27 @@
+{
+  "pages": {
+    "index": "pages/index/index.vue",
+    "desktop": "pages/desktop/desktop.vue",
+    "settings": "pages/settings/settings.vue",
+    "qq": "pages/qq/qq.vue",
+    "files": "pages/files/files.vue",
+    "chaty": "pages/chaty/chaty.vue",
+    "shop": "pages/shop/shop.vue",
+    "camera": "pages/camera/camera.vue",
+    "gallery": "pages/gallery/gallery.vue",
+    "timetable": "pages/timetable/timetable.vue",
+    "tools": "pages/tools/tools.vue",
+    "remote": "pages/remote/remote.vue",
+    "ai": "pages/ai/ai.vue",
+    "bili": "pages/bili/bili.vue",
+    "music": "pages/music/music.vue",
+    "novel": "pages/novel/novel.vue"
+  },
+  "options": {
+    "style": {
+      "lessPaths": [
+        "styles"
+      ]
+    }
+  }
+}

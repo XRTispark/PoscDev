@@ -1,0 +1,208 @@
+// 13 个应用共享样式 —— Weex CSS 子集。
+// 硬约束：只用单类选择器；布局只用 flex；不用 box-shadow / border 简写 /
+// display:none / overflow:scroll / 多类选择器（falcon-styler 会告警）。
+// 颜色一律由页面 :style 绑定（跟随设置页的三套主题），本文件只写结构与尺寸。
+
+.page {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 8px;
+}
+
+.topbar {
+    width: 100%;
+    height: 38px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.title { font-size: 22px; }
+.action { font-size: 15px; padding-left: 12px; padding-right: 4px; }
+.subtitle { font-size: 14px; }
+
+.hint {
+    width: 100%;
+    font-size: 13px;
+    text-align: center;
+    padding-top: 2px;
+    padding-bottom: 2px;
+}
+
+.body { flex: 1; width: 100%; }
+
+.wrap {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 12px;
+}
+
+.section {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 8px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+}
+
+.section-title { font-size: 17px; margin-bottom: 6px; }
+.desc { font-size: 13px; line-height: 19px; margin-bottom: 4px; }
+
+.row {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-top: 6px;
+}
+
+.col { width: 100%; display: flex; flex-direction: column; }
+
+.between {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.input {
+    flex: 1;
+    height: 28px;
+    font-size: 15px;
+    line-height: 26px;
+    border-radius: 4px;
+    padding-left: 6px;
+    padding-right: 6px;
+}
+
+.textarea {
+    width: 100%;
+    height: 84px;
+    font-size: 14px;
+    line-height: 20px;
+    border-radius: 4px;
+    padding: 6px;
+}
+
+.btn {
+    height: 28px;
+    text-align: center;
+    font-size: 14px;
+    line-height: 28px;
+    border-radius: 4px;
+    padding-left: 10px;
+    padding-right: 10px;
+    margin-right: 6px;
+    margin-top: 4px;
+}
+
+.btn-sm {
+    height: 24px;
+    text-align: center;
+    font-size: 13px;
+    line-height: 24px;
+    border-radius: 4px;
+    padding-left: 8px;
+    padding-right: 8px;
+    margin-right: 5px;
+    margin-top: 3px;
+}
+
+.chip {
+    height: 26px;
+    text-align: center;
+    font-size: 13px;
+    line-height: 26px;
+    border-radius: 13px;
+    padding-left: 10px;
+    padding-right: 10px;
+    margin-right: 6px;
+    margin-top: 4px;
+}
+
+.card {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 8px;
+    margin-bottom: 6px;
+    border-radius: 8px;
+}
+
+.cell {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding: 8px;
+    margin-bottom: 6px;
+    border-radius: 8px;
+}
+
+.cell-title { font-size: 15px; }
+.cell-sub { font-size: 12px; margin-top: 2px; }
+.grow { flex: 1; }
+.big { font-size: 26px; text-align: center; }
+.mono { font-size: 13px; line-height: 20px; }
+.center { width: 100%; text-align: center; }
+.tag { font-size: 11px; padding-left: 6px; padding-right: 6px; border-radius: 3px; }
+
+.empty {
+    width: 100%;
+    text-align: center;
+    font-size: 14px;
+    padding-top: 20px;
+    padding-bottom: 20px;
+}
+
+.divider { width: 100%; height: 1px; margin-top: 6px; margin-bottom: 6px; }
+
+.image { width: 120px; height: 120px; }
+.thumb { width: 72px; height: 72px; border-radius: 6px; margin-right: 6px; }
+
+.grid { flex: 1; width: 100%; }
+.grid-inner {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+}
+
+.tile {
+    width: 120px;
+    height: 110px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    margin: 5px;
+}
+
+.tile-icon { width: 64px; height: 64px; }
+.tile-label { font-size: 12px; text-align: center; margin-top: 4px; }
+
+.footbar {
+    width: 100%;
+    height: 28px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+}
+
+.foot { font-size: 13px; text-align: center; }
+
+.bar { width: 100%; height: 8px; border-radius: 4px; margin-top: 6px; }
+.bar-inner { height: 8px; border-radius: 4px; }
