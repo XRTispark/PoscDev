@@ -17,6 +17,7 @@
     "music": "pages/music/music.vue",
     "novel": "pages/novel/novel.vue"
   },
+  "props": {},
   "options": {
     "style": {
       "lessPaths": [
