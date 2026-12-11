@@ -1,15 +1,22 @@
 // =====================================================================
-// 纯 JS ZIP 写入器 + MD5 + CRC32
+// zip_writer.js —— 按 local header 原样搬运的 ZIP 重打包器
+// ---------------------------------------------------------------------
+// 为什么不用「重新压缩」：设备没有 zip，逐文件算 CRC 要扫全部字节，
+// 164 个文件在 ARM32 上会跑几分钟（实测 180s 超时中断，产物残缺）。
 //
-// 设计约束（来自设备实测）：
-//   · 设备没有 zip 命令 → 必须自己生成 ZIP 结构
-//   · QuickJS 内存有限 → 绝不把 MB 级数据整体读进 JS
+// 正确做法（本文件）：
+//   1. 解析原 ZIP 的中央目录，拿到每个条目的 offset / CRC / csize / usize
+//   2. 对**未改动的条目**：用 dd 原样搬运 [local header .. 数据尾]，
+//      CRC 与大小全部沿用，一个字节都不用算
+//   3. 对**改动的条目**（manifest.json、.so）：重新构造 local header，
+//      正文用 dd 搬运，CRC 由调用方提供（预置值或现场计算）
+//   4. 重写中央目录 + EOCD，偏移量全部用**实际写入位置**
 //
-// 策略：
-//   · 每个文件的 CRC32 / MD5 用「分块 dd + base64」读入，增量计算
-//   · 文件正文不经过 JS：用 shell `cat file >> out.amr` 直接追加
-//   · 只有 ZIP 头（几十字节）通过 base64 -d 写入
+// 已知限制：仅支持 method=0(store) 与 method=8(deflate) 的原始数据搬运
+// —— 我们搬运的是压缩后的原始字节，不需要解压再压缩。
 // =====================================================================
+
+import { sh, shq } from './runtime.js';
 
 var CRC_TABLE = (function () {
   var t = [];
@@ -23,7 +30,7 @@ var CRC_TABLE = (function () {
   return t;
 })();
 
-function crc32Update(crc, bytes, start, end) {
+export function crc32Update(crc, bytes, start, end) {
   var c = crc;
   for (var i = start; i < end; i++) {
     c = CRC_TABLE[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8);
@@ -31,97 +38,19 @@ function crc32Update(crc, bytes, start, end) {
   return c;
 }
 
-// ---------------------------------------------------------------- MD5
-
-var MD5_S = [7, 12, 17, 22, 7, 12, 17, 22, 7, 12, 17, 22, 7, 12, 17, 22,
-             5, 9, 14, 20, 5, 9, 14, 20, 5, 9, 14, 20, 5, 9, 14, 20,
-             4, 11, 16, 23, 4, 11, 16, 23, 4, 11, 16, 23, 4, 11, 16, 23,
-             6, 10, 15, 21, 6, 10, 15, 21, 6, 10, 15, 21, 6, 10, 15, 21];
-
-var MD5_K = (function () {
-  var k = [];
-  for (var i = 0; i < 64; i++) {
-    k[i] = Math.floor(Math.abs(Math.sin(i + 1)) * 4294967296) >>> 0;
-  }
-  return k;
-})();
-
-function Md5Ctx() {
-  this.h = [0x67452301, 0xefcdab89, 0x98badcfe, 0x10325476];
-  this.buf = [];
-  this.len = 0;
-}
-
-Md5Ctx.prototype.block = function (b, off) {
-  var m = [];
-  for (var i = 0; i < 16; i++) {
-    m[i] = (b[off + i * 4]) | (b[off + i * 4 + 1] << 8) |
-           (b[off + i * 4 + 2] << 16) | (b[off + i * 4 + 3] << 24);
-  }
-  var a = this.h[0], bb = this.h[1], c = this.h[2], d = this.h[3];
-  for (var j = 0; j < 64; j++) {
-    var f, g;
-    if (j < 16) { f = (bb & c) | (~bb & d); g = j; }
-    else if (j < 32) { f = (d & bb) | (~d & c); g = (5 * j + 1) % 16; }
-    else if (j < 48) { f = bb ^ c ^ d; g = (3 * j + 5) % 16; }
-    else { f = c ^ (bb | ~d); g = (7 * j) % 16; }
-    var tmp = d;
-    d = c;
-    c = bb;
-    var x = (a + f + MD5_K[j] + m[g]) | 0;
-    var s = MD5_S[j];
-    bb = (bb + ((x << s) | (x >>> (32 - s)))) | 0;
-    a = tmp;
-  }
-  this.h[0] = (this.h[0] + a) | 0;
-  this.h[1] = (this.h[1] + bb) | 0;
-  this.h[2] = (this.h[2] + c) | 0;
-  this.h[3] = (this.h[3] + d) | 0;
-};
-
-Md5Ctx.prototype.update = function (bytes) {
-  this.len += bytes.length;
-  for (var i = 0; i < bytes.length; i++) {
-    this.buf.push(bytes[i]);
-    if (this.buf.length === 64) {
-      this.block(this.buf, 0);
-      this.buf = [];
-    }
-  }
-};
-
-Md5Ctx.prototype.digest = function () {
-  var bitLen = this.len * 8;
-  var pad = this.buf.slice();
-  pad.push(0x80);
-  while (pad.length % 64 !== 56) pad.push(0);
-  // 64 位长度，低 32 位在前；本场景文件 < 512MB，高 32 位为 0
-  pad.push(bitLen & 0xFF, (bitLen >>> 8) & 0xFF, (bitLen >>> 16) & 0xFF,
-           Math.floor(bitLen / 16777216) & 0xFF, 0, 0, 0, 0);
-  for (var i = 0; i < pad.length; i += 64) this.block(pad, i);
-  var out = '';
-  for (var j = 0; j < 4; j++) {
-    for (var k = 0; k < 4; k++) {
-      var v = (this.h[j] >>> (k * 8)) & 0xFF;
-      out += (v < 16 ? '0' : '') + v.toString(16);
-    }
-  }
-  return out;
-};
-
 // ---------------------------------------------------------------- base64
 
 var B64C = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
 
-function b64Decode(str) {
+export function b64Decode(str) {
   var out = [];
   var clean = String(str).replace(/[^A-Za-z0-9+/]/g, '');
   var i;
   for (i = 0; i + 3 < clean.length; i += 4) {
     var n = (B64C.indexOf(clean[i]) << 18) |
-            (B64C.indexOf(clean[i + 1]) << 12) |
-            (B64C.indexOf(clean[i + 2]) << 6) |
-            B64C.indexOf(clean[i + 3]);
+      (B64C.indexOf(clean[i + 1]) << 12) |
+      (B64C.indexOf(clean[i + 2]) << 6) |
+      B64C.indexOf(clean[i + 3]);
     out.push((n >> 16) & 0xFF, (n >> 8) & 0xFF, n & 0xFF);
   }
   var rest = clean.length - i;
@@ -130,18 +59,19 @@ function b64Decode(str) {
     out.push((n2 >> 16) & 0xFF);
   } else if (rest === 3) {
     var n3 = (B64C.indexOf(clean[i]) << 18) | (B64C.indexOf(clean[i + 1]) << 12) |
-             (B64C.indexOf(clean[i + 2]) << 6);
+      (B64C.indexOf(clean[i + 2]) << 6);
     out.push((n3 >> 16) & 0xFF, (n3 >> 8) & 0xFF);
   }
   return out;
 }
 
-function b64Encode(bytes) {
+export function b64Encode(bytes) {
   var out = '';
   var i;
   for (i = 0; i + 2 < bytes.length; i += 3) {
     var n = (bytes[i] << 16) | (bytes[i + 1] << 8) | bytes[i + 2];
-    out += B64C[(n >> 18) & 63] + B64C[(n >> 12) & 63] + B64C[(n >> 6) & 63] + B64C[n & 63];
+    out += B64C[(n >> 18) & 63] + B64C[(n >> 12) & 63] +
+      B64C[(n >> 6) & 63] + B64C[n & 63];
   }
   var rest = bytes.length - i;
   if (rest === 1) {
@@ -154,7 +84,7 @@ function b64Encode(bytes) {
   return out;
 }
 
-function utf8Bytes(str) {
+export function utf8Bytes(str) {
   var out = [];
   for (var i = 0; i < str.length; i++) {
     var c = str.charCodeAt(i);
@@ -165,187 +95,7 @@ function utf8Bytes(str) {
   return out;
 }
 
-// ---------------------------------------------------------------- 打包
-
-var CHUNK = 65536;
-var DOS_TIME = 0x6000;   // 12:00:00
-var DOS_DATE = 0x5821;   // 2024-01-01
-
-function packZip(srcDir, outPath, opts) {
-  var onProgress = (opts && opts.onProgress) || function () { };
-  // known: { "name": {size, crc, md5} } 预先已知的校验值（免重复计算）
-  var known = (opts && opts.known) || {};
-  var entries = [];   // {name, size, crc, md5, offset}
-  var offset = 0;
-
-  return sh('cd ' + shq(srcDir) + ' && find . -type f 2>/dev/null | sed "s|^\\./||"')
-    .then(function (r) {
-      var names = String(r.stdout || '').split('\n').map(function (x) {
-        return x.trim();
-      }).filter(function (x) {
-        return x.length > 0;
-      });
-      if (names.length === 0) throw new Error('源目录为空');
-      // manifest.json 放最前，与官方包一致
-      names.sort(function (a, b) {
-        if (a === 'manifest.json') return -1;
-        if (b === 'manifest.json') return 1;
-        return a < b ? -1 : (a > b ? 1 : 0);
-      });
-      return names;
-    })
-    .then(function (names) {
-      // 清空输出
-      return sh('rm -f ' + shq(outPath)).then(function () {
-        return names;
-      });
-    })
-    .then(function (names) {
-      // 串行处理，逐个文件：算 CRC/MD5 → 写头 → 追加正文
-      var total = names.length;
-      var done = 0;
-      return names.reduce(function (chain, name) {
-        return chain.then(function () {
-          var full = srcDir + '/' + name;
-          var pre = known[name];
-          var hashTask;
-          if (pre && pre.crc !== undefined) {
-            // 内容未改动：CRC 与大小直接复用，省掉整文件扫描
-            hashTask = Promise.resolve({
-              size: pre.size,
-              crc: pre.crc,
-              md5: pre.md5 || ''
-            });
-          } else {
-            hashTask = hashFile(full, function (pct) {
-              onProgress(done, total, name, pct);
-            });
-          }
-          return hashTask.then(function (h) {
-            var nameBytes = utf8Bytes(name);
-            var header = [];
-            push32(header, 0x04034b50);         // local file header 签名
-            push16(header, 20);                 // version needed
-            push16(header, 0x0000);             // flags
-            push16(header, 0);                  // method: store
-            push16(header, DOS_TIME);
-            push16(header, DOS_DATE);
-            push32(header, h.crc);              // crc32
-            push32(header, h.size);             // compressed
-            push32(header, h.size);             // uncompressed
-            push16(header, nameBytes.length);
-            push16(header, 0);                  // extra len
-            for (var i = 0; i < nameBytes.length; i++) header.push(nameBytes[i]);
-
-            entries.push({
-              name: name,
-              nameBytes: nameBytes,
-              size: h.size,
-              crc: h.crc,
-              md5: h.md5,
-              offset: offset
-            });
-
-            return appendBytes(outPath, header)
-              .then(function () {
-                offset += header.length;
-                return appendFile(outPath, full);
-              })
-              .then(function () {
-                offset += h.size;
-                done += 1;
-                onProgress(done, total, name, 1);
-              });
-          });
-        });
-      }, Promise.resolve()).then(function () {
-        return entries;
-      });
-    })
-    .then(function (list) {
-      // 中央目录
-      var cd = [];
-      for (var i = 0; i < list.length; i++) {
-        var e = list[i];
-        push32(cd, 0x02014b50);
-        push16(cd, 20);                    // version made by
-        push16(cd, 20);                    // version needed
-        push16(cd, 0x0000);                // flags
-        push16(cd, 0);                     // method
-        push16(cd, DOS_TIME);
-        push16(cd, DOS_DATE);
-        push32(cd, e.crc);
-        push32(cd, e.size);
-        push32(cd, e.size);
-        push16(cd, e.nameBytes.length);
-        push16(cd, 0);                     // extra
-        push16(cd, 0);                     // comment
-        push16(cd, 0);                     // disk
-        push16(cd, 0);                     // internal attr
-        push32(cd, 0);                     // external attr
-        push32(cd, e.offset);
-        for (var j = 0; j < e.nameBytes.length; j++) cd.push(e.nameBytes[j]);
-      }
-      var cdSize = cd.length;
-
-      var eocd = [];
-      push32(eocd, 0x06054b50);
-      push16(eocd, 0);
-      push16(eocd, 0);
-      push16(eocd, list.length);
-      push16(eocd, list.length);
-      push32(eocd, cdSize);
-      push32(eocd, offset);
-      push16(eocd, 0);
-
-      return appendBytes(outPath, cd).then(function () {
-        return appendBytes(outPath, eocd);
-      }).then(function () {
-        return list;
-      });
-    });
-}
-
-// 分块计算 CRC32 与 MD5，不回传正文
-function hashFile(path, onChunkProgress) {
-  return sh('wc -c < ' + shq(path) + ' 2>/dev/null').then(function (r) {
-    var size = parseInt(String(r.stdout).trim(), 10);
-    if (isNaN(size)) size = 0;
-    var ctx = new Md5Ctx();
-    var crc = 0xFFFFFFFF;
-    var pos = 0;
-
-    function nextChunk() {
-      if (pos >= size) return Promise.resolve(null);
-      var len = Math.min(CHUNK, size - pos);
-      var cmd = 'dd if=' + shq(path) + ' bs=1 skip=' + pos + ' count=' + len +
-                ' 2>/dev/null | base64';
-      return sh(cmd).then(function (rr) {
-        var raw = b64Decode(String(rr.stdout || ''));
-        return { bytes: raw, pos: pos, len: len };
-      });
-    }
-
-    function loop() {
-      return nextChunk().then(function (chunk) {
-        if (!chunk) {
-          crc = (crc ^ 0xFFFFFFFF) >>> 0;
-          return { size: size, crc: crc, md5: ctx.digest() };
-        }
-        crc = crc32Update(crc, chunk.bytes, 0, chunk.bytes.length);
-        ctx.update(chunk.bytes);
-        pos += chunk.bytes.length;
-        if (onChunkProgress) {
-          onChunkProgress(size ? pos / size : 1);
-        }
-        return loop();
-      });
-    }
-    return loop();
-  });
-}
-
-// ---------------------------------------------------------------- 写字节
+// ---------------------------------------------------------------- 字节工具
 
 function push16(arr, v) {
   arr.push(v & 0xFF, (v >>> 8) & 0xFF);
@@ -355,11 +105,320 @@ function push32(arr, v) {
   arr.push(v & 0xFF, (v >>> 8) & 0xFF, (v >>> 16) & 0xFF, (v >>> 24) & 0xFF);
 }
 
-function appendBytes(path, bytes) {
-  var b64 = b64Encode(bytes);
-  return sh('printf %s ' + shq(b64) + ' | base64 -d >> ' + shq(path));
+function readU16(bytes, off) {
+  return bytes[off] | (bytes[off + 1] << 8);
 }
 
-function appendFile(path, srcFile) {
-  return sh('cat ' + shq(srcFile) + ' >> ' + shq(path));
+function readU32(bytes, off) {
+  return (bytes[off] | (bytes[off + 1] << 8) |
+    (bytes[off + 2] << 16) | (bytes[off + 3] << 24)) >>> 0;
 }
+
+// 追加一段字节到文件（base64 传输，避免 shell 转义问题）
+function appendBytes(path, bytes) {
+  if (!bytes || !bytes.length) return Promise.resolve();
+  var chunk = 60000;   // 分片，避免单条命令过长
+  var chain = Promise.resolve();
+  for (var off = 0; off < bytes.length; off += chunk) {
+    (function (slice) {
+      chain = chain.then(function () {
+        return sh('printf %s ' + shq(b64Encode(slice)) + ' | base64 -d >> ' + shq(path));
+      });
+    })(bytes.slice(off, off + chunk));
+  }
+  return chain;
+}
+
+function statSize(path) {
+  return sh('wc -c < ' + shq(path) + ' 2>/dev/null').then(function (r) {
+    var n = parseInt(String(r.stdout || '').trim(), 10);
+    return isNaN(n) ? 0 : n;
+  });
+}
+
+// 从文件指定偏移拷贝 length 字节到目标（cat/ dd 直接搬运，不经 JS）
+function copyRange(srcPath, offset, length, dstPath) {
+  var cmd = 'dd if=' + shq(srcPath) + ' bs=1 skip=' + offset +
+    ' count=' + length + ' 2>/dev/null >> ' + shq(dstPath);
+  return sh(cmd);
+}
+
+// 读文件指定范围到 JS（仅用于小数据：中央目录、local header）
+function readRange(srcPath, offset, length) {
+  return sh('dd if=' + shq(srcPath) + ' bs=1 skip=' + offset +
+    ' count=' + length + ' 2>/dev/null | base64').then(function (r) {
+      return b64Decode(String(r.stdout || ''));
+    });
+}
+
+// ---------------------------------------------------------------- 解析原 ZIP
+
+export function readCentralDirectory(srcPath) {
+  return sh('wc -c < ' + shq(srcPath)).then(function (r) {
+    var fileSize = parseInt(String(r.stdout || '').trim(), 10);
+    if (isNaN(fileSize) || fileSize < 22) throw new Error('源包太小');
+    // 读尾部 64KB 找 EOCD
+    var tailLen = Math.min(65536 + 22, fileSize);
+    return readRange(srcPath, fileSize - tailLen, tailLen).then(function (tail) {
+      // 从后往前找 PK\x05\x06
+      var eocd = -1;
+      for (var i = tail.length - 22; i >= 0; i--) {
+        if (tail[i] === 0x50 && tail[i + 1] === 0x4B &&
+          tail[i + 2] === 0x05 && tail[i + 3] === 0x06) {
+          eocd = i;
+          break;
+        }
+      }
+      if (eocd < 0) throw new Error('找不到 EOCD（ZIP 可能被截断）');
+      var nTotal = readU16(tail, eocd + 10);
+      var cdSize = readU32(tail, eocd + 12);
+      var cdOff = readU32(tail, eocd + 16);
+      return { fileSize: fileSize, nTotal: nTotal, cdSize: cdSize, cdOff: cdOff };
+    });
+  }).then(function (info) {
+    return readRange(srcPath, info.cdOff, info.cdSize).then(function (cd) {
+      var entries = [];
+      var p = 0;
+      for (var k = 0; k < info.nTotal; k++) {
+        if (readU32(cd, p) !== 0x02014b50) break;
+        var verNeed = readU16(cd, p + 6);
+        var flags = readU16(cd, p + 8);
+        var method = readU16(cd, p + 10);
+        var mtime = readU16(cd, p + 12);
+        var mdate = readU16(cd, p + 14);
+        var crc = readU32(cd, p + 16);
+        var csize = readU32(cd, p + 20);
+        var usize = readU32(cd, p + 24);
+        var nlen = readU16(cd, p + 28);
+        var elen = readU16(cd, p + 30);
+        var clen = readU16(cd, p + 32);
+        var off = readU32(cd, p + 42);
+        var nameB = cd.slice(p + 46, p + 46 + nlen);
+        var name = '';
+        for (var q = 0; q < nameB.length; q++) {
+          var ch = nameB[q];
+          if (ch < 0x80) name += String.fromCharCode(ch);
+          else if (ch < 0xE0) name += String.fromCharCode(((ch & 0x1F) << 6) | (nameB[++q] & 0x3F));
+          else name += String.fromCharCode(((ch & 0x0F) << 12) |
+            ((nameB[++q] & 0x3F) << 6) | (nameB[++q] & 0x3F));
+        }
+        entries.push({
+          name: name, verNeed: verNeed, flags: flags, method: method,
+          mtime: mtime, mdate: mdate, crc: crc,
+          csize: csize, usize: usize, offset: off
+        });
+        p += 46 + nlen + elen + clen;
+      }
+      info.entries = entries;
+      return info;
+    });
+  });
+}
+
+// ---------------------------------------------------------------- 重打包
+
+/**
+ * 从原 ZIP 重打包：未改动条目原样搬运，改动条目用新内容。
+ *
+ * @param srcPath  原 amr 路径
+ * @param outPath  输出路径（会被覆盖）
+ * @param replace  { name: {data: Uint8Array|Array, crc, usize, csize} }
+ *                 或 { name: {srcPath, crc, usize, csize} } 表示正文来自另一个文件
+ * @param hooks    { onProgress(done,total,name) }
+ */
+export function repackZip(srcPath, outPath, replace, hooks) {
+  var onProgress = (hooks && hooks.onProgress) || function () { };
+  var repl = replace || {};
+
+  return readCentralDirectory(srcPath).then(function (info) {
+    var entries = info.entries;
+    if (!entries.length) throw new Error('源包没有条目');
+    return sh('rm -f ' + shq(outPath)).then(function () {
+      return { info: info, written: [] };
+    });
+  }).then(function (state) {
+    var info = state.info;
+    var entries = info.entries;
+    var total = entries.length + Object.keys(repl).length;
+    var done = 0;
+    var chain = Promise.resolve();
+
+    entries.forEach(function (e) {
+      chain = chain.then(function () {
+        return statSize(outPath).then(function (curOff) {
+          var rec = { name: e.name, verNeed: e.verNeed, method: e.method,
+            mtime: e.mtime, mdate: e.mdate, crc: e.crc,
+            csize: e.csize, usize: e.usize, offset: curOff };
+          var r = repl[e.name];
+
+          if (!r) {
+            // 未改动：原样搬运 local header + 数据
+            var lhLen = 30 + strlenBuf(e.name) + 0;   // extra 一般为 0
+            // 更稳妥：先读 local header 拿真实的 nlen/elen
+            return readRange(srcPath, e.offset, 30).then(function (lh) {
+              var nlen = readU16(lh, 26);
+              var elen = readU16(lh, 28);
+              var hdrLen = 30 + nlen + elen;
+              return copyRange(srcPath, e.offset, hdrLen + e.csize, outPath)
+                .then(function () {
+                  state.written.push(rec);
+                  done++;
+                  onProgress(done, total, e.name);
+                });
+            });
+          }
+
+          // 改动条目：重写 local header + 新正文
+          var nameBytes = utf8Bytes(e.name);
+          var hdr = [];
+          push32(hdr, 0x04034b50);
+          push16(hdr, e.verNeed || 20);
+          push16(hdr, 0);                 // flags
+          push16(hdr, 0);                 // method = store
+          push16(hdr, e.mtime || 0x6000);
+          push16(hdr, e.mdate || 0x5821);
+          push32(hdr, r.crc);
+          push32(hdr, r.csize !== undefined ? r.csize : r.usize);
+          push32(hdr, r.usize);
+          push16(hdr, nameBytes.length);
+          push16(hdr, 0);
+          for (var nb = 0; nb < nameBytes.length; nb++) hdr.push(nameBytes[nb]);
+
+          rec.crc = r.crc;
+          rec.usize = r.usize;
+          rec.csize = (r.csize !== undefined ? r.csize : r.usize);
+          rec.method = 0;
+          rec.offset = curOff;
+
+          return appendBytes(outPath, hdr).then(function () {
+            if (r.srcPath) {
+              return copyRange(r.srcPath, 0, r.usize, outPath);
+            }
+            return appendBytes(outPath, r.data);
+          }).then(function () {
+            state.written.push(rec);
+            done++;
+            onProgress(done, total, e.name);
+          });
+        });
+      });
+    });
+
+    // 原包没有但需要新增的条目
+    Object.keys(repl).forEach(function (name) {
+      var exists = false;
+      for (var i = 0; i < entries.length; i++) {
+        if (entries[i].name === name) { exists = true; break; }
+      }
+      if (exists) return;
+      chain = chain.then(function () {
+        return statSize(outPath).then(function (curOff) {
+          var r = repl[name];
+          var nameBytes = utf8Bytes(name);
+          var hdr = [];
+          push32(hdr, 0x04034b50);
+          push16(hdr, 20);
+          push16(hdr, 0);
+          push16(hdr, 0);
+          push16(hdr, 0x6000);
+          push16(hdr, 0x5821);
+          push32(hdr, r.crc);
+          push32(hdr, r.usize);
+          push32(hdr, r.usize);
+          push16(hdr, nameBytes.length);
+          push16(hdr, 0);
+          for (var nb2 = 0; nb2 < nameBytes.length; nb2++) hdr.push(nameBytes[nb2]);
+          return appendBytes(outPath, hdr).then(function () {
+            if (r.srcPath) return copyRange(r.srcPath, 0, r.usize, outPath);
+            return appendBytes(outPath, r.data);
+          }).then(function () {
+            state.written.push({ name: name, verNeed: 20, method: 0,
+              mtime: 0x6000, mdate: 0x5821, crc: r.crc,
+              csize: r.usize, usize: r.usize, offset: curOff });
+            done++;
+            onProgress(done, total, name);
+          });
+        });
+      });
+    });
+
+    return chain.then(function () { return state; });
+  }).then(function (state) {
+    // 写中央目录
+    return statSize(outPath).then(function (cdStart) {
+      var cd = [];
+      for (var i = 0; i < state.written.length; i++) {
+        var e = state.written[i];
+        var nameBytes = utf8Bytes(e.name);
+        push32(cd, 0x02014b50);
+        push16(cd, 20);
+        push16(cd, e.verNeed || 20);
+        push16(cd, 0);
+        push16(cd, e.method);
+        push16(cd, e.mtime || 0x6000);
+        push16(cd, e.mdate || 0x5821);
+        push32(cd, e.crc);
+        push32(cd, e.csize);
+        push32(cd, e.usize);
+        push16(cd, nameBytes.length);
+        push16(cd, 0);
+        push16(cd, 0);
+        push16(cd, 0);
+        push16(cd, 0);
+        push32(cd, 0);
+        push32(cd, e.offset);
+        for (var j = 0; j < nameBytes.length; j++) cd.push(nameBytes[j]);
+      }
+      var cdSize = cd.length;
+      var eocd = [];
+      push32(eocd, 0x06054b50);
+      push16(eocd, 0);
+      push16(eocd, 0);
+      push16(eocd, state.written.length);
+      push16(eocd, state.written.length);
+      push32(eocd, cdSize);
+      push32(eocd, cdStart);
+      push16(eocd, 0);
+
+      return appendBytes(outPath, cd).then(function () {
+        return appendBytes(outPath, eocd);
+      }).then(function () {
+        return { entries: state.written.length, cdStart: cdStart, cdSize: cdSize };
+      });
+    });
+  });
+}
+
+function strlenBuf(s) {
+  return utf8Bytes(s).length;
+}
+
+// 计算一段内存数据的 CRC32
+export function crc32Bytes(bytes) {
+  var c = 0xFFFFFFFF;
+  for (var i = 0; i < bytes.length; i++) {
+    c = CRC_TABLE[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8);
+  }
+  return (c ^ 0xFFFFFFFF) >>> 0;
+}
+
+// 计算文件 CRC32（分块 dd|base64，仅用于确实需要的小文件）
+export function hashFile(path) {
+  var CHUNK = 1048576;   // 设备实测：1MB 分块 base64 往返仅 113ms
+  return statSize(path).then(function (size) {
+    var crc = 0xFFFFFFFF;
+    var pos = 0;
+    function nextChunk() {
+      if (pos >= size) return Promise.resolve({ size: size, crc: (crc ^ 0xFFFFFFFF) >>> 0 });
+      var len = Math.min(CHUNK, size - pos);
+      return readRange(path, pos, len).then(function (bytes) {
+        crc = crc32Update(crc, bytes, 0, bytes.length);
+        pos += bytes.length;
+        return nextChunk();
+      });
+    }
+    return nextChunk();
+  });
+}
+
+export { statSize, appendBytes, readRange, copyRange };
