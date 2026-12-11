@@ -8,6 +8,10 @@
 > 📌 **接手开发请先读 [`docs/接力开发交接文档.md`](docs/接力开发交接文档.md)** —— 它覆盖了 2026-11-16 之后的全部进展
 > （字节码 v1 格式破解、qjsc 链路、随机图还原、Loli3 重写、笔上 DSH、同步工具链、QEMU 模拟器），
 > 并给出产物清单、12-11 的提交收口记录与按优先级排的待办。**本 README 只反映到 11-13，冲突时以交接文档为准。**
+>
+> 🟢 **当前可构建（2026-12-11 21:12 最终实测）**：`cd work/loli3-rewrite/ui && node build-inject.js` → `exit=0`，
+> 产出 **147,813 B** / 34 条目 / cert 32 项全过 / 18 个 `.js.bin` 全 tag=0x01（16 页，其中 13 页是占位）。
+> 下一步是给 manifest 补 `props`（否则桌面点击黑屏），见交接文档 §七 P0-B。
 
 ---
 
@@ -107,9 +111,11 @@ python tools/analyze/analyze_1131.py
 # 5) 随机图重新构建（工程内自带 qjsc，不依赖 vendor）
 python projects/randompic/build.py
 
-# 6) Loli3 重写工程（2026-11 新增主线）
+# 6) Loli3 重写工程（2026-11 新增主线，12-11 构建已通）
 cd work/loli3-rewrite/ui
-node build-inject.js          # 绕过 aiot-cli，直接调 deviceBuild
+$env:PATH += ";C:\Users\34784\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\node\bin"
+pnpm install                  # 首次；typescript 必须钉 5.6.3
+node build-inject.js          # 绕过 aiot-cli，直接调 deviceBuild；实测 exit=0
 python verify_amr.py          # ZIP/manifest/cert/tag 校验
 
 # 7) 设备端移植工具

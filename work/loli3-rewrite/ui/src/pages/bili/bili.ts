@@ -19,11 +19,25 @@ const bili = defineComponent({
   },
   methods: {
     back() {
-      this.$page.$falcon.closePageByName('bili');
+      // 与 settings.ts / desktop.ts 同一写法：返回桌面（本工程已验证可用）
+      $falcon.navTo('desktop', {});
+    },
+    // BasePage.onShow() 会调用 $root.onShow()
+    onShow() {
+      // 占位页无刷新逻辑
     }
   },
-  onShow() {
-    // 占位页无刷新逻辑
+  mounted() {
+    // 与 settings.ts 同构：物理返回键回桌面
+    try {
+      this.$page.$npage.setSupportBack(true);
+      this.$page.$npage.on('backpressed', this.back);
+    } catch (e) { console.warn(e); }
+  },
+  beforeDestroy() {
+    try {
+      this.$page.$npage.off('backpressed', this.back);
+    } catch (e) { console.warn(e); }
   }
 });
 
