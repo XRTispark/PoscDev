@@ -453,6 +453,7 @@ var script = {
       fsStartSet: false,        // 本次手势是否真的收到过 touchstart（没收到就不能用起点兜底）
       fsStartT: 0,              // 本次手势起始时间（区分"轻点关闭"与"长按/拖动"）
       fsSawTouch: false,        // 本设备是否派发过 touch 事件（有 touch 就不再让 click 关闭预览）
+      fsOpenT: 0,               // 预览打开时刻（刚打开的 500ms 内吞掉一切 click，防止开图那一下的 click 立刻把它关掉）
       fsZoomText: '100%',
       fsCanIn: true,
       fsCanOut: true,
@@ -2062,6 +2063,7 @@ var script = {
       this.fsMoved = false;
       this.fsLastMove = 0;
       this.fsStartSet = false;
+      this.fsOpenT = Date.now();
       this.updateFsText();
       console.warn('[RP] fullscreen open');
     },
@@ -2099,6 +2101,10 @@ var script = {
         return;
       }
       // 完全没有 touch 事件的环境，退化回 click 关闭
+      if (this.fsOpenT && (now - this.fsOpenT < 500)) {
+        console.warn('[RP] fs click ignored (just opened)');
+        return;
+      }
       this.closeFullscreen();
     },
 

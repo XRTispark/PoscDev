@@ -43,7 +43,7 @@ Object.assign(vm, {
   fullscreen: false, imgUrl: 'file:///a.jpg', fsScale: 1, fsX: 0, fsY: 0,
   fsTimer: null, fsDrag: null, fsSuppress: false, fsMoved: false, fsLastMove: 0,
   fsStartX: 0, fsStartY: 0, fsStartSet: false, fsStartT: 0, fsSawTouch: false,
-  fsSupTimer: null, fsZoomText: '', fsCanvasStyle: '',
+  fsSupTimer: null, fsZoomText: '', fsCanvasStyle: '', fsOpenT: 0,
 });
 vm.clampFs = function () { this.updateFsText(); };
 
@@ -107,9 +107,12 @@ advance(50);
 vm.onFsTouchEnd(touch(400, 400));
 check('重开后的第一次轻点仍能关闭', vm.fullscreen === false);
 
-// 场景 6：完全没有 touch 事件的环境，click 兜底关闭
+// 场景 6：完全没有 touch 事件的环境，click 兜底关闭（但要避开刚打开的 500ms 保护期）
 vm.openFullscreen();
 vm.fsSawTouch = false;
+vm.onFsStageClick();
+check('刚打开 500ms 内的 click 被吞掉（防止开图那一下立刻关）', vm.fullscreen === true);
+advance(600);
 vm.onFsStageClick();
 check('无 touch 环境 click 可关闭（兜底）', vm.fullscreen === false);
 
