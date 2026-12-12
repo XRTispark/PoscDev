@@ -1,0 +1,400 @@
+{
+  "appName": "随机图片-和谐",
+  "version": "2.15.6",
+  "appid": "8001793430496591",
+  "icon": "app_icon.png",
+  "quickjs": {
+    "version": "20200705",
+    "bigNum": false
+  },
+  "props": {
+    "addDesktop": {
+      "almond_platform": true,
+      "apollo_platform": true,
+      "cherry_platform": true,
+      "coco_platform": true,
+      "d2_platform": true,
+      "d3_platform": true,
+      "exam_platform": true,
+      "hermes_platform": true,
+      "hermes_plus_platform": true,
+      "kiwi_platform": true,
+      "mango_platform": true,
+      "melon_platform": true,
+      "olive_platform": true,
+      "orange_platform": true,
+      "p6_platform": true,
+      "peach_platform": true,
+      "pear_platform": true,
+      "pineapple_platform": true,
+      "plum_platform": true,
+      "popcorn_platform": true,
+      "x3s_platform": true,
+      "y02_1_platform": true,
+      "y02_platform": true,
+      "y03_platform": true,
+      "y05_platform": true,
+      "y06_platform": true,
+      "y07_platform": true,
+      "y08_platform": true,
+      "y09_platform": true,
+      "y09p_platform": true,
+      "y11_platform": true,
+      "y24_platform": true
+    }
+  },
+  "cert": {
+    "app.js.bin": {
+      "size": 131816,
+      "md5": "297e0f9c2a4e338965162612aa8e6a95"
+    },
+    "libs/libjsapi_penguard.so": {
+      "size": 28772,
+      "md5": "7cf11c9675d8ace1593d7e9207960cab"
+    },
+    "libs/arm-a62/libjsapi_penguard.so": {
+      "size": 22840,
+      "md5": "12c76548e11c235d1e2eab7c5a3ffcab"
+    },
+    "libs/arm-almond/libjsapi_penguard.so": {
+      "size": 28772,
+      "md5": "7cf11c9675d8ace1593d7e9207960cab"
+    },
+    "libs/arm-apollo/libjsapi_penguard.so": {
+      "size": 28772,
+      "md5": "7cf11c9675d8ace1593d7e9207960cab"
+    },
+    "libs/arm-cherry/libjsapi_penguard.so": {
+      "size": 28772,
+      "md5": "7cf11c9675d8ace1593d7e9207960cab"
+    },
+    "libs/arm-coco/libjsapi_penguard.so": {
+      "size": 28772,
+      "md5": "7cf11c9675d8ace1593d7e9207960cab"
+    },
+    "libs/arm-d2/libjsapi_penguard.so": {
+      "size": 28772,
+      "md5": "7cf11c9675d8ace1593d7e9207960cab"
+    },
+    "libs/arm-d3/libjsapi_penguard.so": {
+      "size": 28772,
+      "md5": "7cf11c9675d8ace1593d7e9207960cab"
+    },
+    "libs/arm-exam/libjsapi_penguard.so": {
+      "size": 28772,
+      "md5": "7cf11c9675d8ace1593d7e9207960cab"
+    },
+    "libs/arm-hermes/libjsapi_penguard.so": {
+      "size": 28772,
+      "md5": "7cf11c9675d8ace1593d7e9207960cab"
+    },
+    "libs/arm-hermes_plus/libjsapi_penguard.so": {
+      "size": 28772,
+      "md5": "7cf11c9675d8ace1593d7e9207960cab"
+    },
+    "libs/arm-kiwi/libjsapi_penguard.so": {
+      "size": 28772,
+      "md5": "7cf11c9675d8ace1593d7e9207960cab"
+    },
+    "libs/arm-mango/libjsapi_penguard.so": {
+      "size": 28772,
+      "md5": "7cf11c9675d8ace1593d7e9207960cab"
+    },
+    "libs/arm-melon/libjsapi_penguard.so": {
+      "size": 28772,
+      "md5": "7cf11c9675d8ace1593d7e9207960cab"
+    },
+    "libs/arm-olive/libjsapi_penguard.so": {
+      "size": 28772,
+      "md5": "7cf11c9675d8ace1593d7e9207960cab"
+    },
+    "libs/arm-orange/libjsapi_penguard.so": {
+      "size": 28772,
+      "md5": "7cf11c9675d8ace1593d7e9207960cab"
+    },
+    "libs/arm-p6/libjsapi_penguard.so": {
+      "size": 28772,
+      "md5": "7cf11c9675d8ace1593d7e9207960cab"
+    },
+    "libs/arm-peach/libjsapi_penguard.so": {
+      "size": 28772,
+      "md5": "7cf11c9675d8ace1593d7e9207960cab"
+    },
+    "libs/arm-pear/libjsapi_penguard.so": {
+      "size": 28772,
+      "md5": "7cf11c9675d8ace1593d7e9207960cab"
+    },
+    "libs/arm-pineapple/libjsapi_penguard.so": {
+      "size": 28772,
+      "md5": "7cf11c9675d8ace1593d7e9207960cab"
+    },
+    "libs/arm-plum/libjsapi_penguard.so": {
+      "size": 28772,
+      "md5": "7cf11c9675d8ace1593d7e9207960cab"
+    },
+    "libs/arm-popcorn/libjsapi_penguard.so": {
+      "size": 28772,
+      "md5": "7cf11c9675d8ace1593d7e9207960cab"
+    },
+    "libs/arm-s6/libjsapi_penguard.so": {
+      "size": 28772,
+      "md5": "7cf11c9675d8ace1593d7e9207960cab"
+    },
+    "libs/arm-s61/libjsapi_penguard.so": {
+      "size": 28772,
+      "md5": "7cf11c9675d8ace1593d7e9207960cab"
+    },
+    "libs/arm-s62/libjsapi_penguard.so": {
+      "size": 28772,
+      "md5": "7cf11c9675d8ace1593d7e9207960cab"
+    },
+    "libs/arm-s6pro/libjsapi_penguard.so": {
+      "size": 28772,
+      "md5": "7cf11c9675d8ace1593d7e9207960cab"
+    },
+    "libs/arm-x3s/libjsapi_penguard.so": {
+      "size": 28772,
+      "md5": "7cf11c9675d8ace1593d7e9207960cab"
+    },
+    "libs/arm-y02/libjsapi_penguard.so": {
+      "size": 28772,
+      "md5": "7cf11c9675d8ace1593d7e9207960cab"
+    },
+    "libs/arm-y02_1/libjsapi_penguard.so": {
+      "size": 28772,
+      "md5": "7cf11c9675d8ace1593d7e9207960cab"
+    },
+    "libs/arm-y03/libjsapi_penguard.so": {
+      "size": 28772,
+      "md5": "7cf11c9675d8ace1593d7e9207960cab"
+    },
+    "libs/arm-y05/libjsapi_penguard.so": {
+      "size": 28772,
+      "md5": "7cf11c9675d8ace1593d7e9207960cab"
+    },
+    "libs/arm-y06/libjsapi_penguard.so": {
+      "size": 28772,
+      "md5": "7cf11c9675d8ace1593d7e9207960cab"
+    },
+    "libs/arm-y07/libjsapi_penguard.so": {
+      "size": 28772,
+      "md5": "7cf11c9675d8ace1593d7e9207960cab"
+    },
+    "libs/arm-y08/libjsapi_penguard.so": {
+      "size": 28772,
+      "md5": "7cf11c9675d8ace1593d7e9207960cab"
+    },
+    "libs/arm-y09/libjsapi_penguard.so": {
+      "size": 22840,
+      "md5": "12c76548e11c235d1e2eab7c5a3ffcab"
+    },
+    "libs/arm-y09p/libjsapi_penguard.so": {
+      "size": 22840,
+      "md5": "12c76548e11c235d1e2eab7c5a3ffcab"
+    },
+    "libs/arm-y11/libjsapi_penguard.so": {
+      "size": 28772,
+      "md5": "7cf11c9675d8ace1593d7e9207960cab"
+    },
+    "libs/arm-y24/libjsapi_penguard.so": {
+      "size": 28772,
+      "md5": "7cf11c9675d8ace1593d7e9207960cab"
+    },
+    "libs/arm64/libjsapi_penguard.so": {
+      "size": 38016,
+      "md5": "583f70bb8ca14a593aeb65502f12ab41"
+    },
+    "libs/arm64-almond/libjsapi_penguard.so": {
+      "size": 38016,
+      "md5": "583f70bb8ca14a593aeb65502f12ab41"
+    },
+    "libs/arm64-apollo/libjsapi_penguard.so": {
+      "size": 38016,
+      "md5": "583f70bb8ca14a593aeb65502f12ab41"
+    },
+    "libs/arm64-cherry/libjsapi_penguard.so": {
+      "size": 38016,
+      "md5": "583f70bb8ca14a593aeb65502f12ab41"
+    },
+    "libs/arm64-cherry3566/libjsapi_penguard.so": {
+      "size": 38016,
+      "md5": "583f70bb8ca14a593aeb65502f12ab41"
+    },
+    "libs/arm64-coco/libjsapi_penguard.so": {
+      "size": 38016,
+      "md5": "583f70bb8ca14a593aeb65502f12ab41"
+    },
+    "libs/arm64-d2/libjsapi_penguard.so": {
+      "size": 38016,
+      "md5": "583f70bb8ca14a593aeb65502f12ab41"
+    },
+    "libs/arm64-d3/libjsapi_penguard.so": {
+      "size": 38016,
+      "md5": "583f70bb8ca14a593aeb65502f12ab41"
+    },
+    "libs/arm64-exam/libjsapi_penguard.so": {
+      "size": 38016,
+      "md5": "583f70bb8ca14a593aeb65502f12ab41"
+    },
+    "libs/arm64-hermes/libjsapi_penguard.so": {
+      "size": 38016,
+      "md5": "583f70bb8ca14a593aeb65502f12ab41"
+    },
+    "libs/arm64-hermes_plus/libjsapi_penguard.so": {
+      "size": 38016,
+      "md5": "583f70bb8ca14a593aeb65502f12ab41"
+    },
+    "libs/arm64-mango/libjsapi_penguard.so": {
+      "size": 38016,
+      "md5": "583f70bb8ca14a593aeb65502f12ab41"
+    },
+    "libs/arm64-melon/libjsapi_penguard.so": {
+      "size": 38016,
+      "md5": "583f70bb8ca14a593aeb65502f12ab41"
+    },
+    "libs/arm64-olive/libjsapi_penguard.so": {
+      "size": 38016,
+      "md5": "583f70bb8ca14a593aeb65502f12ab41"
+    },
+    "libs/arm64-orange/libjsapi_penguard.so": {
+      "size": 38016,
+      "md5": "583f70bb8ca14a593aeb65502f12ab41"
+    },
+    "libs/arm64-p51/libjsapi_penguard.so": {
+      "size": 38016,
+      "md5": "583f70bb8ca14a593aeb65502f12ab41"
+    },
+    "libs/arm64-p6/libjsapi_penguard.so": {
+      "size": 38016,
+      "md5": "583f70bb8ca14a593aeb65502f12ab41"
+    },
+    "libs/arm64-p61/libjsapi_penguard.so": {
+      "size": 38016,
+      "md5": "583f70bb8ca14a593aeb65502f12ab41"
+    },
+    "libs/arm64-peach/libjsapi_penguard.so": {
+      "size": 38016,
+      "md5": "583f70bb8ca14a593aeb65502f12ab41"
+    },
+    "libs/arm64-pear/libjsapi_penguard.so": {
+      "size": 38016,
+      "md5": "583f70bb8ca14a593aeb65502f12ab41"
+    },
+    "libs/arm64-pineapple/libjsapi_penguard.so": {
+      "size": 38016,
+      "md5": "583f70bb8ca14a593aeb65502f12ab41"
+    },
+    "libs/arm64-plum/libjsapi_penguard.so": {
+      "size": 38016,
+      "md5": "583f70bb8ca14a593aeb65502f12ab41"
+    },
+    "libs/arm64-popcorn/libjsapi_penguard.so": {
+      "size": 38016,
+      "md5": "583f70bb8ca14a593aeb65502f12ab41"
+    },
+    "libs/arm64-s6/libjsapi_penguard.so": {
+      "size": 38016,
+      "md5": "583f70bb8ca14a593aeb65502f12ab41"
+    },
+    "libs/arm64-s61/libjsapi_penguard.so": {
+      "size": 38016,
+      "md5": "583f70bb8ca14a593aeb65502f12ab41"
+    },
+    "libs/arm64-s62/libjsapi_penguard.so": {
+      "size": 38016,
+      "md5": "583f70bb8ca14a593aeb65502f12ab41"
+    },
+    "libs/arm64-s6pro/libjsapi_penguard.so": {
+      "size": 38016,
+      "md5": "583f70bb8ca14a593aeb65502f12ab41"
+    },
+    "libs/arm64-x3s/libjsapi_penguard.so": {
+      "size": 38016,
+      "md5": "583f70bb8ca14a593aeb65502f12ab41"
+    },
+    "libs/arm64-x51/libjsapi_penguard.so": {
+      "size": 38016,
+      "md5": "583f70bb8ca14a593aeb65502f12ab41"
+    },
+    "libs/arm64-x62/libjsapi_penguard.so": {
+      "size": 38016,
+      "md5": "583f70bb8ca14a593aeb65502f12ab41"
+    },
+    "libs/arm64-y01/libjsapi_penguard.so": {
+      "size": 38016,
+      "md5": "583f70bb8ca14a593aeb65502f12ab41"
+    },
+    "libs/arm64-y02/libjsapi_penguard.so": {
+      "size": 38016,
+      "md5": "583f70bb8ca14a593aeb65502f12ab41"
+    },
+    "libs/arm64-y02-1/libjsapi_penguard.so": {
+      "size": 38016,
+      "md5": "583f70bb8ca14a593aeb65502f12ab41"
+    },
+    "libs/arm64-y02_1/libjsapi_penguard.so": {
+      "size": 38016,
+      "md5": "583f70bb8ca14a593aeb65502f12ab41"
+    },
+    "libs/arm64-y03/libjsapi_penguard.so": {
+      "size": 38016,
+      "md5": "583f70bb8ca14a593aeb65502f12ab41"
+    },
+    "libs/arm64-y03wg/libjsapi_penguard.so": {
+      "size": 38016,
+      "md5": "583f70bb8ca14a593aeb65502f12ab41"
+    },
+    "libs/arm64-y05/libjsapi_penguard.so": {
+      "size": 38016,
+      "md5": "583f70bb8ca14a593aeb65502f12ab41"
+    },
+    "libs/arm64-y06/libjsapi_penguard.so": {
+      "size": 38016,
+      "md5": "583f70bb8ca14a593aeb65502f12ab41"
+    },
+    "libs/arm64-y07/libjsapi_penguard.so": {
+      "size": 38016,
+      "md5": "583f70bb8ca14a593aeb65502f12ab41"
+    },
+    "libs/arm64-y07wo/libjsapi_penguard.so": {
+      "size": 38016,
+      "md5": "583f70bb8ca14a593aeb65502f12ab41"
+    },
+    "libs/arm64-y08/libjsapi_penguard.so": {
+      "size": 38016,
+      "md5": "583f70bb8ca14a593aeb65502f12ab41"
+    },
+    "libs/arm64-y09/libjsapi_penguard.so": {
+      "size": 37952,
+      "md5": "b2c8fdbb72f4fee24a23fcac71f4f967"
+    },
+    "libs/arm64-y09p/libjsapi_penguard.so": {
+      "size": 37952,
+      "md5": "b2c8fdbb72f4fee24a23fcac71f4f967"
+    },
+    "libs/arm64-y11/libjsapi_penguard.so": {
+      "size": 38016,
+      "md5": "583f70bb8ca14a593aeb65502f12ab41"
+    },
+    "libs/arm64-y16gs/libjsapi_penguard.so": {
+      "size": 38016,
+      "md5": "583f70bb8ca14a593aeb65502f12ab41"
+    },
+    "libs/arm64-y18/libjsapi_penguard.so": {
+      "size": 38016,
+      "md5": "583f70bb8ca14a593aeb65502f12ab41"
+    },
+    "libs/arm64-y18p/libjsapi_penguard.so": {
+      "size": 38016,
+      "md5": "583f70bb8ca14a593aeb65502f12ab41"
+    },
+    "libs/arm64-y24/libjsapi_penguard.so": {
+      "size": 38016,
+      "md5": "583f70bb8ca14a593aeb65502f12ab41"
+    },
+    "libs/arm64-kiwi/libjsapi_penguard.so": {
+      "size": 38016,
+      "md5": "583f70bb8ca14a593aeb65502f12ab41"
+    }
+  }
+}

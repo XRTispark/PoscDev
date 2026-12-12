@@ -125,7 +125,31 @@ function describeDownload(v) {
   } catch (e) { return '<describe throw ' + e + '>'; }
 }
 
-// ================= 图片源定义（照 v1.7.9）=================
+// ================= 图片源定义 =================
+// 以 v1.7.9 的 5 个源为底，补进官方 2.15.6 的四类能力：
+//   Bing 每日 / 关键词搜索（Bing·360·二次元）/ 动图（Bing·二次元·猫猫）/ 自定义接口
+// 直出类站点（xjh/paugram/alcy/dmoe/mtyqx/btstu/picsum）合并为一个「直出」标签，
+// 用「图片来源」切换 —— 这是 2.15.6 的做法（一个 ACG 壁纸源 + 图片来源下拉）。
+
+// 直出图源表：key -> endpoint
+var DIRECT_MAP = {
+  'xjh': 'https://img.xjh.me/random_img.php?type=bg&ctype=acg&return=302',
+  'paugram': 'https://api.paugram.com/wallpaper/',
+  'alcy': 'https://t.alcy.cc/pc',
+  'dmoe': 'https://www.dmoe.cc/random.php',
+  'mtyqx': 'https://api.mtyqx.cn/api/random.php',
+  'btstu-dm': 'http://api.btstu.cn/sjbz/?lx=dongman',
+  'btstu-moe': 'http://api.btstu.cn/sjbz/?lx=moe',
+  'picsum': 'https://picsum.photos/1920/1080'
+};
+
+// 搜索端点（2.15.6 atom 837/840/846 逐字对应）
+var SEARCH_EP = {
+  bing: 'https://cn.bing.com/images/async?q=',
+  so360: 'https://image.so.com/j?q=',
+  booru: 'https://safebooru.org/index.php?page=dapi&s=post&q=index&tags='
+};
+
 var SOURCES = [
   {
     id: 'lolicon',
@@ -141,6 +165,14 @@ var SOURCES = [
         hint: '同参数内 | 表示 OR'
       },
       {
+        key: 'size', label: '图片尺寸', type: 'select',
+        items: [
+          { value: 'small', label: '小图' },
+          { value: 'regular', label: '常规' },
+          { value: 'original', label: '原图' }
+        ]
+      },
+      {
         key: 'r18', label: '分级', type: 'select',
         items: [
           { value: '0', label: '仅 SFW' },
@@ -151,8 +183,131 @@ var SOURCES = [
     ]
   },
   {
+    id: 'bing',
+    name: 'Bing 每日',
+    short: 'Bing',
+    desc: 'Bing 官方每日壁纸（最近 8 天轮换）',
+    endpoint: 'https://www.bing.com/HPImageArchive.aspx',
+    type: 'bing',
+    options: [
+      {
+        key: 'bingDay', label: '日期', type: 'select',
+        items: [
+          { value: 'random', label: '最近 8 天' },
+          { value: 'today', label: '只看今天' }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'search',
+    name: '搜索',
+    short: '搜索',
+    desc: '关键词搜索：Bing / 360 / 二次元',
+    type: 'search',
+    options: [
+      {
+        key: 'sSite', label: '搜索站点', type: 'select',
+        items: [
+          { value: 'bing', label: 'Bing' },
+          { value: 'so360', label: '360' },
+          { value: 'booru', label: '二次元' }
+        ]
+      },
+      {
+        key: 'sKey', label: '关键词', type: 'input',
+        placeholder: '如 风景 / 猫 / landscape'
+      },
+      {
+        key: 'sView', label: '展示方式', type: 'select',
+        items: [
+          { value: 'grid', label: '多图选择' },
+          { value: 'single', label: '单张轮换' }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'gif',
+    name: '动图',
+    short: '动图',
+    desc: 'GIF 动图（Bing / 二次元反应 / 猫猫）',
+    type: 'gif',
+    options: [
+      {
+        key: 'gSrc', label: '动图来源', type: 'select',
+        items: [
+          { value: 'bing', label: 'Bing' },
+          { value: 'otaku', label: '二次元' },
+          { value: 'cat', label: '猫猫' }
+        ]
+      },
+      {
+        key: 'gType', label: '反应类型', type: 'select',
+        items: [
+          { value: 'hug', label: '抱抱' },
+          { value: 'cuddle', label: '贴贴' },
+          { value: 'kiss', label: '亲亲' },
+          { value: 'pat', label: '摸摸' },
+          { value: 'dance', label: '跳舞' },
+          { value: 'happy', label: '开心' },
+          { value: 'blush', label: '害羞' },
+          { value: 'cry', label: '哭' },
+          { value: 'sleep', label: '睡觉' },
+          { value: 'wink', label: '眨眼' }
+        ]
+      },
+      {
+        key: 'gKey', label: '关键词', type: 'input',
+        placeholder: '留空=按类型随机'
+      }
+    ]
+  },
+  {
+    id: 'custom',
+    name: '自定义',
+    short: '自定义',
+    desc: '图片直链、网页或返回图片地址的接口',
+    type: 'custom',
+    options: [
+      {
+        key: 'cUrl', label: '接口 URL', type: 'input',
+        placeholder: 'https://example.com/random.jpg'
+      },
+      {
+        key: 'cBust', label: '破缓存', type: 'select',
+        items: [
+          { value: '0', label: '不加' },
+          { value: '1', label: '加时间戳' }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'direct',
+    name: '直出',
+    short: '直出',
+    desc: '直连上游图站（每次都是新图）',
+    type: 'img',
+    options: [
+      {
+        key: 'pick', label: '图片来源', type: 'select',
+        items: [
+          { value: 'xjh', label: 'xjh ACG' },
+          { value: 'paugram', label: 'paugram' },
+          { value: 'alcy', label: 'alcy' },
+          { value: 'dmoe', label: 'DMoe' },
+          { value: 'mtyqx', label: 'Mtyqx' },
+          { value: 'btstu-dm', label: 'BT 动漫' },
+          { value: 'btstu-moe', label: 'BT 萌系' },
+          { value: 'picsum', label: 'Picsum' }
+        ]
+      }
+    ]
+  },
+  {
     id: 'yuki',
-    name: 'Pixiv Yuki',
+    name: 'Yuki',
     short: 'Yuki',
     desc: '随机 Pixiv 插画（含作品信息）· 接口已停用',
     endpoint: 'https://pixiv.yuki.sh/api/recommend',
@@ -162,52 +317,40 @@ var SOURCES = [
       {
         key: 'size', label: '图片尺寸', type: 'select',
         items: [
-          { value: 'regular', label: '常规 regular' },
-          { value: 'small', label: '小图 small' },
-          { value: 'original', label: '原图 original' }
+          { value: 'regular', label: '常规' },
+          { value: 'small', label: '小图' },
+          { value: 'original', label: '原图' }
         ]
       },
       {
         key: 'proxy', label: '代理域名', type: 'input',
-        placeholder: '如 i.pixiv.re', hint: '图片代理域名',
-        value: 'i.pixiv.re'
+        placeholder: '如 i.pixiv.re'
       }
     ]
-  },
-  {
-    id: 'xjh-acg',
-    name: 'ACG 壁纸',
-    short: 'xjh',
-    desc: '直连上游图站（每次都是新图）',
-    endpoint: 'https://img.xjh.me/random_img.php?type=bg&ctype=acg&return=302',
-    type: 'img'
-  },
-  {
-    id: 'paugram',
-    name: 'paugram',
-    short: 'paugram',
-    desc: '两个站都实测返回 jpeg',
-    endpoint: 'https://api.paugram.com/wallpaper/',
-    type: 'img'
-  },
-  {
-    id: 'alcy',
-    name: 'alcy',
-    short: 'alcy',
-    desc: '直连上游图站（webp）',
-    endpoint: 'https://t.alcy.cc/pc',
-    type: 'img'
   }
 ];
 
-// 帮助文案（逐字还原）
+// 每个源的默认配置（applySource 用它补齐，避免跨源脏值）
+var CFG_DEFAULT = {
+  lolicon: { size: 'small', proxy: 'i.pixiv.re', tag: '', r18: '0' },
+  bing: { bingDay: 'random' },
+  search: { sSite: 'bing', sKey: '', sView: 'grid' },
+  gif: { gSrc: 'otaku', gType: 'hug', gKey: '' },
+  custom: { cUrl: '', cBust: '0' },
+  direct: { pick: 'xjh' },
+  yuki: { size: 'small', proxy: 'i.pixiv.re' }
+};
+
+// 帮助文案
 var HELP_LINES = [
-  'JSON 数据：先请求接口拿标题/作者/PID/标签，再显示图片；可以只取小档，实测快 5~10 倍。',
-  '图片直出：不请求接口，服务端直接跳到一张完整尺寸的图，没有作者信息。',
-  '实测直出给的是 392KB~855KB 原图，而这条跨境线只有约 10KB/s，所以明显更慢。',
-  '建议：日常用「JSON 数据」——有作品信息、也更快。',
-  '只想快速刷一张、不在意是谁画的，再切「图片直出」。',
-  '（旧版「图片直出」必失败：把图片字节当成 JSON 解析，本版已修）'
+  'Lolicon：JSON 接口，先拿标题/作者/PID/标签再显示图片；「小图」约 40KB，跨境线可秒开。',
+  'Bing 每日：官方每日壁纸，最近 8 天轮换，默认不重复。',
+  '搜索：关键词搜图，Bing / 360 / 二次元（safebooru）。「多图选择」会弹出结果墙，可勾选批量保存。',
+  '动图：Bing 动图、二次元反应（nekos / otakugifs）、猫猫（thecatapi），只返回 GIF。',
+  '自定义：可填图片直链或普通网页地址；网页会抓 og:image / img 等标签。纯脚本渲染的页面取不到图。',
+  '直出：服务端直接跳到一张完整尺寸的图，没有作者信息。',
+  '点图片进全屏，可双指或 ± 放大 1-8 倍；相册里也能放大看本地图。',
+  '保存目录固定为 /userdisk/Favorite/Pictures，相册同时扫描 /userdisk/Pictures。'
 ];
 
 // 自定义相册目录：保存的图片落到这里，相册也从这里读取（参考 loli 的 /userdisk/Pictures 相册）
@@ -225,7 +368,7 @@ var script = {
     return {
       // --- 源 ---
       sources: SOURCES,
-      sourceIds: ['lolicon', 'yuki', 'xjh-acg', 'paugram', 'alcy'],
+      sourceIds: ['lolicon', 'bing', 'search', 'gif', 'custom', 'direct', 'yuki'],
       curIdx: 0,
       cfgMap: {},
       // 默认 small：设备跨境线约 10KB/s，regular(master1200) 约 600KB 会超时不显示
@@ -266,6 +409,27 @@ var script = {
       bigShown: false,
       pendingThumb: '',
       pendingBig: '',
+
+      // --- 搜索（多图选择）---
+      searchResults: [],       // [{thumb, full, label}]
+      searchShow: false,       // 结果墙浮层
+      searchBusy: false,
+      searchSel: {},           // 勾选 index -> true
+      searchPick: false,       // 是否处于多选模式
+      searchSaveBusy: false,
+      searchSaveText: '',
+
+      // --- 动图 ---
+      gifDownloading: false,
+
+      // --- 自定义接口 ---
+      customCands: [],         // 网页里解析出的候选图片
+      customPos: 0,
+      customMsg: '',
+
+      // --- Bing 每日不重复 ---
+      bingSeen: [],
+      bingSeenDay: '',
 
       // --- 保存 ---
       saveDir: ALBUM_DIR,
@@ -384,15 +548,15 @@ var script = {
     applySource: function () {
       var id = this.curSource.id;
       var cfg = this.cfgMap[id];
-      if (!cfg) {
-        cfg = { size: 'small', proxy: 'i.pixiv.re', tag: '', r18: '0' };
+      if (!cfg || typeof cfg !== 'object') {
+        cfg = {};
         this.cfgMap[id] = cfg;
       }
-      // 补齐默认
-      if (cfg.size === undefined) cfg.size = 'small';
-      if (cfg.proxy === undefined) cfg.proxy = 'i.pixiv.re';
-      if (cfg.tag === undefined) cfg.tag = '';
-      if (cfg.r18 === undefined) cfg.r18 = '0';
+      // 用该源的默认表补齐缺失键（各源选项键不同，不能共用一份默认值）
+      var def = CFG_DEFAULT[id] || {};
+      for (var k in def) {
+        if (def.hasOwnProperty(k) && cfg[k] === undefined) cfg[k] = def[k];
+      }
       this.curCfg = cfg;
       console.warn('[RP] applySource ' + id + ' ' + JSON.stringify(cfg));
     },
@@ -525,9 +689,24 @@ var script = {
 
       if (src.type === 'json') {
         this.fetchJson(src, seq);
+      } else if (src.type === 'bing') {
+        this.fetchBing(src, seq);
+      } else if (src.type === 'search') {
+        this.fetchSearch(src, seq);
+      } else if (src.type === 'gif') {
+        this.fetchGif(src, seq);
+      } else if (src.type === 'custom') {
+        this.fetchCustom(src, seq);
       } else {
         this.fetchImg(src, seq);
       }
+    },
+
+    // 失败统一出口：释放 busy 并给出可读提示
+    failSrc: function (seq, msg) {
+      if (seq !== this.reqSeq) return;
+      this.customMsg = msg || '';
+      this.onImgError(msg || '');
     },
 
     // image 组件在弱网下可能既不触发 load 也不触发 error（大图下载超时），
@@ -571,7 +750,13 @@ var script = {
 
     fetchImg: function (src, seq) {
       var self = this;
-      var url = this.proxyUrl(src.endpoint);
+      // 「直出」源没有固定 endpoint，按 curCfg.pick 从表里取
+      var base = src.endpoint;
+      if (src.id === 'direct') {
+        var pick = (this.curCfg && this.curCfg.pick) || 'xjh';
+        base = DIRECT_MAP[pick] || DIRECT_MAP['xjh'];
+      }
+      var url = this.proxyUrl(base);
       // 直出源 endpoint 是固定 URL，刷新时 URL 不变会被缓存命中，
       // 表现为「刷新无效」。加时间戳参数让每次都是新 URL。
       url += (url.indexOf('?') >= 0 ? '&' : '?') + '_rp=' + Date.now() + '_' + seq;
@@ -602,6 +787,439 @@ var script = {
       }
       if (parts.length === 0) return url;
       return url + (url.indexOf('?') >= 0 ? '&' : '?') + parts.join('&');
+    },
+
+    // ============ Bing 每日 ============
+    // 官方接口：format=js&idx=<0..7>&n=1&mkt=zh-CN
+    // 返回 images[0].urlbase 为 /th?id=OHR.xxx，拼上 www.bing.com 即原图（1920x1080）。
+    fetchBing: function (src, seq) {
+      var self = this;
+      var cfg = this.curCfg || {};
+      var idx = 0;
+      if (cfg.bingDay !== 'today') {
+        // 轮换：避开最近取过的，最多记 8 个
+        var today = new Date().toISOString().slice(0, 10);
+        if (this.bingSeenDay !== today) { this.bingSeen = []; this.bingSeenDay = today; }
+        var tries = 0;
+        do {
+          idx = Math.floor(Math.random() * 8);
+          tries++;
+        } while (this.bingSeen.indexOf(idx) >= 0 && this.bingSeen.length < 8 && tries < 40);
+        this.bingSeen.push(idx);
+        if (this.bingSeen.length > 8) this.bingSeen.shift();
+      }
+      var url = 'https://www.bing.com/HPImageArchive.aspx?format=js&idx=' + idx +
+        '&n=1&mkt=zh-CN&_t=' + Date.now();
+      console.warn('[RP] bing idx=' + idx + ' ' + url);
+
+      this.httpGet(url).then(function (txt) {
+        if (seq !== self.reqSeq) return;
+        var obj = null;
+        try { obj = JSON.parse(txt); } catch (e) { console.warn('[RP] bing not-json'); }
+        if (!obj || !obj.images || !obj.images.length) {
+          self.failSrc(seq, 'Bing 每日接口没返回数据');
+          return;
+        }
+        var im = obj.images[0];
+        var full = im.url ? ('https://www.bing.com' + im.url) : '';
+        if (!full && im.urlbase) full = 'https://www.bing.com' + im.urlbase + '_1920x1080.jpg';
+        if (!full) { self.failSrc(seq, '未解析到图片地址'); return; }
+        var meta = [];
+        if (im.title) meta.push(im.title);
+        if (im.copyright) meta.push('© ' + im.copyright.replace(/\(.*?\)/g, '').replace(/\s+/g, ' ').slice(0, 60));
+        if (im.startdate) {
+          var d = im.startdate;
+          meta.push(d.slice(0, 4) + '-' + d.slice(4, 6) + '-' + d.slice(6, 8));
+        }
+        self.imgMeta = meta.join(' · ');
+        self.setImg(full, 'Bing 每日');
+      })['catch'](function (e) {
+        self.failSrc(seq, 'Bing 每日请求失败：' + e);
+      });
+    },
+
+    // ============ 关键词搜索 ============
+    // 三个站点返回结构完全不同，解析后统一成 [{thumb, full, label}]
+    fetchSearch: function (src, seq) {
+      var self = this;
+      var cfg = this.curCfg || {};
+      var key = (cfg.sKey || '').replace(/^\s+|\s+$/g, '');
+      if (!key) {
+        this.failSrc(seq, '请先在设置里填写搜索关键词');
+        return;
+      }
+      var site = cfg.sSite || 'bing';
+      var q = encodeURIComponent(key);
+      var url = '';
+      if (site === 'so360') {
+        url = SEARCH_EP.so360 + q + '&pn=0&rn=30&_t=' + Date.now();
+      } else if (site === 'booru') {
+        url = SEARCH_EP.booru + q + '&limit=20&pid=0&json=1&_t=' + Date.now();
+      } else {
+        url = SEARCH_EP.bing + q + '&first=0&count=35&mmasync=1&_t=' + Date.now();
+      }
+      console.warn('[RP] search ' + site + ' ' + url);
+
+      this.httpGet(url).then(function (txt) {
+        if (seq !== self.reqSeq) return;
+        var list = self.parseSearch(site, txt);
+        console.warn('[RP] search parsed ' + list.length);
+        if (!list.length) {
+          self.failSrc(seq, '没有搜到可显示的图片');
+          return;
+        }
+        self.searchResults = list;
+        self.searchSel = {};
+        if ((cfg.sView || 'grid') === 'grid') {
+          // 多图选择：弹出结果墙，用户点选查看
+          self.searchShow = true;
+          self.onImgError('');   // 释放 busy，等用户点选
+          self.imgHint = '搜到 ' + list.length + ' 张，点选查看';
+          self.busy = false;
+        } else {
+          // 单张轮换：直接显示第一张
+          self.showSearchItem(0);
+        }
+      })['catch'](function (e) {
+        self.failSrc(seq, '搜索失败：' + e);
+      });
+    },
+
+    parseSearch: function (site, txt) {
+      var out = [];
+      var s = '' + (txt || '');
+      var i, m;
+
+      if (site === 'so360') {
+        var obj = null;
+        try { obj = JSON.parse(s); } catch (e) {}
+        if (obj) {
+          var arr = (obj.data && obj.data.list) || obj.list || [];
+          for (i = 0; i < arr.length && out.length < 60; i++) {
+            var o = arr[i];
+            var f = o.imgurl || o.thumb || o.cover || '';
+            if (!f) continue;
+            if (f.indexOf('//') === 0) f = 'https:' + f;
+            out.push({ thumb: o.thumb || f, full: f, label: o.title || '' });
+          }
+        }
+        return out;
+      }
+
+      if (site === 'booru') {
+        var ob = null;
+        try { ob = JSON.parse(s); } catch (e) {}
+        var posts = [];
+        if (ob && ob.length !== undefined) posts = ob;
+        else if (ob && ob.posts) posts = ob.posts;
+        for (i = 0; i < posts.length && out.length < 60; i++) {
+          var p = posts[i];
+          var full = p.file_url || p.sample_url || p.preview_url || '';
+          if (!full) continue;
+          out.push({
+            thumb: p.preview_url || p.sample_url || full,
+            full: full,
+            label: (p.tags || '').slice(0, 40)
+          });
+        }
+        return out;
+      }
+
+      // Bing：async 接口返回 HTML，每个结果是一个 <a class="iusc" m="{...}">，
+      // m 里是 HTML 转义过的 JSON（含 murl 原图 / turl 缩略图 / t 标题）。
+      // 逐项解析最可靠：单用正则抓 murl 会漏掉配对的 turl，也抓不到标题。
+      var reItem = /\sm="(\{[^"]*?\})"/g;
+      while ((m = reItem.exec(s)) !== null && out.length < 60) {
+        var raw = m[1]
+          .replace(/&quot;/g, '"')
+          .replace(/&amp;/g, '&')
+          .replace(/&lt;/g, '<')
+          .replace(/&gt;/g, '>')
+          .replace(/&#39;/g, "'");
+        var j = null;
+        try { j = JSON.parse(raw); } catch (e) { continue; }
+        var full0 = j.murl || '';
+        if (!full0 || full0.indexOf('http') !== 0) continue;
+        out.push({
+          thumb: j.turl || full0,
+          full: full0,
+          label: (j.t || '').slice(0, 40)
+        });
+      }
+
+      if (!out.length) {
+        // 退路一：只抓 murl（顺序与 turl 一致，可按下标配对）
+        var murls = [], turls = [];
+        var reM = /murl&quot;:&quot;(.*?)&quot;/g;
+        while ((m = reM.exec(s)) !== null && murls.length < 60) {
+          murls.push(m[1].replace(/\\\//g, '/').replace(/&amp;/g, '&'));
+        }
+        var reT = /turl&quot;:&quot;(.*?)&quot;/g;
+        while ((m = reT.exec(s)) !== null && turls.length < 60) {
+          turls.push(m[1].replace(/\\\//g, '/').replace(/&amp;/g, '&'));
+        }
+        var useThumb = turls.length === murls.length;
+        for (i = 0; i < murls.length; i++) {
+          if (murls[i].indexOf('http') !== 0) continue;
+          // 有些 murl 是 bing 自己的 OGC 包装地址（动图），里面才是真实源
+          if (murls[i].indexOf('bing.com/th/id/OGC') > 0) continue;
+          out.push({
+            thumb: useThumb && turls[i] ? turls[i] : murls[i],
+            full: murls[i],
+            label: ''
+          });
+        }
+      }
+
+      if (!out.length) {
+        // 退路二：直接扫图片扩展名链接
+        var re2 = /https?:\/\/[^\s"'<>\\)]+?\.(?:jpg|jpeg|png|webp)/gi;
+        var seen = {};
+        while ((m = re2.exec(s)) !== null && out.length < 60) {
+          var uu = m[0];
+          if (seen[uu]) continue;
+          seen[uu] = 1;
+          out.push({ thumb: uu, full: uu, label: '' });
+        }
+      }
+      return out;
+    },
+
+    // 点选搜索结果里的第 i 张
+    showSearchItem: function (i) {
+      var it = this.searchResults[i];
+      if (!it) return;
+      this.searchShow = false;
+      this.imgMeta = it.label || ('搜索第 ' + (i + 1) + ' 张');
+      this.bigUrl = it.full;
+      this.bigShown = false;
+      this.setImg(it.thumb || it.full, '搜索');
+      console.warn('[RP] search show #' + i + ' ' + (it.full || '').slice(0, 80));
+    },
+
+    toggleSearchSel: function (i) {
+      var sel = this.searchSel;
+      if (sel[i]) delete sel[i];
+      else sel[i] = true;
+      // Vue2 需要显式赋值才能触发更新
+      this.searchSel = Object.assign({}, sel);
+    },
+
+    // 切换多选模式（关闭多选时清空已选，避免误删）
+    searchPickMode: function () {
+      this.searchPick = !this.searchPick;
+      if (!this.searchPick) this.searchSel = {};
+      console.warn('[RP] search pick=' + this.searchPick);
+    },
+
+    clearSearchSel: function () {
+      this.searchSel = {};
+      this.searchSaveText = '';
+    },
+
+    searchSelCount: function () {
+      var n = 0;
+      for (var k in this.searchSel) { if (this.searchSel[k]) n++; }
+      return n;
+    },
+
+    closeSearch: function () {
+      this.searchShow = false;
+      if (!this.imgUrl) {
+        this.imgHint = '点「获取图片」重新搜索';
+        this.busy = false;
+        this.loading = false;
+      }
+    },
+
+    // 批量保存勾选的搜索结果
+    saveSearchSelected: function () {
+      var self = this;
+      if (this.searchSaveBusy) return;
+      var picks = [];
+      for (var k in this.searchSel) {
+        if (this.searchSel[k] && this.searchResults[k]) picks.push(this.searchResults[k]);
+      }
+      if (!picks.length) {
+        this.searchSaveText = '先勾选要保存的图片';
+        return;
+      }
+      this.searchSaveBusy = true;
+      this.searchSaveText = '正在保存 0/' + picks.length;
+      var i = 0;
+      var step = function () {
+        if (i >= picks.length) {
+          self.searchSaveBusy = false;
+          self.searchSaveText = '已保存 ' + picks.length + ' 张';
+          if (self.galleryShow) { try { self.scanGallery(); } catch (e) {} }
+          return;
+        }
+        var it = picks[i];
+        self.searchSaveText = '正在保存 ' + (i + 1) + '/' + picks.length;
+        i++;
+        try {
+          self.saveFrom(it.full || it.thumb, function () { setTimeout(step, 260); });
+        } catch (e) { setTimeout(step, 260); }
+      };
+      step();
+    },
+
+    // ============ 动图 ============
+    fetchGif: function (src, seq) {
+      var self = this;
+      var cfg = this.curCfg || {};
+      var gs = cfg.gSrc || 'otaku';
+      var url = '';
+      var key = (cfg.gKey || '').replace(/^\s+|\s+$/g, '');
+
+      if (gs === 'cat') {
+        url = 'https://api.thecatapi.com/v1/images/search?limit=1&mime_types=gif&_t=' + Date.now();
+      } else if (gs === 'bing') {
+        var q = encodeURIComponent((key || '猫') + ' gif');
+        url = SEARCH_EP.bing + q + '&first=0&count=35&mmasync=1&_t=' + Date.now();
+      } else {
+        // otakugifs 的 reaction 名是固定集合；nekos.life 作为退路
+        var t = cfg.gType || 'hug';
+        url = 'https://api.otakugifs.xyz/gif?reaction=' + t + '&_t=' + Date.now();
+      }
+      console.warn('[RP] gif ' + gs + ' ' + url);
+
+      this.httpGet(url).then(function (txt) {
+        if (seq !== self.reqSeq) return;
+        var u = self.parseGif(gs, txt);
+        if (!u) { self.failSrc(seq, '这次没返回可显示的动图，再点一次换一张'); return; }
+        self.imgMeta = 'GIF · ' + gs;
+        self.setImg(u, '动图');
+      })['catch'](function (e) {
+        self.failSrc(seq, '动图请求失败：' + e);
+      });
+    },
+
+    parseGif: function (gs, txt) {
+      var s = '' + (txt || '');
+      if (gs === 'bing') {
+        var list = this.parseSearch('bing', s);
+        // Bing 的 murl 多是静态图，优先挑 .gif
+        for (var i = 0; i < list.length; i++) {
+          if (/\.gif(\?|$)/i.test(list[i].full)) return list[i].full;
+        }
+        return list.length ? list[0].full : '';
+      }
+      var obj = null;
+      try { obj = JSON.parse(s); } catch (e) { return ''; }
+      if (!obj) return '';
+      if (obj.length !== undefined) {
+        // thecatapi: [{url:...}]
+        return (obj[0] && (obj[0].url || '')) || '';
+      }
+      return obj.gif || obj.url || '';
+    },
+
+    // ============ 自定义接口 ============
+    // 先当图片直链试；不是图片就按网页解析（og:image / img[src] / data-src / srcset）。
+    fetchCustom: function (src, seq) {
+      var self = this;
+      var cfg = this.curCfg || {};
+      var u = (cfg.cUrl || '').replace(/^\s+|\s+$/g, '');
+      if (!u || u.indexOf('http') !== 0) {
+        this.failSrc(seq, '请先填写有效的 http/https 接口 URL');
+        return;
+      }
+      if (cfg.cBust === '1') {
+        u += (u.indexOf('?') >= 0 ? '&' : '?') + '_t=' + Date.now();
+      }
+
+      // 明确是图片后缀：直接喂给 image 组件，不必下正文
+      if (/\.(?:jpg|jpeg|png|gif|webp|bmp|avif)(?:\?|$)/i.test(u)) {
+        console.warn('[RP] custom direct img');
+        this.imgMeta = '自定义';
+        this.setImg(u, '自定义');
+        return;
+      }
+
+      console.warn('[RP] custom page ' + u);
+      this.httpGet(u).then(function (txt) {
+        if (seq !== self.reqSeq) return;
+        var cands = self.parsePageImgs(txt, u);
+        console.warn('[RP] custom cands ' + cands.length);
+        if (!cands.length) {
+          self.failSrc(seq, '网页/接口里没找到可显示的图片');
+          return;
+        }
+        self.customCands = cands;
+        self.customPos = 0;
+        self.imgMeta = '自定义 · 网页找到 ' + cands.length + ' 张';
+        self.setImg(cands[0], '自定义');
+      })['catch'](function (e) {
+        // 下正文失败也可能本身就是张图
+        console.warn('[RP] custom page fail ' + e);
+        self.imgMeta = '自定义';
+        self.setImg(u, '自定义');
+      });
+    },
+
+    // 从网页 HTML 里找图片：优先 og:image，其次 img 的各类懒加载属性
+    parsePageImgs: function (html, base) {
+      var s = '' + (html || '');
+      var out = [];
+      var seen = {};
+      var push = function (raw) {
+        if (!raw) return;
+        var u = ('' + raw).replace(/&amp;/g, '&').replace(/^\s+|\s+$/g, '');
+        if (!u || u.indexOf('data:') === 0 || u.indexOf('javascript:') === 0) return;
+        if (u.indexOf('//') === 0) u = 'https:' + u;
+        else if (u.indexOf('/') === 0) {
+          var m = /^(https?:\/\/[^\/]+)/.exec(base || '');
+          if (m) u = m[1] + u;
+        }
+        if (u.indexOf('http') !== 0) return;
+        if (seen[u]) return;
+        seen[u] = 1;
+        out.push(u);
+      };
+
+      // og:image / twitter:image
+      var m;
+      var reOg = /<meta[^>]+(?:property|name)=["'](?:og:image(?::url|:secure_url)?|twitter:image(?::src)?|image)["'][^>]*content=["']([^"']+)["']/gi;
+      while ((m = reOg.exec(s)) !== null) push(m[1]);
+      var reOg2 = /<meta[^>]+content=["']([^"']+)["'][^>]*(?:property|name)=["'](?:og:image|twitter:image)["']/gi;
+      while ((m = reOg2.exec(s)) !== null) push(m[1]);
+
+      // link rel=image_src
+      var reLink = /<link[^>]+rel=["']image_src["'][^>]*href=["']([^"']+)["']/gi;
+      while ((m = reLink.exec(s)) !== null) push(m[1]);
+
+      // img: src / data-src / data-original / data-lazy-src / srcset
+      var attrs = ['data-original', 'data-src', 'data-lazy-src', 'data-actualsrc', 'src', 'srcset'];
+      for (var ai = 0; ai < attrs.length; ai++) {
+        var re = new RegExp('<img[^>]+' + attrs[ai] + '=["\']([^"\']+)["\']', 'gi');
+        while ((m = re.exec(s)) !== null) {
+          var v = m[1];
+          if (attrs[ai] === 'srcset') {
+            var first = v.split(',')[0].replace(/^\s+|\s+$/g, '').split(' ')[0];
+            push(first);
+          } else push(v);
+        }
+      }
+
+      // CSS background-image
+      var reCss = /background(?:-image)?\s*:\s*url\(["']?([^"')]+)["']?\)/gi;
+      while ((m = reCss.exec(s)) !== null) push(m[1]);
+
+      // 最后兜底：裸的图片链接
+      var reBare = /https?:\/\/[^\s"'<>\\)]+?\.(?:jpg|jpeg|png|webp|gif)(?:\?[^\s"'<>\\)]*)?/gi;
+      while ((m = reBare.exec(s)) !== null) push(m[0]);
+
+      return out.slice(0, 20);
+    },
+
+    // 自定义源：网页有多张候选时，手动换下一张
+    customNext: function () {
+      if (!this.customCands.length) { this.fetchImage(); return; }
+      this.customPos = (this.customPos + 1) % this.customCands.length;
+      var u = this.customCands[this.customPos];
+      this.imgMeta = '自定义 · 第 ' + (this.customPos + 1) + '/' + this.customCands.length + ' 张';
+      this.setImg(u, '自定义');
     },
 
     parseJson: function (id, txt) {
@@ -1083,9 +1701,9 @@ var script = {
       }
     },
 
-    saveFrom: function (url) {
+    saveFrom: function (url, cb) {
       var self = this;
-      if (!url) { console.warn('[RP] no-path'); return; }
+      if (!url) { console.warn('[RP] no-path'); if (cb) cb(false); return; }
 
       var api = $falcon.jsapi;
       var t0 = Date.now();
@@ -1117,6 +1735,7 @@ var script = {
         self.saveAsk = false;
         // 相册开着的话，保存成功后立即重新扫描，让新图出现在相册里
         if (self.galleryShow) { try { self.scanGallery(); } catch (e) {} }
+        if (cb) cb(true);
       };
       var mkDir = function () { self.shell('mkdir -p "' + dir + '" 2>/dev/null; echo DIR=$?'); };
       var finalize = function (src, how) {
@@ -1130,6 +1749,7 @@ var script = {
           self.imgHint = '保存失败（cp 未落地）';
           console.warn('[RP] save fail: size=0 cp=' + out);
           self.saveAsk = false;
+          if (cb) cb(false);
         }
       };
 
@@ -1146,6 +1766,7 @@ var script = {
           self.imgHint = '保存失败（下载失败）';
           console.warn('[RP] curl fail: ' + c + ' / ts=' + ts);
           self.saveAsk = false;
+          if (cb) cb(false);
         }
       };
 
@@ -1522,6 +2143,28 @@ var style_0 = { '_': {
   fsProg: { width: '200px', height: '6px', backgroundColor: 'rgba(255,255,255,0.3)' },
   fsProgText: { fontSize: '13px', color: '#ffffff' },
 
+  // 搜索结果墙（多图选择）
+  searchModal: { position: 'absolute', top: '0px', left: '0px',
+                 width: '1020px', height: '100%',
+                 backgroundColor: 'rgba(0,0,0,0.9)',
+                 display: 'flex', flexDirection: 'column' },
+  searchBar: { height: '44px', backgroundColor: '#2c3e50',
+               display: 'flex', flexDirection: 'row', alignItems: 'center',
+               paddingLeft: '12px', paddingRight: '12px' },
+  searchTitle: { fontSize: '16px', color: '#ffffff', fontWeight: 'bold', flex: 1 },
+  searchTip: { fontSize: '12px', color: '#9fb0c0',
+               paddingLeft: '12px', paddingRight: '12px',
+               paddingTop: '6px', paddingBottom: '2px' },
+  searchGrid: { width: '1020px', flex: 1, display: 'flex',
+                flexDirection: 'row', flexWrap: 'wrap',
+                paddingLeft: '8px', paddingTop: '6px', overflow: 'hidden' },
+  sTile: { width: '158px', height: '112px', marginRight: '8px', marginBottom: '8px',
+           borderRadius: '4px', backgroundColor: '#333',
+           borderWidth: '2px', borderStyle: 'solid', borderColor: 'rgba(0,0,0,0)' },
+  sTileOn: { borderColor: '#41b883' },
+  sTileImg: { width: '100%', height: '100%' },
+  sTileNo: { fontSize: '11px', color: '#ffffff' },
+
   // 相册
   galleryModal: { position: 'absolute', top: '0px', left: '0px',
                   width: '1020px', height: '100%',
@@ -1535,6 +2178,7 @@ var style_0 = { '_': {
                 marginLeft: '8px', borderRadius: '4px', backgroundColor: '#3a4a5a',
                 display: 'flex', alignItems: 'center', justifyContent: 'center' },
   galleryBtnDanger: { backgroundColor: '#c0392b' },
+  galleryBtnOn: { backgroundColor: '#41b883' },
   galleryBtnText: { fontSize: '14px', color: '#ffffff' },
   galleryStage: { width: '1020px', flex: 1, display: 'flex',
                   alignItems: 'center', justifyContent: 'center',
@@ -1647,7 +2291,7 @@ var render = function () {
 
   var imgBox = _c('div', {
     staticClass: ['imgBox'],
-    on: { click: function () { _vm.toggleFit(); } }
+    on: { click: function () { _vm.openFullscreen(); } }
   }, imgBoxChildren);
 
   var metaRow = _vm.imgMeta
@@ -1696,7 +2340,7 @@ var render = function () {
     })(opts[oi]);
   }
 
-  var actions = _c('div', { staticClass: ['actions'] }, [
+  var actionBtns = [
     _c('div', { staticClass: ['btn', 'btnMain'],
                 on: { click: function () { _vm.fetchImage(); } } }, [
       _c('text', { staticClass: ['btnText'],
@@ -1715,7 +2359,17 @@ var render = function () {
                    on: { click: function () { _vm.toggleSaveDir(); } } },
         [_vm._v('相')])
     ])
-  ]);
+  ];
+  // 自定义源：网页里解析出多张时，提供「换一张」
+  if (_vm.curSource.id === 'custom' && _vm.customCands.length > 1) {
+    actionBtns.push(_c('div', { staticClass: ['helpBtn'],
+                on: { click: function () { _vm.customNext(); } } }, [
+      _c('text', { staticClass: ['helpQ'],
+                   on: { click: function () { _vm.customNext(); } } },
+        [_vm._v('下')])
+    ]));
+  }
+  var actions = _c('div', { staticClass: ['actions'] }, actionBtns);
   rightChildren.push(actions);
 
   var right = _c('div', { staticClass: ['right'] }, rightChildren);
@@ -1773,6 +2427,76 @@ var render = function () {
           ])
         ])
       ])
+    ]));
+  }
+
+  // ---- 搜索结果墙（多图选择）----
+  if (_vm.searchShow) {
+    var sTiles = [];
+    var sr = _vm.searchResults || [];
+    var pickMode = !!_vm.searchPick;
+    for (var si = 0; si < sr.length; si++) {
+      (function (ix) {
+        var on = !!_vm.searchSel[ix];
+        var it = sr[ix];
+        // 图与数字都用同一个 handler，谁先收到点击都能生效；
+        // toggleSearchSel 用「翻转」语义，重复触发等于取消，所以只在多选模式挂它。
+        sTiles.push(_c('div', {
+          staticClass: on ? ['sTile', 'sTileOn'] : ['sTile', 'sTile'],
+          on: {
+            click: function () {
+              if (_vm.searchPick) _vm.toggleSearchSel(ix);
+              else _vm.showSearchItem(ix);
+            }
+          }
+        }, [
+          _c('image', {
+            key: 's_img_' + ix,
+            staticClass: ['sTileImg'],
+            attrs: { src: it.thumb || it.full, resize: 'contain' }
+          }),
+          _c('text', { staticClass: ['sTileNo'] },
+            [_vm._v((on ? '✓ ' : '') + (ix + 1))])
+        ]));
+      })(si);
+    }
+    var sCount = _vm.searchSelCount();
+    children.push(_c('div', { staticClass: ['searchModal'] }, [
+      _c('div', { staticClass: ['searchBar'] }, [
+        _c('text', { staticClass: ['searchTitle'] },
+          [_vm._v('搜索结果 · ' + _vm._s(sr.length) + ' 张' +
+                  (sCount ? ' · 已选 ' + _vm._s(sCount) : ''))]),
+        _c('div', {
+          staticClass: pickMode ? ['galleryBtn', 'galleryBtnOn'] : ['galleryBtn'],
+          on: { click: function () { _vm.searchPickMode(); } }
+        }, [
+          _c('text', { staticClass: ['galleryBtnText'],
+                       on: { click: function () { _vm.searchPickMode(); } } },
+            [_vm._v(pickMode ? '多选中' : '多选')])
+        ]),
+        _c('div', { staticClass: ['galleryBtn', 'galleryBtnDanger'],
+                    on: { click: function () { _vm.clearSearchSel(); } } }, [
+          _c('text', { staticClass: ['galleryBtnText'],
+                       on: { click: function () { _vm.clearSearchSel(); } } }, [_vm._v('清空')])
+        ]),
+        _c('div', { staticClass: ['galleryBtn'],
+                    on: { click: function () { _vm.saveSearchSelected(); } } }, [
+          _c('text', { staticClass: ['galleryBtnText'],
+                       on: { click: function () { _vm.saveSearchSelected(); } } },
+            [_vm._v(_vm.searchSaveBusy ? '保存中…' : '保存所选')])
+        ]),
+        _c('div', { staticClass: ['galleryBtn'],
+                    on: { click: function () { _vm.closeSearch(); } } }, [
+          _c('text', { staticClass: ['galleryBtnText'],
+                       on: { click: function () { _vm.closeSearch(); } } }, [_vm._v('关闭')])
+        ])
+      ]),
+      _c('text', { staticClass: ['searchTip'] },
+        [_vm._v(pickMode
+          ? '多选模式：点图勾选/取消，再「保存所选」批量落盘'
+          : '浏览模式：点图直接看大图；点顶部「多选」可勾选批量保存'
+          )]),
+      _c('div', { staticClass: ['searchGrid'] }, sTiles)
     ]));
   }
 
