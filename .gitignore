@@ -122,6 +122,7 @@ projects/randompic/qjsc20200705.exe
 projects/randompic/*.dll
 projects/randompic/*.amr
 projects/randompic/*.js.bin
+projects/randompic/*.js.bin.json
 projects/randompic/*.c
 work/rp179_*.txt
 
