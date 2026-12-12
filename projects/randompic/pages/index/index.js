@@ -309,10 +309,9 @@ var SOURCES = [
     id: 'yuki',
     name: 'Yuki',
     short: 'Yuki',
-    desc: '随机 Pixiv 插画（含作品信息）· 接口已停用',
+    desc: '随机 Pixiv 插画（含作品信息）· 接口必须带 type=json',
     endpoint: 'https://pixiv.yuki.sh/api/recommend',
     type: 'json',
-    dead: true,
     options: [
       {
         key: 'size', label: '图片尺寸', type: 'select',
@@ -446,7 +445,8 @@ var script = {
       fsY: 0,
       fsTimer: null,
       fsDrag: null,
-      fsSuppress: false,
+      fsSuppress: false,        // 滑动后抑制紧跟的 click（否则一滑就退出预览）
+      fsMoved: false,           // 本次触摸是否真的移动过（位移阈值）
       fsZoomText: '100%',
       fsCanIn: true,
       fsCanOut: true,
@@ -487,13 +487,27 @@ var script = {
 
   created: function () {
     console.warn('[RP] created');
+    // IME 句柄（不加进 data：Vue 不代理下划线开头的字段，赋值仍有效且不参与渲染）
+    this._gm = null;
+    this._imeOn = null;
+    this._imeUuid = null;
+    this.fsSupTimer = null;
     this.loadAll();
   },
 
   beforeDestroy: function () {
     if (this.timer) { clearInterval(this.timer); this.timer = null; }
     if (this.fsTimer) { clearTimeout(this.fsTimer); this.fsTimer = null; }
+    if (this.fsSupTimer) { clearTimeout(this.fsSupTimer); this.fsSupTimer = null; }
     if (this.loadTimer) { clearTimeout(this.loadTimer); this.loadTimer = null; }
+    // 卸掉 IME 监听，避免多次进出页面重复注册
+    try {
+      var gm = this.getGM && this.getGM();
+      if (gm && this._imeOn && gm.textEditFinished && gm.textEditFinished.off) {
+        gm.textEditFinished.off(this._imeOn);
+      }
+    } catch (e) {}
+    this._imeOn = null;
   },
 
   mounted: function () {
@@ -596,18 +610,114 @@ var script = {
     },
 
     pickOption: function (k, v) {
-      this.curCfg[k] = v;
-      this.cfgMap[this.curSource.id] = this.curCfg;
+      // 整体换对象：Vue 2 侦测不到 this.curCfg[k]=v 这种"新增属性"赋值
+      var nc = {};
+      for (var kk in this.curCfg) {
+        if (this.curCfg.hasOwnProperty(kk)) nc[kk] = this.curCfg[kk];
+      }
+      nc[k] = v;
+      this.curCfg = nc;
+      this.cfgMap[this.curSource.id] = nc;
       this.persist();
       console.warn('[RP] opt ' + k + '=' + v);
     },
 
+    // ============ 系统输入法（IME） ============
+    // 本设备 QuickJS 里没有 $npage.startTextEdit（旧代码调它必然静默失败），
+    // 可用的入口是 native 模块 global：new Global().startTextEdit(json) -> uuid，
+    // 提交结果通过 textEditFinished 事件回调 (uuid, jsonData)。
+    getGM: function () {
+      if (this._gm) return this._gm;
+      try {
+        var m = null;
+        try { m = require('global'); } catch (e1) { m = null; }
+        var G = (m && m.default) || m || null;
+        if (!G) { try { G = globalModule; } catch (e2) { G = null; } }
+        if (!G && typeof global !== 'undefined' && global.Global) G = global;
+        if (!G) return null;
+        var inst = null;
+        if (G.Global && typeof G.Global === 'function') inst = new G.Global();
+        else if (typeof G.startTextEdit === 'function') inst = G;
+        this._gm = inst || null;
+      } catch (e) {
+        console.warn('[RP] gm fail ' + e);
+        this._gm = null;
+      }
+      return this._gm;
+    },
+
+    imeRegister: function () {
+      var self = this;
+      if (this._imeOn) return;
+      var gm = this.getGM();
+      if (!gm || typeof gm.textEditFinished === 'undefined' || !gm.textEditFinished) {
+        console.warn('[RP] ime no textEditFinished');
+        return;
+      }
+      this._imeOn = function (uuid, jsonData) {
+        try {
+          if (uuid !== self._imeUuid || !self.editingKey) return;
+          var res = {};
+          try { res = JSON.parse(jsonData) || {}; } catch (e0) { res = {}; }
+          var gm2 = self.getGM();
+          if (gm2 && typeof gm2.closeTextEdit === 'function') gm2.closeTextEdit(uuid);
+          self._imeUuid = null;
+          var key = self.editingKey;
+          self.editingKey = '';
+          if (!res.editConfirmed) { console.warn('[RP] ime cancel'); return; }
+          var text = (res.text === undefined || res.text === null) ? '' : ('' + res.text);
+          // 必须整体换对象再赋值：Vue 2 无法侦测"新增属性"，直接 curCfg[key]=text
+          // 首次编辑（比如 proxy 还没写入过）时界面不会刷新。
+          var nc = {};
+          for (var kk in self.curCfg) {
+            if (self.curCfg.hasOwnProperty(kk)) nc[kk] = self.curCfg[kk];
+          }
+          nc[key] = text;
+          self.curCfg = nc;
+          self.cfgMap[self.curSource.id] = nc;
+          self.persist();
+          console.warn('[RP] ime ok ' + key + '=' + text);
+        } catch (e) {
+          console.warn('[RP] ime cb err ' + e);
+        }
+      };
+      try { gm.textEditFinished.on(this._imeOn); } catch (e) {
+        console.warn('[RP] ime on fail ' + e);
+        this._imeOn = null;
+      }
+    },
+
     editField: function (k) {
       var self = this;
-      this.editingKey = k;
-      var cur = this.curCfg[k] || '';
+      var cur = '' + (this.curCfg[k] || '');
+      var gm = this.getGM();
+      if (gm && typeof gm.startTextEdit === 'function') {
+        this.imeRegister();
+        if (this._imeOn) {
+          try {
+            this.editingKey = k;
+            this._imeUuid = gm.startTextEdit(JSON.stringify({
+              text: cur,
+              placeholder: '请输入',
+              autofocus: true,
+              maxlength: 200,
+              showCursor: true,
+              inputType: 'ZhCNPreferred',
+              multiLinesEditVisible: false,
+              enterButtonText: '确认'
+            }));
+            if (!this._imeUuid) { this.editingKey = ''; console.warn('[RP] ime no uuid'); }
+            else { console.warn('[RP] ime open ' + k + ' uuid=' + this._imeUuid); return; }
+          } catch (e) {
+            this.editingKey = '';
+            console.warn('[RP] ime start fail ' + e);
+          }
+        }
+      }
+      // 兜底：老接口（本设备基本不存在，仅作兼容）
       try {
         if (this.$npage && this.$npage.startTextEdit) {
+          this.editingKey = k;
           this.$npage.startTextEdit({
             text: cur,
             inputType: 'ZhCnPreferred',
@@ -775,7 +885,16 @@ var script = {
       var parts = [];
 
       if (src.id === 'yuki') {
-        if (cfg.size) parts.push('size=' + encodeURIComponent(cfg.size));
+        // 必须带 type=json：省略 type 时 yuki 会 302 跳到图片本身，
+        // 我们拿到的是二进制而不是 JSON，parseJson 必然失败（表现为「解析失败」）。
+        parts.push('type=json');
+        parts.push('size=' + encodeURIComponent(cfg.size || 'regular'));
+        // proxy 决定 urls.* 里返回的域名。传 i.pixiv.re 时直连 pixiv 反代，
+        // 不传则回落到 pixiv.yuki.sh/image/ 同站代理（同站免鉴权，但跨境更慢）。
+        var px = cfg.proxy || 'i.pixiv.re';
+        parts.push('proxy=' + encodeURIComponent(px));
+        // 每次刷新要换图，接口侧按 URL 缓存会一直给同一张
+        parts.push('_rp=' + Date.now() + '_' + this.reqSeq);
       } else if (src.id === 'lolicon') {
         if (cfg.tag) parts.push('tag=' + encodeURIComponent(cfg.tag));
         if (cfg.r18) parts.push('r18=' + encodeURIComponent(cfg.r18));
@@ -1230,22 +1349,22 @@ var script = {
       }
 
       if (id === 'yuki') {
-        var u = '';
-        if (obj.urls) u = obj.urls.original || obj.urls.regular || obj.urls.small || '';
-        if (!u) u = obj.url || obj.original_url || '';
-        if (!u && obj.data) {
-          var d = obj.data;
-          if (d.urls) u = d.urls.original || d.urls.regular || '';
-          if (!u) u = d.url || '';
-        }
+        // 实际返回：{"success":true,"data":{"id","title","urls":{mini,thumb,small,regular,original},
+        //            "tags":[...],"user":{"id","name","account"},"isAvailable":true}}
+        var d0 = obj.data || obj;
+        if (d0.isAvailable === false) return null;
+        var urls0 = d0.urls || {};
+        var want = (this.curCfg && this.curCfg.size) || 'regular';
+        var u = urls0[want] || urls0.regular || urls0.original || urls0.small || '';
+        if (!u) u = d0.url || d0.original_url || '';
         if (!u) return null;
-        var meta = [];
-        if (obj.title) meta.push(obj.title);
-        if (obj.author) meta.push(obj.author);
-        else if (obj.user) meta.push(obj.user);
-        if (obj.pid) meta.push('PID:' + obj.pid);
-        if (obj.tags && obj.tags.length) meta.push(obj.tags.slice(0, 3).join(','));
-        return { url: this.proxyUrl(u), meta: meta.join(' · ') };
+        var meta0 = [];
+        if (d0.title) meta0.push(d0.title);
+        if (d0.user && d0.user.name) meta0.push(d0.user.name);
+        else if (d0.author) meta0.push(d0.author);
+        if (d0.id) meta0.push('PID:' + d0.id);
+        if (d0.tags && d0.tags.length) meta0.push(d0.tags.slice(0, 3).join(','));
+        return { url: this.proxyUrl(u), meta: meta0.join(' · ') };
       }
 
       if (id === 'lolicon') {
@@ -1294,6 +1413,9 @@ var script = {
       var proxy = (this.curCfg && this.curCfg.proxy) || 'i.pixiv.re';
       // 已经是代理域名：直接用
       if (u.indexOf('i.pixiv.re') >= 0) return u;
+      // yuki 同站代理（pixiv.yuki.sh/image/...）本身就是可访问的图床，
+      // 不能再被改写成 i.pixiv.re，否则路径结构不对会 404。
+      if (u.indexOf('pixiv.yuki.sh') >= 0) return u;
       // 非 pixiv 域名：直连
       if (u.indexOf('pximg') < 0 && u.indexOf('pixiv') < 0) return u;
       // pximg.net 等：换成代理域名
@@ -1824,6 +1946,9 @@ var script = {
       this.fsScale = 1;
       this.fsX = 0;
       this.fsY = 0;
+      this.fsDrag = null;
+      this.fsSuppress = false;
+      this.fsMoved = false;
       this.updateFsText();
       console.warn('[RP] fullscreen open');
     },
@@ -1831,11 +1956,22 @@ var script = {
     closeFullscreen: function () {
       this.fullscreen = false;
       this.stopFsAnim();
+      this.fsDrag = null;
       console.warn('[RP] fullscreen close');
     },
 
     onStageClick: function () {
       this.openFullscreen();
+    },
+
+    // 全屏舞台点击：滑过之后的那次 click 必须吞掉，否则一滑就退出预览
+    onFsStageClick: function () {
+      if (this.fsSuppress) {
+        this.fsSuppress = false;
+        console.warn('[RP] fs click suppressed');
+        return;
+      }
+      this.closeFullscreen();
     },
 
     stopFsAnim: function () {
@@ -1880,6 +2016,10 @@ var script = {
 
     onFsTouchStart: function (e) {
       var ts = e.changedTouches || e.touches || [];
+      this.fsMoved = false;
+      this.fsSuppress = false;
+      this.fsStartX = ts.length ? ts[0].pageX : 0;
+      this.fsStartY = ts.length ? ts[0].pageY : 0;
       if (ts.length >= 2) {
         var dx = ts[0].pageX - ts[1].pageX;
         var dy = ts[0].pageY - ts[1].pageY;
@@ -1892,6 +2032,14 @@ var script = {
     onFsTouchMove: function (e) {
       if (!this.fsDrag) return;
       var ts = e.changedTouches || e.touches || [];
+      // 位移超过阈值才算"滑动"，用于抑制随后的 click
+      if (ts.length === 1 && !this.fsMoved) {
+        var mdx = ts[0].pageX - this.fsStartX;
+        var mdy = ts[0].pageY - this.fsStartY;
+        if (Math.sqrt(mdx * mdx + mdy * mdy) > 8) this.fsMoved = true;
+      } else if (ts.length >= 2) {
+        this.fsMoved = true;
+      }
       if (ts.length >= 2 && this.fsDrag.dist) {
         var dx = ts[0].pageX - ts[1].pageX;
         var dy = ts[0].pageY - ts[1].pageY;
@@ -1907,6 +2055,19 @@ var script = {
 
     onFsTouchEnd: function () {
       this.fsDrag = null;
+      if (this.fsMoved) {
+        // 指针抬起后系统还会补一次 click，这里把它标成"要吞掉"
+        this.fsSuppress = true;
+        var self = this;
+        if (this.fsSupTimer) clearTimeout(this.fsSupTimer);
+        // 万一设备不发那次 click，300ms 后自动复位，避免下次点关闭无效
+        this.fsSupTimer = setTimeout(function () {
+          self.fsSuppress = false;
+          self.fsSupTimer = null;
+        }, 300);
+      }
+      this.fsMoved = false;
+      console.warn('[RP] fs touch end moved=' + this.fsMoved);
     },
 
     // ============ 帮助 ============
@@ -2531,7 +2692,7 @@ var render = function () {
       _c('div', {
         staticClass: ['fsStage'],
         on: {
-          click: function () { _vm.closeFullscreen(); },
+          click: function () { _vm.onFsStageClick(); },
           touchstart: function (e) { _vm.onFsTouchStart(e); },
           touchmove: function (e) { _vm.onFsTouchMove(e); },
           touchend: function (e) { _vm.onFsTouchEnd(e); }
