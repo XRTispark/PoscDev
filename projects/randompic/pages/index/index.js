@@ -447,6 +447,12 @@ var script = {
       fsDrag: null,
       fsSuppress: false,        // 滑动后抑制紧跟的 click（否则一滑就退出预览）
       fsMoved: false,           // 本次触摸是否真的移动过（位移阈值）
+      fsLastMove: 0,            // 最近一次「有滑动」的 touchend 时间戳（兜住迟到 >300ms 的合成 click）
+      fsStartX: 0,              // 本次触摸起点（touchend 时用来兜底判定"滑过"）
+      fsStartY: 0,
+      fsStartSet: false,        // 本次手势是否真的收到过 touchstart（没收到就不能用起点兜底）
+      fsStartT: 0,              // 本次手势起始时间（区分"轻点关闭"与"长按/拖动"）
+      fsSawTouch: false,        // 本设备是否派发过 touch 事件（有 touch 就不再让 click 关闭预览）
       fsZoomText: '100%',
       fsCanIn: true,
       fsCanOut: true,
@@ -2054,6 +2060,8 @@ var script = {
       this.fsDrag = null;
       this.fsSuppress = false;
       this.fsMoved = false;
+      this.fsLastMove = 0;
+      this.fsStartSet = false;
       this.updateFsText();
       console.warn('[RP] fullscreen open');
     },
@@ -2061,7 +2069,12 @@ var script = {
     closeFullscreen: function () {
       this.fullscreen = false;
       this.stopFsAnim();
+      if (this.fsSupTimer) { clearTimeout(this.fsSupTimer); this.fsSupTimer = null; }
       this.fsDrag = null;
+      this.fsSuppress = false;
+      this.fsMoved = false;
+      this.fsLastMove = 0;
+      this.fsStartSet = false;
       console.warn('[RP] fullscreen close');
     },
 
@@ -2069,13 +2082,23 @@ var script = {
       this.openFullscreen();
     },
 
-    // 全屏舞台点击：滑过之后的那次 click 必须吞掉，否则一滑就退出预览
+    // 全屏舞台点击：**滑过之后设备补发的合成 click 一律吞掉**，否则一滑就退出预览。
+    // 关闭由 onFsTouchEnd 的「真轻点」分支负责（见下方），这里只在完全拿不到 touch 事件时兜底。
     onFsStageClick: function () {
-      if (this.fsSuppress) {
+      if (!this.fullscreen) { console.warn('[RP] fs click ignored (already closed)'); return; }
+      var now = Date.now();
+      var late = this.fsLastMove && (now - this.fsLastMove < 900);
+      if (this.fsSuppress || late) {
         this.fsSuppress = false;
-        console.warn('[RP] fs click suppressed');
+        console.warn('[RP] fs click swallowed late=' + late);
         return;
       }
+      if (this.fsSawTouch) {
+        // 设备能派发 touch 事件 -> 关闭只认 touchend 的轻点，click 永远不关
+        console.warn('[RP] fs click ignored (touch mode)');
+        return;
+      }
+      // 完全没有 touch 事件的环境，退化回 click 关闭
       this.closeFullscreen();
     },
 
@@ -2121,10 +2144,14 @@ var script = {
 
     onFsTouchStart: function (e) {
       var ts = e.changedTouches || e.touches || [];
+      this.fsSawTouch = true;
       this.fsMoved = false;
       this.fsSuppress = false;
+      this.fsLastMove = 0;          // 新手势开始，上一轮的迟到 click 判定作废
       this.fsStartX = ts.length ? ts[0].pageX : 0;
       this.fsStartY = ts.length ? ts[0].pageY : 0;
+      this.fsStartSet = ts.length > 0;
+      this.fsStartT = Date.now();
       if (ts.length >= 2) {
         var dx = ts[0].pageX - ts[1].pageX;
         var dy = ts[0].pageY - ts[1].pageY;
@@ -2158,10 +2185,23 @@ var script = {
       }
     },
 
-    onFsTouchEnd: function () {
+    onFsTouchEnd: function (e) {
+      this.fsSawTouch = true;
       this.fsDrag = null;
-      if (this.fsMoved) {
+      // 兜底：有些固件根本不派发 touchmove，只能靠 touchend 的落点与起点比较判定"滑过"
+      var ts = (e && (e.changedTouches || e.touches)) || [];
+      if (!this.fsMoved && this.fsStartSet && ts.length === 1) {
+        var edx = ts[0].pageX - this.fsStartX;
+        var edy = ts[0].pageY - this.fsStartY;
+        if (Math.sqrt(edx * edx + edy * edy) > 8) this.fsMoved = true;
+      }
+      var moved = this.fsMoved;
+      var dur = this.fsStartT ? (Date.now() - this.fsStartT) : 0;
+      var hadTouch = this.fsStartSet;
+
+      if (moved) {
         // 指针抬起后系统还会补一次 click，这里把它标成"要吞掉"
+        this.fsLastMove = Date.now();
         this.fsSuppress = true;
         var self = this;
         if (this.fsSupTimer) clearTimeout(this.fsSupTimer);
@@ -2170,9 +2210,15 @@ var script = {
           self.fsSuppress = false;
           self.fsSupTimer = null;
         }, 300);
+      } else if (hadTouch && dur > 0 && dur < 700) {
+        // 真轻点（没位移、不是长按）才关闭预览 —— 关闭逻辑从 click 挪到这里，
+        // 这样无论设备补不补合成 click、补得多晚，滑动都绝不会触发关闭。
+        this.closeFullscreen();
       }
+      console.warn('[RP] fs touch end moved=' + moved + ' dur=' + dur);
       this.fsMoved = false;
-      console.warn('[RP] fs touch end moved=' + this.fsMoved);
+      this.fsStartSet = false;
+      this.fsStartT = 0;
     },
 
     // ============ 帮助 ============
