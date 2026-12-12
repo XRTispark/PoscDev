@@ -1,0 +1,1260 @@
+{
+  "apps": [
+    {
+      "appid": "8001650599023931",
+      "appName": "播放器",
+      "developer": "local",
+      "version": "2.0.0",
+      "category": "娱乐",
+      "img": "",
+      "is_paid": false,
+      "billing_type": "free",
+      "can_trial": false,
+      "trial_days": 0,
+      "period_days": 0,
+      "lifetime_price": 0,
+      "authorized": true,
+      "changelog": "本地仓库快照 2.0.0",
+      "changelog_list": [
+        {
+          "version": "2.0.0",
+          "date": "2026-12-12",
+          "text": "本地仓库快照"
+        }
+      ],
+      "file": "8001650599023931__播放器.amr",
+      "sha256": "c85480f1cf49ca7ded4c5bdfbf2480f9de46578c912d881155765c798c335ded",
+      "size": 3651914
+    },
+    {
+      "appid": "8001654057944134",
+      "appName": "背单词",
+      "developer": "local",
+      "version": "2.1.1",
+      "category": "教育",
+      "img": "",
+      "is_paid": true,
+      "billing_type": "lifetime",
+      "can_trial": true,
+      "trial_days": 7,
+      "period_days": 0,
+      "lifetime_price": 12800,
+      "authorized": false,
+      "changelog": "本地仓库快照 2.1.1",
+      "changelog_list": [
+        {
+          "version": "2.1.1",
+          "date": "2026-12-12",
+          "text": "本地仓库快照"
+        }
+      ],
+      "file": "8001654057944134__背单词.amr",
+      "sha256": "f8b49112d47193f695aef6375e405f57440a71099b0f73f14a2b414c585de731",
+      "size": 2202945
+    },
+    {
+      "appid": "8001657592345846",
+      "appName": "应用商店",
+      "developer": "local",
+      "version": "2.0.0",
+      "category": "工具",
+      "img": "",
+      "is_paid": false,
+      "billing_type": "free",
+      "can_trial": false,
+      "trial_days": 0,
+      "period_days": 0,
+      "lifetime_price": 0,
+      "authorized": true,
+      "changelog": "本地仓库快照 2.0.0",
+      "changelog_list": [
+        {
+          "version": "2.0.0",
+          "date": "2026-12-12",
+          "text": "本地仓库快照"
+        }
+      ],
+      "file": "8001657592345846__应用商店.amr",
+      "sha256": "0475ab41ec208b9b18ee9b69f0511084c5ac61adadfc4423be35b5e619aa2b58",
+      "size": 714865
+    },
+    {
+      "appid": "8001661999525016",
+      "appName": "视频播放器",
+      "developer": "local",
+      "version": "2.0.0",
+      "category": "娱乐",
+      "img": "",
+      "is_paid": false,
+      "billing_type": "free",
+      "can_trial": false,
+      "trial_days": 0,
+      "period_days": 0,
+      "lifetime_price": 0,
+      "authorized": true,
+      "changelog": "本地仓库快照 2.0.0",
+      "changelog_list": [
+        {
+          "version": "2.0.0",
+          "date": "2026-12-12",
+          "text": "本地仓库快照"
+        }
+      ],
+      "file": "8001661999525016__视频播放器.amr",
+      "sha256": "856d5ae59264c934274f6dabbc638b6baf845b1ad4594018d221aeef01e62bea",
+      "size": 214551
+    },
+    {
+      "appid": "8001670668055425",
+      "appName": "record-service",
+      "developer": "local",
+      "version": "2.0.0",
+      "category": "系统服务",
+      "img": "",
+      "is_paid": false,
+      "billing_type": "free",
+      "can_trial": false,
+      "trial_days": 0,
+      "period_days": 0,
+      "lifetime_price": 0,
+      "authorized": true,
+      "changelog": "本地仓库快照 2.0.0",
+      "changelog_list": [
+        {
+          "version": "2.0.0",
+          "date": "2026-12-12",
+          "text": "本地仓库快照"
+        }
+      ],
+      "file": "8001670668055425__record-service.amr",
+      "sha256": "9a5e7527b6729158c37c106288426153a374e59a027253778e0ba739b21520c5",
+      "size": 109666
+    },
+    {
+      "appid": "8001671616562847",
+      "appName": "parentcontrol-service",
+      "developer": "local",
+      "version": "2.0.0",
+      "category": "系统服务",
+      "img": "",
+      "is_paid": false,
+      "billing_type": "free",
+      "can_trial": false,
+      "trial_days": 0,
+      "period_days": 0,
+      "lifetime_price": 0,
+      "authorized": true,
+      "changelog": "本地仓库快照 2.0.0",
+      "changelog_list": [
+        {
+          "version": "2.0.0",
+          "date": "2026-12-12",
+          "text": "本地仓库快照"
+        }
+      ],
+      "file": "8001671616562847__parentcontrol-service.amr",
+      "sha256": "2a9303b0ff88d448d54cc3d3d526dad50b585d004979efe609f7383fcc2b7fd8",
+      "size": 128889
+    },
+    {
+      "appid": "8001673244388308",
+      "appName": "学习营",
+      "developer": "local",
+      "version": "2.0.0",
+      "category": "教育",
+      "img": "",
+      "is_paid": false,
+      "billing_type": "free",
+      "can_trial": false,
+      "trial_days": 0,
+      "period_days": 0,
+      "lifetime_price": 0,
+      "authorized": true,
+      "changelog": "本地仓库快照 2.0.0",
+      "changelog_list": [
+        {
+          "version": "2.0.0",
+          "date": "2026-12-12",
+          "text": "本地仓库快照"
+        }
+      ],
+      "file": "8001673244388308__学习营.amr",
+      "sha256": "c803e758d75c868a9487b6618477b704759e6026434c7f1121e6e0f76c25b028",
+      "size": 5905366
+    },
+    {
+      "appid": "8001687764241341",
+      "appName": "计算器",
+      "developer": "local",
+      "version": "4.0.1",
+      "category": "工具",
+      "img": "",
+      "is_paid": false,
+      "billing_type": "free",
+      "can_trial": false,
+      "trial_days": 0,
+      "period_days": 0,
+      "lifetime_price": 0,
+      "authorized": true,
+      "changelog": "本地仓库快照 4.0.1",
+      "changelog_list": [
+        {
+          "version": "4.0.1",
+          "date": "2026-12-12",
+          "text": "本地仓库快照"
+        }
+      ],
+      "file": "8001687764241341__计算器.amr",
+      "sha256": "1b6943b0d8e003353036f5a9ba4fc3f1dd7929bec301117ab4b46ea3ed7bc8be",
+      "size": 3587309
+    },
+    {
+      "appid": "8001687764241342",
+      "appName": "计算器",
+      "developer": "local",
+      "version": "1.17.10",
+      "category": "工具",
+      "img": "",
+      "is_paid": false,
+      "billing_type": "free",
+      "can_trial": false,
+      "trial_days": 0,
+      "period_days": 0,
+      "lifetime_price": 0,
+      "authorized": true,
+      "changelog": "本地仓库快照 1.17.10",
+      "changelog_list": [
+        {
+          "version": "1.17.10",
+          "date": "2026-12-12",
+          "text": "本地仓库快照"
+        }
+      ],
+      "file": "8001687764241342__计算器.amr",
+      "sha256": "a82f8b4c5379e89e52502e999c63ded9c6d2e7b47e934ad1eb9bc95c6017b58f",
+      "size": 6086773
+    },
+    {
+      "appid": "8001687764241349",
+      "appName": "LoliMedia",
+      "developer": "local",
+      "version": "1.22.21",
+      "category": "娱乐",
+      "img": "",
+      "is_paid": false,
+      "billing_type": "free",
+      "can_trial": false,
+      "trial_days": 0,
+      "period_days": 0,
+      "lifetime_price": 0,
+      "authorized": true,
+      "changelog": "本地仓库快照 1.22.21",
+      "changelog_list": [
+        {
+          "version": "1.22.21",
+          "date": "2026-12-12",
+          "text": "本地仓库快照"
+        }
+      ],
+      "file": "8001687764241349__LoliMedia.amr",
+      "sha256": "3d17ebeac1d62362ff560997a0add31bf74c24477c8e4666c56515c067ac8c98",
+      "size": 3020142
+    },
+    {
+      "appid": "8001687764241360",
+      "appName": "QQ",
+      "developer": "local",
+      "version": "1.0.1",
+      "category": "娱乐",
+      "img": "",
+      "is_paid": false,
+      "billing_type": "free",
+      "can_trial": false,
+      "trial_days": 0,
+      "period_days": 0,
+      "lifetime_price": 0,
+      "authorized": true,
+      "changelog": "本地仓库快照 1.0.1",
+      "changelog_list": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-12",
+          "text": "本地仓库快照"
+        }
+      ],
+      "file": "8001687764241360__QQ.amr",
+      "sha256": "0b5baa9cf6a746b434aec4682e9e118215e0ca540b730a04ed29748100020991",
+      "size": 2557523
+    },
+    {
+      "appid": "8001687764241362",
+      "appName": "计算器",
+      "developer": "local",
+      "version": "0.5.64",
+      "category": "工具",
+      "img": "",
+      "is_paid": false,
+      "billing_type": "free",
+      "can_trial": false,
+      "trial_days": 0,
+      "period_days": 0,
+      "lifetime_price": 0,
+      "authorized": true,
+      "changelog": "本地仓库快照 0.5.64",
+      "changelog_list": [
+        {
+          "version": "0.5.64",
+          "date": "2026-12-12",
+          "text": "本地仓库快照"
+        }
+      ],
+      "file": "8001687764241362__计算器.amr",
+      "sha256": "98e2b06fcef4b1c295627657ecb875520ca09c9c6d0633f92df3713d20a8d9cb",
+      "size": 9800043
+    },
+    {
+      "appid": "8001687764241399",
+      "appName": "Loli3",
+      "developer": "local",
+      "version": "3.0.0",
+      "category": "娱乐",
+      "img": "",
+      "is_paid": false,
+      "billing_type": "free",
+      "can_trial": false,
+      "trial_days": 0,
+      "period_days": 0,
+      "lifetime_price": 0,
+      "authorized": true,
+      "changelog": "本地仓库快照 3.0.0",
+      "changelog_list": [
+        {
+          "version": "3.0.0",
+          "date": "2026-12-12",
+          "text": "本地仓库快照"
+        }
+      ],
+      "file": "8001687764241399__Loli3.amr",
+      "sha256": "20d7edf8490786674f552c611afd727bedc577fd9fc1d3d86ecc593b05b2931f",
+      "size": 129676
+    },
+    {
+      "appid": "8001749644971193",
+      "appName": "PenTool",
+      "developer": "local",
+      "version": "1.2.11",
+      "category": "工具",
+      "img": "",
+      "is_paid": false,
+      "billing_type": "free",
+      "can_trial": false,
+      "trial_days": 0,
+      "period_days": 0,
+      "lifetime_price": 0,
+      "authorized": true,
+      "changelog": "本地仓库快照 1.2.11",
+      "changelog_list": [
+        {
+          "version": "1.2.11",
+          "date": "2026-12-12",
+          "text": "本地仓库快照"
+        }
+      ],
+      "file": "8001749644971193__PenTool.amr",
+      "sha256": "d3b4cf543ae342485ee16e5d5fecf21b2de6fcb32553767d11f88694d886e54b",
+      "size": 104816
+    },
+    {
+      "appid": "8001768662037999",
+      "appName": "笔上QQ",
+      "developer": "local",
+      "version": "0.1.0",
+      "category": "娱乐",
+      "img": "",
+      "is_paid": false,
+      "billing_type": "free",
+      "can_trial": false,
+      "trial_days": 0,
+      "period_days": 0,
+      "lifetime_price": 0,
+      "authorized": true,
+      "changelog": "本地仓库快照 0.1.0",
+      "changelog_list": [
+        {
+          "version": "0.1.0",
+          "date": "2026-12-12",
+          "text": "本地仓库快照"
+        }
+      ],
+      "file": "8001768662037999__笔上QQ.amr",
+      "sha256": "b0f0b70558e9a51cc343a55a7ee066de142cc5b99ac0c2aab1623c4195b5823b",
+      "size": 37468568
+    },
+    {
+      "appid": "8001792669600001",
+      "appName": "CloudBrowser",
+      "developer": "local",
+      "version": "0.2.73",
+      "category": "工具",
+      "img": "",
+      "is_paid": false,
+      "billing_type": "free",
+      "can_trial": false,
+      "trial_days": 0,
+      "period_days": 0,
+      "lifetime_price": 0,
+      "authorized": true,
+      "changelog": "本地仓库快照 0.2.73",
+      "changelog_list": [
+        {
+          "version": "0.2.73",
+          "date": "2026-12-12",
+          "text": "本地仓库快照"
+        }
+      ],
+      "file": "8001792669600001__CloudBrowser.amr",
+      "sha256": "1b6dba310d6cfe99a6f75ed1d142a42ce7a47962bb6a6435e3aa1fccde21ba8e",
+      "size": 5633674
+    },
+    {
+      "appid": "8001793132491307",
+      "appName": "浏览器",
+      "developer": "local",
+      "version": "8.2.0",
+      "category": "工具",
+      "img": "",
+      "is_paid": false,
+      "billing_type": "free",
+      "can_trial": false,
+      "trial_days": 0,
+      "period_days": 0,
+      "lifetime_price": 0,
+      "authorized": true,
+      "changelog": "本地仓库快照 8.2.0",
+      "changelog_list": [
+        {
+          "version": "8.2.0",
+          "date": "2026-12-12",
+          "text": "本地仓库快照"
+        }
+      ],
+      "file": "8001793132491307__浏览器.amr",
+      "sha256": "5b97294e7ff68e332de45892ad947c2bf67061c034a1161539052224e09ebecf",
+      "size": 2790333
+    },
+    {
+      "appid": "8001793132491999",
+      "appName": "探针",
+      "developer": "local",
+      "version": "1.0.0",
+      "category": "系统服务",
+      "img": "",
+      "is_paid": false,
+      "billing_type": "free",
+      "can_trial": false,
+      "trial_days": 0,
+      "period_days": 0,
+      "lifetime_price": 0,
+      "authorized": true,
+      "changelog": "本地仓库快照 1.0.0",
+      "changelog_list": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-12",
+          "text": "本地仓库快照"
+        }
+      ],
+      "file": "8001793132491999__探针.amr",
+      "sha256": "ed72257c3d7c7c20699151b4997fad1dac3a42a55c6974c45dc49633cfd48a7a",
+      "size": 2776041
+    },
+    {
+      "appid": "8001793132492002",
+      "appName": "运行时探针",
+      "developer": "local",
+      "version": "1.0.0",
+      "category": "系统服务",
+      "img": "",
+      "is_paid": false,
+      "billing_type": "free",
+      "can_trial": false,
+      "trial_days": 0,
+      "period_days": 0,
+      "lifetime_price": 0,
+      "authorized": true,
+      "changelog": "本地仓库快照 1.0.0",
+      "changelog_list": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-12",
+          "text": "本地仓库快照"
+        }
+      ],
+      "file": "8001793132492002__运行时探针.amr",
+      "sha256": "ddd7a635f233b7986f1eb16bda3bca086a22db60dad568dcd28894514ca9519a",
+      "size": 2779462
+    },
+    {
+      "appid": "8001793430496591",
+      "appName": "随机图片-和谐",
+      "developer": "local",
+      "version": "1.4.4",
+      "category": "娱乐",
+      "img": "",
+      "is_paid": false,
+      "billing_type": "free",
+      "can_trial": false,
+      "trial_days": 0,
+      "period_days": 0,
+      "lifetime_price": 0,
+      "authorized": true,
+      "changelog": "本地仓库快照 1.4.4",
+      "changelog_list": [
+        {
+          "version": "1.4.4",
+          "date": "2026-12-12",
+          "text": "本地仓库快照"
+        }
+      ],
+      "file": "8001793430496591__随机图片-和谐.amr",
+      "sha256": "d789fec52ac5cd06541858df2833de7dd5e66382b6b6c04ef0ebadff42f4afd6",
+      "size": 2810140
+    },
+    {
+      "appid": "8001793430497001",
+      "appName": "jsapi-probe",
+      "developer": "local",
+      "version": "1.0.0",
+      "category": "工具",
+      "img": "",
+      "is_paid": false,
+      "billing_type": "free",
+      "can_trial": false,
+      "trial_days": 0,
+      "period_days": 0,
+      "lifetime_price": 0,
+      "authorized": true,
+      "changelog": "本地仓库快照 1.0.0",
+      "changelog_list": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-12",
+          "text": "本地仓库快照"
+        }
+      ],
+      "file": "8001793430497001__jsapi-probe.amr",
+      "sha256": "ad586641f30e7fd7737e2b205919e6c7afe4d1c5413e3e415f43c99988f14c03",
+      "size": 2777002
+    },
+    {
+      "appid": "8001793430497111",
+      "appName": "myapp",
+      "developer": "local",
+      "version": "1.0.0",
+      "category": "工具",
+      "img": "",
+      "is_paid": false,
+      "billing_type": "free",
+      "can_trial": false,
+      "trial_days": 0,
+      "period_days": 0,
+      "lifetime_price": 0,
+      "authorized": true,
+      "changelog": "本地仓库快照 1.0.0",
+      "changelog_list": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-12",
+          "text": "本地仓库快照"
+        }
+      ],
+      "file": "8001793430497111__myapp.amr",
+      "sha256": "fa51682f966a8c1fd50d43b6cd71b00b82dd69af06a68a77689a4f5419856082",
+      "size": 3732
+    },
+    {
+      "appid": "8001793430497120",
+      "appName": "randompic",
+      "developer": "local",
+      "version": "1.0.0",
+      "category": "工具",
+      "img": "",
+      "is_paid": false,
+      "billing_type": "free",
+      "can_trial": false,
+      "trial_days": 0,
+      "period_days": 0,
+      "lifetime_price": 0,
+      "authorized": true,
+      "changelog": "本地仓库快照 1.0.0",
+      "changelog_list": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-12",
+          "text": "本地仓库快照"
+        }
+      ],
+      "file": "8001793430497120__randompic.amr",
+      "sha256": "13ba44b73edc4c7db5ec36d23ee149ac1066ea0873212ae3822b858652a8ca7b",
+      "size": 2799645
+    },
+    {
+      "appid": "8001799999999998",
+      "appName": "测试应用",
+      "developer": "local",
+      "version": "1.0.0",
+      "category": "工具",
+      "img": "",
+      "is_paid": false,
+      "billing_type": "free",
+      "can_trial": false,
+      "trial_days": 0,
+      "period_days": 0,
+      "lifetime_price": 0,
+      "authorized": true,
+      "changelog": "本地仓库快照 1.0.0",
+      "changelog_list": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-12",
+          "text": "本地仓库快照"
+        }
+      ],
+      "file": "8001799999999998__测试应用.amr",
+      "sha256": "9d690f281bd30b0f74f60dc867e040b397ad9e9e17859cae709d7106a2512d7e",
+      "size": 2695833
+    },
+    {
+      "appid": "8001799999999999",
+      "appName": "CVI移植工具",
+      "developer": "local",
+      "version": "2.0.0",
+      "category": "工具",
+      "img": "",
+      "is_paid": false,
+      "billing_type": "free",
+      "can_trial": false,
+      "trial_days": 0,
+      "period_days": 0,
+      "lifetime_price": 0,
+      "authorized": true,
+      "changelog": "本地仓库快照 2.0.0",
+      "changelog_list": [
+        {
+          "version": "2.0.0",
+          "date": "2026-12-12",
+          "text": "本地仓库快照"
+        }
+      ],
+      "file": "8001799999999999__CVI移植工具.amr",
+      "sha256": "d93ad7e565bb7d66fd179a6432a3eeb21ed89ac25b2a212b3babf606f1ed918a",
+      "size": 5394847
+    },
+    {
+      "appid": "8001891010070002",
+      "appName": "笔上DSH",
+      "developer": "local",
+      "version": "1.1.2",
+      "category": "工具",
+      "img": "",
+      "is_paid": false,
+      "billing_type": "free",
+      "can_trial": false,
+      "trial_days": 0,
+      "period_days": 0,
+      "lifetime_price": 0,
+      "authorized": true,
+      "changelog": "本地仓库快照 1.1.2",
+      "changelog_list": [
+        {
+          "version": "1.1.2",
+          "date": "2026-12-12",
+          "text": "本地仓库快照"
+        }
+      ],
+      "file": "8001891010070002__笔上DSH.amr",
+      "sha256": "aba692fda946b87563ec51c5ccfffab047977dfd1814c77470472f028d6010db",
+      "size": 32031
+    },
+    {
+      "appid": "8001891010070091",
+      "appName": "笔上DSH",
+      "developer": "local",
+      "version": "1.1.2",
+      "category": "工具",
+      "img": "",
+      "is_paid": false,
+      "billing_type": "free",
+      "can_trial": false,
+      "trial_days": 0,
+      "period_days": 0,
+      "lifetime_price": 0,
+      "authorized": true,
+      "changelog": "本地仓库快照 1.1.2",
+      "changelog_list": [
+        {
+          "version": "1.1.2",
+          "date": "2026-12-12",
+          "text": "本地仓库快照"
+        }
+      ],
+      "file": "8001891010070091__笔上DSH.amr",
+      "sha256": "2c92b11dc45fdb5b9054a29826bff181fda4cfb721f459bc38ccea61728d3fa7",
+      "size": 32042
+    },
+    {
+      "appid": "8001891010070092",
+      "appName": "笔上DSH",
+      "developer": "local",
+      "version": "1.1.2",
+      "category": "工具",
+      "img": "",
+      "is_paid": false,
+      "billing_type": "free",
+      "can_trial": false,
+      "trial_days": 0,
+      "period_days": 0,
+      "lifetime_price": 0,
+      "authorized": true,
+      "changelog": "本地仓库快照 1.1.2",
+      "changelog_list": [
+        {
+          "version": "1.1.2",
+          "date": "2026-12-12",
+          "text": "本地仓库快照"
+        }
+      ],
+      "file": "8001891010070092__笔上DSH.amr",
+      "sha256": "3478d5f45cf390c28d29fe8bd3ab66f86420a68030c0a2ff40e8114b89664251",
+      "size": 30701
+    },
+    {
+      "appid": "8001891010070093",
+      "appName": "笔上DSH",
+      "developer": "local",
+      "version": "1.1.2",
+      "category": "工具",
+      "img": "",
+      "is_paid": false,
+      "billing_type": "free",
+      "can_trial": false,
+      "trial_days": 0,
+      "period_days": 0,
+      "lifetime_price": 0,
+      "authorized": true,
+      "changelog": "本地仓库快照 1.1.2",
+      "changelog_list": [
+        {
+          "version": "1.1.2",
+          "date": "2026-12-12",
+          "text": "本地仓库快照"
+        }
+      ],
+      "file": "8001891010070093__笔上DSH.amr",
+      "sha256": "147e6fa9079fc1351a788b7f63ede4042ebfcaece704ddf970576958ae9c5f50",
+      "size": 32027
+    },
+    {
+      "appid": "8001891010070094",
+      "appName": "笔上DSH",
+      "developer": "local",
+      "version": "1.1.2",
+      "category": "工具",
+      "img": "",
+      "is_paid": false,
+      "billing_type": "free",
+      "can_trial": false,
+      "trial_days": 0,
+      "period_days": 0,
+      "lifetime_price": 0,
+      "authorized": true,
+      "changelog": "本地仓库快照 1.1.2",
+      "changelog_list": [
+        {
+          "version": "1.1.2",
+          "date": "2026-12-12",
+          "text": "本地仓库快照"
+        }
+      ],
+      "file": "8001891010070094__笔上DSH.amr",
+      "sha256": "763d2beb3c0ed01931a01e07299aeada54d5814f82577828c04163c786494a80",
+      "size": 32032
+    },
+    {
+      "appid": "8002026091900004",
+      "appName": "PenBili",
+      "developer": "local",
+      "version": "2.3.0",
+      "category": "娱乐",
+      "img": "",
+      "is_paid": false,
+      "billing_type": "free",
+      "can_trial": false,
+      "trial_days": 0,
+      "period_days": 0,
+      "lifetime_price": 0,
+      "authorized": true,
+      "changelog": "本地仓库快照 2.3.0",
+      "changelog_list": [
+        {
+          "version": "2.3.0",
+          "date": "2026-12-12",
+          "text": "本地仓库快照"
+        }
+      ],
+      "file": "8002026091900004__PenBili.amr",
+      "sha256": "ca683b58c62d6b5b72a9110910beba1e0a9e89a063c0f7c66a721fb9cc7def8a",
+      "size": 2906604
+    },
+    {
+      "appid": "8002026091900005",
+      "appName": "PenBili-port",
+      "developer": "local",
+      "version": "4.0.3",
+      "category": "娱乐",
+      "img": "",
+      "is_paid": false,
+      "billing_type": "free",
+      "can_trial": false,
+      "trial_days": 0,
+      "period_days": 0,
+      "lifetime_price": 0,
+      "authorized": true,
+      "changelog": "本地仓库快照 4.0.3",
+      "changelog_list": [
+        {
+          "version": "4.0.3",
+          "date": "2026-12-12",
+          "text": "本地仓库快照"
+        }
+      ],
+      "file": "8002026091900005__PenBili-port.amr",
+      "sha256": "f13a6e06c11e4fb96440e2e23f62a2c062810127e0e0e95431fe3927e4f9a456",
+      "size": 2849501
+    },
+    {
+      "appid": "8002026110200001",
+      "appName": "PenBili",
+      "developer": "local",
+      "version": "3.5.4",
+      "category": "娱乐",
+      "img": "",
+      "is_paid": false,
+      "billing_type": "free",
+      "can_trial": false,
+      "trial_days": 0,
+      "period_days": 0,
+      "lifetime_price": 0,
+      "authorized": true,
+      "changelog": "本地仓库快照 3.5.4",
+      "changelog_list": [
+        {
+          "version": "3.5.4",
+          "date": "2026-12-12",
+          "text": "本地仓库快照"
+        }
+      ],
+      "file": "8002026110200001__PenBili.amr",
+      "sha256": "f4262c3be9e9d1499a1fc517b93b584903909bcd481ca6be3f6ee1791614b7d9",
+      "size": 222549
+    },
+    {
+      "appid": "8080212246010681",
+      "appName": "单词本",
+      "developer": "local",
+      "version": "2.7.1",
+      "category": "教育",
+      "img": "",
+      "is_paid": true,
+      "billing_type": "lifetime",
+      "can_trial": true,
+      "trial_days": 7,
+      "period_days": 0,
+      "lifetime_price": 12800,
+      "authorized": false,
+      "changelog": "本地仓库快照 2.7.1",
+      "changelog_list": [
+        {
+          "version": "2.7.1",
+          "date": "2026-12-12",
+          "text": "本地仓库快照"
+        }
+      ],
+      "file": "8080212246010681__单词本.amr",
+      "sha256": "804b69bbb0b3ec9997599f52856d93d17b9b65a1789e328da405c4dcad940540",
+      "size": 764097
+    },
+    {
+      "appid": "8080212335092787",
+      "appName": "英语同步学",
+      "developer": "local",
+      "version": "2.0.0",
+      "category": "教育",
+      "img": "",
+      "is_paid": false,
+      "billing_type": "free",
+      "can_trial": false,
+      "trial_days": 0,
+      "period_days": 0,
+      "lifetime_price": 0,
+      "authorized": true,
+      "changelog": "本地仓库快照 2.0.0",
+      "changelog_list": [
+        {
+          "version": "2.0.0",
+          "date": "2026-12-12",
+          "text": "本地仓库快照"
+        }
+      ],
+      "file": "8080212335092787__英语同步学.amr",
+      "sha256": "fa71030a994df93ceb5ad687a5781b61a1baef072b2a427481de39df948911c4",
+      "size": 3562749
+    },
+    {
+      "appid": "8080212483527402",
+      "appName": "AI语法分析",
+      "developer": "local",
+      "version": "2.0.1",
+      "category": "教育",
+      "img": "",
+      "is_paid": true,
+      "billing_type": "lifetime",
+      "can_trial": true,
+      "trial_days": 7,
+      "period_days": 0,
+      "lifetime_price": 12800,
+      "authorized": false,
+      "changelog": "本地仓库快照 2.0.1",
+      "changelog_list": [
+        {
+          "version": "2.0.1",
+          "date": "2026-12-12",
+          "text": "本地仓库快照"
+        }
+      ],
+      "file": "8080212483527402__AI语法分析.amr",
+      "sha256": "20999099493f34f5312b90ecf6a7022e4688791331d0b330dec3f4f1b82a7d06",
+      "size": 1229018
+    },
+    {
+      "appid": "8080212680903142",
+      "appName": "写作指导",
+      "developer": "local",
+      "version": "2.0.0",
+      "category": "教育",
+      "img": "",
+      "is_paid": false,
+      "billing_type": "free",
+      "can_trial": false,
+      "trial_days": 0,
+      "period_days": 0,
+      "lifetime_price": 0,
+      "authorized": true,
+      "changelog": "本地仓库快照 2.0.0",
+      "changelog_list": [
+        {
+          "version": "2.0.0",
+          "date": "2026-12-12",
+          "text": "本地仓库快照"
+        }
+      ],
+      "file": "8080212680903142__写作指导.amr",
+      "sha256": "9a67db702a6c9620c0b3811c86b395a1779de0ca4ec43e1eb8dda9c720270bfd",
+      "size": 952855
+    },
+    {
+      "appid": "8080222437664451",
+      "appName": "查词翻译",
+      "developer": "local",
+      "version": "2.0.1",
+      "category": "教育",
+      "img": "",
+      "is_paid": false,
+      "billing_type": "free",
+      "can_trial": false,
+      "trial_days": 0,
+      "period_days": 0,
+      "lifetime_price": 0,
+      "authorized": true,
+      "changelog": "本地仓库快照 2.0.1",
+      "changelog_list": [
+        {
+          "version": "2.0.1",
+          "date": "2026-12-12",
+          "text": "本地仓库快照"
+        }
+      ],
+      "file": "8080222437664451__查词翻译.amr",
+      "sha256": "a819c28d13d47e983546c6e9f96280d98b4a8b8259f738e79ff7c8bb82135459",
+      "size": 2036604
+    },
+    {
+      "appid": "8080232418330628",
+      "appName": "有道随身听",
+      "developer": "local",
+      "version": "2.1.1",
+      "category": "教育",
+      "img": "",
+      "is_paid": false,
+      "billing_type": "free",
+      "can_trial": false,
+      "trial_days": 0,
+      "period_days": 0,
+      "lifetime_price": 0,
+      "authorized": true,
+      "changelog": "本地仓库快照 2.1.1",
+      "changelog_list": [
+        {
+          "version": "2.1.1",
+          "date": "2026-12-12",
+          "text": "本地仓库快照"
+        }
+      ],
+      "file": "8080232418330628__有道随身听.amr",
+      "sha256": "e0850a5af0c745c4de2709cf13859a65596f4091ba3adf9625883c77386765b6",
+      "size": 4406984
+    },
+    {
+      "appid": "8080252464522508",
+      "appName": "查词翻译",
+      "developer": "local",
+      "version": "2.0.1",
+      "category": "教育",
+      "img": "",
+      "is_paid": false,
+      "billing_type": "free",
+      "can_trial": false,
+      "trial_days": 0,
+      "period_days": 0,
+      "lifetime_price": 0,
+      "authorized": true,
+      "changelog": "本地仓库快照 2.0.1",
+      "changelog_list": [
+        {
+          "version": "2.0.1",
+          "date": "2026-12-12",
+          "text": "本地仓库快照"
+        }
+      ],
+      "file": "8080252464522508__查词翻译.amr",
+      "sha256": "9cb72a655278e16764743b48ca855a1285a5f76737ebdf481d746f76b19528bd",
+      "size": 2633347
+    },
+    {
+      "appid": "8080262605498742",
+      "appName": "拼读",
+      "developer": "local",
+      "version": "2.0.0",
+      "category": "教育",
+      "img": "",
+      "is_paid": false,
+      "billing_type": "free",
+      "can_trial": false,
+      "trial_days": 0,
+      "period_days": 0,
+      "lifetime_price": 0,
+      "authorized": true,
+      "changelog": "本地仓库快照 2.0.0",
+      "changelog_list": [
+        {
+          "version": "2.0.0",
+          "date": "2026-12-12",
+          "text": "本地仓库快照"
+        }
+      ],
+      "file": "8080262605498742__拼读.amr",
+      "sha256": "f44befc7082d4847ed70e531c2bcc758603f6437a2b3b0b43bd7ca2a98fcf365",
+      "size": 479175
+    },
+    {
+      "appid": "8080272425914438",
+      "appName": "设置",
+      "developer": "local",
+      "version": "2.1.1",
+      "category": "工具",
+      "img": "",
+      "is_paid": false,
+      "billing_type": "free",
+      "can_trial": false,
+      "trial_days": 0,
+      "period_days": 0,
+      "lifetime_price": 0,
+      "authorized": true,
+      "changelog": "本地仓库快照 2.1.1",
+      "changelog_list": [
+        {
+          "version": "2.1.1",
+          "date": "2026-12-12",
+          "text": "本地仓库快照"
+        }
+      ],
+      "file": "8080272425914438__设置.amr",
+      "sha256": "d4c2f3d515b719cad123f936b3116525854b2964159e27474ba70c5b0c91cc0f",
+      "size": 3191989
+    },
+    {
+      "appid": "8080282263329158",
+      "appName": "个人中心",
+      "developer": "local",
+      "version": "2.0.0",
+      "category": "工具",
+      "img": "",
+      "is_paid": false,
+      "billing_type": "free",
+      "can_trial": false,
+      "trial_days": 0,
+      "period_days": 0,
+      "lifetime_price": 0,
+      "authorized": true,
+      "changelog": "本地仓库快照 2.0.0",
+      "changelog_list": [
+        {
+          "version": "2.0.0",
+          "date": "2026-12-12",
+          "text": "本地仓库快照"
+        }
+      ],
+      "file": "8080282263329158__个人中心.amr",
+      "sha256": "1e6bad89fe2e6ffdb711ca19e02db1649a805b76d5b6362d858297f936cf7efc",
+      "size": 685327
+    },
+    {
+      "appid": "8080282888534774",
+      "appName": "验证引导",
+      "developer": "local",
+      "version": "2.0.0",
+      "category": "工具",
+      "img": "",
+      "is_paid": false,
+      "billing_type": "free",
+      "can_trial": false,
+      "trial_days": 0,
+      "period_days": 0,
+      "lifetime_price": 0,
+      "authorized": true,
+      "changelog": "本地仓库快照 2.0.0",
+      "changelog_list": [
+        {
+          "version": "2.0.0",
+          "date": "2026-12-12",
+          "text": "本地仓库快照"
+        }
+      ],
+      "file": "8080282888534774__验证引导.amr",
+      "sha256": "4367313faaf2908719ec06759a130f5b54906b8339e6615624d7d4e45d1f4450",
+      "size": 1648192
+    },
+    {
+      "appid": "8080292157485624",
+      "appName": "历史记录",
+      "developer": "local",
+      "version": "2.0.0",
+      "category": "工具",
+      "img": "",
+      "is_paid": false,
+      "billing_type": "free",
+      "can_trial": false,
+      "trial_days": 0,
+      "period_days": 0,
+      "lifetime_price": 0,
+      "authorized": true,
+      "changelog": "本地仓库快照 2.0.0",
+      "changelog_list": [
+        {
+          "version": "2.0.0",
+          "date": "2026-12-12",
+          "text": "本地仓库快照"
+        }
+      ],
+      "file": "8080292157485624__历史记录.amr",
+      "sha256": "f75d39067b9639f76616ad239df0860725e2afc70ee57c43cc262c2292df384d",
+      "size": 581486
+    },
+    {
+      "appid": "9443771075763139",
+      "appName": "计算器",
+      "developer": "local",
+      "version": "2.1.20",
+      "category": "工具",
+      "img": "",
+      "is_paid": false,
+      "billing_type": "free",
+      "can_trial": false,
+      "trial_days": 0,
+      "period_days": 0,
+      "lifetime_price": 0,
+      "authorized": true,
+      "changelog": "本地仓库快照 2.1.20",
+      "changelog_list": [
+        {
+          "version": "2.1.20",
+          "date": "2026-12-12",
+          "text": "本地仓库快照"
+        }
+      ],
+      "file": "9443771075763139__计算器.amr",
+      "sha256": "2b552866fede929fdad1683c7d811382fb3299679b67b7bcf4f6c872aff9cca1",
+      "size": 5948237
+    }
+  ],
+  "announcements": [
+    {
+      "id": 1,
+      "level": "pin",
+      "title": "模拟商店已启动",
+      "content": "这是本地 mock 服务端，用于离线验证拉取与下载流程。",
+      "created_at": "2026-12-12 09:00:00"
+    },
+    {
+      "id": 2,
+      "level": "warn",
+      "title": "下载源切换到本地",
+      "content": "cdn_origins 已指向 127.0.0.1。",
+      "created_at": "2026-12-12 09:05:00"
+    }
+  ],
+  "agreements": [
+    {
+      "id": "eula",
+      "version": "2026.1",
+      "title": "用户协议",
+      "required": true
+    },
+    {
+      "id": "privacy",
+      "version": "2026.1",
+      "title": "隐私政策",
+      "required": true
+    }
+  ],
+  "sponsor_tiers": [
+    {
+      "tier": "bronze",
+      "name": "青铜",
+      "price": 600,
+      "period_days": 30,
+      "landlord_up": "解锁头像框",
+      "landlord_down": "专属标识"
+    },
+    {
+      "tier": "silver",
+      "name": "白银",
+      "price": 1800,
+      "period_days": 90,
+      "landlord_up": "全部青铜权益",
+      "landlord_down": "优先客服"
+    },
+    {
+      "tier": "gold",
+      "name": "黄金",
+      "price": 6800,
+      "period_days": 365,
+      "landlord_up": "全部白银权益",
+      "landlord_down": "内测资格"
+    }
+  ],
+  "cdn_origins": [
+    "http://127.0.0.1:8899/files/",
+    "https://store.posc.net/files/"
+  ]
+}

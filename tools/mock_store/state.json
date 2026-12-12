@@ -1,0 +1,99 @@
+{
+  "devices": {
+    "dev-nmezmunr4nsk": {
+      "device_id": "dev-nmezmunr4nsk",
+      "key": "48c24e2bac98fb288859132ff960fe04f50003a74a8c73af74f78c9f8874e3cd",
+      "activated_at": 1797043739,
+      "license": "free",
+      "authorized": [],
+      "trial": {},
+      "agreements": [],
+      "installed": {},
+      "sponsor": null,
+      "report_count": 3,
+      "sku": "MOCK-SN-0001",
+      "last_report": {
+        "event": "bulk_download",
+        "appid": "com.posc.demo.update",
+        "size": 2034465,
+        "sha256": "a3c681c63f4aed47649e09ff4ec7da777c85d6702cad014c8f6f809a4bf059a4"
+      },
+      "last_at": 1797043739
+    },
+    "dev-pvalosz2vrho": {
+      "device_id": "dev-pvalosz2vrho",
+      "key": "bdb9fe12438fefb7b9139f3154429e2d7c02d4f5dcaad3b4a5ce78bcbb72d970",
+      "activated_at": 1797044137,
+      "license": "free",
+      "authorized": [],
+      "trial": {},
+      "agreements": [],
+      "installed": {},
+      "sponsor": null,
+      "report_count": 0,
+      "sku": "MOCK-SN-0001"
+    },
+    "dev-ebwf4moj35na": {
+      "device_id": "dev-ebwf4moj35na",
+      "key": "345ce5f9e5ac5763fc847995eac9f1c9a5469939b49ce39874353ffcbc08d877",
+      "activated_at": 1797044144,
+      "license": "free",
+      "authorized": [],
+      "trial": {},
+      "agreements": [],
+      "installed": {},
+      "sponsor": null,
+      "report_count": 13,
+      "sku": "MOCK-SN-0001",
+      "last_report": {
+        "event": "bulk_download",
+        "appid": "8002026110200001",
+        "size": 222549,
+        "sha256": "f4262c3be9e9d1499a1fc517b93b584903909bcd481ca6be3f6ee1791614b7d9"
+      },
+      "last_at": 1797044175
+    },
+    "dev-c3svonoldpfe": {
+      "device_id": "dev-c3svonoldpfe",
+      "key": "99f373bb229bd1cd187eff93904e894c521e2494775215c27c274008825cb00c",
+      "activated_at": 1797044216,
+      "license": "free",
+      "authorized": [],
+      "trial": {},
+      "agreements": [],
+      "installed": {},
+      "sponsor": null,
+      "report_count": 46,
+      "sku": "MOCK-SN-0001",
+      "last_report": {
+        "event": "bulk_download",
+        "appid": "9443771075763139",
+        "size": 5948237,
+        "sha256": "2b552866fede929fdad1683c7d811382fb3299679b67b7bcf4f6c872aff9cca1"
+      },
+      "last_at": 1797044219
+    },
+    "dev-qvneg5dbrwom": {
+      "device_id": "dev-qvneg5dbrwom",
+      "key": "8b782fe34e9dfe2e0b6ba299dae2aeafbb75fda1c9b9edde3533d134256b13b4",
+      "activated_at": 1797044271,
+      "license": "free",
+      "authorized": [],
+      "trial": {},
+      "agreements": [],
+      "installed": {},
+      "sponsor": null,
+      "report_count": 46,
+      "sku": "MOCK-SN-0001",
+      "last_report": {
+        "event": "bulk_download",
+        "appid": "9443771075763139",
+        "size": 5948237,
+        "sha256": "2b552866fede929fdad1683c7d811382fb3299679b67b7bcf4f6c872aff9cca1"
+      },
+      "last_at": 1797044273
+    }
+  },
+  "orders": {},
+  "seq": 0
+}

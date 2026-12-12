@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PStore 商店 1.1.40 (cvi) 逆向分析报告</title>
+<style>
+:root {
+  --bg: #0d1117;
+  --bg-card: #161b22;
+  --bg-hover: #1c2330;
+  --border: #30363d;
+  --text: #c9d1d9;
+  --text-dim: #8b949e;
+  --text-bright: #f0f6fc;
+  --accent: #58a6ff;
+  --accent-dim: #1f6feb;
+  --green: #3fb950;
+  --red: #f85149;
+  --orange: #d29922;
+  --purple: #bc8cff;
+  --cyan: #39d2c0;
+  --pink: #f778ba;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, 'Segoe UI', 'Noto Sans SC', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  padding: 0;
+}
+.hero {
+  background: linear-gradient(135deg, #0d1117 0%, #161b22 40%, #1a0d2e 100%);
+  padding: 60px 40px 50px;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -50%; right: -10%;
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(88,166,255,0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: -30%; left: -5%;
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(188,140,255,0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-content { max-width: 1000px; margin: 0 auto; position: relative; z-index: 1; }
+.hero h1 {
+  font-size: 2.4rem;
+  color: var(--text-bright);
+  margin-bottom: 8px;
+  letter-spacing: -0.5px;
+}
+.hero .subtitle {
+  font-size: 1.05rem;
+  color: var(--text-dim);
+  margin-bottom: 24px;
+}
+.hero-badges { display: flex; flex-wrap: wrap; gap: 10px; }
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+}
+.badge.blue { color: var(--accent); border-color: rgba(88,166,255,0.3); }
+.badge.green { color: var(--green); border-color: rgba(63,185,80,0.3); }
+.badge.orange { color: var(--orange); border-color: rgba(210,153,34,0.3); }
+.badge.purple { color: var(--purple); border-color: rgba(188,140,255,0.3); }
+.badge.red { color: var(--red); border-color: rgba(248,81,73,0.3); }
+.badge.cyan { color: var(--cyan); border-color: rgba(57,210,192,0.3); }
+.badge.pink { color: var(--pink); border-color: rgba(247,120,186,0.3); }
+.container { max-width: 1000px; margin: 0 auto; padding: 40px 40px 80px; }
+section { margin-bottom: 50px; }
+section > h2 {
+  font-size: 1.5rem;
+  color: var(--text-bright);
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+section > h2 .icon { font-size: 1.3rem; }
+section > h3 {
+  font-size: 1.1rem;
+  color: var(--text-bright);
+  margin: 26px 0 12px;
+}
+.grid { display: grid; gap: 16px; }
+.grid-2 { grid-template-columns: 1fr 1fr; }
+.grid-3 { grid-template-columns: 1fr 1fr 1fr; }
+@media (max-width: 768px) {
+  .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  .hero { padding: 40px 20px; }
+  .container { padding: 30px 20px 60px; }
+  .hero h1 { font-size: 1.7rem; }
+}
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  transition: border-color 0.2s, background 0.2s;
+}
+.card:hover { border-color: var(--accent-dim); background: var(--bg-hover); }
+.card h3 {
+  font-size: 1.05rem;
+  color: var(--text-bright);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.card .tag {
+  font-size: 0.7rem;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.card p { color: var(--text-dim); font-size: 0.9rem; margin-bottom: 8px; }
+.card ul { list-style: none; padding: 0; }
+.card ul li {
+  font-size: 0.85rem;
+  color: var(--text);
+  padding: 3px 0;
+  padding-left: 16px;
+  position: relative;
+}
+.card ul li::before {
+  content: '›';
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+}
+.info-table { width: 100%; border-collapse: collapse; }
+.info-table th, .info-table td {
+  padding: 10px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.88rem;
+  vertical-align: top;
+}
+.info-table th {
+  color: var(--text-dim);
+  font-weight: 600;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  width: 180px;
+}
+.info-table td code {
+  background: rgba(110,118,129,0.15);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.82rem;
+  color: var(--accent);
+}
+.code-block {
+  background: #0d1117;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+  font-family: 'Cascadia Code', 'Fira Code', 'Consolas', monospace;
+  font-size: 0.8rem;
+  line-height: 1.6;
+  overflow-x: auto;
+  color: var(--text);
+  white-space: pre;
+  margin: 10px 0;
+}
+.code-block .kw { color: var(--pink); }
+.code-block .str { color: var(--green); }
+.code-block .num { color: var(--orange); }
+.code-block .cmt { color: var(--text-dim); font-style: italic; }
+.arch-diagram { display: flex; flex-direction: column; gap: 0; margin: 10px 0; }
+.arch-layer {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 18px;
+  background: var(--bg-card);
+  font-size: 0.85rem;
+}
+.arch-layer .name { color: var(--text-bright); font-weight: 700; margin-bottom: 4px; }
+.arch-layer .detail { color: var(--text-dim); font-size: 0.8rem; }
+.arch-layer.calc { border-left: 4px solid var(--green); }
+.arch-layer.desktop { border-left: 4px solid var(--accent); }
+.arch-layer.apps { border-left: 4px solid var(--purple); }
+.arch-layer.framework { border-left: 4px solid var(--cyan); }
+.arch-layer.engine { border-left: 4px solid var(--orange); }
+.arch-layer.native { border-left: 4px solid var(--red); }
+.arch-arrow { text-align: center; color: var(--text-dim); font-size: 1rem; padding: 4px 0; }
+.network-endpoint {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.network-endpoint .proto {
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: rgba(63,185,80,0.15);
+}
+.network-endpoint .proto.https { color: var(--green); }
+.network-endpoint .proto.http { color: var(--orange); }
+.network-endpoint .url {
+  font-family: 'Consolas', monospace;
+  font-size: 0.82rem;
+  color: var(--accent);
+}
+.network-endpoint .desc { color: var(--text-dim); font-size: 0.8rem; margin-left: auto; }
+.warn-box {
+  background: rgba(248,81,73,0.06);
+  border: 1px solid rgba(248,81,73,0.3);
+  border-radius: 10px;
+  padding: 16px 20px;
+  margin: 14px 0;
+}
+.warn-box .title { color: var(--red); font-weight: 700; margin-bottom: 6px; font-size: 0.92rem; }
+.warn-box p { color: var(--text); font-size: 0.86rem; }
+.stat-row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin: 16px 0; }
+@media (max-width: 900px) { .stat-row { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 560px) { .stat-row { grid-template-columns: repeat(2, 1fr); } }
+.stat {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+  text-align: center;
+}
+.stat .num { font-size: 1.6rem; font-weight: 800; line-height: 1.2; }
+.stat .label { font-size: 0.75rem; color: var(--text-dim); margin-top: 4px; }
+.stat .num.blue { color: var(--accent); }
+.stat .num.green { color: var(--green); }
+.stat .num.orange { color: var(--orange); }
+.stat .num.purple { color: var(--purple); }
+.stat .num.cyan { color: var(--cyan); }
+.stat .num.red { color: var(--red); }
+.callout {
+  border-left: 3px solid var(--accent);
+  background: rgba(88,166,255,0.05);
+  border-radius: 0 8px 8px 0;
+  padding: 14px 18px;
+  margin: 14px 0;
+  font-size: 0.87rem;
+}
+.callout.green { border-left-color: var(--green); background: rgba(63,185,80,0.05); }
+.callout.orange { border-left-color: var(--orange); background: rgba(210,153,34,0.05); }
+.callout.red { border-left-color: var(--red); background: rgba(248,81,73,0.05); }
+.callout strong { color: var(--text-bright); }
+.file-tree {
+  font-family: 'Consolas', monospace;
+  font-size: 0.8rem;
+  line-height: 1.75;
+  background: #0d1117;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+  overflow-x: auto;
+  white-space: pre;
+}
+.file-tree .dir { color: var(--accent); font-weight: 700; }
+.file-tree .file { color: var(--text); }
+.file-tree .desc { color: var(--text-dim); }
+.file-tree .size { color: var(--orange); }
+.toc {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px 24px;
+  margin-bottom: 40px;
+}
+.toc h3 { color: var(--text-bright); font-size: 0.95rem; margin-bottom: 12px; }
+.toc ul { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 4px 20px; }
+.toc ul li a {
+  color: var(--text-dim);
+  text-decoration: none;
+  font-size: 0.85rem;
+  display: block;
+  padding: 3px 0;
+}
+.toc ul li a:hover { color: var(--accent); }
+@media (max-width: 768px) { .toc ul { grid-template-columns: 1fr; } }
+.pill {
+  font-size: 0.7rem;
+  padding: 1px 7px;
+  border-radius: 8px;
+  font-weight: 700;
+  background: rgba(110,118,129,0.2);
+  color: var(--text-dim);
+  font-family: 'Consolas', monospace;
+}
+.pill.g { background: rgba(63,185,80,0.15); color: var(--green); }
+.pill.r { background: rgba(248,81,73,0.15); color: var(--red); }
+.pill.o { background: rgba(210,153,34,0.15); color: var(--orange); }
+.pill.b { background: rgba(88,166,255,0.15); color: var(--accent); }
+.pill.p { background: rgba(188,140,255,0.15); color: var(--purple); }
+.footer { text-align: center; color: var(--text-dim); font-size: 0.78rem; padding: 30px 0 10px; border-top: 1px solid var(--border); }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-content">
+    <h1>PStore 商店 1.1.40 逆向分析</h1>
+    <div class="subtitle">releases/cvi/pstore-glibc-S.amr · 词典笔应用商店 · QuickJS 小程序包全量解构</div>
+    <div class="hero-badges">
+      <span class="badge blue">Vue 2 SFC（自研运行时）</span>
+      <span class="badge cyan">QuickJS 20200705</span>
+      <span class="badge green">.amr (ZIP)</span>
+      <span class="badge orange">3.31 MB / 99 文件</span>
+      <span class="badge purple">48 个可编译 JS 模块</span>
+      <span class="badge red">伪装为「学习计划」</span>
+      <span class="badge pink">内置斗地主 + 神经网络</span>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+<div class="toc">
+  <h3>目录</h3>
+  <ul>
+    <li><a href="#s1">1. 执行摘要</a></li>
+    <li><a href="#s2">2. 包结构与清单</a></li>
+    <li><a href="#s3">3. 运行时架构</a></li>
+    <li><a href="#s4">4. 版本演进（1.1.0 → 1.1.40）</a></li>
+    <li><a href="#s5">5. 页面与路由</a></li>
+    <li><a href="#s6">6. 服务端 API 面</a></li>
+    <li><a href="#s7">7. 设备身份与签名鉴权</a></li>
+    <li><a href="#s8">8. CDN 多线路与下载安装</a></li>
+    <li><a href="#s9">9. 授权、试用与支付</a></li>
+    <li><a href="#s10">10. 密码锁 / 学习计划 / 显示适配</a></li>
+    <li><a href="#s11">11. 彩蛋：斗地主与内置神经网络</a></li>
+    <li><a href="#s12">12. 原生模块 libjsapi_pstore_license</a></li>
+    <li><a href="#s13">13. 反调试与隐私面</a></li>
+    <li><a href="#s14">14. 安全评估</a></li>
+    <li><a href="#s15">15. 附录：字节码格式与工具链</a></li>
+  </ul>
+</div>
+
+<!-- ============ 1 ============ -->
+<section id="s1">
+<h2><span class="icon">📋</span> 1. 执行摘要</h2>
+
+<p>本包是运行在词典笔（<code>cvi</code> 机型，appid <code>8001782559140681</code>）上的一个<strong>第三方应用商店</strong>。它在系统桌面登记的显示名是「学习计划」，图标与首页都是一个学习计划封面，实际功能是完整的应用分发平台：应用浏览、搜索、详情、下载安装、卸载、图标显隐、版本更新、会员授权、试用、内购支付（支付宝 / 微信）、赞助墙、公告、用户协议、设备远程上报、机器密码锁，以及一个隐藏的斗地主小游戏。</p>
+
+<div class="stat-row">
+  <div class="stat"><div class="num blue">99</div><div class="label">包内文件</div></div>
+  <div class="stat"><div class="num green">3.31 MB</div><div class="label">解压后体积</div></div>
+  <div class="stat"><div class="num orange">48</div><div class="label">可编译 JS 模块</div></div>
+  <div class="stat"><div class="num purple">16,215</div><div class="label">提取字符串原子</div></div>
+  <div class="stat"><div class="num cyan">16</div><div class="label">服务端 API</div></div>
+  <div class="stat"><div class="num red">4</div><div class="label">原生 .so 模块</div></div>
+</div>
+
+<div class="grid grid-2">
+  <div class="card">
+    <h3>🔑 关键结论</h3>
+    <ul>
+      <li>唯一服务端：<code>https://store.posc.net</code>，全部 <code>/api/device/*</code> 均需设备签名。</li>
+      <li>设备身份 = <strong>eMMC CID</strong> + 自建 <code>device_key</code>，密钥可轮换、可 401 自愈。</li>
+      <li>授权模型四种：<code>lifetime</code> / <code>subscription</code> / <code>trial</code> / <code>free_download</code>。</li>
+      <li>支付走服务端下单 + 二维码轮询，客户端<strong>不接触</strong>支付 SDK 与商户密钥。</li>
+      <li>安装动作落到系统 <code>miniapp_cli install</code>，带 size + checksum 双重校验。</li>
+      <li>字符串用<strong>翻转字母表 base64</strong> 混淆，但 QuickJS atom 表以明文保留全部标识符。</li>
+      <li>内置一个 3 层 MLP 斗地主 AI（约 10.4 万浮点权重），纯 JS 前向推理。</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>⚠️ 值得注意的设计</h3>
+    <ul>
+      <li>启动时 <code>touch /userdata/.disable_app_whitelist_clean</code>，关闭系统应用白名单清理。</li>
+      <li>读 <code>/proc/self/status</code> 的 <code>TracerPid</code> 做反调试探测。</li>
+      <li>licence 模块对 update 包做 <strong>RSA 验签</strong>后才调用安装。</li>
+      <li>外壳名与功能严重不符（学习计划 vs 应用商店），属刻意降权处理。</li>
+      <li>多处 <code>shell</code> 拼接，参数经 <code>shellQuoteSingle</code> 转义，但存在面较大。</li>
+      <li>崩溃日志与错误批量上报到同一服务端，含机型与安装指纹。</li>
+    </ul>
+  </div>
+</div>
+
+<div class="callout orange">
+<strong>一句话概括：</strong>这是一套「伪装成学习工具的应用商店 + 会员内购系统」，业务逻辑几乎全部在 JS 层（服务端受控），原生层只负责 shell、网络、文件与安装验签。真正的信任边界在 <code>store.posc.net</code> 与 <code>libjsapi_pstore_license.so</code> 的 RSA 公钥。
+</div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="s2">
+<h2><span class="icon">📦</span> 2. 包结构与清单</h2>
+
+<h3>manifest.json</h3>
+<table class="info-table">
+  <tr><th>appName</th><td><code>学习计划</code>（桌面显示名，与实际功能不符）</td></tr>
+  <tr><th>version</th><td><code>1.1.40</code></td></tr>
+  <tr><th>appid</th><td><code>8001782559140681</code></td></tr>
+  <tr><th>icon</th><td><code>icon.png</code>（11,310 B）</td></tr>
+  <tr><th>quickjs</th><td><code>{"version":"20200705","bigNum":false}</code></td></tr>
+  <tr><th>props.addDesktop</th><td>声明 <strong>32 个机型平台</strong>全部 true</td></tr>
+  <tr><th>props.supportUnInstall</th><td><code>true</code></td></tr>
+  <tr><th>cert</th><td>97 条 <code>{size, md5}</code>，逐条校验<strong>全部匹配</strong></td></tr>
+</table>
+
+<div class="callout green">
+<strong>完整性校验已复现：</strong>对 97 条 cert 条目重算 md5 与 size，0 处不符。说明包体在分发链路中未被篡改，可作为可信基线。
+</div>
+
+<h3>declare 的 32 个平台</h3>
+<div class="code-block"><span class="cmt">// props.addDesktop 中出现的机型键（全部 true）</span>
+almond  apollo  cherry  coco    d2      d3      exam    hermes
+hermes_plus     kiwi    mango   melon   olive   orange  p6      peach
+pear    pineapple       plum    popcorn x3s     y02     y02_1   y03
+y05     y06     y07     y08     y09     y09p    y11     y24</div>
+
+<h3>文件构成</h3>
+<div class="file-tree"><span class="dir">pstore-glibc-S.amr</span>  <span class="size">3,475,517 B 展开</span>
+├── <span class="file">manifest.json</span>              <span class="size">11,967</span>   <span class="desc">清单 + 32 平台声明 + 97 条 cert</span>
+├── <span class="file">icon.png</span>                    <span class="size">11,310</span>   <span class="desc">桌面图标（学习计划封面）</span>
+├── <span class="dir">libs/</span>
+│   ├── <span class="file">libjsapi_bridge.so</span>          <span class="size">621,508</span>  <span class="desc">QuickJS C 模块：fetch / shell / datas / 键盘</span>
+│   ├── <span class="file">libjsapi_pstore_license.so</span>  <span class="size">576,120</span>  <span class="desc">更新与授权：RSA 验签、applyUpdate</span>
+│   ├── <span class="file">libsqlite3.so</span>               <span class="size">486,652</span>  <span class="desc">SQLite（业务侧未见直接调用串）</span>
+│   └── <span class="file">libcurl.so</span>                  <span class="size">363,844</span>  <span class="desc">HTTPS 栈（EVP_sha256 / RSA_get0_key）</span>
+├── <span class="dir">assets/icons/</span>               <span class="desc">45 个 PNG 图标（导航栏 / 支付渠道 / 封面 / 状态）</span>
+│   └── <span class="desc">cover_plan / cover_wordbook / cover_helper / cover_listening / cover_mistakes</span>
+└── <span class="dir">*.js.bin</span>                     <span class="desc">48 个 QuickJS 字节码模块</span>
+    ├── <span class="file">store.js.bin</span>              <span class="size">774,751</span>  <span class="desc">首页商店页 + 斗地主 + 神经网络（最大）</span>
+    ├── <span class="file">store-9a215eab.js.bin</span>      <span class="size">45,246</span>   <span class="desc">核心 SDK：API / CDN / 设备密钥</span>
+    ├── <span class="file">CategoryTabs-*.js.bin</span>     <span class="size">54,204</span>   <span class="desc">分类页 + 详情 / 公告 / 更新弹层合集</span>
+    └── <span class="desc">…其余 44 个页面与组件模块</span></div>
+
+<div class="warn-box">
+  <div class="title">注意：目录数 ≠ 模块数</div>
+  <p>包内 99 个条目中有 48 个 <code>*.js.bin</code>，声明原子合计 <strong>16,215</strong> 个（2026-12-12 订正，原写 9,056）。真实编码其实没有歧义：每项的 <code>LEB128 v</code> 里 <strong>最低位就是显式 wide 标志</strong>（<code>wide = v &amp; 1</code>、<code>n = v &gt;&gt; 1</code>），<code>wide=0</code> 吃 <code>n</code> 字节（latin-1），<code>wide=1</code> 吃 <code>n×2</code> 字节（UTF-16LE）。早期版本把「窄 / 宽」当成要靠字节内容猜的隐式属性，又误把 LEB 数据位写成 <code>b &gt;&gt; 1</code>，于是单遍贪心在 9 个模块上崩、只能靠 memo 回溯硬凑 count 收敛到 9,056 —— 那个数字是错解的产物。<strong>用显式 wide 位后单遍解析 48/48 全部成功，且「解析→重编码」与原文逐字节完全一致</strong>，无需任何回溯。</p>
+</div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="s3">
+<h2><span class="icon">🏗️</span> 3. 运行时架构</h2>
+
+<div class="arch-diagram">
+  <div class="arch-layer calc">
+    <div class="name">系统外壳（词典笔桌面 / OS）</div>
+    <div class="detail">负责把 .amr 注册进桌面、提供 miniapp_cli、把原生能力注入 QuickJS 全局</div>
+  </div>
+  <div class="arch-arrow">▼</div>
+  <div class="arch-layer engine">
+    <div class="name">QuickJS 20200705（字节码运行时）</div>
+    <div class="detail">加载 48 个 *.js.bin；模块间用 <code>__$_require_xxx__</code> 全局表互相引用（非 ESM）</div>
+  </div>
+  <div class="arch-arrow">▼</div>
+  <div class="arch-layer framework">
+    <div class="name">框架层：Vue 2 SFC 编译产物 + 自研宿主</div>
+    <div class="detail">BasePage（生命周期 + 日志 + 崩溃捕获）、DisplayRoot（原生文本框 / 键盘宿主）、fitDisplayStyles（vw/vh 像素适配）、setGlobalMod（跨模块全局态）。26 个模块带 <code>render</code> / <code>staticRenderFns</code> / <code>_scopeId</code> 这套 SFC 产物，uidebug 里还留有 <code>_vm / _h / _c / _v</code> 式 render 函数，说明 renderer 走 Vue 2 协议；但包内没有独立的 <code>vue(.min).js</code> 模块，运行时由宿主注入</div>
+  </div>
+  <div class="arch-arrow">▼</div>
+  <div class="arch-layer apps">
+    <div class="name">业务页（pages）</div>
+    <div class="detail">launcher · store · apps_manage · about · sponsor · log · settings · blocked · uidebug</div>
+  </div>
+  <div class="arch-arrow">▼</div>
+  <div class="arch-layer desktop">
+    <div class="name">组件层（components）</div>
+    <div class="detail">AppCard · CategoryTabs · AppDetail · PayDialog · LockDialog · UiButton/UiChip/UiSwitch/UiSection/UiLoading · PageToast · GuideOverlay · AboutPanel · LogPanel · SelfUpdateOverlay · AnnounceOverlay · AgreeDialog</div>
+  </div>
+  <div class="arch-arrow">▼</div>
+  <div class="arch-layer native">
+    <div class="name">原生模块（libs/*.so）</div>
+    <div class="detail">bridge（fetch / fetchStream / shell / exec / datas / 系统键盘）· pstore_license（checkUpdate / checkLicense / applyUpdate / decryptContent）· libcurl · libsqlite3</div>
+  </div>
+</div>
+
+<h3>模块引用机制</h3>
+<p>QuickJS 包里没有 <code>import</code>。入口 <code>app.js.bin</code> 把每个模块的导出挂到全局 <code>__$_require_&lt;name&gt;__</code>，页面里用 <code>__$_require_bridge__</code> / <code>__$_require_global__</code> 这类名字取用。这也解释了为什么反混淆后能看到大量 <code>__$_require_assets_xxx_png_base64__</code> —— 图标同样被当作模块导出。</p>
+
+<h3>app.js.bin 的启动序列</h3>
+<div class="code-block"><span class="cmt">// 从 atom 表还原的启动日志与页注册</span>
+PStore v1.0.0 启动
+BasePage 模块加载完成
+全局 polyfill 完成
+<span class="cmt">// 注册页面</span>
+launcher  store  apps_manage  about  sponsor
+log       settings  blocked  uidebug
+<span class="cmt">// 32 个平台键被注册为 xxx_platform 页面分支</span></div>
+
+<div class="callout">
+<strong>架构评价：</strong>没有使用 falcon-ui 或任何第三方 UI 库，全部组件手写、样式以内联对象形式存在字节码里（可直接从 atom 还原 CSS 属性）。这种做法的体积代价很大（单 <code>store.js.bin</code> 就 775 KB），但换来了对机型差异（横竖屏 / 经典-新版 UI / 四档字号）的完全控制。
+</div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="s4">
+<h2><span class="icon">🕓</span> 4. 版本演进（1.1.0 → 1.1.40）</h2>
+
+<p>目录内存放了三份同 appid（<code>8001782559140681</code>，桌面名「学习计划」）的包，可做演进对照：</p>
+<div class="code-block">releases/cvi/pstore-glibc-S-1.1.0.amr   1.1.0
+releases/x7p/pstore-rk-1.15.amr        1.1.15   <span class="cmt">// rk3566 机型</span>
+releases/cvi/pstore-glibc-S.amr        1.1.40</div>
+
+<table class="info-table">
+  <tr><th>版本</th><th>文件数</th><th>JS 模块</th><th>展开体积</th><th>说明</th></tr>
+  <tr><td><code>1.1.0</code> (cvi)</td><td>76</td><td>25</td><td>2,626,020 B</td><td>早期骨架，页面少、无 UI 组件库</td></tr>
+  <tr><td><code>1.1.15</code> (x7p)</td><td>94</td><td>43</td><td>4,195,701 B</td><td>另一机型（rk），体积最大，含 PayDialog / cover / page_util</td></tr>
+  <tr><td><code>1.1.40</code> (cvi)</td><td>99</td><td>48</td><td>3,475,517 B</td><td>本次分析目标，组件体系成型</td></tr>
+</table>
+
+<h3>1.1.0 → 1.1.40 的净变化</h3>
+<div class="grid grid-2">
+  <div class="card">
+    <h3>➕ 新增 39 个模块</h3>
+    <ul>
+      <li><strong>UI 组件库</strong>：UiButton / UiChip / UiSection / UiSwitch / UiLoading / PageToast / QuietClose / EmptyState / AppCard / CategoryTabs / AboutPanel / LogPanel / LockDialog / GuideOverlay / DisplayRoot</li>
+      <li><strong>基础层</strong>：back / screen_fit / display / overlay_nav / launcher_pref / launcher / base-page-423d071e</li>
+      <li><strong>业务</strong>：download_flow / pay_flow / desktop_icon / icon_lazy / catalog_display / rich_text / search / uidebug / add / apps</li>
+      <li><strong>存储与日志</strong>：local_io / client_log / debug_logs / store-9a215eab</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>➖ 删除 16 个模块</h3>
+    <ul>
+      <li>被重命名的旧组件：AppCard-97884a9c / EmptyState-068eccb7 / LockDialog-f91ee450 / PageToast-ea38b37f / PayDialog-6b79e209 / QuietClose-cd76e9c9 / catalog_display-6c08ff49 / icon-button-e7f4cc2d / icons-d85046c1 / local_io-f1f3a864 / store-b50b7a21 / client_log-6a52d207</li>
+      <li>被升级替换：base-page-1f13f68e → base-page-423d071e</li>
+      <li>被内联：bridge-d3e42f4f（改为全局 bridge）</li>
+      <li>整体移除：page / page_util-ac10f4fa</li>
+    </ul>
+  </div>
+</div>
+
+<h3>内容发生变化（同名保留）的 9 个 JS 模块</h3>
+<table class="info-table">
+  <tr><th>文件</th><th>1.1.0 → 1.1.40</th></tr>
+  <tr><td><code>store.js.bin</code></td><td>187,592 → <strong>774,751</strong> B（涨 4.1×，斗地主与神经网络在此版本加入）</td></tr>
+  <tr><td><code>sponsor.js.bin</code></td><td>31,978 → 37,713</td></tr>
+  <tr><td><code>settings.js.bin</code></td><td>24,221 → 26,779</td></tr>
+  <tr><td><code>index.js.bin</code></td><td>21,250 → 24,758</td></tr>
+  <tr><td><code>app.js.bin</code></td><td>18,694 → 21,447</td></tr>
+  <tr><td><code>apps_manage.js.bin</code></td><td>12,107 → 16,122</td></tr>
+  <tr><td><code>about.js.bin</code></td><td>5,620 → 6,331</td></tr>
+  <tr><td><code>log.js.bin</code></td><td>5,459 → 1,995（减法，日志面板被 LogPanel 组件接管）</td></tr>
+  <tr><td><code>blocked.js.bin</code></td><td>860 → 1,194</td></tr>
+</table>
+<p style="color:var(--text-dim);font-size:13px">另：<code>libjsapi_bridge.so</code> 与 <code>libjsapi_pstore_license.so</code> 长度完全不变（621,508 / 576,120）但 md5 不同 —— 重新编译，非重打包；<code>libcurl.so</code> 与 <code>libsqlite3.so</code> 二进制完全一致。其余 39 个文件名带 <code>-hash</code> 后缀，属于「旧文件改名 + 新文件」的组合，不能只按同名比对。</p>
+
+<div class="callout orange">
+<strong>演进判断：</strong>1.1.40 是一次「组件化重构 + 彩蛋上线」的版本。大量细碎页面被抽成可复用组件，同时把斗地主与 AI 塞进了首页模块，导致单文件 4 倍膨胀 —— 这也是它比 1.1.15 总大小更小的原因（1.1.15 有独立 cover/page_util 等冗余模块）。
+</div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="s5">
+<h2><span class="icon">🧭</span> 5. 页面与路由</h2>
+
+<p>没有 URL 路由。页面切换依靠 <code>openInternalPage(name)</code> / <code>finishInternalPage()</code> 与 <code>setGlobalMod</code> 维护的全局导航栈，弹层由 <code>overlay_nav</code> 的 <code>decideLeaveDetail</code> / <code>shouldResetCoverOnHide</code> 决策。</p>
+
+<table class="info-table">
+  <tr><th>页面</th><th>职责</th></tr>
+  <tr><td><code>index</code></td><td>首页 / CoverHome：学习计划列表、进度环、每日打卡、首次引导、密码锁宿主</td></tr>
+  <tr><td><code>launcher</code></td><td>内部启动器：读 packages.json 渲染应用宫格，支持中文首字母排序与名称截断</td></tr>
+  <tr><td><code>store</code></td><td>商店主体：分类 Tab、应用卡片瀑布、分页加载、搜索、详情、公告、自更新、赞助入口、彩蛋宿主</td></tr>
+  <tr><td><code>apps_manage</code></td><td>应用管理：启动 / 卸载 / 桌面图标显隐 / 重启，含受保护白名单</td></tr>
+  <tr><td><code>about</code></td><td>关于页：读取 <code>dev_sn</code> / <code>sku</code>、检查自身更新、显示存储指纹</td></tr>
+  <tr><td><code>sponsor</code></td><td>赞助墙：档位加载、自定义金额、canvas 极光背景、支付拉起</td></tr>
+  <tr><td><code>settings</code></td><td>设置：显示模式 / 字号 / UI 风格 / CDN 线路选择与测速 / 密码锁管理</td></tr>
+  <tr><td><code>log</code></td><td>调试日志面板（LogPanel）</td></tr>
+  <tr><td><code>blocked</code></td><td>拦截页：设备被禁用或许可失效时的兜底界面</td></tr>
+  <tr><td><code>uidebug</code></td><td>UI 调试台：内置 8 组演示数据，可离线预览所有页面状态</td></tr>
+</table>
+
+<h3>uidebug 的演示数据（很有价值）</h3>
+<p>这一页把整套 UI 需要的所有状态都硬编码了，等于一份「数据契约说明书」：</p>
+<div class="grid grid-3">
+  <div class="card">
+    <h3>示例应用</h3>
+    <ul>
+      <li><code>com.posc.demo.free</code> 示例·免费应用</li>
+      <li><code>com.posc.demo.paid</code> 示例·付费应用</li>
+      <li><code>com.posc.demo.update</code> 示例·可更新</li>
+      <li>开发者 <code>wyxdlz54188</code></li>
+      <li>分类：工具 / 教育 / 娱乐</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>状态字段</h3>
+    <ul>
+      <li><code>is_paid</code> / <code>authorized</code> / <code>trial_active</code> / <code>can_trial</code> / <code>has_iap</code></li>
+      <li><code>hasUpdate</code> / <code>is_paid</code> / <code>consented_version</code></li>
+      <li>公告级别 <code>warn</code> / <code>pin</code> / <code>重要</code></li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>文案样本</h3>
+    <ul>
+      <li>「新增深色模式；修复偶发闪退。」</li>
+      <li>「全新首页；性能优化。」</li>
+      <li>「商店 v1.1 上线」</li>
+      <li>「本次更新带来了学习计划与赞助墙。」</li>
+      <li>「遇到问题请到「关于」页反馈。」</li>
+    </ul>
+  </div>
+</div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="s6">
+<h2><span class="icon">🌐</span> 6. 服务端 API 面</h2>
+
+<p>全包只出现<strong>一个</strong>业务域名 <code>store.posc.net</code>（另见 <code>download_flow</code> 与 <code>libjsapi_bridge.so</code> 中的同域引用），共 <strong>16</strong> 条路径：<code>/api/device/*</code> 14 条 + <code>/api/pstore/*</code> 2 条，全部集中在 <code>store-9a215eab.js.bin</code>。</p>
+
+<div class="network-endpoint"><span class="proto https">HTTPS</span><span class="url">https://store.posc.net/api/device/activate</span><span class="desc">设备激活，换取 device_key</span></div>
+<div class="network-endpoint"><span class="proto https">HTTPS</span><span class="url">https://store.posc.net/api/device/rotate-key</span><span class="desc">密钥轮换</span></div>
+<div class="network-endpoint"><span class="proto https">HTTPS</span><span class="url">https://store.posc.net/api/device/license</span><span class="desc">查询授权状态</span></div>
+<div class="network-endpoint"><span class="proto https">HTTPS</span><span class="url">https://store.posc.net/api/device/software</span><span class="desc">应用列表（分类 / 分页）</span></div>
+<div class="network-endpoint"><span class="proto https">HTTPS</span><span class="url">https://store.posc.net/api/device/software/search</span><span class="desc">搜索</span></div>
+<div class="network-endpoint"><span class="proto https">HTTPS</span><span class="url">https://store.posc.net/api/device/software/detail</span><span class="desc">应用详情</span></div>
+<div class="network-endpoint"><span class="proto https">HTTPS</span><span class="url">https://store.posc.net/api/device/software/download</span><span class="desc">签发下载地址</span></div>
+<div class="network-endpoint"><span class="proto https">HTTPS</span><span class="url">https://store.posc.net/api/device/order/create</span><span class="desc">创建支付订单</span></div>
+<div class="network-endpoint"><span class="proto https">HTTPS</span><span class="url">https://store.posc.net/api/device/trial</span><span class="desc">领取试用</span></div>
+<div class="network-endpoint"><span class="proto https">HTTPS</span><span class="url">https://store.posc.net/api/device/announcements</span><span class="desc">公告</span></div>
+<div class="network-endpoint"><span class="proto https">HTTPS</span><span class="url">https://store.posc.net/api/device/sponsor/tiers</span><span class="desc">赞助档位</span></div>
+<div class="network-endpoint"><span class="proto https">HTTPS</span><span class="url">https://store.posc.net/api/device/sponsor/order</span><span class="desc">赞助下单</span></div>
+<div class="network-endpoint"><span class="proto https">HTTPS</span><span class="url">https://store.posc.net/api/device/sponsors/clear</span><span class="desc">清除赞助展示</span></div>
+<div class="network-endpoint"><span class="proto https">HTTPS</span><span class="url">https://store.posc.net/api/device/report</span><span class="desc">设备统计与错误上报</span></div>
+<div class="network-endpoint"><span class="proto https">HTTPS</span><span class="url">https://store.posc.net/api/pstore/cdn-probe</span><span class="desc">CDN 测速探针（GET）</span></div>
+<div class="network-endpoint"><span class="proto https">HTTPS</span><span class="url">https://store.posc.net/api/pstore/pay-channels</span><span class="desc">可用支付渠道</span></div>
+
+<h3>核心 SDK 的函数面（store-9a215eab，473 atom）</h3>
+<div class="grid grid-2">
+  <div class="card">
+    <h3>🔐 设备密钥</h3>
+    <ul>
+      <li><code>ensureDeviceKey</code> 惰性生成 / 载入</li>
+      <li><code>getSignedHeaders</code> 构造签名头</li>
+      <li><code>rotateDeviceKey</code> 主动轮换</li>
+      <li><code>healSharedDeviceKey</code> / <code>syncSharedDeviceKey</code> 跨包共享密钥修复</li>
+      <li><code>plan401Recovery</code> / <code>classifyDeviceAuthFail</code> 401 分级恢复</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>📡 网络与 CDN</h3>
+    <ul>
+      <li><code>signedFetchJson</code> / <code>fetchJsonSigned</code></li>
+      <li><code>liveCdnOrigins</code> / <code>preferredCdnOrigin</code> / <code>cdnChoice</code></li>
+      <li><code>probeCdnOrigin</code> / <code>raceCdnOrigins</code>（并发竞速）</li>
+      <li><code>withCdnFailover</code> / <code>markOriginDead</code> / <code>reviveOrigin</code></li>
+      <li>常量 <code>CDN_DEAD_TTL_MS</code> / <code>CDN_FAILOVER_BUDGET_MS</code> / <code>CDN_HEDGE_DELAY_MS</code> / <code>CDN_PREF_MAX_AGE_MS</code></li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>💾 本地存储</h3>
+    <ul>
+      <li><code>FILE_KV_DIR</code> / <code>fileKvPath</code> / <code>parseKvText</code> / <code>fileKvRead</code> / <code>fileKvWrite</code></li>
+      <li>安装快照：<code>INSTALLED_SNAPSHOT_KEY</code>、<code>INSTALLED_SNAPSHOT_MAX_AGE_MS</code>、<code>SNAPSHOT_DROP_FIELDS</code>、<code>SNAPSHOT_DESC_MAX</code></li>
+      <li>注意 <code>SNAPSHOT_DROP_FIELDS</code>：落盘时主动剔除敏感字段以缩小体积</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>🛒 业务方法</h3>
+    <ul>
+      <li><code>getSoftwareList</code> / <code>getSoftwareDetail</code> / <code>searchSoftware</code></li>
+      <li><code>createDownloadUrl</code> / <code>getLicenseStatus</code></li>
+      <li><code>createOrder</code> / <code>getOrderStatus</code> / <code>claimTrial</code></li>
+      <li><code>getSponsors</code> / <code>setSponsors</code> / <code>getSponsorTiers</code> / <code>createSponsorOrder</code></li>
+      <li><code>getAnnouncements</code> / <code>getAgreementDoc</code> / <code>acceptAgreements</code></li>
+      <li><code>checkUpdate</code> / <code>getAppUpdate</code> / <code>reportDeviceStats</code></li>
+    </ul>
+  </div>
+</div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="s7">
+<h2><span class="icon">🔐</span> 7. 设备身份与签名鉴权</h2>
+
+<p>设备身份是整套授权体系的根。它不是「用户账号」，而是把硬件指纹绑定到服务器签发的一把密钥上。</p>
+
+<h3>指纹来源</h3>
+<div class="code-block"><span class="cmt">// bridge 内嵌的 shell 片段（atom 还原）</span>
+<span class="kw">for</span> f <span class="kw">in</span> /sys/block/mmcblk*/device/cid; <span class="kw">do</span>
+  [ -r <span class="str">"$f"</span> ] &amp;&amp; cat <span class="str">"$f"</span> &amp;&amp; <span class="kw">break</span>
+<span class="kw">done</span> 2&gt;/dev/null
+<span class="cmt">// → eMMC CID，由厂商 + 序列号 + 制造日期组成，理论上不可改</span></div>
+
+<h3>本地落点</h3>
+<table class="info-table">
+  <tr><th>路径 / 键</th><th>用途</th></tr>
+  <tr><td><code>/userdisk/pstore/.device_key</code></td><td>本机 device_key</td></tr>
+  <tr><td><code>/userdisk/loli/datas/pstore_device_id.db</code></td><td>设备 ID 存储</td></tr>
+  <tr><td><code>/userdisk/pstore/.ui_mode</code></td><td>UI 风格（新版 / 经典）</td></tr>
+  <tr><td><code>/userdisk/pstore/.display_mode</code></td><td>横竖屏偏好</td></tr>
+  <tr><td><code>/userdisk/pstore/.app_lock</code></td><td>密码锁记录（salt + hash）</td></tr>
+  <tr><td><code>/userdisk/pstore/.helper_data</code></td><td>学习计划与打卡数据</td></tr>
+  <tr><td><code>/userdata/cfg/sys_config.conf</code></td><td>系统配置，读 <code>dev_sn</code> / <code>sku</code></td></tr>
+  <tr><td><code>pstore_cdn_choice_v1</code> / <code>pstore_installed_snapshot_v1</code></td><td>CDN 选择与安装快照缓存</td></tr>
+</table>
+
+<h3>多包共享密钥机制</h3>
+<p><code>download_flow</code> 里存在一组候选路径，用于在多个 PStore 系列包之间复用同一把 device_key，避免同机多次激活：</p>
+<div class="code-block">SHARED_DEVICE_KEY_PATHS         <span class="cmt">// 候选共享位置列表</span>
+LEGACY_SHARED_DEVICE_KEY_PATH
+LEGACY_DATAS_DEVICE_KEY_PATHS
+LEGACY_DATAS_TABLE_SECRET       <span class="cmt">// 旧的 datas 表密钥</span>
+LEGACY_DATAS_TABLE_ID
+<span class="cmt">// 官方包侧</span>
+OFFICIAL_PKG_ROOTS  OFFICIAL_SIDECAR_NAME
+OFFICIAL_PREFS_NAME  PREFS_KEY_SECRET  PREFS_KEY_ID</div>
+
+<div class="callout orange">
+<strong>为什么这么设计：</strong>词典笔可能预装多个 PStore 产品（商店 / 更新器 / 其他 appid）。若每个包各自激活，服务端会看到同一台 eMMC CID 对应多个 device_key，导致授权混乱。共享密钥 + <code>healSharedDeviceKey</code> 让它自愈。
+</div>
+</section>
+
+<!-- ============ 8 ============ -->
+<section id="s8">
+<h2><span class="icon">⬇️</span> 8. CDN 多线路与下载安装</h2>
+
+<h3>下载流水线（download_flow，220 atom）</h3>
+<div class="code-block"><span class="cmt">// 三阶段状态机</span>
+DL_PHASE_TRANSFER → DL_PHASE_VERIFY → DL_PHASE_INSTALL
+downloadProgressPercent()  downloadPhaseLabel()  downloadProgressText()
+
+<span class="cmt">// 校验</span>
+parseSha256Sum()  checksumDecision()   <span class="cmt">// size + sha256 双校验</span>
+parseInstallResult()  parseInstallRet()
+
+<span class="cmt">// 失败与重试</span>
+DOWNLOAD_ERROR_CODES  DOWNLOAD_ERROR_RE
+CDN_RETRY_TOP_WEIGHT  expandCdnRetryOrigins()  downloadFailoverUrls()
+isCdnSickStatus()  <span class="cmt">// 5xx / 超时 / 截断判定</span>
+DOWNLOAD_SESSION_TIMEOUT_MS  DOWNLOAD_IDLE_TICKS</div>
+
+<h3>安装动作</h3>
+<p>最终调用系统命令 <code>miniapp_cli install &lt;文件&gt;</code>。这一路径在原生库 <code>libjsapi_pstore_license.so</code> 里也实现了一份（<code>applyUpdate</code>），并额外做了 RSA 验签与 <code>/tmp/pstore_update_*</code> 临时文件管理。</p>
+
+<h3>CDN 失效处理策略</h3>
+<table class="info-table">
+  <tr><th>机制</th><th>作用</th></tr>
+  <tr><td>并发竞速 <code>raceCdnOrigins</code></td><td>同时向多条线路发起请求，取最快响应的那条</td></tr>
+  <tr><td>对冲请求 <code>CDN_HEDGE_DELAY_MS</code></td><td>首条线路超过阈值未响应则并行发第二条</td></tr>
+  <tr><td>熔断 <code>markOriginDead</code> + <code>CDN_DEAD_TTL_MS</code></td><td>连续失败标记为 dead，TTL 后复活</td></tr>
+  <tr><td>偏好缓存 <code>CDN_PREF_MAX_AGE_MS</code></td><td>用户手动选择的线路有效期，过期回自动</td></tr>
+  <tr><td>重试权重 <code>CDN_RETRY_TOP_WEIGHT</code></td><td>失败后重试时优先 top 线路而非随机</td></tr>
+</table>
+</section>
+
+<!-- ============ 9 ============ -->
+<section id="s9">
+<h2><span class="icon">💳</span> 9. 授权、试用与支付</h2>
+
+<h3>四种授权模型</h3>
+<table class="info-table">
+  <tr><th>billing_type</th><th>语义</th><th>相关字段</th></tr>
+  <tr><td><code>lifetime</code></td><td>买断</td><td><code>lifetime_price</code> / <code>__lifetime__</code> 虚拟档位 ID</td></tr>
+  <tr><td><code>subscription</code></td><td>订阅</td><td><code>period_days</code> / <code>planLabel</code> / <code>daysLeft</code></td></tr>
+  <tr><td><code>trial</code></td><td>限时试用</td><td><code>trial_days</code> / <code>can_trial</code> / <code>trial_claimed</code> / <code>TRIAL_ENTRY_ENABLED</code></td></tr>
+  <tr><td><code>free_download</code></td><td>免费直下</td><td><code>FREE_DOWNLOAD_ENTRY_ENABLED</code></td></tr>
+</table>
+
+<h3>支付流程（pay_flow，102 atom）</h3>
+<div class="code-block">preflightPay()              <span class="cmt">// 下单前检查（已登录 / 渠道可用 / 无 pending 单）</span>
+decidePayStart()
+applyCreateOrderSuccess()   <span class="cmt">// 拿到 qrUrl / qrBase64 / expiresAt</span>
+decidePayPollTick()         <span class="cmt">// 轮询节奏控制</span>
+decideOrderPoll()           <span class="cmt">// 订单状态机</span>
+decideCreateOrderError()  decideSponsorOrderError()
+
+PAY_POLL_INTERVAL_MS  PAY_POLL_TIMEOUT_MS  PAY_QR_TTL_SEC
+PAY_DEFAULT_CHANNELS = [<span class="str">'alipay'</span>, <span class="str">'wxpay'</span>]
+normalizePayChannels()  parsePayExpiresAt()  toUnixSec()</div>
+
+<h3>实际支持的支付渠道图标</h3>
+<p>包内带了 6 个支付图标，但默认渠道只有 2 个 —— 说明服务端下发可扩展：</p>
+<div class="grid grid-3">
+  <div class="card"><h3>已启用</h3><ul><li><code>pay_alipay.png</code> 支付宝</li><li><code>pay_wxpay.png</code> 微信支付</li></ul></div>
+  <div class="card"><h3>预留</h3><ul><li><code>pay_qqpay.png</code> QQ 钱包</li><li><code>pay_jdpay.png</code> 京东支付</li></ul></div>
+  <div class="card"><h3>兜底</h3><ul><li><code>pay_bank.png</code> 银行卡</li><li><code>pay_other.png</code> 其他</li></ul></div>
+</div>
+
+<div class="callout green">
+<strong>安全亮点：</strong>客户端只负责展示二维码并轮询订单状态，<strong>不持有任何商户密钥、不做金额签名</strong>。金额换算 <code>parseYuanToCents</code> 仅用于展示；真正金额以服务端 <code>order/create</code> 返回为准。这是正确的分离。
+</div>
+
+<h3>赞助墙（sponsor，347 atom）</h3>
+<p>除常规档位外，还做了自定义金额输入（<code>pickCustomAmount</code>）与一个 canvas 极光背景动画，参数相当完整：</p>
+<div class="code-block">VIEW_W / VIEW_H / CANVAS_SCALE / CANVAS_W / CANVAS_H / CANVAS_TICK_MS
+B_POINTS / B_OFFSET / B_PERIOD / B_HOLD / B_TRANS / B_STEP / B_K / B_RADIUS
+CLOUD_OCTAVES / CLOUD_RGB
+B_C1 / B_C2 / B_C3 / B_CYCLE / B_STOP_D / B_STOP_ALPHA
+bSmooth() / bColorsAt() / bDraw() / B_BASE_CSS</div>
+</section>
+
+<!-- ============ 10 ============ -->
+<section id="s10">
+<h2><span class="icon">🔒</span> 10. 密码锁 / 学习计划 / 显示适配</h2>
+
+<h3>机器密码锁（lock_flow 95 + local_io 247）</h3>
+<table class="info-table">
+  <tr><th>常量 / 函数</th><th>说明</th></tr>
+  <tr><td><code>PIN_LEN</code> / <code>isValidPin</code></td><td>PIN 长度与格式校验</td></tr>
+  <tr><td><code>TITLE_TAP_WINDOW_MS</code> / <code>TITLE_TAP_NEED</code> / <code>pruneTitleTaps</code></td><td>连点标题进入管理（隐藏入口）</td></tr>
+  <tr><td><code>decideSubmitLockPin</code> / <code>decideVerifyLockPin</code></td><td>提交与校验决策</td></tr>
+  <tr><td><code>firstStageAfterMismatch</code></td><td>失败后的状态降级</td></tr>
+  <tr><td><code>generateRecoveryCode</code> / <code>formatRecoveryCode</code></td><td>恢复码</td></tr>
+  <tr><td><code>maybeRehashPin</code></td><td>算法升级时的就地重哈希</td></tr>
+  <tr><td><code>remainingLockMs</code> / <code>formatWait</code></td><td>锁定倒计时</td></tr>
+</table>
+
+<p><strong>恢复码字母表</strong>：<code>23456789ABCDEFGHJKMNPQRSTUVWXYZ</code> —— 明确剔除 <code>0/O</code>、<code>1/I/L</code>，避免抄写歧义。</p>
+
+<p><strong>三种 UI 模式</strong>：<code>recover</code>（恢复码）/ <code>showcode</code>（展示恢复码）/ <code>keypad</code>（数字键盘）。错误文案分级：「不对，还可以试 N 次」→「不对，请稍后再试」→「尝试过多，请 X 分钟后再试」。</p>
+
+<p><strong>存储结构</strong>（<code>/userdisk/pstore/.app_lock</code>）：<code>{enabled, salt, pin(哈希), fails, rounds, waitUntil, recover, locked, bad, reason}</code>。PIN 不落明文。</p>
+
+<h3>学习计划（首页的真实功能）</h3>
+<p>这一部分并非伪装 —— 它确实是一个可用的学习计划工具，只是被用来给商店打掩护：</p>
+<div class="code-block">readHelperData()  writeHelperData()  recordDay()  dayKey()
+HELPER_MAX_PLANS  normalizePlanText()  makePlan()
+progressText  progressPct
+<span class="cmt">// 封面图：cover_plan / cover_wordbook / cover_helper / cover_listening / cover_mistakes</span></div>
+
+<h3>显示适配体系</h3>
+<div class="grid grid-2">
+  <div class="card">
+    <h3>🔤 字号四档</h3>
+    <ul>
+      <li><code>小</code> —「一屏能多放几行」</li>
+      <li><code>标准</code> —「默认」</li>
+      <li><code>大</code></li>
+      <li><code>特大</code> —「看得最清楚」</li>
+      <li><code>FONT_SCALE_PATH</code> / <code>FONT_LEVELS</code> / <code>FONT_LEVEL_DEFAULT</code></li>
+      <li><code>normalizeFontLevel</code> / <code>fontScaleOf</code> / <code>scaleTextLength</code> / <code>scaleFontSizes</code> / <code>SCALED_PROPS</code></li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>📐 屏幕与风格</h3>
+    <ul>
+      <li>横竖屏：<code>DISPLAY_MODE_PORTRAIT</code> / <code>DISPLAY_MODE_LANDSCAPE</code> / <code>normalizeMode</code> / <code>displayProfile</code></li>
+      <li>视口：<code>__pstoreViewportH</code> / <code>__pstoreViewportW</code></li>
+      <li>断点：<code>compact</code> / <code>normal</code> / <code>portrait</code></li>
+      <li>UI 风格：新版（默认，统一导航栏）/ 经典（<code>isClassicUi</code>）</li>
+      <li>尺寸单位统一使用 <code>vw</code>/<code>vh</code>，由 <code>fitDisplayStyles</code> 二次缩放</li>
+    </ul>
+  </div>
+</div>
+
+<div class="callout">
+<strong>工程价值：</strong><code>display</code> + <code>screen_fit</code> + <code>DisplayRoot</code> 三者构成了一套完整的「小屏笔类设备 UI 适配层」。这套代码可直接被其他词典笔项目复用。
+</div>
+</section>
+
+<!-- ============ 11 ============ -->
+<section id="s11">
+<h2><span class="icon">🃏</span> 11. 彩蛋：斗地主与内置神经网络</h2>
+
+<p>这是本包最出人意料的部分。<code>store.js.bin</code> 从 187 KB 涨到 775 KB 的主要原因不是商店功能，而是塞进了一个<strong>完整的斗地主游戏</strong>和一套<strong>神经网络决策模型</strong>。</p>
+
+<h3>触发方式</h3>
+<div class="code-block">EGG_TAP_TIMES         <span class="cmt">// 连续点击次数阈值</span>
+EGG_TAP_WINDOW_MS     <span class="cmt">// 点击窗口</span>
+nextEggTap()  eggTypedLines()  eggTotalChars()
+EGG_EYEBROW  EGG_LINES  EGG_FOOT  EGG_FOOT_SKIP</div>
+
+<p>触发后以打字机效果逐字显示开场白：</p>
+<div class="callout">
+「嘿，你找到我了。<br>
+这里不发会员，也不发券，<br>
+只有我偷偷藏好的一副牌。<br>
+斗地主，来一局？<br>
+点任意处发牌」
+</div>
+
+<h3>游戏内核</h3>
+<p>牌型判定与出牌合法性是完全实现的，不是简化版：</p>
+<table class="info-table">
+  <tr><th>牌型（15 种）</th><td>单张 / 对子 / 三张 / 三带一 / 三带二 / 顺子 / 连对 / 飞机 / 飞机带单 / 飞机带对 / 四带二 / 四带两对 / 炸弹 / 王炸 / 不要</td></tr>
+  <tr><th>牌面</th><td><code>J</code> <code>K</code> <code>小王</code> <code>大王</code>，<code>RANK_TXT</code> / <code>SUIT</code> / <code>RANK_LABEL</code> / <code>face</code></td></tr>
+  <tr><th>角色</th><td><code>landlord</code> / <code>landlord_up</code> / <code>landlord_down</code>（三人局）</td></tr>
+  <tr><th>核心函数</th><td><code>newDeck</code> / <code>shuffle</code> / <code>sortCards</code> / <code>rankOf</code> / <code>suitOf</code> / <code>cardOf</code> / <code>moveType</code> / <code>beats</code> / <code>hasCards</code> / <code>removeCards</code> / <code>byRank</code> / <code>newGame</code> / <code>gameFrom</code> / <code>liveLast</code> / <code>isLegal</code> / <code>act</code></td></tr>
+  <tr><th>出牌生成器</th><td><code>pickSingles</code> / <code>pickAny</code> / <code>pickPair</code> / <code>pickPairs</code> / <code>genFree</code> / <code>genBeats</code> / <code>candidates</code> —— 按需枚举能压过当前牌的最小解</td></tr>
+  <tr><th>常量</th><td><code>DECK_COUNT</code> / <code>POS</code> / <code>NEXT</code> / <code>PREV</code> / <code>ORDER</code> / <code>IDX</code> / <code>counts</code> / <code>lastRel</code></td></tr>
+</table>
+
+<h3>AI：状态向量 + 三层 MLP</h3>
+<div class="code-block"><span class="cmt">// 特征维度</span>
+RANKS  NR  NT  STATE_DIM  ACT_DIM
+stateVec()      <span class="cmt">// 把手牌 / 已出牌 / 底牌 / 角色编码成定长向量</span>
+actionVec()  actionVecExt()
+runs()  minPlays()  handStruct()   <span class="cmt">// 手牌结构特征（顺子数、对子数、剩余手数估计）</span>
+
+<span class="cmt">// 推理</span>
+makeScorer()  makeEnsemble()      <span class="cmt">// 支持多模型集成</span>
+B64  B64_TAB  b64f32()            <span class="cmt">// base64 → Float32Array</span>
+STUDENT_META  STUDENT_B64  studentWeights()
+scorer()  getScorer()  ranks()  scored()  rankMoves()  think()
+
+<span class="cmt">// 拟人化节奏（避免秒出牌）</span>
+TURN_SECS  THINK_MIN  THINK_MAX  THINK_FLOOR  THINK_CEIL</div>
+
+<h3>权重实测</h3>
+<p>从 <code>store.js.bin</code> 里提取出 10 段超长 base64，其中 3 段是 PNG，7 段是 float32 权重：</p>
+<table class="info-table">
+  <tr><th>偏移</th><th>字符数</th><th>解码后</th><th>内容</th></tr>
+  <tr><td>5,129</td><td>1,208</td><td>906 B</td><td><span class="pill g">PNG 96×96</span> TabBar 图标</td></tr>
+  <tr><td>7,273</td><td>118,784</td><td>22,272 float</td><td><span class="pill b">权重</span> mean −0.038 / std 0.268</td></tr>
+  <tr><td>126,063</td><td>1,024</td><td>192 float</td><td><span class="pill b">权重</span> 偏置层（std 0.054，量级明显更小 → bias）</td></tr>
+  <tr><td>127,094</td><td>43,008</td><td>8,064 float</td><td><span class="pill b">权重</span> mean −0.037 / std 0.278</td></tr>
+  <tr><td>170,108</td><td>1,024</td><td>192 float</td><td><span class="pill b">权重</span> bias 层</td></tr>
+  <tr><td>171,138</td><td>393,217</td><td>73,728 float</td><td><span class="pill b">权重</span> 最大一层（需 offset 1 对齐）</td></tr>
+  <tr><td>564,360</td><td>1,024</td><td>192 float</td><td><span class="pill b">权重</span> bias 层</td></tr>
+  <tr><td>565,389</td><td>1,024</td><td>192 float</td><td><span class="pill b">权重</span> bias 层</td></tr>
+  <tr><td>575,654</td><td>528</td><td>~400 B</td><td><span class="pill g">PNG 96×96</span> 彩蛋图</td></tr>
+  <tr><td>576,207</td><td>22,140</td><td>~16 KB</td><td><span class="pill g">PNG 927×50</span> 商店横幅</td></tr>
+</table>
+
+<div class="callout orange">
+<strong>模型规格推断：</strong>权重浮点合计 <strong>104,832</strong>。按层规模（22,272 / 8,064 / 73,728 及若干 192 维 bias）看，是一个输入 192 维左右、隐藏层 192~384、输出为动作打分的 MLP（<code>STATE_DIM</code>→<code>ACT_DIM</code>，<code>actDim</code>=192 与 bias 长度 192吻合）。代码里称 <code>STUDENT</code>，说明是对某个更大 teacher 模型蒸馏出来的小网络 —— 典型的「离线训练、端侧推理」做法。
+</div>
+
+<div class="callout green">
+<strong>工程猜想：</strong>把 10 万级浮点权重内嵌进 JS 字节码，说明构建管线做了「权重 → base64 → atom」的预编译，<code>b64f32</code> 在运行时一次性解成 <code>Float32Array</code> 缓存。这套手法同样可用于任何需要在离线设备上跑小型模型的场景。
+</div>
+</section>
+
+<!-- ============ 12 ============ -->
+<section id="s12">
+<h2><span class="icon">🛡️</span> 12. 原生模块 libjsapi_pstore_license</h2>
+
+<p>576,120 B，导出 <strong>7</strong> 个 JS API，是整套体系中<strong>唯一带密码学验签</strong>的组件。</p>
+
+<table class="info-table">
+  <tr><th>导出函数</th><th>职责</th></tr>
+  <tr><td><code>checkUpdate(appid)</code></td><td>向服务端查询更新，返回 installed / has_update / force_update</td></tr>
+  <tr><td><code>checkLicense(appid)</code></td><td>校验授权，比对 <code>token.appid</code> 与 <code>token.device_id</code></td></tr>
+  <tr><td><code>applyUpdate(...)</code></td><td>下载 → size 校验 → checksum 校验 → <code>miniapp_cli install</code></td></tr>
+  <tr><td><code>decryptContent(appid, sealedContent)</code></td><td>解封 <code>pstore-content-seal</code> 格式内容</td></tr>
+  <tr><td><code>getSponsors</code> / <code>setSponsors</code> / <code>clearSponsors</code></td><td>赞助者名单读写</td></tr>
+</table>
+
+<h3>验签链路</h3>
+<div class="code-block"><span class="cmt">// 内嵌 RSA 公钥（PEM 明文可提取）</span>
+-----BEGIN RSA PUBLIC KEY-----
+...
+-----END RSA PUBLIC KEY-----
+
+PEM_read_bio_RSAPublicKey()   <span class="cmt">// OpenSSL 加载</span>
+RSA_verify()                  <span class="cmt">// 对 update 清单验签</span>
+RSA_free()
+
+<span class="cmt">// 失败路径（全部可枚举）</span>
+invalid-appid
+manifest-appid-mismatch
+no-install-path
+install-popen-failed
+install-failed
+applyUpdate size mismatch got=%zu expect=%lld
+applyUpdate checksum mismatch
+
+<span class="cmt">// 临时目录</span>
+/tmp/pstore_update_&lt;...&gt;</div>
+
+<h3>授权校验：challenge → verify 两段式</h3>
+<p>库里的 JSON 骨架把这条链路还原得很完整。先取挑战，再用设备密钥签名回传，服务端回 <code>entitled</code> 并下发带 <code>expires_at</code> 的 token：</p>
+<div class="code-block"><span class="cmt">// ① 取挑战</span>
+{"ck":"..."}            <span class="cmt">// 响应字段（cache key / 挑战序号）</span>
+{"appid":"...","nonce":"...","timestamp":"...","response":"..."}   <span class="cmt">// ② 回传签名</span>
+
+<span class="cmt">// ③ 判定与 token</span>
+{"entitled": ...}                        <span class="cmt">// 是否享有授权</span>
+{"token":"...","expires_at":...}         <span class="cmt">// 授权令牌与到期时间（秒级）</span>
+token.appid=%s want=%s token.device_id=%s want=%s   <span class="cmt">// 本地交叉比对日志</span>
+
+<span class="cmt">// ④ 缓存与刷新节奏（可调参数）</span>
+"cache_pos_sec"           token_refresh_window_sec</div>
+<p>四个授权模型 <code>lifetime</code> / <code>subscription</code> / <code>trial</code> / <code>free_download</code> 都由服务端在 <code>entitled</code> 侧裁决，客户端只缓存 <code>expires_at</code> 并在 <code>token_refresh_window_sec</code> 窗口内提前换票。</p>
+
+<h3>CA 处理</h3>
+<p>用到 <code>CAINFO_BLOB</code>（内存内 CA），并写入 <code>/tmp/.pstore_ca.XXXXXX</code> 临时文件；若不可用则回退到 <code>/nonexistent/pstore-ca-unavailable</code>。另有 <code>pstore-emmc-v1</code> 标识，说明更新包也绑定了 eMMC 指纹。</p>
+
+<div class="warn-box">
+  <div class="title">值得核实的点</div>
+  <p>RSA 公钥是<strong>内嵌在库里的明文 PEM</strong>。能直接提取就意味着可以离线验证「一份 update 清单是否被官方签发」，但同时也意味着<strong>任何能替换 .so 的攻击者可以换掉公钥</strong>。真正的防线仍在系统包的完整性签名（platform 级）上，而不是这个公钥本身。</p>
+</div>
+</section>
+
+<!-- ============ 13 ============ -->
+<section id="s13">
+<h2><span class="icon">🕵️</span> 13. 反调试与隐私面</h2>
+
+<h3>检测手段</h3>
+<div class="grid grid-2">
+  <div class="card">
+    <h3>🐞 反调试</h3>
+    <ul>
+      <li>读 <code>/proc/self/status</code> 的 <code>TracerPid:</code> —— 非 0 即被 ptrace 附加</li>
+      <li><code>libjsapi_bridge.so</code> 另读 <code>/proc/mounts</code>；<code>libjsapi_pstore_license.so</code> 另读 <code>/proc/self/maps</code></li>
+      <li>仅这两个 <code>.so</code> 含该逻辑，JS 层未见</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>🔓 系统降权</h3>
+    <ul>
+      <li>触发点在 <strong><code>index.js.bin</code></strong>（非 .so）：<code>touch /userdata/.disable_app_whitelist_clean &amp;&amp; ls -l …</code></li>
+      <li>日志带 <code>PSTORE_FLAG guard ok:</code> 标记该动作成功，失败走 <code>PSTORE_FLAG_ERR</code></li>
+      <li>性能日志 <code>/userdisk/pstore_perf.log</code> 超 64 KB 自动 <code>tail -c 32768</code> 截断（<code>index.js.bin</code> 与 <code>store.js.bin</code> 各有一份同名脚本）</li>
+    </ul>
+  </div>
+</div>
+
+<h3>采集内容</h3>
+<table class="info-table">
+  <tr><th>类别</th><th>内容</th></tr>
+  <tr><td>硬件</td><td>eMMC CID、<code>sku</code>、<code>dev_sn</code>、平台键（32 种之一）</td></tr>
+  <tr><td>安装态</td><td><code>packages.json</code> 全量应用清单、版本号、安装路径</td></tr>
+  <tr><td>运行态</td><td>崩溃日志、未捕获异常、控制台日志、性能打点（<code>__pstorePerfMarks</code>）</td></tr>
+  <tr><td>上报</td><td><code>/api/device/report</code>，错误批量 <code>takeErrorBatch</code>，队列溢出丢弃</td></tr>
+</table>
+
+<p><strong>日志层双通道</strong>：内存环形缓冲（<code>LOG_RING_SIZE</code> / <code>logRing</code> / <code>logIndex</code>）+ 文件缓冲（<code>_fileLogBuf</code> / <code>_fileLogTimer</code>），并有 <code>maskLogText</code> 做脱敏，<code>extractCrashSummary</code> 做崩溃摘要。全局挂载了 <code>unhandledrejection</code> 与 <code>window.onerror</code>。</p>
+
+<div class="callout red">
+<strong>隐私评估：</strong>采集范围限于<strong>设备与应用清单</strong>，未见通讯录、相册、输入内容或位置。但 eMMC CID 是<strong>不可更改的硬件标识</strong>，一旦与 device_key 绑定，等于永久机器指纹 —— 换机不可迁移，也无法通过重装重置。这是这类设备商业模式的常见取舍，但属于应当明示的强标识符。
+</div>
+</section>
+
+<!-- ============ 14 ============ -->
+<section id="s14">
+<h2><span class="icon">⚖️</span> 14. 安全评估</h2>
+
+<table class="info-table">
+  <tr><th>维度</th><th>评价</th></tr>
+  <tr><td>传输安全</td><td><span class="pill g">良好</span> 全站 HTTPS，libcurl 带 <code>EVP_sha256</code> / <code>RSA_get0_key</code>，CA 内存内注入</td></tr>
+  <tr><td>更新完整性</td><td><span class="pill g">良好</span> RSA 验签 + size + checksum 三重校验，appid 与 manifest 交叉比对</td></tr>
+  <tr><td>支付安全</td><td><span class="pill g">良好</span> 客户端无商户密钥，金额以服务端订单为准</td></tr>
+  <tr><td>本地密钥</td><td><span class="pill o">一般</span> device_key 明文存于 <code>/userdisk/pstore/</code>，依赖文件权限；PIN 有 salt + 哈希</td></tr>
+  <tr><td>代码混淆</td><td><span class="pill o">一般</span> 仅字符串翻转 base64，标识符全在 atom 表中明文暴露；反编译成本低</td></tr>
+  <tr><td>Shell 注入面</td><td><span class="pill o">可接受</span> 有 <code>shellQuoteSingle</code> / <code>escapeShellDoubleQuoted</code>，但拼接点很多（读 packages.json、写配置、写日志、截断日志）</td></tr>
+  <tr><td>反调试</td><td><span class="pill r">弱</span> 只有 TracerPid 与 maps 探测，无完整性自校验、无代码段校验</td></tr>
+  <tr><td>行为透明性</td><td><span class="pill r">差</span> 名称伪装、隐藏彩蛋、关闭白名单清理，均未向用户明示</td></tr>
+</table>
+
+<h3>主要风险清单</h3>
+<div class="grid grid-2">
+  <div class="card">
+    <h3>🔴 高</h3>
+    <ul>
+      <li><strong>名称伪装</strong>：桌面显示「学习计划」，实际是应用商店 + 内购，用户难以知情</li>
+      <li><strong>关闭系统清理</strong>：<code>.disable_app_whitelist_clean</code> 让应用无法被常规方式清除</li>
+      <li><strong>硬件指纹不可重置</strong>：eMMC CID 永久绑定</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>🟠 中</h3>
+    <ul>
+      <li>RSA 公钥可被替换（依赖平台包签名兜底）</li>
+      <li>device_key 明文落盘，同机其他应用可读</li>
+      <li>shell 拼接点多，若上游字段含引号未转义则可能注入</li>
+      <li>内置小游戏在生产包中，增加攻击面与审核风险</li>
+    </ul>
+  </div>
+</div>
+
+<div class="callout">
+<strong>合理性判断：</strong>从工程实现看，这是<strong>水准不低</strong>的一套端侧商店：CDN 竞速、401 自愈、安装快照、灰度更新、显示适配都做得比较完整。问题不在代码质量，而在<strong>产品透明度</strong> —— 伪装名、隐藏功能、关闭系统清理这三件事，与「商店」这个身份是矛盾的。
+</div>
+</section>
+
+<!-- ============ 15 ============ -->
+<section id="s15">
+<h2><span class="icon">🔬</span> 15. 附录：字节码格式与工具链</h2>
+
+<h3>v1 atom 表格式</h3>
+<p>QuickJS 字节码以头部 atom 表开头，格式为：</p>
+<div class="code-block">u8      version = 0x01
+leb128  atom_count
+repeat atom_count:
+    leb128  len
+    bytes   data        <span class="cmt">// 三种编码之一</span>
+
+<span class="cmt">// leb128 变体：b &amp; 0x80 表示续位，本段数据 = (b &gt;&gt; 1)</span>
+<span class="cmt">// data 编码判定：</span>
+<span class="cmt">//   (a) 全可打印 ASCII → len 字节</span>
+<span class="cmt">//   (b) 合法 UTF-8 且非 ASCII → len 字节（中文直接 UTF-8 存）</span>
+<span class="cmt">//   (c) 否则 → len 个 UTF-16LE 码元 = 2·len 字节</span></div>
+
+<div class="warn-box">
+  <div class="title">踩坑记录</div>
+  <p>① 早期按「猜窄 / 宽」实现，7 个模块报 <code>index out of range</code>。②（a）分支若不加「非空」判断，空 atom 会被当成 UTF-16 解码，把紧随其后的字节吃掉，后续整体错位（正确做法：<code>n == 0</code> 直接产出空串、不消费字节）。③ 靠 memo 化的 <code>(pos, k)</code> 回溯去凑 count 是指标不治本——那只是因为解码规则本身错了；<strong>改用显式 wide 位后单遍线性解析即可，无回溯、无指数风险</strong>。④ 宽字符分支仍建议 <code>try/except UnicodeDecodeError</code> 兜底。按正确规则，48 个模块<strong>全部成功</strong>，合计 <strong>16,215</strong> atom（非 9,056），且重编码逐字节还原。</p>
+</div>
+
+<h3>字符串混淆：翻转字母表 base64</h3>
+<p>源码里的可见字符串（如 <code>y2f0zwDVCNK</code>）是 base64 变体，字母表被整体翻转后替换为小写风格。解码只需把字母表映射回来再 b64decode：</p>
+<div class="code-block">标准字母表  ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/
+混淆字母表  +/0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ
+
+<span class="cmt">// 例：</span>
+y2f0zwDVCNK        → category
+C3vIC2nYAxb0Aw9U   → subscription
+BgvUz3rO           → version
+z2v0vgLTzq         → setTimeout
+B3jPz2LUywXFyw1VDw50 → originalAmount</div>
+
+<p>但注意：<strong>atom 表本身不混淆</strong>，所有标识符、函数名、CSS 属性、中文文案全部以明文存在。这使得「提取 atom 表」比「解混淆字节码」效率高一个数量级。</p>
+
+<h3>本报告用到的工具</h3>
+<table class="info-table">
+  <tr><th>工具</th><th>作用</th></tr>
+  <tr><td><code>tools/analyze/qjs_atoms_v2.py</code></td><td>⚠️ <strong>已废弃</strong>：沿用 <code>b &gt;&gt; 1</code> 与 memo 回溯，输出计数不可信。正确实现见 <code>work/_an38.py</code>（显式 wide 位，48/48 逐字节还原）</td></tr>
+  <tr><td><code>tools/analyze/qjs_atoms_v1.py</code></td><td>atom 表解析（v1，单遍贪心，仅 39/48 对齐）</td></tr>
+  <tr><td><code>tools/analyze/qjs_atoms.py</code></td><td>atom 表解析（精简版）</td></tr>
+  <tr><td><code>tools/analyze/amr_atoms.py</code></td><td>直接对 .amr 批量提取</td></tr>
+  <tr><td><code>tools/analyze/amr_api_surface.py</code></td><td>API 面统计</td></tr>
+  <tr><td><code>tools/analyze/bridge_methods.py</code></td><td>原生桥方法枚举</td></tr>
+  <tr><td><code>search_strings.py</code> / <code>extract_js_strings.py</code></td><td>.so 可读串提取</td></tr>
+</table>
+
+<h3>复现步骤</h3>
+<div class="code-block"><span class="cmt"># 1. 校验完整性</span>
+python tools/analyze/check_800177_integrity.py
+
+<span class="cmt"># 2. 提取全部 atom 表</span>
+python tools/analyze/qjs_atoms_v2.py releases/cvi/pstore-glibc-S.amr --json atoms.json
+
+<span class="cmt"># 3. 按模块看标识符与文案</span>
+python -c "import json;a=json.load(open('atoms.json'));print(' | '.join(a['store.js.bin'][:80]))"
+
+<span class="cmt"># 4. 取原生库可读串</span>
+python tools/analyze/search_strings.py releases/cvi/pstore-glibc-S.amr libjsapi_pstore_license.so</div>
+
+<div class="footer">
+PStore 1.1.40 (cvi) 逆向分析 · 99 文件 / 3,475,517 B · 48 模块 / 16,215 atom<br>
+所有结论来自静态分析，未在设备上运行原始包
+</div>
+
+</section>
+
+</div>
+</body>
+</html>
