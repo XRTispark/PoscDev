@@ -70,6 +70,10 @@ def compile_module(js_path, out_bin):
     data = bytes(vals)
     open(out_bin, 'wb').write(data)
     os.remove(cfile)
+    # qjsc -c 会顺带写调试映射（实测是 <out_bin>.json，如 index.js.bin.json），必须清掉
+    for junk in (out_bin + '.json', os.path.join(d, name + '.bin.json'), cfile + '.json'):
+        if os.path.exists(junk):
+            os.remove(junk)
 
     if data[0] != 0x01:
         raise SystemExit('%s 字节码版本 0x%02x，设备要求 0x01！用的 qjsc 不对'
