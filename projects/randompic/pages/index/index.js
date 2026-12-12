@@ -489,6 +489,7 @@ var script = {
     console.warn('[RP] created');
     // IME 句柄（不加进 data：Vue 不代理下划线开头的字段，赋值仍有效且不参与渲染）
     this._gm = null;
+    this._gmWaiters = null;
     this._imeOn = null;
     this._imeUuid = null;
     this.fsSupTimer = null;
@@ -502,7 +503,7 @@ var script = {
     if (this.loadTimer) { clearTimeout(this.loadTimer); this.loadTimer = null; }
     // 卸掉 IME 监听，避免多次进出页面重复注册
     try {
-      var gm = this.getGM && this.getGM();
+      var gm = this._gm || this.getGMSync();
       if (gm && this._imeOn && gm.textEditFinished && gm.textEditFinished.off) {
         gm.textEditFinished.off(this._imeOn);
       }
@@ -623,43 +624,131 @@ var script = {
     },
 
     // ============ 系统输入法（IME） ============
-    // 本设备 QuickJS 里没有 $npage.startTextEdit（旧代码调它必然静默失败），
-    // 可用的入口是 native 模块 global：new Global().startTextEdit(json) -> uuid，
-    // 提交结果通过 textEditFinished 事件回调 (uuid, jsonData)。
-    getGM: function () {
-      if (this._gm) return this._gm;
+    // 本设备 QuickJS 里没有 $npage.startTextEdit（旧代码调它必然静默失败）。
+    // 可用入口是原生 global 模块：startTextEdit(json) -> uuid，
+    // 结果经 textEditFinished 事件回调 (uuid, jsonData)。
+    //
+    // 取模块的方式很重要：**主路径必须是动态 import('global')**。
+    // 官方 2.15.6 的原子表里有 race / import-timeout / '[RP] compat no fs: ' /
+    // '[RP] compat no global: '，正是「动态 import + 超时竞速 + 逐级回落」的痕迹；
+    // 而字节码模块里 require 不保证存在（doc §十·八·六 实测 require('fs') 链全失败），
+    // 所以 require 只能当兜底，不能当唯一入口。
+    gmFromModule: function (m) {
+      if (!m) return null;
+      var G = m.default || m;
+      var cands = [G, m];
+      for (var i = 0; i < cands.length; i++) {
+        var c = cands[i];
+        if (!c) continue;
+        try {
+          if (c.Global && typeof c.Global === 'function') {
+            var inst = new c.Global();
+            if (inst && typeof inst.startTextEdit === 'function') return inst;
+          }
+        } catch (e1) {}
+        if (typeof c.startTextEdit === 'function') return c;
+      }
+      return null;
+    },
+
+    // 同步兜底：require / 裸标识符 globalModule / 全局对象上的 Global
+    getGMSync: function () {
       try {
         var m = null;
         try { m = require('global'); } catch (e1) { m = null; }
-        var G = (m && m.default) || m || null;
-        if (!G) { try { G = globalModule; } catch (e2) { G = null; } }
-        if (!G && typeof global !== 'undefined' && global.Global) G = global;
-        if (!G) return null;
-        var inst = null;
-        if (G.Global && typeof G.Global === 'function') inst = new G.Global();
-        else if (typeof G.startTextEdit === 'function') inst = G;
-        this._gm = inst || null;
-      } catch (e) {
-        console.warn('[RP] gm fail ' + e);
-        this._gm = null;
-      }
-      return this._gm;
+        var gm = this.gmFromModule(m);
+        if (gm) return gm;
+      } catch (e2) {}
+      try {
+        if (typeof globalModule !== 'undefined' && globalModule) {
+          var g1 = this.gmFromModule(globalModule);
+          if (g1) return g1;
+        }
+      } catch (e3) {}
+      // 最后一条：直接看全局对象。本设备把 Global 挂在 globalThis 上
+      // （keyboard 模块用它，dsh 的诊断日志也打印过 global=[...]）。
+      try {
+        if (typeof globalThis !== 'undefined' && globalThis) {
+          var g2 = this.gmFromModule(globalThis);
+          if (g2) return g2;
+        }
+      } catch (e4) {}
+      return null;
     },
 
-    imeRegister: function () {
+    // 异步取句柄：已缓存直接回调；否则并发合并成一次 import，1.8s 超时回落
+    ensureGM: function (cb) {
       var self = this;
-      if (this._imeOn) return;
-      var gm = this.getGM();
+      if (this._gm) { try { cb(this._gm); } catch (e0) {} return; }
+      if (this._gmWaiters) { this._gmWaiters.push(cb); return; }
+      this._gmWaiters = [cb];
+
+      var settled = false;
+      var finish = function (gm) {
+        if (settled) return;
+        settled = true;
+        if (gm) self._gm = gm;
+        var ws = self._gmWaiters || [];
+        self._gmWaiters = null;
+        for (var i = 0; i < ws.length; i++) {
+          try { ws[i](gm || null); } catch (e1) {}
+        }
+      };
+
+      var sync = this.getGMSync();
+      if (sync) { finish(sync); return; }
+
+      var timer = null;
+      try {
+        timer = setTimeout(function () {
+          timer = null;
+          console.warn('[RP] import global timeout');
+          finish(self.getGMSync());
+        }, 1800);
+      } catch (e2) {}
+
+      var clearT = function () {
+        if (timer) { clearTimeout(timer); timer = null; }
+      };
+
+      try {
+        var p = import('global');
+        if (p && typeof p.then === 'function') {
+          p.then(function (m) {
+            clearT();
+            var gm = self.gmFromModule(m) || self.getGMSync();
+            if (!gm) console.warn('[RP] import global: no startTextEdit');
+            finish(gm);
+          })['catch'](function (e) {
+            clearT();
+            console.warn('[RP] import global fail ' + e);
+            finish(self.getGMSync());
+          });
+        } else {
+          clearT();
+          finish(this.gmFromModule(p) || this.getGMSync());
+        }
+      } catch (e4) {
+        clearT();
+        console.warn('[RP] import global throw ' + e4);
+        finish(this.getGMSync());
+      }
+    },
+
+    imeRegister: function (gmIn) {
+      var self = this;
+      if (this._imeOn) return this._imeOn;
+      var gm = gmIn || this._gm || this.getGMSync();
       if (!gm || typeof gm.textEditFinished === 'undefined' || !gm.textEditFinished) {
         console.warn('[RP] ime no textEditFinished');
-        return;
+        return null;
       }
       this._imeOn = function (uuid, jsonData) {
         try {
           if (uuid !== self._imeUuid || !self.editingKey) return;
           var res = {};
           try { res = JSON.parse(jsonData) || {}; } catch (e0) { res = {}; }
-          var gm2 = self.getGM();
+          var gm2 = self._gm || self.getGMSync();
           if (gm2 && typeof gm2.closeTextEdit === 'function') gm2.closeTextEdit(uuid);
           self._imeUuid = null;
           var key = self.editingKey;
@@ -684,19 +773,28 @@ var script = {
       try { gm.textEditFinished.on(this._imeOn); } catch (e) {
         console.warn('[RP] ime on fail ' + e);
         this._imeOn = null;
+        return null;
       }
+      return this._imeOn;
     },
 
     editField: function (k) {
       var self = this;
       var cur = '' + (this.curCfg[k] || '');
-      var gm = this.getGM();
-      if (gm && typeof gm.startTextEdit === 'function') {
-        this.imeRegister();
-        if (this._imeOn) {
+      // 打开输入法这一步是异步的（模块可能要靠动态 import 才拿得到），
+      // 拿到句柄、注册好监听之后才真正 startTextEdit。
+      this.ensureGM(function (gm) {
+        if (gm && typeof gm.startTextEdit === 'function') {
+          // 没有 textEditFinished 就拿不到用户输入的结果，硬起编辑只会让
+          // editingKey 卡住、文字永远回填不了 —— 这种情况直接走兜底提示。
+          if (!self.imeRegister(gm)) {
+            console.warn('[RP] ime no textEditFinished, abort');
+            self.editFieldLegacy(k, cur);
+            return;
+          }
           try {
-            this.editingKey = k;
-            this._imeUuid = gm.startTextEdit(JSON.stringify({
+            self.editingKey = k;
+            self._imeUuid = gm.startTextEdit(JSON.stringify({
               text: cur,
               placeholder: '请输入',
               autofocus: true,
@@ -706,15 +804,19 @@ var script = {
               multiLinesEditVisible: false,
               enterButtonText: '确认'
             }));
-            if (!this._imeUuid) { this.editingKey = ''; console.warn('[RP] ime no uuid'); }
-            else { console.warn('[RP] ime open ' + k + ' uuid=' + this._imeUuid); return; }
+            if (!self._imeUuid) { self.editingKey = ''; console.warn('[RP] ime no uuid'); }
+            else { console.warn('[RP] ime open ' + k + ' uuid=' + self._imeUuid); return; }
           } catch (e) {
-            this.editingKey = '';
+            self.editingKey = '';
             console.warn('[RP] ime start fail ' + e);
           }
         }
-      }
-      // 兜底：老接口（本设备基本不存在，仅作兼容）
+        self.editFieldLegacy(k, cur);
+      });
+    },
+
+    // 兜底：老接口（本设备基本不存在，仅作兼容）
+    editFieldLegacy: function (k, cur) {
       try {
         if (this.$npage && this.$npage.startTextEdit) {
           this.editingKey = k;
@@ -723,10 +825,13 @@ var script = {
             inputType: 'ZhCnPreferred',
             enterButtonText: '确定'
           });
+          return;
         }
       } catch (e) {
         console.warn('[RP] startTextEdit fail ' + e);
       }
+      this.imgHint = '本机无法调起系统输入法，请用「内置接口」或先切换其它图源';
+      console.warn('[RP] ime unavailable');
     },
 
     // ============ 计时 ============
