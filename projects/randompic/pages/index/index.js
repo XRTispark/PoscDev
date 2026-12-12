@@ -463,10 +463,10 @@ var script = {
       galleryIdx: 0,
       galleryBusy: false,
       galleryMsg: '',
-      gallerySrc: '',         // file:// / base64:// / data:image/...;base64,
+      gallerySrc: '',         // file:// / data:image/...;base64, / base64://
       galleryKey: 0,          // 换图必须换 key
       galleryLoadState: '',   // pending | ok
-      galleryStage: 0,        // 0=file:// 1=base64:// 2=data:（手动轮换或 error 降级）
+      galleryStage: 0,        // 0=file:// 1=data: 2=base64://（真机实测 file/data 可用）
       galleryB64: '',         // 缓存当前图的 base64，避免重复读
       galleryDelAsk: false,
       galleryZoom: 1,         // 相册图片放大 1-8x
@@ -1521,7 +1521,7 @@ var script = {
     },
 
     gallerySchemeName: function () {
-      return ['file', 'base64', 'data'][this.galleryStage] || 'file';
+      return ['file', 'data', 'base64'][this.galleryStage] || 'file';
     },
 
     // 读本地图转 base64（loli 原子 3931 / 3628：base64 -w 0，4MB 上限）
@@ -1540,8 +1540,8 @@ var script = {
       return b64;
     },
 
-    // 把当前图的显示方式设为指定级：0=file:// 1=base64:// 2=data:
-    // 原子 7605 列 base64://，原子 6061 列 data:image/jpeg;base64,，file:// 首选。
+    // 把当前图的显示方式设为指定级：0=file:// 1=data: 2=base64://
+    // 真机实测（12-12 用户反馈）：image 组件吃 file:// 与 data:，base64:// 未验证 → 降到末级。
     applyGalleryStage: function (stage) {
       var it = this.galleryList[this.galleryIdx];
       if (!it) return;
@@ -1559,8 +1559,8 @@ var script = {
         }
         var ext = it.path.split('.').pop().toLowerCase();
         var mime = (ext === 'png') ? 'image/png' : (ext === 'webp' ? 'image/webp' : 'image/jpeg');
-        if (stage === 1) this.gallerySrc = 'base64://' + b64;
-        else this.gallerySrc = 'data:' + mime + ';base64,' + b64;
+        if (stage === 1) this.gallerySrc = 'data:' + mime + ';base64,' + b64;
+        else this.gallerySrc = 'base64://' + b64;
       }
       this.galleryKey++;
       console.warn('[RP] gallery stage=' + this.galleryStage + ' src=' + this.gallerySrc.slice(0, 24));
@@ -1572,7 +1572,7 @@ var script = {
       this.applyGalleryStage(this.galleryStage + 1);
     },
 
-    // 用户手动轮换：file:// -> base64:// -> data: -> file://
+    // 用户手动轮换：file:// -> data: -> base64:// -> file://
     galleryCycleScheme: function () {
       var next = this.galleryStage + 1;
       if (next > 2) next = 0;
