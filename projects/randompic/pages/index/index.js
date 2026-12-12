@@ -466,7 +466,7 @@ var script = {
       gallerySrc: '',         // file:// / data:image/...;base64, / base64://
       galleryKey: 0,          // 换图必须换 key
       galleryLoadState: '',   // pending | ok
-      galleryStage: 0,        // 0=file:// 1=data: 2=base64://（真机实测 file/data 可用）
+      galleryStage: 0,        // 0=file:// 1=data: 2=base64://（三种都能用，file 最稳 → 排首位）
       galleryB64: '',         // 缓存当前图的 base64，避免重复读
       galleryDelAsk: false,
       galleryZoom: 1,         // 相册图片放大 1-8x
@@ -1541,7 +1541,7 @@ var script = {
     },
 
     // 把当前图的显示方式设为指定级：0=file:// 1=data: 2=base64://
-    // 真机实测（12-12 用户反馈）：image 组件吃 file:// 与 data:，base64:// 未验证 → 降到末级。
+    // 真机实测（12-12 用户反馈）：三种 image 组件都吃，稳定性 file > data ≈ base64 → file 首位，其余按兜底排。
     applyGalleryStage: function (stage) {
       var it = this.galleryList[this.galleryIdx];
       if (!it) return;
