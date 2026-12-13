@@ -2313,258 +2313,311 @@ var script = {
 };
 
 // ================= 样式（逻辑宽 1020）=================
+// ================= 样式（逻辑宽 1020，2.15.6 视觉语言）=================
 var style_0 = { '_': {
-  root: { width: '1020px', height: '100%', backgroundColor: '#f5f6f8',
-          display: 'flex', flexDirection: 'column' },
+  root: { width: '1020px', height: '100%', backgroundColor: '#f0f0f2',
+          display: 'flex', flexDirection: 'column', fontSize: '13px',
+          color: '#34495e' },
 
-  // 顶栏
-  topbar: { width: '1020px', height: '44px', backgroundColor: '#2c3e50',
+  // ---- 顶栏：白底 44px，底部 1px 分隔线（官方同款） ----
+  topbar: { width: '1020px', height: '44px', backgroundColor: '#ffffff',
             display: 'flex', flexDirection: 'row', alignItems: 'center',
-            paddingLeft: '12px', paddingRight: '12px' },
-  title: { fontSize: '20px', color: '#ffffff', fontWeight: 'bold', flex: 1 },
+            paddingLeft: '12px', paddingRight: '12px',
+            borderBottomWidth: '1px', borderBottomColor: '#d9d9de' },
+  title: { flex: 1, fontSize: '18px', color: '#17171a', fontWeight: 'bold' },
+  topbarBtn: { height: '28px', paddingLeft: '10px', paddingRight: '10px',
+               marginLeft: '8px', backgroundColor: '#f0f0f2', borderRadius: '4px',
+               display: 'flex', alignItems: 'center', justifyContent: 'center' },
+  topbarBtnText: { fontSize: '12px', color: '#6f7078' },
+  topbarBtnOn: { backgroundColor: '#34495e' },
+  topbarBtnTextOn: { fontSize: '12px', color: '#ffffff', fontWeight: 'bold' },
 
-  // 标签
+  // ---- 图源标签：白底一行，选中项 2px 下划线 ----
   tabs: { width: '1020px', height: '40px', backgroundColor: '#ffffff',
           display: 'flex', flexDirection: 'row', alignItems: 'center',
-          paddingLeft: '10px' },
-  tab: { height: '28px', paddingLeft: '12px', paddingRight: '12px',
-         marginRight: '8px', borderRadius: '4px',
-         display: 'flex', alignItems: 'center', justifyContent: 'center' },
-  tabOn: { backgroundColor: '#41b883' },
-  tabOff: { backgroundColor: '#e8eaed' },
-  tabText: { fontSize: '14px' },
-  tabTextOn: { color: '#ffffff' },
-  tabTextOff: { color: '#44566b' },
+          paddingLeft: '6px', borderBottomWidth: '1px',
+          borderBottomColor: '#d9d9de' },
+  tab: { height: '40px', paddingLeft: '10px', paddingRight: '10px',
+         marginRight: '2px', display: 'flex', alignItems: 'center',
+         justifyContent: 'center', borderBottomWidth: '2px',
+         borderBottomColor: 'rgba(0,0,0,0)' },
+  tabOn: { borderBottomColor: '#17171a' },
+  tabOff: { borderBottomColor: 'rgba(0,0,0,0)' },
+  tabText: { fontSize: '13px', color: '#727272' },
+  tabTextOn: { fontSize: '13px', color: '#17171a', fontWeight: 'bold' },
+  tabTextOff: { fontSize: '13px', color: '#727272' },
 
-  // 主体
-  body: { width: '1020px', height: '196px', display: 'flex',
-          flexDirection: 'row', paddingTop: '10px',
-          paddingLeft: '10px', paddingRight: '10px' },
-  left: { width: '620px', height: '146px', marginRight: '10px' },
-  imgBox: { width: '604px', height: '146px', backgroundColor: '#e8eaed',
-            borderRadius: '5px', display: 'flex', overflow: 'hidden' },
-  imgNotice: { width: '564px', fontSize: '13px', color: '#5b6b7c',
+  // ---- 主体：浅灰底，左图 + 右设置 ----
+  body: { width: '1020px', height: '200px', display: 'flex',
+          flexDirection: 'row', paddingTop: '8px', paddingLeft: '10px',
+          paddingRight: '10px', paddingBottom: '8px' },
+  left: { flex: 1, height: '100%', marginRight: '10px',
+          display: 'flex', flexDirection: 'column' },
+  imgBox: { width: '100%', height: '150px', backgroundColor: '#ffffff',
+            borderRadius: '5px', borderWidth: '1px', borderStyle: 'solid',
+            borderColor: '#d9d9de', display: 'flex', overflow: 'hidden',
+            position: 'relative' },
+  imgNotice: { width: '100%', fontSize: '12px', color: '#727272',
                textAlign: 'center', lineHeight: '18px' },
-  noticeLine: { fontSize: '12px', color: '#8892a0', marginTop: '4px' },
-  imgPlaceholder: { fontSize: '15px', color: '#8892a0',
-                    width: '604px', height: '146px', textAlign: 'center' },
-  stageImg: { width: '604px', height: '146px' },
-  loadingText: { fontSize: '13px', color: '#55606e',
-                  width: '604px', height: '146px', textAlign: 'center' },
-  metaText: { width: '564px', fontSize: '13px', color: '#55606e',
-              marginTop: '6px', overflow: 'ellipsis' },
-  waitWrap: { position: 'absolute', top: '58px', width: '200px',
-              backgroundColor: 'rgba(0,0,0,0.62)', borderRadius: '4px',
-              paddingTop: '4px', paddingBottom: '4px',
-              display: 'flex', alignItems: 'center', justifyContent: 'center' },
-  waitText: { fontSize: '13px', color: '#ffffff' },
+  noticeLine: { fontSize: '11px', color: '#727272', marginTop: '4px' },
+  imgPlaceholder: { width: '100%', height: '150px', fontSize: '13px',
+                    color: '#727272', textAlign: 'center' },
+  stageImg: { width: '100%', height: '150px' },
+  fullscreenImg: { width: '100%', height: '100%' },
+  loadingText: { width: '100%', height: '150px', fontSize: '13px',
+                 color: '#727272', textAlign: 'center' },
+  waitWrap: { position: 'absolute', top: '58px', left: '0px', width: '100%',
+              alignItems: 'center', justifyContent: 'center',
+              display: 'flex' },
+  waitText: { fontSize: '12px', color: '#ffffff', backgroundColor: '#34495e',
+              borderRadius: '4px', paddingTop: '4px', paddingBottom: '4px',
+              paddingLeft: '10px', paddingRight: '10px' },
 
-  // 右侧参数
-  right: { width: '240px', display: 'flex', flexDirection: 'column' },
-  fieldRow: { width: '240px', marginBottom: '8px', display: 'flex',
+  // ---- 图注：左「状态」右「说明」，说明限宽 35%（官方 meta-row） ----
+  metaRow: { width: '100%', height: '22px', marginTop: '6px',
+             display: 'flex', flexDirection: 'row', alignItems: 'center' },
+  metaStatus: { flex: 1, fontSize: '12px', color: '#727272' },
+  metaText: { maxWidth: '35%', fontSize: '12px', color: '#727272',
+              textAlign: 'right', overflow: 'ellipsis' },
+
+  // ---- 右侧设置面板 ----
+  right: { width: '240px', height: '100%', backgroundColor: '#ffffff',
+           borderRadius: '5px', borderWidth: '1px', borderStyle: 'solid',
+           borderColor: '#d9d9de', display: 'flex', flexDirection: 'column',
+           paddingTop: '8px', paddingLeft: '10px', paddingRight: '10px',
+           paddingBottom: '8px' },
+  settingsHead: { height: '22px', marginBottom: '4px', display: 'flex',
+                  flexDirection: 'row', alignItems: 'center',
+                  justifyContent: 'space-between' },
+  settingsTitle: { flex: 1, fontSize: '13px', color: '#17171a',
+                   fontWeight: 'bold' },
+  settingsClose: { width: '22px', height: '22px', backgroundColor: '#f0f0f2',
+                   borderRadius: '4px', display: 'flex', alignItems: 'center',
+                   justifyContent: 'center' },
+  settingsCloseText: { fontSize: '12px', color: '#6f7078' },
+
+  fieldRow: { width: '100%', marginBottom: '6px', display: 'flex',
               flexDirection: 'row', alignItems: 'center' },
-  fieldLabel: { width: '90px', fontSize: '15px', color: '#33404f' },
-  selectBox: { width: '140px', display: 'flex', flexDirection: 'row', flexWrap: 'wrap' },
-  opt: { height: '26px', paddingLeft: '8px', paddingRight: '8px',
+  fieldLabel: { width: '56px', fontSize: '12px', color: '#727272' },
+  selectBox: { flex: 1, display: 'flex', flexDirection: 'row', flexWrap: 'wrap' },
+  opt: { height: '24px', paddingLeft: '7px', paddingRight: '7px',
          marginRight: '4px', marginBottom: '4px', borderRadius: '4px',
          borderWidth: '1px', borderStyle: 'solid',
          display: 'flex', alignItems: 'center', justifyContent: 'center' },
-  optOn: { backgroundColor: '#41b883', borderColor: '#41b883' },
-  optOff: { backgroundColor: '#e0e4ea', borderColor: '#ccd2da' },
-  optText: { fontSize: '13px' },
-  optTextOn: { color: '#ffffff' },
-  optTextOff: { color: '#44566b' },
-  inputBox: { width: '140px', height: '26px', backgroundColor: '#ffffff',
-              borderWidth: '1px', borderStyle: 'solid', borderColor: '#ccd2da',
+  optOn: { backgroundColor: '#34495e', borderColor: '#34495e' },
+  optOff: { backgroundColor: '#ffffff', borderColor: '#d9d9de' },
+  optText: { fontSize: '12px' },
+  optTextOn: { fontSize: '12px', color: '#ffffff' },
+  optTextOff: { fontSize: '12px', color: '#34495e' },
+  inputBox: { flex: 1, height: '26px', backgroundColor: '#ffffff',
+              borderWidth: '1px', borderStyle: 'solid', borderColor: '#d9d9de',
               borderRadius: '4px', display: 'flex',
               alignItems: 'center', paddingLeft: '8px' },
-  inputValue: { fontSize: '13px', color: '#33404f' },
+  inputValue: { fontSize: '12px', color: '#34495e' },
 
-  // 按钮
-  actions: { width: '240px', display: 'flex', flexDirection: 'row',
-             marginTop: '6px' },
-  btn: { height: '44px', borderRadius: '5px', marginRight: '10px',
+  // ---- 按钮 ----
+  actions: { width: '100%', display: 'flex', flexDirection: 'row',
+             marginTop: '2px', alignItems: 'center' },
+  btn: { height: '32px', borderRadius: '5px', marginRight: '6px',
+         borderWidth: '1px', borderStyle: 'solid', borderColor: '#d9d9de',
          display: 'flex', alignItems: 'center', justifyContent: 'center',
-         paddingLeft: '16px', paddingRight: '16px' },
-  btnMain: { backgroundColor: '#5a8dee' },
-  btnSub: { backgroundColor: '#e67e22' },
-  btnText: { fontSize: '16px', color: '#ffffff', fontWeight: 'bold' },
-  helpBtn: { width: '44px', height: '44px', backgroundColor: '#cfd6df',
-             borderRadius: '5px', display: 'flex',
+         paddingLeft: '10px', paddingRight: '10px' },
+  btnMain: { backgroundColor: '#ffffff', borderColor: '#34495e' },
+  btnSub: { backgroundColor: '#f0f0f2', borderColor: '#d9d9de' },
+  btnText: { fontSize: '13px', color: '#34495e', fontWeight: 'bold' },
+  btnPrimary: { backgroundColor: '#34495e', borderColor: '#34495e' },
+  btnPrimaryText: { fontSize: '13px', color: '#ffffff', fontWeight: 'bold' },
+  helpBtn: { width: '32px', height: '32px', backgroundColor: '#f0f0f2',
+             borderRadius: '5px', borderWidth: '1px', borderStyle: 'solid',
+             borderColor: '#d9d9de', display: 'flex',
              alignItems: 'center', justifyContent: 'center' },
-  helpQ: { fontSize: '20px', color: '#33404f', fontWeight: 'bold' },
+  helpQ: { fontSize: '14px', color: '#34495e', fontWeight: 'bold' },
 
-  // 帮助弹层
+  // ---- 展开/收起设置（官方 expand-bar） ----
+  expandBar: { width: '100%', height: '24px', display: 'flex',
+               flexDirection: 'row', alignItems: 'center',
+               justifyContent: 'flex-end' },
+  expandBtn: { height: '22px', paddingLeft: '8px', paddingRight: '8px',
+               backgroundColor: '#ffffff', borderWidth: '1px',
+               borderStyle: 'solid', borderColor: '#d9d9de',
+               borderRadius: '4px', display: 'flex', alignItems: 'center',
+               justifyContent: 'center' },
+  expandText: { fontSize: '11px', color: '#727272' },
+
+  // ---- 帮助弹层 ----
   helpModal: { position: 'absolute', top: '0px', left: '0px',
                width: '1020px', height: '100%',
-               backgroundColor: 'rgba(0,0,0,0.55)',
+               backgroundColor: 'rgba(0,0,0,0.5)',
                display: 'flex', alignItems: 'center', justifyContent: 'center' },
-  helpPanel: { width: '900px', backgroundColor: '#ffffff', borderRadius: '8px',
+  helpPanel: { width: '720px', backgroundColor: '#ffffff', borderRadius: '6px',
                paddingTop: '14px', paddingLeft: '18px',
                paddingRight: '18px', paddingBottom: '14px',
                display: 'flex', flexDirection: 'column' },
-  helpTitle: { fontSize: '17px', color: '#2c3e50', fontWeight: 'bold',
+  helpTitle: { fontSize: '15px', color: '#17171a', fontWeight: 'bold',
                marginBottom: '10px' },
   helpBody: { display: 'flex', flexDirection: 'column', marginBottom: '12px' },
-  helpLine: { fontSize: '14px', color: '#33404f', lineHeight: '22px',
-              marginBottom: '4px' },
-  helpClose: { width: '338px', height: '40px', backgroundColor: '#4a90d9',
-               borderRadius: '5px', display: 'flex',
-               alignItems: 'center', justifyContent: 'center' },
-  helpCloseText: { fontSize: '16px', color: '#ffffff', fontWeight: 'bold' },
+  helpLine: { fontSize: '12px', color: '#34495e', lineHeight: '20px',
+              marginBottom: '3px' },
+  helpClose: { height: '34px', backgroundColor: '#34495e', borderRadius: '5px',
+               display: 'flex', alignItems: 'center', justifyContent: 'center' },
+  helpCloseText: { fontSize: '13px', color: '#ffffff', fontWeight: 'bold' },
 
-  // 保存询问
+  // ---- 保存询问 ----
   askModal: { position: 'absolute', top: '0px', left: '0px',
               width: '1020px', height: '100%',
-              backgroundColor: 'rgba(0,0,0,0.55)',
+              backgroundColor: 'rgba(0,0,0,0.5)',
               display: 'flex', alignItems: 'center', justifyContent: 'center' },
-  askPanel: { width: '760px', backgroundColor: '#ffffff', borderRadius: '8px',
+  askPanel: { width: '640px', backgroundColor: '#ffffff', borderRadius: '6px',
               paddingTop: '14px', paddingLeft: '18px',
               paddingRight: '18px', paddingBottom: '14px',
               display: 'flex', flexDirection: 'column' },
-  askTitle: { fontSize: '17px', color: '#2c3e50', fontWeight: 'bold',
+  askTitle: { fontSize: '15px', color: '#17171a', fontWeight: 'bold',
               marginBottom: '12px' },
-  askRow: { display: 'flex', flexDirection: 'row' },
-  askBtn: { height: '44px', borderRadius: '5px', marginRight: '12px',
+  askRow: { display: 'flex', flexDirection: 'row', justifyContent: 'flex-end' },
+  askBtn: { height: '32px', borderRadius: '5px', marginLeft: '8px',
+            borderWidth: '1px', borderStyle: 'solid', borderColor: '#d9d9de',
             display: 'flex', alignItems: 'center', justifyContent: 'center',
-            paddingLeft: '18px', paddingRight: '18px' },
-  askMain: { backgroundColor: '#4a90d9' },
-  askWait: { backgroundColor: '#95a5a6' },
-  askCancel: { backgroundColor: '#e74c3c' },
-  askText: { fontSize: '16px', color: '#ffffff', fontWeight: 'bold' },
+            paddingLeft: '12px', paddingRight: '12px' },
+  askMain: { backgroundColor: '#34495e', borderColor: '#34495e' },
+  askWait: { backgroundColor: '#ffffff', borderColor: '#d9d9de' },
+  askCancel: { backgroundColor: '#f0f0f2', borderColor: '#d9d9de' },
+  askText: { fontSize: '13px', color: '#34495e', fontWeight: 'bold' },
 
-  // 全屏
+  // ---- 全屏预览 ----
   fullscreenLayer: { position: 'absolute', top: '0px', left: '0px',
-                     width: '1020px', height: '100%', backgroundColor: '#000000',
+                     width: '1020px', height: '100%', backgroundColor: '#111114',
                      display: 'flex', flexDirection: 'column' },
-  fsBar: { height: '40px', backgroundColor: 'rgba(0,0,0,0.55)',
+  fsBar: { width: '100%', height: '40px', backgroundColor: 'rgba(0,0,0,0.5)',
            display: 'flex', flexDirection: 'row', alignItems: 'center',
-           justifyContent: 'space-between', paddingLeft: '12px',
-           paddingRight: '12px' },
-  fsZoomText: { fontSize: '15px', color: '#cccccc' },
-  fsBtns: { display: 'flex', flexDirection: 'row' },
-  fsBtn: { width: '44px', height: '28px', backgroundColor: '#3a3f46',
-           borderRadius: '4px', marginLeft: '6px',
-           display: 'flex', alignItems: 'center', justifyContent: 'center' },
-  fsBtnOn: { backgroundColor: '#3a3f46' },
+           paddingLeft: '10px', paddingRight: '10px' },
+  fsZoomText: { width: '20%', fontSize: '13px', color: '#dddddd' },
+  fsStatusText: { width: '42%', fontSize: '12px', color: '#8892a0',
+                  overflow: 'ellipsis' },
+  fsBtns: { flex: 1, display: 'flex', flexDirection: 'row',
+            alignItems: 'center', justifyContent: 'flex-end' },
+  fsBtn: { height: '26px', minWidth: '40px', paddingLeft: '8px',
+           paddingRight: '8px', backgroundColor: '#26292d', borderRadius: '4px',
+           marginLeft: '6px', display: 'flex', alignItems: 'center',
+           justifyContent: 'center' },
+  fsBtnOn: { backgroundColor: '#26292d' },
   fsBtnOff: { backgroundColor: '#26292d' },
-  fsBtnReset: { backgroundColor: '#3a3f46' },
+  fsBtnReset: { backgroundColor: '#26292d' },
+  fsBtnSave: { backgroundColor: '#34495e' },
+  fsBtnSaveText: { fontSize: '12px', color: '#ffffff', fontWeight: 'bold' },
   fsBtnClose: { backgroundColor: '#4a4f57' },
-  fsBtnText: { fontSize: '13px', color: '#ffffff' },
+  fsBtnText: { fontSize: '12px', color: '#ffffff' },
   fsStage: { width: '1020px', height: '100%', overflow: 'hidden',
              display: 'flex', alignItems: 'center', justifyContent: 'center' },
   fsCanvas: { width: '1020px', height: '100%',
               display: 'flex', alignItems: 'center', justifyContent: 'center' },
-  fullscreenImg: { width: '100%', height: '100%' },
 
-  // 进度条
-  fsProg: { width: '200px', height: '6px', backgroundColor: 'rgba(255,255,255,0.3)' },
-  fsProgText: { fontSize: '13px', color: '#ffffff' },
-
-  // 搜索结果墙（多图选择）
+  // ---- 搜索结果墙（浅色，官方 search-results 风格） ----
   searchModal: { position: 'absolute', top: '0px', left: '0px',
-                 width: '1020px', height: '100%',
-                 backgroundColor: 'rgba(0,0,0,0.9)',
+                 width: '1020px', height: '100%', backgroundColor: '#f0f0f2',
                  display: 'flex', flexDirection: 'column' },
-  searchBar: { height: '44px', backgroundColor: '#2c3e50',
+  searchBar: { width: '100%', height: '40px', backgroundColor: '#ffffff',
                display: 'flex', flexDirection: 'row', alignItems: 'center',
-               paddingLeft: '12px', paddingRight: '12px' },
-  searchTitle: { fontSize: '16px', color: '#ffffff', fontWeight: 'bold', flex: 1 },
-  searchTip: { fontSize: '12px', color: '#9fb0c0',
-               paddingLeft: '12px', paddingRight: '12px',
-               paddingTop: '6px', paddingBottom: '2px' },
+               paddingLeft: '10px', paddingRight: '10px',
+               borderBottomWidth: '1px', borderBottomColor: '#d9d9de' },
+  searchTitle: { flex: 1, fontSize: '14px', color: '#17171a', fontWeight: 'bold' },
+  searchTip: { fontSize: '11px', color: '#727272', paddingLeft: '10px',
+               paddingRight: '10px', paddingTop: '6px', paddingBottom: '2px' },
   searchGrid: { width: '1020px', flex: 1, display: 'flex',
                 flexDirection: 'row', flexWrap: 'wrap',
                 paddingLeft: '8px', paddingTop: '6px', overflow: 'hidden' },
   sTile: { width: '158px', height: '112px', marginRight: '8px', marginBottom: '8px',
-           borderRadius: '4px', backgroundColor: '#333',
-           borderWidth: '2px', borderStyle: 'solid', borderColor: 'rgba(0,0,0,0)' },
-  sTileOn: { borderColor: '#41b883' },
+           borderRadius: '4px', backgroundColor: '#ffffff',
+           borderWidth: '2px', borderStyle: 'solid',
+           borderColor: 'rgba(0,0,0,0)' },
+  sTileOn: { borderColor: '#34495e' },
   sTileImg: { width: '100%', height: '100%' },
-  sTileNo: { fontSize: '11px', color: '#ffffff' },
+  sTileNo: { fontSize: '11px', color: '#34495e' },
 
-  // 相册
+  // ---- 相册（深色看图器） ----
   galleryModal: { position: 'absolute', top: '0px', left: '0px',
                   width: '1020px', height: '100%',
-                  backgroundColor: 'rgba(0,0,0,0.82)',
+                  backgroundColor: 'rgba(0,0,0,0.92)',
                   display: 'flex', flexDirection: 'column' },
-  galleryBar: { height: '44px', backgroundColor: '#2c3e50',
+  galleryBar: { width: '100%', height: '40px', backgroundColor: '#191a1d',
                 display: 'flex', flexDirection: 'row', alignItems: 'center',
-                paddingLeft: '12px', paddingRight: '12px' },
-  galleryTitle: { fontSize: '17px', color: '#ffffff', fontWeight: 'bold', flex: 1 },
-  galleryBtn: { height: '32px', paddingLeft: '12px', paddingRight: '12px',
-                marginLeft: '8px', borderRadius: '4px', backgroundColor: '#3a4a5a',
+                paddingLeft: '10px', paddingRight: '10px' },
+  galleryTitle: { flex: 1, fontSize: '14px', color: '#ffffff', fontWeight: 'bold' },
+  galleryBtn: { height: '28px', paddingLeft: '10px', paddingRight: '10px',
+                marginLeft: '6px', borderRadius: '4px', backgroundColor: '#2b2e33',
                 display: 'flex', alignItems: 'center', justifyContent: 'center' },
-  galleryBtnDanger: { backgroundColor: '#c0392b' },
-  galleryBtnOn: { backgroundColor: '#41b883' },
-  galleryBtnText: { fontSize: '14px', color: '#ffffff' },
+  galleryBtnDanger: { backgroundColor: '#7d2a2a' },
+  galleryBtnOn: { backgroundColor: '#34495e' },
+  galleryBtnText: { fontSize: '12px', color: '#ffffff' },
   galleryStage: { width: '1020px', flex: 1, display: 'flex',
                   alignItems: 'center', justifyContent: 'center',
                   overflow: 'hidden' },
   galleryImg: { width: '100%', height: '100%' },
-  galleryFoot: { height: '60px', backgroundColor: 'rgba(0,0,0,0.55)',
+  galleryCanvas: { width: '100%', height: '100%', display: 'flex',
+                   alignItems: 'center', justifyContent: 'center' },
+  galleryFoot: { width: '100%', height: '48px', backgroundColor: '#191a1d',
                  display: 'flex', flexDirection: 'row', alignItems: 'center',
-                 paddingLeft: '12px', paddingRight: '12px' },
-  galleryInfo: { flex: 1, fontSize: '14px', color: '#dddddd' },
-  galleryNav: { width: '56px', height: '40px', backgroundColor: '#3a4a5a',
-                borderRadius: '4px', marginLeft: '8px',
+                 paddingLeft: '10px', paddingRight: '10px' },
+  galleryInfo: { flex: 1, fontSize: '12px', color: '#b9bcc2' },
+  galleryNav: { width: '48px', height: '32px', backgroundColor: '#2b2e33',
+                borderRadius: '4px', marginLeft: '6px',
                 display: 'flex', alignItems: 'center', justifyContent: 'center' },
-  galleryNavText: { fontSize: '20px', color: '#ffffff', fontWeight: 'bold' },
-  // 选图栏压低：64px -> 40px，缩略格 50px -> 30px，给上方图片区让出高度
-  galleryThumbs: { height: '40px', display: 'flex', flexDirection: 'row',
-                   alignItems: 'center', paddingLeft: '10px', paddingRight: '10px',
-                   backgroundColor: 'rgba(0,0,0,0.45)' },
-  galleryThumb: { width: '48px', height: '30px', borderRadius: '3px',
-                  marginRight: '6px', backgroundColor: '#444',
-                  display: 'flex', alignItems: 'center', justifyContent: 'center' },
-  galleryThumbOn: { backgroundColor: '#41b883' },
-  galleryThumbText: { fontSize: '11px', color: '#ffffff' },
-  galleryCanvas: { width: '100%', height: '100%',
-                   display: 'flex', alignItems: 'center', justifyContent: 'center' },
-  galleryZoomBtn: { width: '44px', height: '36px', backgroundColor: '#3a4a5a',
+  galleryNavText: { fontSize: '16px', color: '#ffffff', fontWeight: 'bold' },
+  galleryZoomBtn: { width: '40px', height: '32px', backgroundColor: '#2b2e33',
                     borderRadius: '4px', marginRight: '6px',
                     display: 'flex', alignItems: 'center', justifyContent: 'center' },
-  galleryZoomLabel: { width: '68px', height: '36px', marginRight: '6px',
+  galleryZoomLabel: { width: '56px', height: '32px', marginRight: '6px',
                       display: 'flex', alignItems: 'center', justifyContent: 'center' },
-  galleryZoomLabelText: { fontSize: '14px', color: '#ffffff' },
-  galleryMsg: { fontSize: '16px', color: '#dddddd' },
+  galleryZoomLabelText: { fontSize: '12px', color: '#ffffff' },
+  // 选图栏压低：40px，缩略格 48×30
+  galleryThumbs: { width: '100%', height: '40px', display: 'flex',
+                   flexDirection: 'row', alignItems: 'center',
+                   paddingLeft: '10px', paddingRight: '10px',
+                   backgroundColor: '#141517' },
+  galleryThumb: { width: '48px', height: '28px', borderRadius: '3px',
+                  marginRight: '6px', backgroundColor: '#2b2e33',
+                  display: 'flex', alignItems: 'center', justifyContent: 'center' },
+  galleryThumbOn: { backgroundColor: '#34495e' },
+  galleryThumbText: { fontSize: '11px', color: '#ffffff' },
+  galleryMsg: { fontSize: '14px', color: '#b9bcc2' },
   galleryDelModal: { position: 'absolute', top: '0px', left: '0px',
                      width: '1020px', height: '100%',
                      backgroundColor: 'rgba(0,0,0,0.6)',
                      display: 'flex', alignItems: 'center', justifyContent: 'center' },
-  galleryDelPanel: { width: '520px', backgroundColor: '#ffffff', borderRadius: '8px',
-                     paddingTop: '18px', paddingLeft: '18px', paddingRight: '18px',
-                     paddingBottom: '18px', display: 'flex', flexDirection: 'column' },
-  galleryDelTitle: { fontSize: '17px', color: '#2c3e50', fontWeight: 'bold',
-                     marginBottom: '16px' },
-  galleryDelRow: { display: 'flex', flexDirection: 'row' }
+  galleryDelPanel: { width: '520px', backgroundColor: '#ffffff', borderRadius: '6px',
+                     paddingTop: '16px', paddingLeft: '16px', paddingRight: '16px',
+                     paddingBottom: '16px', display: 'flex', flexDirection: 'column' },
+  galleryDelTitle: { fontSize: '14px', color: '#17171a', fontWeight: 'bold',
+                     marginBottom: '14px' },
+  galleryDelRow: { display: 'flex', flexDirection: 'row', justifyContent: 'flex-end' }
 } };
 
-// ================= Vue 2 渲染函数 =================
 var render = function () {
   var _vm = this;
   var _h = _vm.$createElement;
   var _c = _vm._self._c || _h;
 
-  // ---- 顶栏 ----
-  var topbar = _c('div', { staticClass: ['topbar'] }, [
-    _c('text', { staticClass: ['title'] }, [
-      _vm._v('随机图 · ' + _vm._s(_vm.curSource.name))
-    ]),
-    _c('div', { staticClass: ['btn', 'btnMain'],
-                on: { click: function () { _vm.fetchImage(); } } }, [
-      _c('text', { staticClass: ['btnText'],
-                   on: { click: function () { _vm.fetchImage(); } } },
-        [_vm._v('获取图片')])
-    ]),
-    _c('div', { staticClass: ['helpBtn'],
-                on: { click: function () { _vm.showHelp(); } } }, [
-      _c('text', { staticClass: ['helpQ'],
-                   on: { click: function () { _vm.showHelp(); } } }, [_vm._v('?')])
-    ])
+  // ---- 顶栏：标题 + 说明 + 换一张（2.15.6 顶栏） ----
+  var topTitle = _c('text', { staticClass: ['title'] }, [
+    _vm._v('随机图 · ' + _vm._s(_vm.curSource.name))
   ]);
+  var topHelp = _c('div', {
+    staticClass: ['topbarBtn'],
+    on: { click: function () { _vm.showHelp(); } }
+  }, [
+    _c('text', { staticClass: ['topbarBtnText'],
+                 on: { click: function () { _vm.showHelp(); } } }, [_vm._v('说明')])
+  ]);
+  var topFetch = _c('div', {
+    staticClass: ['topbarBtn', 'topbarBtnOn'],
+    on: { click: function () { _vm.fetchImage(); } }
+  }, [
+    _c('text', { staticClass: ['topbarBtnTextOn'],
+                 on: { click: function () { _vm.fetchImage(); } } },
+      [_vm._v(_vm.busy ? '获取中…' : '换一张')])
+  ]);
+  var topbar = _c('div', { staticClass: ['topbar'] }, [topTitle, topHelp, topFetch]);
 
-  // ---- 标签 ----
+  // ---- 图源标签 ----
   var tabs = [];
   for (var i = 0; i < _vm.sources.length; i++) {
     (function (idx) {
@@ -2612,14 +2665,21 @@ var render = function () {
     on: { click: function () { _vm.openFullscreen(); } }
   }, imgBoxChildren);
 
-  var metaRow = _vm.imgMeta
+  var metaLeft = _c('text', { staticClass: ['metaStatus'] }, [
+    _vm._v(_vm.loading ? '加载中…' : (_vm.imgUrl ? '点击图片全屏查看' : '暂无图片'))
+  ]);
+  var metaRight = _vm.imgMeta
     ? _c('text', { staticClass: ['metaText'] }, [_vm._v(_vm.imgMeta)])
     : _vm._e();
+  var metaRow = _c('div', { staticClass: ['metaRow'] }, [metaLeft, metaRight]);
 
   var left = _c('div', { staticClass: ['left'] }, [imgBox, metaRow]);
 
-  // ---- 右侧参数 ----
+  // ---- 右侧参数面板 ----
   var rightChildren = [];
+  rightChildren.push(_c('div', { staticClass: ['settingsHead'] }, [
+    _c('text', { staticClass: ['settingsTitle'] }, [_vm._v('图片参数')])
+  ]));
 
   var opts = (_vm.curSource.options || []);
   for (var oi = 0; oi < opts.length; oi++) {
@@ -2659,9 +2719,9 @@ var render = function () {
   }
 
   var actionBtns = [
-    _c('div', { staticClass: ['btn', 'btnMain'],
+    _c('div', { staticClass: ['btn', 'btnPrimary'],
                 on: { click: function () { _vm.fetchImage(); } } }, [
-      _c('text', { staticClass: ['btnText'],
+      _c('text', { staticClass: ['btnPrimaryText'],
                    on: { click: function () { _vm.fetchImage(); } } },
         [_vm._v('获取图片')])
     ]),
@@ -2671,20 +2731,20 @@ var render = function () {
                    on: { click: function () { _vm.download(); } } },
         [_vm._v('保存')])
     ]),
-    _c('div', { staticClass: ['helpBtn'],
+    _c('div', { staticClass: ['btn', 'btnSub'],
                 on: { click: function () { _vm.toggleSaveDir(); } } }, [
-      _c('text', { staticClass: ['helpQ'],
+      _c('text', { staticClass: ['btnText'],
                    on: { click: function () { _vm.toggleSaveDir(); } } },
-        [_vm._v('相')])
+        [_vm._v('相册')])
     ])
   ];
   // 自定义源：网页里解析出多张时，提供「换一张」
   if (_vm.curSource.id === 'custom' && _vm.customCands.length > 1) {
-    actionBtns.push(_c('div', { staticClass: ['helpBtn'],
+    actionBtns.push(_c('div', { staticClass: ['btn', 'btnSub'],
                 on: { click: function () { _vm.customNext(); } } }, [
-      _c('text', { staticClass: ['helpQ'],
+      _c('text', { staticClass: ['btnText'],
                    on: { click: function () { _vm.customNext(); } } },
-        [_vm._v('下')])
+        [_vm._v('下一张')])
     ]));
   }
   var actions = _c('div', { staticClass: ['actions'] }, actionBtns);
@@ -2785,27 +2845,27 @@ var render = function () {
           [_vm._v('搜索结果 · ' + _vm._s(sr.length) + ' 张' +
                   (sCount ? ' · 已选 ' + _vm._s(sCount) : ''))]),
         _c('div', {
-          staticClass: pickMode ? ['galleryBtn', 'galleryBtnOn'] : ['galleryBtn'],
+          staticClass: pickMode ? ['topbarBtn', 'topbarBtnOn'] : ['topbarBtn'],
           on: { click: function () { _vm.searchPickMode(); } }
         }, [
-          _c('text', { staticClass: ['galleryBtnText'],
+          _c('text', { staticClass: pickMode ? ['topbarBtnTextOn'] : ['topbarBtnText'],
                        on: { click: function () { _vm.searchPickMode(); } } },
             [_vm._v(pickMode ? '多选中' : '多选')])
         ]),
-        _c('div', { staticClass: ['galleryBtn', 'galleryBtnDanger'],
+        _c('div', { staticClass: ['topbarBtn'],
                     on: { click: function () { _vm.clearSearchSel(); } } }, [
-          _c('text', { staticClass: ['galleryBtnText'],
+          _c('text', { staticClass: ['topbarBtnText'],
                        on: { click: function () { _vm.clearSearchSel(); } } }, [_vm._v('清空')])
         ]),
-        _c('div', { staticClass: ['galleryBtn'],
+        _c('div', { staticClass: ['topbarBtn'],
                     on: { click: function () { _vm.saveSearchSelected(); } } }, [
-          _c('text', { staticClass: ['galleryBtnText'],
+          _c('text', { staticClass: ['topbarBtnText'],
                        on: { click: function () { _vm.saveSearchSelected(); } } },
             [_vm._v(_vm.searchSaveBusy ? '保存中…' : '保存所选')])
         ]),
-        _c('div', { staticClass: ['galleryBtn'],
+        _c('div', { staticClass: ['topbarBtn'],
                     on: { click: function () { _vm.closeSearch(); } } }, [
-          _c('text', { staticClass: ['galleryBtnText'],
+          _c('text', { staticClass: ['topbarBtnText'],
                        on: { click: function () { _vm.closeSearch(); } } }, [_vm._v('关闭')])
         ])
       ]),
@@ -2823,6 +2883,8 @@ var render = function () {
     children.push(_c('div', { staticClass: ['fullscreenLayer'] }, [
       _c('div', { staticClass: ['fsBar'] }, [
         _c('text', { staticClass: ['fsZoomText'] }, [_vm._v(_vm.fsZoomText)]),
+        _c('text', { staticClass: ['fsStatusText'] },
+          [_vm._v(_vm.imgMeta || '双指缩放 · 拖动查看')]),
         _c('div', { staticClass: ['fsBtns'] }, [
           _c('div', { staticClass: ['fsBtn', 'fsBtnOn'],
                       on: { click: function () { _vm.zoomIn(); } } }, [
@@ -2838,6 +2900,11 @@ var render = function () {
                       on: { click: function () { _vm.zoomReset(); } } }, [
             _c('text', { staticClass: ['fsBtnText'],
                          on: { click: function () { _vm.zoomReset(); } } }, [_vm._v('1:1')])
+          ]),
+          _c('div', { staticClass: ['fsBtn', 'fsBtnSave'],
+                      on: { click: function () { _vm.download(); } } }, [
+            _c('text', { staticClass: ['fsBtnSaveText'],
+                         on: { click: function () { _vm.download(); } } }, [_vm._v('保存')])
           ]),
           _c('div', { staticClass: ['fsBtn', 'fsBtnClose'],
                       on: { click: function () { _vm.closeFullscreen(); } } }, [
