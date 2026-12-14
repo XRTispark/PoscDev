@@ -1,0 +1,114 @@
+=== exact module-name atoms ===
+fs           count=1 idx=[886]
+global       count=0 idx=[]
+http         count=1 idx=[905]
+storage      count=1 idx=[906]
+penguard     count=1 idx=[1669]
+require      count=0 idx=[]
+default      count=0 idx=[]
+device       count=0 idx=[]
+shell        count=0 idx=[]
+os           count=0 idx=[]
+sys          count=0 idx=[]
+
+=== [1600..1700] ===
+1600|[RP] fallback small 
+1601|当前图显示失败，已换常规图
+1602|换小图
+1603|GIF 接口这次没返回可显示的动图，再点一次换一张
+1604|这个站这次没返回可显示的图，再点一次换一张
+1605|令牌或设备不匹配（401）
+1606|日志超过 2MB（413）
+1607|上传过于频繁，请稍后再试（429）
+1608|TIMEOUT
+1609|CURL_
+1610|HTTP_000
+1611|网络不可用或上传超时（
+1612|NO_TOKEN
+1613|本机缺少日志令牌（NO_TOKEN）
+1614|EXEC_SHELL
+1615|本机不支持 execShell（
+1616|rp_install_id
+1617|0123456789abcdef
+1618|rp-
+1619|日志上传中...
+1620|http-app
+1621|code
+1622|UPLOAD_FAILED
+1623|[RP] log upload ok id=
+1624| mode=
+1625|日志上传失败：
+1626|[RP] log upload FAIL 
+1627|/userdata/applog/YD_PEN_APP.log
+1628|=== RP PROFILE v2 ===
+1629|app=
+1630| ver=
+1631| mode=http-fallback
+1632|model=
+1633| canvas=
+1634|source=
+1635| view=
+1636| search=
+1637|gif=local update=
+1638| upd_state=
+1639|last_status=
+1640|system_log_read=
+1641|B app_log_lines=
+1642|=== SYSTEM LOG TAIL (64KB) ===
+1643|=== APP LOG (system log unreadable under fs sandbox) ===
+1644|[RP] log upload src=
+1645| mem=
+1646| body=
+1647|EMPTY_LOG
+1648|NO_HTTP_REQUEST
+1649|X-Log-Token
+1650|X-App
+1651|X-Version
+1652|X-Device
+1653|application/json; charset=utf-8
+1654|Content-Type
+1655|http://118.178.110.79:8443/api/logs
+1656|POST
+1657|header
+1658|headers
+1659|timeout
+1660|HTTP_THROW
+1661|TIMEOUT_25S
+1662|{}
+1663|[RP] log upload stored=
+1664|[RP] log upload resp len=
+1665|EMPTY_BODY
+1666|HTTP_
+1667|statusCode
+1668|000
+1669|penguard
+1670|[RP] native guard=
+1671|[RP] native guard missing 
+1672|/api/updates/8001793430496591/latest.json
+1673|_base
+1674|rp_upd_skip
+1675|已稍后提醒更新
+1676|working
+1677|installing
+1678|正在检查更新…
+1679|检查更新失败，请检查网络
+1680|已是最新版本 
+1681|file
+1682|8001793430496591.
+1683|.amr
+1684|8001793430496591
+1685|/api/updates/
+1686|notes
+1687|本次为强制更新，完成前不能关闭
+1688|建议立即更新以获得最新修复
+1689|发现新版本 
+1690|检查更新失败
+1691|force
+1692|min_version
+1693|minVersion
+1694|diag_seq
+1695|rp_diag_seq
+1696|[RP] auto diag seq=
+1697|ready
+1698|本机型缺少安装组件，无法自动安装
+1699|正在下载更新包…

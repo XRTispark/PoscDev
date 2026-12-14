@@ -1,0 +1,2 @@
+
+r# $1=url $2=dir $3=name $4=timeout $5=res $6=done $7=progXURL="$1"; DIR="$2"; NAME="$3"; TM="${4:-90}"<RES="$5"; DONE="$6"; PROG="$7""PART="$BASE.part"(TMPJ="$BASE.tmp.jpg""FINAL="$BASE.jpg"4HDR="/tmp/rp_dlhdr_$$.txt"

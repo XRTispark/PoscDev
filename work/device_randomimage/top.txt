@@ -1,0 +1,6 @@
+文件: E:\A CODING\LoliCVi\work\device_randomimage\app.js.bin
+大小: 49533 B
+JS_ReadObject 返回 tag = 6  (u=0x0)
+
+不是 bytecode 函数对象，tag 含义见 quickjs.h
+JS_TAG_OBJECT=-1 JS_TAG_STRING=-7 JS_TAG_INT=0

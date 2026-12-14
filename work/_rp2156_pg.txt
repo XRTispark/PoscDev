@@ -1,0 +1,60 @@
+1660 HTTP_THROW
+1661 TIMEOUT_25S
+1662 {}
+1663 [RP] log upload stored=
+1664 [RP] log upload resp len=
+1665 EMPTY_BODY
+1666 HTTP_
+1667 statusCode
+1668 000
+1669 penguard
+1670 [RP] native guard=
+1671 [RP] native guard missing 
+1672 /api/updates/8001793430496591/latest.json
+1673 _base
+1674 rp_upd_skip
+1675 已稍后提醒更新
+1676 working
+1677 installing
+1678 正在检查更新…
+1679 检查更新失败，请检查网络
+1680 已是最新版本 
+1681 file
+1682 8001793430496591.
+1683 .amr
+1684 8001793430496591
+1685 /api/updates/
+1686 notes
+1687 本次为强制更新，完成前不能关闭
+1688 建议立即更新以获得最新修复
+1689 发现新版本 
+1690 检查更新失败
+1691 force
+1692 min_version
+1693 minVersion
+1694 diag_seq
+1695 rp_diag_seq
+1696 [RP] auto diag seq=
+1697 ready
+1698 本机型缺少安装组件，无法自动安装
+1699 正在下载更新包…
+1700 makeDirs
+1701 copyFile
+1702 copy 
+1703 下载文件不存在
+1704 大小不符
+1705 md5Hex
+1706 md5
+1707 md5 不符
+1708 下载完成并通过校验，点「安装」
+1709 更新包已下载
+1710 更新失败：
+1711 statPath
+1712 exist
+1713 正在下载 
+1714 下载超时
+1715 安装包未就绪
+1716 本机型缺少安装组件
+1717 正在安装，应用即将重启…
+1718 runDetached
+1719 /usr/bin/miniapp_cli

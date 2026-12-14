@@ -1,0 +1,24 @@
+s1140    size=1140    field=787   (2B)  atom0_len=7216(2B)  atom0=b'p.js../base-page-dca68d51.js\x02B\x06App\x10BaseP'
+        若 field=表长: 表区间 [0x3, 0x316)  文件 1140  剩余 350
+        若 field=atom数: 787 个
+
+s1393    size=1393    field=791   (2B)  atom0_len=7216(2B)  atom0=b'p.js\x02e\x02a\x02o\x0e$falcon\x08Page\x06App\x10onLaunch\x0conS'
+        若 field=表长: 表区间 [0x3, 0x31a)  文件 1393  剩余 599
+        若 field=atom数: 791 个
+
+s1395    size=1395    field=24    (1B)  atom0_len=6   (1B)  atom0=b'app.js'
+        若 field=表长: 表区间 [0x2, 0x1a)  文件 1395  剩余 1369
+        若 field=atom数: 24 个
+
+mine     size=18422   field=87    (1B)  atom0_len=769 (2B)  atom0=b'app.js\x02t\x02e\x02o\x02a\x02i\x02r\x02n\x02s\x02l\x02c\x02d\x02h\x02p\x02u\x02x\x02g\x0e$'
+        若 field=表长: 表区间 [0x2, 0x59)  文件 18422  剩余 18333
+        若 field=atom数: 87 个
+
+rp144    size=49533   field=505   (2B)  atom0_len=6   (1B)  atom0=b'app.js'
+        若 field=表长: 表区间 [0x3, 0x1fc)  文件 49533  剩余 49025
+        若 field=atom数: 505 个
+
+loli     size=12496   field=98429 (3B)  atom0_len=7216(2B)  atom0=b'p.js8./runtime-timers-09d92488.js$./base'
+        若 field=表长: 表区间 [0x4, 0x18081)  文件 12496  剩余 -85937
+        若 field=atom数: 98429 个
+

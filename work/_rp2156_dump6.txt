@@ -1,0 +1,341 @@
+=== update/diag-tail [1699..1858] ===
+1699|正在下载更新包…
+1700|makeDirs
+1701|copyFile
+1702|copy 
+1703|下载文件不存在
+1704|大小不符
+1705|md5Hex
+1706|md5
+1707|md5 不符
+1708|下载完成并通过校验，点「安装」
+1709|更新包已下载
+1710|更新失败：
+1711|statPath
+1712|exist
+1713|正在下载 
+1714|下载超时
+1715|安装包未就绪
+1716|本机型缺少安装组件
+1717|正在安装，应用即将重启…
+1718|runDetached
+1719|/usr/bin/miniapp_cli
+1720|install
+1721|/install.log
+1722|[RP] update install pid=
+1723|安装启动失败 rc=
+1724|Bing 壁纸
+1725|cfg_search
+1726|Bing 已开启避免重复
+1727|Bing 已关闭避免重复
+1728|GIF 文件异常
+1729|[RP] gif local play 
+1730|GIF 下载失败：
+1731|[RP] gif local fail 
+1732|[RP] gif local throw 
+1733|[RP] prune gif 
+1734|GIF 下载中...
+1735|正在下载 GIF...
+1736|下载 GIF
+1737|高清图加载中
+1738|加载高清图
+1739|高清图加载超时 · 保留预览
+1740|GIF 加载中
+1741|GIF 预览 · 动图加载中
+1742|原图加载中
+1743|预览图 · 高清加载中
+1744|高清图
+1745|这张没有小档，预览图已经是完整尺寸
+1746|预览图
+1747|[RP] fs error 
+1748|GIF 失败 · 保留预览
+1749|高清图失败 · 保留预览
+1750|图片加载失败
+1751|pow
+1752|py
+1753|abs
+1754|[RP] fs drag -> 
+1755| @
+1756|请先获取图片
+1757|正在取图，稍后再保存
+1758|大图还在取（已等 
+1759|s），先问你要存哪一张
+1760|大图还没取，先问你要存哪一张
+1761|取本机副本
+1762|缓存里的图
+1763|保存失败：
+1764|KB
+1765|已落盘
+1766|（
+1767|[RP] save ok 
+1768| size=
+1769|存进相册失败：
+1770|[RP] save fail 
+1771| src=
+1772| remote=
+1773|等大图取完自动保存
+1774|没保存
+1775|$createElement
+1776|_self
+1777|_c
+1778|div
+1779|staticClass
+1780|click
+1781|_v
+1782|_s
+1783|_e
+1784|随机图片
+1785|_l
+1786|更新
+1787|加载中...
+1788|contain
+1789|resize
+1790|attrs
+1791|load
+1792|设置
+1793|获取图片
+1794|保存
+1795|存到:
+1796|↓
+1797|↑
+1798|搜索中
+1799|更多
+1800|多选
+1801|收起
+1802|全不选
+1803|全选
+1804|下载(
+1805|取消
+1806|scroller
+1807|horizontal
+1808|scrollDirection
+1809|图源设置
+1810|vertical
+1811|避免重复
+1812|已开启
+1813|已关闭
+1814|Bing 图库
+1815|_m
+1816|touchstart
+1817|touchmove
+1818|touchend
+1819|touchcancel
+1820|缩放 
+1821|缩小
+1822|放大
+1823|复位
+1824|关闭
+1825|modal
+1826|floating
+1827|focusable
+1828|本机自检 / 错误信息
+1829|知道了
+1830|「JSON 数据」和「图片直出」有什么区别
+1831|大图还没取到本机，现在保存存哪一张？
+1832|现在保存（小图）
+1833|先取大图再存
+1834|必须更新
+1835|发现新版本
+1836|当前 
+1837| → 
+1838|稍后
+1839|安装
+1840|下载中…
+1841|安装中…
+1842|重试
+1843|立即更新
+1844|保存缩略图
+1845|保存原图
+1846|上传中…
+1847|开始上传
+1848|sr
+1849|search-cell search-cell-on
+1850|cover
+1851|✓
+1852|（点按输入）
+1853|dg
+1854|hl
+1855|搜索更多壁纸
+1856|./
+1857|.js
+=== states [700..880] ===
+ 700|help-panel
+ 701|97.3%
+ 702|17px
+ 703|help-title
+ 704|help-body
+ 705|help-line
+ 706|helpP
+ 707|200px
+ 708|alignSelf
+ 709|help-close
+ 710|help-close-text
+ 711|88%
+ 712|110px
+ 713|ask-modal
+ 714|ask-panel
+ 715|86%
+ 716|ask-title
+ 717|ask-row
+ 718|ask-btn
+ 719|ask-main
+ 720|ask-wait
+ 721|ask-cancel
+ 722|ask-text
+ 723|ask-text-on
+ 724|150px
+ 725|log-modal
+ 726|upd-modal
+ 727|upd-panel
+ 728|upd-title
+ 729|upd-line
+ 730|upd-strong
+ 731|upd-notes
+ 732|upd-row
+ 733|9px
+ 734|upd-btn
+ 735|upd-primary
+ 736|upd-btn-text
+ 737|upd-btn-text-on
+ 738|180px
+ 739|search-save-panel
+ 740|search-save-modal
+ 741|log-panel
+ 742|log-msg
+ 743|fullscreen-layer
+ 744|fs-bar
+ 745|20%
+ 746|fs-zoom-text
+ 747|42%
+ 748|fs-status-text
+ 749|fs-btns
+ 750|fs-btn
+ 751|fs-btn-on
+ 752|fs-btn-off
+ 753|fs-btn-reset
+ 754|fs-btn-save
+ 755|fs-btn-save-text
+ 756|fs-btn-close
+ 757|fs-btn-text
+ 758|fs-stage
+ 759|fs-canvas
+ 760|fullscreen-img
+ 761|style
+ 762|src/pages/index/index.vue
+ 763|__file
+ 764|pages/index/index.vue
+ 765|pages
+ 766|almond_platform
+ 767|apollo_platform
+ 768|cherry_platform
+ 769|coco_platform
+ 770|d2_platform
+ 771|d3_platform
+ 772|exam_platform
+ 773|hermes_platform
+ 774|hermes_plus_platform
+ 775|kiwi_platform
+ 776|mango_platform
+ 777|melon_platform
+ 778|olive_platform
+ 779|orange_platform
+ 780|p6_platform
+ 781|peach_platform
+ 782|pear_platform
+ 783|pineapple_platform
+ 784|plum_platform
+ 785|popcorn_platform
+ 786|x3s_platform
+ 787|y02_1_platform
+ 788|y02_platform
+ 789|y03_platform
+ 790|y05_platform
+ 791|y06_platform
+ 792|y07_platform
+ 793|y08_platform
+ 794|y09_platform
+ 795|y09p_platform
+ 796|y11_platform
+ 797|y24_platform
+ 798|addDesktop
+ 799|props
+ 800|styles
+ 801|lessPaths
+ 802|src
+ 803|@
+ 804|alias
+ 805|randompic-harmony
+ 806|2.15.6
+ 807|version
+ 808|isSingleJsBundle
+ 809|$falcon
+ 810|__AppClazz
+ 811|__loadModuleDefault
+ 812|__pages
+ 813|Page
+ 814|falconOnTokens
+ 815|timeoutTokens
+ 816|intervalTokens
+ 817|push
+ 818|eventMap
+ 819|map
+ 820|findIndex
+ 821|callback
+ 822|clear
+ 823|$root
+ 824|$workspace
+ 825|$appid
+ 826|trim
+ 827|too-long
+ 828|test
+ 829|space
+ 830|scheme
+ 831|empty
+ 832|indexOf
+ 833|?
+ 834|&
+ 835|_t=
+ 836|now
+ 837|https://image.so.com/j?q=
+ 838|encodeURIComponent
+ 839|&pn=0&rn=30&_t=
+ 840|https://safebooru.org/index.php?page=dapi&s=post&q=index&tags=
+ 841|filter
+ 842|+
+ 843|&limit=20&pid=
+ 844|floor
+ 845|&json=1&_t=
+ 846|https://cn.bing.com/images/async?q=
+ 847|&first=
+ 848|&count=35&mmasync=1&_t=
+ 849|?format=js&idx=
+ 850|&n=1&mkt=zh-CN&_t=
+ 851|+animated
+ 852|parseInt
+ 853|page
+ 854| gif
+ 855|:
+ 856|nekos:
+ 857|slice
+ 858|https://api.thecatapi.com/v1/images/search?limit=1&mime_types=gif&_t=
+ 859|hug
+ 860|otaku
+ 861|https://api.otakugifs.xyz/gif?reaction=
+ 862|&_t=
+ 863|https://nekos.life/api/v2/img/
+ 864|?_t=
+ 865|=
+ 866|unshift
+ 867|type=json
+ 868|replace
+ 869|https://
+ 870|/
+ 871|c/540x540_70/
+ 872|_400x240.jpg
+ 873|match
+ 874|jpeg
+ 875|toLowerCase
+ 876|jpg
+ 877|randompic_
+ 878|getFullYear
+ 879|getMonth

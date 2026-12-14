@@ -1,0 +1,1 @@
+rm -f "$TMPJ"rif ! /bin/ffmpeg -v error -err_detect explode -i "$SRC" \

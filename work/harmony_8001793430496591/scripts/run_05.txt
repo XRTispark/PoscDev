@@ -1,0 +1,1 @@
+    if [ "$S" = "0" ]; then S=$(cat /tmp/rp_pp_*.bin 2>/dev/null | wc -c); fi.    echo "$S" > "$PROG"

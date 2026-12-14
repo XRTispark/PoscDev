@@ -1,0 +1,54 @@
+=== OK  CVI移植工具 8001793132491307 ===
+size=2073 ver=0x01
+  __AppClazz                       1
+  __pages                          1
+  __loadModuleDefault              1
+  isSingleJsBundle                 1
+  pages/index/index.vue            0
+  src/pages/index/index.vue        0
+  $falcon                          1
+  App                              3
+  onLaunch                         2
+  onShow                           1
+  render                           0
+  staticRenderFns                  0
+  _scopeId                         0
+  data-v-                          0
+  useDefaultBasePageClass          2
+
+=== BAD 随机图 v1.4.4 8001793430496591 ===
+size=49533 ver=0x01
+  __AppClazz                       1
+  __pages                          1
+  __loadModuleDefault              1
+  isSingleJsBundle                 1
+  pages/index/index.vue            2
+  src/pages/index/index.vue        1
+  $falcon                          1
+  App                              2
+  onLaunch                         1
+  onShow                           1
+  render                           1
+  staticRenderFns                  1
+  _scopeId                         1
+  data-v-                          1
+  useDefaultBasePageClass          1
+
+=== BAD 随机图 v1.7.9 8001793430496590 ===
+size=37924 ver=0x01
+  __AppClazz                       1
+  __pages                          1
+  __loadModuleDefault              1
+  isSingleJsBundle                 1
+  pages/index/index.vue            2
+  src/pages/index/index.vue        1
+  $falcon                          1
+  App                              3
+  onLaunch                         1
+  onShow                           1
+  render                           1
+  staticRenderFns                  1
+  _scopeId                         1
+  data-v-                          1
+  useDefaultBasePageClass          1
+

@@ -1,0 +1,1 @@
+        timeout -s KILL $((TM + 15)) curl -s -L -m "$TM" --speed-limit 3000 --speed-time 15 -r 65536- "$URL" >> "$PART" 2>/dev/nulll        S3=$(stat -c %s "$PART" 2>/dev/null || echo 0)p        if [ "$S3" -gt 65536 ]; then GOT=1; CODE=206; fi

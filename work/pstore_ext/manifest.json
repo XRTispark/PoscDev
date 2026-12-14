@@ -1,0 +1,437 @@
+{
+  "appName": "学习计划",
+  "version": "1.1.40",
+  "appid": "8001782559140681",
+  "icon": "icon.png",
+  "quickjs": {
+    "version": "20200705",
+    "bigNum": false
+  },
+  "props": {
+    "addDesktop": {
+      "almond_platform": true,
+      "apollo_platform": true,
+      "cherry_platform": true,
+      "coco_platform": true,
+      "d2_platform": true,
+      "d3_platform": true,
+      "exam_platform": true,
+      "hermes_platform": true,
+      "hermes_plus_platform": true,
+      "kiwi_platform": true,
+      "mango_platform": true,
+      "melon_platform": true,
+      "olive_platform": true,
+      "orange_platform": true,
+      "p6_platform": true,
+      "peach_platform": true,
+      "pear_platform": true,
+      "pineapple_platform": true,
+      "plum_platform": true,
+      "popcorn_platform": true,
+      "x3s_platform": true,
+      "y02_platform": true,
+      "y02_1_platform": true,
+      "y03_platform": true,
+      "y05_platform": true,
+      "y06_platform": true,
+      "y07_platform": true,
+      "y08_platform": true,
+      "y09_platform": true,
+      "y09p_platform": true,
+      "y11_platform": true,
+      "y24_platform": true
+    },
+    "supportUnInstall": true
+  },
+  "cert": {
+    "AboutPanel-fba5d55c.js.bin": {
+      "size": 10048,
+      "md5": "a0d388b157c6022f1ed8bf179464672f"
+    },
+    "AppCard-66a4e5c5.js.bin": {
+      "size": 8466,
+      "md5": "393dbbf0e746a42f67ddbe091353c2c6"
+    },
+    "CategoryTabs-8197685b.js.bin": {
+      "size": 54204,
+      "md5": "1dcf08857d630481f23286c839d74acd"
+    },
+    "DisplayRoot-00066172.js.bin": {
+      "size": 10682,
+      "md5": "029562a3d2ff12d8951b96c154573e50"
+    },
+    "EmptyState-1ca2a820.js.bin": {
+      "size": 1979,
+      "md5": "1569f28e9f0acab9a42d7bf0a09277ad"
+    },
+    "GuideOverlay-ab653c56.js.bin": {
+      "size": 21807,
+      "md5": "4cd859f309dad241507e4be8f1786970"
+    },
+    "LogPanel-e4ef7ff1.js.bin": {
+      "size": 6881,
+      "md5": "ca084669182750a1570d4f50d6eedcb7"
+    },
+    "LockDialog-f8085a4e.js.bin": {
+      "size": 8602,
+      "md5": "46882731c5c18aa15a8a5679ac5f2140"
+    },
+    "PageToast-725208ab.js.bin": {
+      "size": 2281,
+      "md5": "03ddf261479136532be55638d8ad57c1"
+    },
+    "QuietClose-0cff1098.js.bin": {
+      "size": 2386,
+      "md5": "41560908126d92d3ee3189a3fae4ea16"
+    },
+    "UiChip-a4e989da.js.bin": {
+      "size": 8172,
+      "md5": "2393fe9678861bb56583b5113ffc853c"
+    },
+    "UiLoading-cede0bd5.js.bin": {
+      "size": 21481,
+      "md5": "6056b48f440993b05090d0c17dadf87c"
+    },
+    "UiSection-a9414298.js.bin": {
+      "size": 2337,
+      "md5": "b4fe3211d125127375b1b9c44ae37c38"
+    },
+    "UiSwitch-33e31b8e.js.bin": {
+      "size": 4660,
+      "md5": "53bbb1f1a24d09e9566caff345e95805"
+    },
+    "about.js.bin": {
+      "size": 6331,
+      "md5": "88f1ec60d67a3b38fe525b37b408fdf5"
+    },
+    "UiButton-0a050e9f.js.bin": {
+      "size": 11175,
+      "md5": "6a7f49739f0f1010ce0aefa2b7db77ea"
+    },
+    "add-8292ee90.js.bin": {
+      "size": 4766,
+      "md5": "4f9daae429fdc1e5f3ebc4113ccf71a9"
+    },
+    "app.js.bin": {
+      "size": 21447,
+      "md5": "29aa0e1ce152bce40ed5a08bd88ba311"
+    },
+    "apps-68e21edf.js.bin": {
+      "size": 644,
+      "md5": "ffb51db67b893cb39bf5cd5a9102d8e1"
+    },
+    "apps_manage.js.bin": {
+      "size": 16122,
+      "md5": "3e6dd9b656631eb3184f23ba95bbbee8"
+    },
+    "back-f9721544.js.bin": {
+      "size": 7512,
+      "md5": "7862b3628e30504e29ebcea66b6a5099"
+    },
+    "blocked.js.bin": {
+      "size": 1194,
+      "md5": "8f36ed798445977a53795e6a06705da1"
+    },
+    "catalog_display-27d16818.js.bin": {
+      "size": 8932,
+      "md5": "6949cbb4c0da11a32ae3743ad7058748"
+    },
+    "base-page-423d071e.js.bin": {
+      "size": 19444,
+      "md5": "b4bc21e532cf09e8f678581a762703e7"
+    },
+    "client_log-2540667e.js.bin": {
+      "size": 13836,
+      "md5": "307c5ce1ed41e1ba9c0c20ed4aa40029"
+    },
+    "debug_logs-5e6835e2.js.bin": {
+      "size": 1767,
+      "md5": "d91f29ef6852c9f68d1783b0083d4cb3"
+    },
+    "desktop_icon-bdc3e227.js.bin": {
+      "size": 13474,
+      "md5": "95d89afa89066ec0dcaf2acf0003826f"
+    },
+    "display-17319192.js.bin": {
+      "size": 11449,
+      "md5": "b22e8ac3ec7f99310fb8b7da68f48691"
+    },
+    "download_flow-e1458d8b.js.bin": {
+      "size": 21293,
+      "md5": "e8ad2d22e39c76bcdbfb2c9b16043c2c"
+    },
+    "icon-button-8543b2e3.js.bin": {
+      "size": 2827,
+      "md5": "ac3da09d1643d97cedbd4adcf334cf03"
+    },
+    "icons-2685f83a.js.bin": {
+      "size": 3296,
+      "md5": "bd614d5c1265b729583d83a84220d361"
+    },
+    "icon_lazy-bb57de31.js.bin": {
+      "size": 2078,
+      "md5": "e6863ae34f22905a23ef9b97b6753eec"
+    },
+    "index.js.bin": {
+      "size": 24758,
+      "md5": "b107785e49f03696c68d857201b5d30f"
+    },
+    "launcher.js.bin": {
+      "size": 39764,
+      "md5": "d66b3abfb32c07a357572945baea78e9"
+    },
+    "launcher_pref-63dc2756.js.bin": {
+      "size": 4715,
+      "md5": "76f95e7cf5bf22672743ef986ead9222"
+    },
+    "local_io-859d8235.js.bin": {
+      "size": 20585,
+      "md5": "6c2307ba9c189dbec2ece11c56e9f5ff"
+    },
+    "lock_flow-e57cb40e.js.bin": {
+      "size": 7624,
+      "md5": "8fd1658e864182d5f8323760b097571f"
+    },
+    "log.js.bin": {
+      "size": 1995,
+      "md5": "8bfa3c3275abca4680e5fb81f3cc94d3"
+    },
+    "overlay_nav-963eb47e.js.bin": {
+      "size": 2052,
+      "md5": "b91041074b9ca22b673adaded758a894"
+    },
+    "pay_flow-d10e3793.js.bin": {
+      "size": 8253,
+      "md5": "95d9fddf664abdb9728c9c479cd953bf"
+    },
+    "rich_text-aff63392.js.bin": {
+      "size": 6297,
+      "md5": "7591ddbcc1a6e0132274c29c5ffe9fe4"
+    },
+    "search-93640b9d.js.bin": {
+      "size": 3411,
+      "md5": "5cac1844a104024de63b300d43604466"
+    },
+    "screen_fit-9dc40de7.js.bin": {
+      "size": 2373,
+      "md5": "fb41bda25b6693cd9d1d6e1ec7b29297"
+    },
+    "settings.js.bin": {
+      "size": 26779,
+      "md5": "b93551c0d9cf4e22803080012539fce1"
+    },
+    "sponsor.js.bin": {
+      "size": 37713,
+      "md5": "313290d16a6d1d1670ec811bdd2e045f"
+    },
+    "store-9a215eab.js.bin": {
+      "size": 45246,
+      "md5": "f9ebe4ab3d4ec95786764d93d31a6770"
+    },
+    "store.js.bin": {
+      "size": 774751,
+      "md5": "e1e5bba1993f5691654f530609d1adeb"
+    },
+    "uidebug.js.bin": {
+      "size": 22045,
+      "md5": "0c3e830250c8e9518d90f54be102713b"
+    },
+    "libs/libcurl.so": {
+      "size": 363844,
+      "md5": "1bf369c9b8fb9981332cdf247d3ba1cf"
+    },
+    "libs/libjsapi_bridge.so": {
+      "size": 621508,
+      "md5": "15209280cd35274aaafde2553f38e3d6"
+    },
+    "libs/libsqlite3.so": {
+      "size": 486652,
+      "md5": "3ab31e1258ae0c1d771df4ea60072512"
+    },
+    "libs/libjsapi_pstore_license.so": {
+      "size": 576120,
+      "md5": "27629bbd4c83b6b7b692873cbb0a0223"
+    },
+    "assets/icons/apps_normal.png": {
+      "size": 393,
+      "md5": "62c81e15f9269bc6feeb201198027847"
+    },
+    "assets/icons/assignment_active.png": {
+      "size": 486,
+      "md5": "5569db900ba88646b89301fbb5533d02"
+    },
+    "assets/icons/apps_active.png": {
+      "size": 380,
+      "md5": "f96922d9fec1df2155d08a2e0988114d"
+    },
+    "assets/icons/backspace_active.png": {
+      "size": 603,
+      "md5": "d4be05e2bd7671f370c2f75a360c3a15"
+    },
+    "assets/icons/campaign_info.png": {
+      "size": 634,
+      "md5": "d715effb2d365a2869c022adc8a77607"
+    },
+    "assets/icons/campaign_urgent.png": {
+      "size": 634,
+      "md5": "b7dd71eca2c0268892e7596ad7ace9dd"
+    },
+    "assets/icons/campaign_warn.png": {
+      "size": 632,
+      "md5": "df43a09df477f18ab4a4bc2b44c8dabd"
+    },
+    "assets/icons/cancel_normal.png": {
+      "size": 956,
+      "md5": "901bada85046e4691eab5697ff6c117d"
+    },
+    "assets/icons/check_active.png": {
+      "size": 484,
+      "md5": "2ad17780897e3315216bdb14f3aa4d83"
+    },
+    "assets/icons/check_circle_ok.png": {
+      "size": 1005,
+      "md5": "956907ff99466706aef39b1ce12b80e8"
+    },
+    "assets/icons/close_active.png": {
+      "size": 493,
+      "md5": "2e7d4bc841c9a1fdf4df19e8157329e3"
+    },
+    "assets/icons/cover_helper.png": {
+      "size": 2204,
+      "md5": "0e6e32b30331808ec4548241c7bb8733"
+    },
+    "assets/icons/cover_listening.png": {
+      "size": 2152,
+      "md5": "981174b8f261578cc2d02d6318284261"
+    },
+    "assets/icons/cover_mistakes.png": {
+      "size": 1821,
+      "md5": "d359b0dc207e95b9996d1ecc60310dde"
+    },
+    "assets/icons/cover_plan.png": {
+      "size": 2938,
+      "md5": "95cba56df1a8f69886dc25d86d9e7527"
+    },
+    "assets/icons/cover_wordbook.png": {
+      "size": 2470,
+      "md5": "0e0fd2e98b7c0ea4482ae2bb60c475d1"
+    },
+    "assets/icons/description_active.png": {
+      "size": 394,
+      "md5": "097038f54fd846e79c0e4d26070a76e8"
+    },
+    "assets/icons/description_normal.png": {
+      "size": 412,
+      "md5": "70c4312e98ad63a6e5d4703f466eb824"
+    },
+    "assets/icons/download_done_active.png": {
+      "size": 484,
+      "md5": "497be297c0e6e6e38be8dad6905a77db"
+    },
+    "assets/icons/download_done_normal.png": {
+      "size": 488,
+      "md5": "5f22f538a9589060710601a702604b6e"
+    },
+    "assets/icons/error_bad.png": {
+      "size": 920,
+      "md5": "327dd5d9944e01369155a8c3d1e12b4f"
+    },
+    "assets/icons/headphones_active.png": {
+      "size": 713,
+      "md5": "010308d5120be13de7fb5d47885c970f"
+    },
+    "assets/icons/hourglass_top_normal.png": {
+      "size": 527,
+      "md5": "2a2f9e5f1f4dcf574ca3b2bdbe2229fb"
+    },
+    "assets/icons/info_active.png": {
+      "size": 906,
+      "md5": "f8bbd92770864bcd78a2324d42083ade"
+    },
+    "assets/icons/inventory_2_dim.png": {
+      "size": 417,
+      "md5": "64ee56cc185352fdad465976b32824db"
+    },
+    "assets/icons/lock_active.png": {
+      "size": 591,
+      "md5": "4873460caa70ca2960f93a3a5b1b11a0"
+    },
+    "assets/icons/lock_normal.png": {
+      "size": 604,
+      "md5": "fc4eef37299edcf18ef4eb5807a5726e"
+    },
+    "assets/icons/manage_search_dim.png": {
+      "size": 628,
+      "md5": "07299f69d278f1ff797344cc3dce69ef"
+    },
+    "assets/icons/menu_book_active.png": {
+      "size": 796,
+      "md5": "d8c160680cfc4ec124d2cb2509bc9e75"
+    },
+    "assets/icons/pay_alipay.png": {
+      "size": 1268,
+      "md5": "9ac29283456d1ab5bd8cad36836e773c"
+    },
+    "assets/icons/pay_bank.png": {
+      "size": 691,
+      "md5": "cad0ae1f102c12c6f18c11e30eb086b4"
+    },
+    "assets/icons/pay_jdpay.png": {
+      "size": 858,
+      "md5": "6307931c7cfff1ce397de16f7100a5a4"
+    },
+    "assets/icons/pay_other.png": {
+      "size": 927,
+      "md5": "1f8ebe6f9a3d0bb9aacdcc805786e017"
+    },
+    "assets/icons/pay_qqpay.png": {
+      "size": 718,
+      "md5": "b887736d1e2d2aad77263639d5f06468"
+    },
+    "assets/icons/pay_wxpay.png": {
+      "size": 1348,
+      "md5": "34c1599df37a87ff1f4e02f6e441d95d"
+    },
+    "assets/icons/payments_normal.png": {
+      "size": 570,
+      "md5": "3230bda759d9890274205372a623202f"
+    },
+    "assets/icons/pstore.png": {
+      "size": 4796,
+      "md5": "0ec3df69c31b56ee465f567fe5c24dd7"
+    },
+    "assets/icons/refresh_active.png": {
+      "size": 736,
+      "md5": "da028b90607a03b01627812de30aaf98"
+    },
+    "assets/icons/school_active.png": {
+      "size": 800,
+      "md5": "4f2fb7e7917293bb3bab290461474351"
+    },
+    "assets/icons/search_active.png": {
+      "size": 735,
+      "md5": "dfb0d137901331cdb2fc5988bda9eeee"
+    },
+    "assets/icons/search_normal.png": {
+      "size": 744,
+      "md5": "bedba32d3eed421fc36c07278c39a0b6"
+    },
+    "assets/icons/search_off_dim.png": {
+      "size": 922,
+      "md5": "ccfef5bf52908df8f9a47b3af6a2236a"
+    },
+    "assets/icons/settings_active.png": {
+      "size": 1082,
+      "md5": "6d302664eb1501ee98b9f1e7f058e590"
+    },
+    "assets/icons/settings_normal.png": {
+      "size": 1075,
+      "md5": "3b11632e4154da66acefd7801cabff72"
+    },
+    "assets/icons/refresh_normal.png": {
+      "size": 747,
+      "md5": "10390a253cb05cb1f4d0e1679508e81d"
+    }
+  }
+}

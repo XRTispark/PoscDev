@@ -1,0 +1,291 @@
+700|help-panel
+701|97.3%
+702|17px
+703|help-title
+704|help-body
+705|help-line
+706|helpP
+707|200px
+708|alignSelf
+709|help-close
+710|help-close-text
+711|88%
+712|110px
+713|ask-modal
+714|ask-panel
+715|86%
+716|ask-title
+717|ask-row
+718|ask-btn
+719|ask-main
+720|ask-wait
+721|ask-cancel
+722|ask-text
+723|ask-text-on
+724|150px
+725|log-modal
+726|upd-modal
+727|upd-panel
+728|upd-title
+729|upd-line
+730|upd-strong
+731|upd-notes
+732|upd-row
+733|9px
+734|upd-btn
+735|upd-primary
+736|upd-btn-text
+737|upd-btn-text-on
+738|180px
+739|search-save-panel
+740|search-save-modal
+741|log-panel
+742|log-msg
+743|fullscreen-layer
+744|fs-bar
+745|20%
+746|fs-zoom-text
+747|42%
+748|fs-status-text
+749|fs-btns
+750|fs-btn
+751|fs-btn-on
+752|fs-btn-off
+753|fs-btn-reset
+754|fs-btn-save
+755|fs-btn-save-text
+756|fs-btn-close
+757|fs-btn-text
+758|fs-stage
+759|fs-canvas
+760|fullscreen-img
+761|style
+762|src/pages/index/index.vue
+763|__file
+764|pages/index/index.vue
+765|pages
+766|almond_platform
+767|apollo_platform
+768|cherry_platform
+769|coco_platform
+770|d2_platform
+771|d3_platform
+772|exam_platform
+773|hermes_platform
+774|hermes_plus_platform
+775|kiwi_platform
+776|mango_platform
+777|melon_platform
+778|olive_platform
+779|orange_platform
+780|p6_platform
+781|peach_platform
+782|pear_platform
+783|pineapple_platform
+784|plum_platform
+785|popcorn_platform
+786|x3s_platform
+787|y02_1_platform
+788|y02_platform
+789|y03_platform
+790|y05_platform
+791|y06_platform
+792|y07_platform
+793|y08_platform
+794|y09_platform
+795|y09p_platform
+796|y11_platform
+797|y24_platform
+798|addDesktop
+799|props
+800|styles
+801|lessPaths
+802|src
+803|@
+804|alias
+805|randompic-harmony
+806|2.15.6
+807|version
+808|isSingleJsBundle
+809|$falcon
+810|__AppClazz
+811|__loadModuleDefault
+812|__pages
+813|Page
+814|falconOnTokens
+815|timeoutTokens
+816|intervalTokens
+817|push
+818|eventMap
+819|map
+820|findIndex
+821|callback
+822|clear
+823|$root
+824|$workspace
+825|$appid
+826|trim
+827|too-long
+828|test
+829|space
+830|scheme
+831|empty
+832|indexOf
+833|?
+834|&
+835|_t=
+836|now
+837|https://image.so.com/j?q=
+838|encodeURIComponent
+839|&pn=0&rn=30&_t=
+840|https://safebooru.org/index.php?page=dapi&s=post&q=index&tags=
+841|filter
+842|+
+843|&limit=20&pid=
+844|floor
+845|&json=1&_t=
+846|https://cn.bing.com/images/async?q=
+847|&first=
+848|&count=35&mmasync=1&_t=
+849|?format=js&idx=
+850|&n=1&mkt=zh-CN&_t=
+851|+animated
+852|parseInt
+853|page
+854| gif
+855|:
+856|nekos:
+857|slice
+858|https://api.thecatapi.com/v1/images/search?limit=1&mime_types=gif&_t=
+859|hug
+860|otaku
+861|https://api.otakugifs.xyz/gif?reaction=
+862|&_t=
+863|https://nekos.life/api/v2/img/
+864|?_t=
+865|=
+866|unshift
+867|type=json
+868|replace
+869|https://
+870|/
+871|c/540x540_70/
+872|_400x240.jpg
+873|match
+874|jpeg
+875|toLowerCase
+876|jpg
+877|randompic_
+878|getFullYear
+879|getMonth
+880|getDate
+881|getHours
+882|getMinutes
+883|getSeconds
+884|.
+885|Global
+886|fs
+887|mkdir
+888|race
+889|import-timeout
+890|[RP] compat no fs: 
+891|[RP] compat no global: 
+892|+global
+893|low
+894|[RP] MOD fs=
+895| global=
+896| level=
+897|\n
+898| | 
+899|[
+900|] 
+901| @@ 
+902|[RP] ERR 
+903|shift
+904|jsapi
+905|http
+906|storage
+907|[RP] BOOT ok compat=
+908|probe
+909| fs=
+910| GlobalCtor=
+911| falcon=
+912| jsapi=
+913| storage=
+914| http=
+915| tag=
+916|[RP] BOOT probe FAIL 
+917|readdir
+918|isArray
+919|path
+920|charAt
+921|fileExists
+922|exists
+923|favorite
+924|picture
+925|/userdisk/randompic
+926|[RP] 相册目录都不可用，改存 
+927|/randompic
+928|[RP] save root 
+929| = 
+930|readFile
+931|max
+932|charCodeAt
+933|getStorage
+934|error
+935|parse
+936|setStorage
+937|stringify
+938|startTextEdit
+939|fn
+940|self
+941|[RP] compat no textEditFinished
+942|[RP] registerTextEdit FAIL 
+943|{
+944|"text"
+945|textEditFinished
+946|apolloTextEditClosed
+947|some
+948|[RP] ime sig 
+949| uuidHit=
+950| n=
+951|[RP] ime empty args=
+952| types=
+953|,
+954|getOwnPropertyNames
+955|forEach
+956|[RP] ime signals 
+957|: 
+958|call
+959|no-fs
+960|readdir-fail
+961|bad-list
+962|rm
+963|-
+964|round
+965|sort
+966|request
+967|no-http-request
+968|GET
+969|method
+970|timeout 
+971|ms
+972|result
+973|[RP] json 
+974|ms len=
+975| ok
+976| head=
+977| 
+978|not-json 
+979|throw 
+980|[RP] text 
+981| truncated
+982|truncated
+983|downloadFile
+984|no-downloadFile
+985|savePath
+986|[RP] dl timeout but landed 
+987|B -> 
+988|landed
+989|[RP] dl timeout 但文件还在长 (
+990| -> 

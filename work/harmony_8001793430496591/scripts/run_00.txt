@@ -1,0 +1,1 @@
+#!/bin/sh<# $1=src $2=dir $3=name $4=resNSRC="$1"; DIR="$2"; NAME="$3"; RES="$4"4BASE="${DIR%/}/${NAME%.*}"NTMPJ="$BASE.tmp.jpg"; FINAL="$BASE.jpg"

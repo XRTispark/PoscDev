@@ -1,0 +1,1238 @@
+(['E:\\A CODING\\LoliCVi\\cvi_port_tool\\cvi_port.py'],
+ ['E:\\A CODING\\LoliCVi\\cvi_port_tool'],
+ [],
+ [('C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\Lib\\site-packages\\numpy\\_pyinstaller',
+   0),
+  ('C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks',
+   -1000),
+  ('C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\lib\\site-packages\\_pyinstaller_hooks_contrib',
+   -1000)],
+ {},
+ [],
+ [],
+ False,
+ {},
+ 0,
+ [],
+ [],
+ '3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit '
+ '(AMD64)]',
+ [('pyi_rth_inspect',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks\\pyi_rth_inspect.py',
+   'PYSOURCE'),
+  ('cvi_port',
+   'E:\\A CODING\\LoliCVi\\cvi_port_tool\\cvi_port.py',
+   'PYSOURCE')],
+ [('inspect',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\inspect.pyc',
+   'PYMODULE'),
+  ('importlib',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\importlib\\__init__.pyc',
+   'PYMODULE'),
+  ('importlib.abc',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\importlib\\abc.pyc',
+   'PYMODULE'),
+  ('typing',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\typing.pyc',
+   'PYMODULE'),
+  ('contextlib',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\contextlib.pyc',
+   'PYMODULE'),
+  ('importlib._abc',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\importlib\\_abc.pyc',
+   'PYMODULE'),
+  ('importlib._bootstrap_external',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\importlib\\_bootstrap_external.pyc',
+   'PYMODULE'),
+  ('importlib.metadata',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\importlib\\metadata\\__init__.pyc',
+   'PYMODULE'),
+  ('importlib.metadata._itertools',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\importlib\\metadata\\_itertools.pyc',
+   'PYMODULE'),
+  ('importlib.metadata._functools',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\importlib\\metadata\\_functools.pyc',
+   'PYMODULE'),
+  ('importlib.metadata._collections',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\importlib\\metadata\\_collections.pyc',
+   'PYMODULE'),
+  ('importlib.metadata._meta',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\importlib\\metadata\\_meta.pyc',
+   'PYMODULE'),
+  ('importlib.metadata._adapters',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\importlib\\metadata\\_adapters.pyc',
+   'PYMODULE'),
+  ('importlib.metadata._text',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\importlib\\metadata\\_text.pyc',
+   'PYMODULE'),
+  ('email.message',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\email\\message.pyc',
+   'PYMODULE'),
+  ('email.policy',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\email\\policy.pyc',
+   'PYMODULE'),
+  ('email.contentmanager',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\email\\contentmanager.pyc',
+   'PYMODULE'),
+  ('email.quoprimime',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\email\\quoprimime.pyc',
+   'PYMODULE'),
+  ('string',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\string.pyc',
+   'PYMODULE'),
+  ('email.headerregistry',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\email\\headerregistry.pyc',
+   'PYMODULE'),
+  ('email._header_value_parser',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\email\\_header_value_parser.pyc',
+   'PYMODULE'),
+  ('urllib',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\urllib\\__init__.pyc',
+   'PYMODULE'),
+  ('email.generator',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\email\\generator.pyc',
+   'PYMODULE'),
+  ('copy',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\copy.pyc',
+   'PYMODULE'),
+  ('random',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\random.pyc',
+   'PYMODULE'),
+  ('statistics',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\statistics.pyc',
+   'PYMODULE'),
+  ('decimal',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\decimal.pyc',
+   'PYMODULE'),
+  ('_pydecimal',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\_pydecimal.pyc',
+   'PYMODULE'),
+  ('contextvars',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\contextvars.pyc',
+   'PYMODULE'),
+  ('fractions',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\fractions.pyc',
+   'PYMODULE'),
+  ('numbers',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\numbers.pyc',
+   'PYMODULE'),
+  ('bisect',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\bisect.pyc',
+   'PYMODULE'),
+  ('_strptime',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\_strptime.pyc',
+   'PYMODULE'),
+  ('datetime',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\datetime.pyc',
+   'PYMODULE'),
+  ('calendar',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\calendar.pyc',
+   'PYMODULE'),
+  ('email.iterators',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\email\\iterators.pyc',
+   'PYMODULE'),
+  ('email._encoded_words',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\email\\_encoded_words.pyc',
+   'PYMODULE'),
+  ('base64',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\base64.pyc',
+   'PYMODULE'),
+  ('getopt',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\getopt.pyc',
+   'PYMODULE'),
+  ('gettext',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\gettext.pyc',
+   'PYMODULE'),
+  ('email.charset',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\email\\charset.pyc',
+   'PYMODULE'),
+  ('email.encoders',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\email\\encoders.pyc',
+   'PYMODULE'),
+  ('email.base64mime',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\email\\base64mime.pyc',
+   'PYMODULE'),
+  ('email._policybase',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\email\\_policybase.pyc',
+   'PYMODULE'),
+  ('email.header',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\email\\header.pyc',
+   'PYMODULE'),
+  ('email.errors',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\email\\errors.pyc',
+   'PYMODULE'),
+  ('email.utils',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\email\\utils.pyc',
+   'PYMODULE'),
+  ('email._parseaddr',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\email\\_parseaddr.pyc',
+   'PYMODULE'),
+  ('urllib.parse',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\urllib\\parse.pyc',
+   'PYMODULE'),
+  ('socket',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\socket.pyc',
+   'PYMODULE'),
+  ('selectors',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\selectors.pyc',
+   'PYMODULE'),
+  ('quopri',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\quopri.pyc',
+   'PYMODULE'),
+  ('uu',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\uu.pyc',
+   'PYMODULE'),
+  ('optparse',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\optparse.pyc',
+   'PYMODULE'),
+  ('textwrap',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\textwrap.pyc',
+   'PYMODULE'),
+  ('email',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\email\\__init__.pyc',
+   'PYMODULE'),
+  ('email.parser',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\email\\parser.pyc',
+   'PYMODULE'),
+  ('email.feedparser',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\email\\feedparser.pyc',
+   'PYMODULE'),
+  ('csv',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\csv.pyc',
+   'PYMODULE'),
+  ('importlib.readers',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\importlib\\readers.pyc',
+   'PYMODULE'),
+  ('importlib._bootstrap',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\importlib\\_bootstrap.pyc',
+   'PYMODULE'),
+  ('argparse',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\argparse.pyc',
+   'PYMODULE'),
+  ('token',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\token.pyc',
+   'PYMODULE'),
+  ('tokenize',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\tokenize.pyc',
+   'PYMODULE'),
+  ('importlib.machinery',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\importlib\\machinery.pyc',
+   'PYMODULE'),
+  ('dis',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\dis.pyc',
+   'PYMODULE'),
+  ('opcode',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\opcode.pyc',
+   'PYMODULE'),
+  ('ast',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\ast.pyc',
+   'PYMODULE'),
+  ('stringprep',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\stringprep.pyc',
+   'PYMODULE'),
+  ('bz2',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\bz2.pyc',
+   'PYMODULE'),
+  ('_compression',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\_compression.pyc',
+   'PYMODULE'),
+  ('tracemalloc',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\tracemalloc.pyc',
+   'PYMODULE'),
+  ('pickle',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\pickle.pyc',
+   'PYMODULE'),
+  ('pprint',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\pprint.pyc',
+   'PYMODULE'),
+  ('dataclasses',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\dataclasses.pyc',
+   'PYMODULE'),
+  ('_compat_pickle',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\_compat_pickle.pyc',
+   'PYMODULE'),
+  ('fnmatch',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\fnmatch.pyc',
+   'PYMODULE'),
+  ('_py_abc',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\_py_abc.pyc',
+   'PYMODULE'),
+  ('pathlib',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\pathlib.pyc',
+   'PYMODULE'),
+  ('threading',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\threading.pyc',
+   'PYMODULE'),
+  ('_threading_local',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\_threading_local.pyc',
+   'PYMODULE'),
+  ('subprocess',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\subprocess.pyc',
+   'PYMODULE'),
+  ('signal',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\signal.pyc',
+   'PYMODULE'),
+  ('shutil',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\shutil.pyc',
+   'PYMODULE'),
+  ('tarfile',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\tarfile.pyc',
+   'PYMODULE'),
+  ('gzip',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\gzip.pyc',
+   'PYMODULE'),
+  ('lzma',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\lzma.pyc',
+   'PYMODULE'),
+  ('struct',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\struct.pyc',
+   'PYMODULE'),
+  ('zipfile',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\zipfile.pyc',
+   'PYMODULE'),
+  ('py_compile',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\py_compile.pyc',
+   'PYMODULE'),
+  ('importlib.util',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\importlib\\util.pyc',
+   'PYMODULE'),
+  ('hashlib',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\hashlib.pyc',
+   'PYMODULE'),
+  ('logging',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\logging\\__init__.pyc',
+   'PYMODULE'),
+  ('json',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\json\\__init__.pyc',
+   'PYMODULE'),
+  ('json.encoder',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\json\\encoder.pyc',
+   'PYMODULE'),
+  ('json.decoder',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\json\\decoder.pyc',
+   'PYMODULE'),
+  ('json.scanner',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\json\\scanner.pyc',
+   'PYMODULE')],
+ [('python310.dll',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.dll',
+   'BINARY'),
+  ('_decimal.pyd',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\_decimal.pyd',
+   'EXTENSION'),
+  ('unicodedata.pyd',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\unicodedata.pyd',
+   'EXTENSION'),
+  ('select.pyd',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\select.pyd',
+   'EXTENSION'),
+  ('_socket.pyd',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\_socket.pyd',
+   'EXTENSION'),
+  ('_bz2.pyd',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\_bz2.pyd',
+   'EXTENSION'),
+  ('_lzma.pyd',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\_lzma.pyd',
+   'EXTENSION'),
+  ('_hashlib.pyd',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\_hashlib.pyd',
+   'EXTENSION'),
+  ('api-ms-win-crt-locale-l1-1-0.dll',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\app\\jre\\bin\\api-ms-win-crt-locale-l1-1-0.dll',
+   'BINARY'),
+  ('api-ms-win-crt-process-l1-1-0.dll',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\app\\jre\\bin\\api-ms-win-crt-process-l1-1-0.dll',
+   'BINARY'),
+  ('api-ms-win-crt-string-l1-1-0.dll',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\app\\jre\\bin\\api-ms-win-crt-string-l1-1-0.dll',
+   'BINARY'),
+  ('VCRUNTIME140.dll',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\VCRUNTIME140.dll',
+   'BINARY'),
+  ('api-ms-win-crt-heap-l1-1-0.dll',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\app\\jre\\bin\\api-ms-win-crt-heap-l1-1-0.dll',
+   'BINARY'),
+  ('api-ms-win-crt-conio-l1-1-0.dll',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\app\\jre\\bin\\api-ms-win-crt-conio-l1-1-0.dll',
+   'BINARY'),
+  ('api-ms-win-crt-stdio-l1-1-0.dll',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\app\\jre\\bin\\api-ms-win-crt-stdio-l1-1-0.dll',
+   'BINARY'),
+  ('api-ms-win-crt-filesystem-l1-1-0.dll',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\app\\jre\\bin\\api-ms-win-crt-filesystem-l1-1-0.dll',
+   'BINARY'),
+  ('api-ms-win-crt-time-l1-1-0.dll',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\app\\jre\\bin\\api-ms-win-crt-time-l1-1-0.dll',
+   'BINARY'),
+  ('api-ms-win-crt-convert-l1-1-0.dll',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\app\\jre\\bin\\api-ms-win-crt-convert-l1-1-0.dll',
+   'BINARY'),
+  ('api-ms-win-crt-math-l1-1-0.dll',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\app\\jre\\bin\\api-ms-win-crt-math-l1-1-0.dll',
+   'BINARY'),
+  ('api-ms-win-crt-environment-l1-1-0.dll',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\app\\jre\\bin\\api-ms-win-crt-environment-l1-1-0.dll',
+   'BINARY'),
+  ('api-ms-win-crt-runtime-l1-1-0.dll',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\app\\jre\\bin\\api-ms-win-crt-runtime-l1-1-0.dll',
+   'BINARY'),
+  ('libcrypto-1_1.dll',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\libcrypto-1_1.dll',
+   'BINARY'),
+  ('ucrtbase.dll',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\app\\jre\\bin\\ucrtbase.dll',
+   'BINARY'),
+  ('api-ms-win-crt-utility-l1-1-0.dll',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\app\\jre\\bin\\api-ms-win-crt-utility-l1-1-0.dll',
+   'BINARY'),
+  ('api-ms-win-core-sysinfo-l1-2-0.dll',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\app\\jre\\bin\\api-ms-win-core-sysinfo-l1-2-0.dll',
+   'BINARY'),
+  ('api-ms-win-core-timezone-l1-1-0.dll',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\app\\jre\\bin\\api-ms-win-core-timezone-l1-1-0.dll',
+   'BINARY'),
+  ('api-ms-win-core-synch-l1-1-0.dll',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\app\\jre\\bin\\api-ms-win-core-synch-l1-1-0.dll',
+   'BINARY'),
+  ('api-ms-win-core-kernel32-legacy-l1-1-1.dll',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\app\\jre\\bin\\api-ms-win-core-kernel32-legacy-l1-1-1.dll',
+   'BINARY'),
+  ('api-ms-win-core-synch-l1-2-0.dll',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\app\\jre\\bin\\api-ms-win-core-synch-l1-2-0.dll',
+   'BINARY'),
+  ('api-ms-win-core-heap-l1-1-0.dll',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\app\\jre\\bin\\api-ms-win-core-heap-l1-1-0.dll',
+   'BINARY'),
+  ('api-ms-win-core-fibers-l1-1-1.dll',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\app\\jre\\bin\\api-ms-win-core-fibers-l1-1-1.dll',
+   'BINARY'),
+  ('api-ms-win-core-processthreads-l1-1-0.dll',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\app\\jre\\bin\\api-ms-win-core-processthreads-l1-1-0.dll',
+   'BINARY'),
+  ('api-ms-win-core-memory-l1-1-0.dll',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\app\\jre\\bin\\api-ms-win-core-memory-l1-1-0.dll',
+   'BINARY'),
+  ('api-ms-win-core-file-l2-1-0.dll',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\app\\jre\\bin\\api-ms-win-core-file-l2-1-0.dll',
+   'BINARY'),
+  ('api-ms-win-core-libraryloader-l1-1-0.dll',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\app\\jre\\bin\\api-ms-win-core-libraryloader-l1-1-0.dll',
+   'BINARY'),
+  ('api-ms-win-core-datetime-l1-1-0.dll',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\app\\jre\\bin\\api-ms-win-core-datetime-l1-1-0.dll',
+   'BINARY'),
+  ('api-ms-win-core-util-l1-1-0.dll',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\app\\jre\\bin\\api-ms-win-core-util-l1-1-0.dll',
+   'BINARY'),
+  ('api-ms-win-core-processenvironment-l1-1-0.dll',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\app\\jre\\bin\\api-ms-win-core-processenvironment-l1-1-0.dll',
+   'BINARY'),
+  ('api-ms-win-core-localization-l1-2-0.dll',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\app\\jre\\bin\\api-ms-win-core-localization-l1-2-0.dll',
+   'BINARY'),
+  ('api-ms-win-core-sysinfo-l1-1-0.dll',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\app\\jre\\bin\\api-ms-win-core-sysinfo-l1-1-0.dll',
+   'BINARY'),
+  ('api-ms-win-core-errorhandling-l1-1-0.dll',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\app\\jre\\bin\\api-ms-win-core-errorhandling-l1-1-0.dll',
+   'BINARY'),
+  ('api-ms-win-core-fibers-l1-1-0.dll',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\app\\jre\\bin\\api-ms-win-core-fibers-l1-1-0.dll',
+   'BINARY'),
+  ('api-ms-win-core-namedpipe-l1-1-0.dll',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\app\\jre\\bin\\api-ms-win-core-namedpipe-l1-1-0.dll',
+   'BINARY'),
+  ('api-ms-win-core-console-l1-1-0.dll',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\app\\jre\\bin\\api-ms-win-core-console-l1-1-0.dll',
+   'BINARY'),
+  ('api-ms-win-core-interlocked-l1-1-0.dll',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\app\\jre\\bin\\api-ms-win-core-interlocked-l1-1-0.dll',
+   'BINARY'),
+  ('api-ms-win-core-string-l1-1-0.dll',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\app\\jre\\bin\\api-ms-win-core-string-l1-1-0.dll',
+   'BINARY'),
+  ('api-ms-win-core-handle-l1-1-0.dll',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\app\\jre\\bin\\api-ms-win-core-handle-l1-1-0.dll',
+   'BINARY'),
+  ('api-ms-win-core-rtlsupport-l1-1-0.dll',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\app\\jre\\bin\\api-ms-win-core-rtlsupport-l1-1-0.dll',
+   'BINARY'),
+  ('api-ms-win-core-debug-l1-1-0.dll',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\app\\jre\\bin\\api-ms-win-core-debug-l1-1-0.dll',
+   'BINARY'),
+  ('api-ms-win-core-profile-l1-1-0.dll',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\app\\jre\\bin\\api-ms-win-core-profile-l1-1-0.dll',
+   'BINARY'),
+  ('api-ms-win-core-file-l1-2-0.dll',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\app\\jre\\bin\\api-ms-win-core-file-l1-2-0.dll',
+   'BINARY'),
+  ('api-ms-win-core-processthreads-l1-1-1.dll',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\app\\jre\\bin\\api-ms-win-core-processthreads-l1-1-1.dll',
+   'BINARY'),
+  ('api-ms-win-core-file-l1-1-0.dll',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\app\\jre\\bin\\api-ms-win-core-file-l1-1-0.dll',
+   'BINARY')],
+ [],
+ [],
+ [('base_library.zip',
+   'E:\\A CODING\\LoliCVi\\cvi_port_tool\\build\\cvi_porter\\base_library.zip',
+   'DATA')],
+ [('encodings.zlib_codec',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\zlib_codec.pyc',
+   'PYMODULE'),
+  ('encodings.uu_codec',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\uu_codec.pyc',
+   'PYMODULE'),
+  ('encodings.utf_8_sig',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\utf_8_sig.pyc',
+   'PYMODULE'),
+  ('encodings.utf_8',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\utf_8.pyc',
+   'PYMODULE'),
+  ('encodings.utf_7',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\utf_7.pyc',
+   'PYMODULE'),
+  ('encodings.utf_32_le',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\utf_32_le.pyc',
+   'PYMODULE'),
+  ('encodings.utf_32_be',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\utf_32_be.pyc',
+   'PYMODULE'),
+  ('encodings.utf_32',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\utf_32.pyc',
+   'PYMODULE'),
+  ('encodings.utf_16_le',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\utf_16_le.pyc',
+   'PYMODULE'),
+  ('encodings.utf_16_be',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\utf_16_be.pyc',
+   'PYMODULE'),
+  ('encodings.utf_16',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\utf_16.pyc',
+   'PYMODULE'),
+  ('encodings.unicode_escape',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\unicode_escape.pyc',
+   'PYMODULE'),
+  ('encodings.undefined',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\undefined.pyc',
+   'PYMODULE'),
+  ('encodings.tis_620',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\tis_620.pyc',
+   'PYMODULE'),
+  ('encodings.shift_jisx0213',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\shift_jisx0213.pyc',
+   'PYMODULE'),
+  ('encodings.shift_jis_2004',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\shift_jis_2004.pyc',
+   'PYMODULE'),
+  ('encodings.shift_jis',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\shift_jis.pyc',
+   'PYMODULE'),
+  ('encodings.rot_13',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\rot_13.pyc',
+   'PYMODULE'),
+  ('encodings.raw_unicode_escape',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\raw_unicode_escape.pyc',
+   'PYMODULE'),
+  ('encodings.quopri_codec',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\quopri_codec.pyc',
+   'PYMODULE'),
+  ('encodings.punycode',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\punycode.pyc',
+   'PYMODULE'),
+  ('encodings.ptcp154',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\ptcp154.pyc',
+   'PYMODULE'),
+  ('encodings.palmos',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\palmos.pyc',
+   'PYMODULE'),
+  ('encodings.oem',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\oem.pyc',
+   'PYMODULE'),
+  ('encodings.mbcs',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\mbcs.pyc',
+   'PYMODULE'),
+  ('encodings.mac_turkish',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\mac_turkish.pyc',
+   'PYMODULE'),
+  ('encodings.mac_romanian',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\mac_romanian.pyc',
+   'PYMODULE'),
+  ('encodings.mac_roman',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\mac_roman.pyc',
+   'PYMODULE'),
+  ('encodings.mac_latin2',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\mac_latin2.pyc',
+   'PYMODULE'),
+  ('encodings.mac_iceland',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\mac_iceland.pyc',
+   'PYMODULE'),
+  ('encodings.mac_greek',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\mac_greek.pyc',
+   'PYMODULE'),
+  ('encodings.mac_farsi',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\mac_farsi.pyc',
+   'PYMODULE'),
+  ('encodings.mac_cyrillic',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\mac_cyrillic.pyc',
+   'PYMODULE'),
+  ('encodings.mac_croatian',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\mac_croatian.pyc',
+   'PYMODULE'),
+  ('encodings.mac_arabic',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\mac_arabic.pyc',
+   'PYMODULE'),
+  ('encodings.latin_1',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\latin_1.pyc',
+   'PYMODULE'),
+  ('encodings.kz1048',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\kz1048.pyc',
+   'PYMODULE'),
+  ('encodings.koi8_u',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\koi8_u.pyc',
+   'PYMODULE'),
+  ('encodings.koi8_t',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\koi8_t.pyc',
+   'PYMODULE'),
+  ('encodings.koi8_r',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\koi8_r.pyc',
+   'PYMODULE'),
+  ('encodings.johab',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\johab.pyc',
+   'PYMODULE'),
+  ('encodings.iso8859_9',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\iso8859_9.pyc',
+   'PYMODULE'),
+  ('encodings.iso8859_8',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\iso8859_8.pyc',
+   'PYMODULE'),
+  ('encodings.iso8859_7',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\iso8859_7.pyc',
+   'PYMODULE'),
+  ('encodings.iso8859_6',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\iso8859_6.pyc',
+   'PYMODULE'),
+  ('encodings.iso8859_5',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\iso8859_5.pyc',
+   'PYMODULE'),
+  ('encodings.iso8859_4',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\iso8859_4.pyc',
+   'PYMODULE'),
+  ('encodings.iso8859_3',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\iso8859_3.pyc',
+   'PYMODULE'),
+  ('encodings.iso8859_2',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\iso8859_2.pyc',
+   'PYMODULE'),
+  ('encodings.iso8859_16',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\iso8859_16.pyc',
+   'PYMODULE'),
+  ('encodings.iso8859_15',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\iso8859_15.pyc',
+   'PYMODULE'),
+  ('encodings.iso8859_14',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\iso8859_14.pyc',
+   'PYMODULE'),
+  ('encodings.iso8859_13',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\iso8859_13.pyc',
+   'PYMODULE'),
+  ('encodings.iso8859_11',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\iso8859_11.pyc',
+   'PYMODULE'),
+  ('encodings.iso8859_10',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\iso8859_10.pyc',
+   'PYMODULE'),
+  ('encodings.iso8859_1',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\iso8859_1.pyc',
+   'PYMODULE'),
+  ('encodings.iso2022_kr',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\iso2022_kr.pyc',
+   'PYMODULE'),
+  ('encodings.iso2022_jp_ext',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\iso2022_jp_ext.pyc',
+   'PYMODULE'),
+  ('encodings.iso2022_jp_3',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\iso2022_jp_3.pyc',
+   'PYMODULE'),
+  ('encodings.iso2022_jp_2004',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\iso2022_jp_2004.pyc',
+   'PYMODULE'),
+  ('encodings.iso2022_jp_2',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\iso2022_jp_2.pyc',
+   'PYMODULE'),
+  ('encodings.iso2022_jp_1',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\iso2022_jp_1.pyc',
+   'PYMODULE'),
+  ('encodings.iso2022_jp',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\iso2022_jp.pyc',
+   'PYMODULE'),
+  ('encodings.idna',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\idna.pyc',
+   'PYMODULE'),
+  ('encodings.hz',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\hz.pyc',
+   'PYMODULE'),
+  ('encodings.hp_roman8',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\hp_roman8.pyc',
+   'PYMODULE'),
+  ('encodings.hex_codec',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\hex_codec.pyc',
+   'PYMODULE'),
+  ('encodings.gbk',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\gbk.pyc',
+   'PYMODULE'),
+  ('encodings.gb2312',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\gb2312.pyc',
+   'PYMODULE'),
+  ('encodings.gb18030',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\gb18030.pyc',
+   'PYMODULE'),
+  ('encodings.euc_kr',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\euc_kr.pyc',
+   'PYMODULE'),
+  ('encodings.euc_jp',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\euc_jp.pyc',
+   'PYMODULE'),
+  ('encodings.euc_jisx0213',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\euc_jisx0213.pyc',
+   'PYMODULE'),
+  ('encodings.euc_jis_2004',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\euc_jis_2004.pyc',
+   'PYMODULE'),
+  ('encodings.cp950',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\cp950.pyc',
+   'PYMODULE'),
+  ('encodings.cp949',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\cp949.pyc',
+   'PYMODULE'),
+  ('encodings.cp932',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\cp932.pyc',
+   'PYMODULE'),
+  ('encodings.cp875',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\cp875.pyc',
+   'PYMODULE'),
+  ('encodings.cp874',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\cp874.pyc',
+   'PYMODULE'),
+  ('encodings.cp869',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\cp869.pyc',
+   'PYMODULE'),
+  ('encodings.cp866',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\cp866.pyc',
+   'PYMODULE'),
+  ('encodings.cp865',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\cp865.pyc',
+   'PYMODULE'),
+  ('encodings.cp864',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\cp864.pyc',
+   'PYMODULE'),
+  ('encodings.cp863',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\cp863.pyc',
+   'PYMODULE'),
+  ('encodings.cp862',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\cp862.pyc',
+   'PYMODULE'),
+  ('encodings.cp861',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\cp861.pyc',
+   'PYMODULE'),
+  ('encodings.cp860',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\cp860.pyc',
+   'PYMODULE'),
+  ('encodings.cp858',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\cp858.pyc',
+   'PYMODULE'),
+  ('encodings.cp857',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\cp857.pyc',
+   'PYMODULE'),
+  ('encodings.cp856',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\cp856.pyc',
+   'PYMODULE'),
+  ('encodings.cp855',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\cp855.pyc',
+   'PYMODULE'),
+  ('encodings.cp852',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\cp852.pyc',
+   'PYMODULE'),
+  ('encodings.cp850',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\cp850.pyc',
+   'PYMODULE'),
+  ('encodings.cp775',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\cp775.pyc',
+   'PYMODULE'),
+  ('encodings.cp737',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\cp737.pyc',
+   'PYMODULE'),
+  ('encodings.cp720',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\cp720.pyc',
+   'PYMODULE'),
+  ('encodings.cp500',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\cp500.pyc',
+   'PYMODULE'),
+  ('encodings.cp437',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\cp437.pyc',
+   'PYMODULE'),
+  ('encodings.cp424',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\cp424.pyc',
+   'PYMODULE'),
+  ('encodings.cp273',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\cp273.pyc',
+   'PYMODULE'),
+  ('encodings.cp1258',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\cp1258.pyc',
+   'PYMODULE'),
+  ('encodings.cp1257',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\cp1257.pyc',
+   'PYMODULE'),
+  ('encodings.cp1256',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\cp1256.pyc',
+   'PYMODULE'),
+  ('encodings.cp1255',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\cp1255.pyc',
+   'PYMODULE'),
+  ('encodings.cp1254',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\cp1254.pyc',
+   'PYMODULE'),
+  ('encodings.cp1253',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\cp1253.pyc',
+   'PYMODULE'),
+  ('encodings.cp1252',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\cp1252.pyc',
+   'PYMODULE'),
+  ('encodings.cp1251',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\cp1251.pyc',
+   'PYMODULE'),
+  ('encodings.cp1250',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\cp1250.pyc',
+   'PYMODULE'),
+  ('encodings.cp1140',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\cp1140.pyc',
+   'PYMODULE'),
+  ('encodings.cp1125',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\cp1125.pyc',
+   'PYMODULE'),
+  ('encodings.cp1026',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\cp1026.pyc',
+   'PYMODULE'),
+  ('encodings.cp1006',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\cp1006.pyc',
+   'PYMODULE'),
+  ('encodings.cp037',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\cp037.pyc',
+   'PYMODULE'),
+  ('encodings.charmap',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\charmap.pyc',
+   'PYMODULE'),
+  ('encodings.bz2_codec',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\bz2_codec.pyc',
+   'PYMODULE'),
+  ('encodings.big5hkscs',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\big5hkscs.pyc',
+   'PYMODULE'),
+  ('encodings.big5',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\big5.pyc',
+   'PYMODULE'),
+  ('encodings.base64_codec',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\base64_codec.pyc',
+   'PYMODULE'),
+  ('encodings.ascii',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\ascii.pyc',
+   'PYMODULE'),
+  ('encodings.aliases',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\aliases.pyc',
+   'PYMODULE'),
+  ('encodings',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\encodings\\__init__.pyc',
+   'PYMODULE'),
+  ('ntpath',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\ntpath.pyc',
+   'PYMODULE'),
+  ('weakref',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\weakref.pyc',
+   'PYMODULE'),
+  ('genericpath',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\genericpath.pyc',
+   'PYMODULE'),
+  ('operator',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\operator.pyc',
+   'PYMODULE'),
+  ('sre_parse',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\sre_parse.pyc',
+   'PYMODULE'),
+  ('_collections_abc',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\_collections_abc.pyc',
+   'PYMODULE'),
+  ('warnings',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\warnings.pyc',
+   'PYMODULE'),
+  ('re',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\re.pyc',
+   'PYMODULE'),
+  ('types',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\types.pyc',
+   'PYMODULE'),
+  ('codecs',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\codecs.pyc',
+   'PYMODULE'),
+  ('posixpath',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\posixpath.pyc',
+   'PYMODULE'),
+  ('sre_constants',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\sre_constants.pyc',
+   'PYMODULE'),
+  ('collections.abc',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\collections\\abc.pyc',
+   'PYMODULE'),
+  ('collections',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\collections\\__init__.pyc',
+   'PYMODULE'),
+  ('abc',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\abc.pyc',
+   'PYMODULE'),
+  ('linecache',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\linecache.pyc',
+   'PYMODULE'),
+  ('reprlib',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\reprlib.pyc',
+   'PYMODULE'),
+  ('_weakrefset',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\_weakrefset.pyc',
+   'PYMODULE'),
+  ('stat',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\stat.pyc',
+   'PYMODULE'),
+  ('copyreg',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\copyreg.pyc',
+   'PYMODULE'),
+  ('enum',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\enum.pyc',
+   'PYMODULE'),
+  ('locale',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\locale.pyc',
+   'PYMODULE'),
+  ('keyword',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\keyword.pyc',
+   'PYMODULE'),
+  ('sre_compile',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\sre_compile.pyc',
+   'PYMODULE'),
+  ('functools',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\functools.pyc',
+   'PYMODULE'),
+  ('heapq',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\heapq.pyc',
+   'PYMODULE'),
+  ('io',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\io.pyc',
+   'PYMODULE'),
+  ('traceback',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\traceback.pyc',
+   'PYMODULE'),
+  ('os',
+   'C:\\Users\\Ispark\\AppData\\Roaming\\TRAE SOLO '
+   'CN\\ModularData\\ai-agent\\vm\\tools\\python\\python310.zip\\os.pyc',
+   'PYMODULE')])

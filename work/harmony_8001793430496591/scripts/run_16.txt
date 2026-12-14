@@ -1,0 +1,1 @@
+x  if ! /bin/ffmpeg -v error -err_detect explode -i "$PART" \

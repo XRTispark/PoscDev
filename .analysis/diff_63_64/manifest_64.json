@@ -1,0 +1,268 @@
+{
+  "appName": "计算器",
+  "version": "0.5.64",
+  "appid": "8001687764241362",
+  "icon": "ios_icon.png",
+  "quickjs": {
+    "version": "20200705",
+    "bigNum": false
+  },
+  "cert": {
+    "app.js.bin": {
+      "size": 1334,
+      "md5": "9f043a5a0516dedfbbee5d6fe601403b"
+    },
+    "base-83b969dd.js.bin": {
+      "size": 21490,
+      "md5": "a4e49f3bd42ea7ab9bf770a8dfc8aa56"
+    },
+    "host-page-class-6e6435e0.js.bin": {
+      "size": 745,
+      "md5": "e906544541571dcc3b7f73e6ef00f2ad"
+    },
+    "index.js.bin": {
+      "size": 995607,
+      "md5": "273ed7aa83bc5491191f2d76c6fe0c7f"
+    },
+    "lab.js.bin": {
+      "size": 3668,
+      "md5": "2a9de8c89f2cf21a5f65de55137dd79f"
+    },
+    "lifecycle-ffba07ae.js.bin": {
+      "size": 84,
+      "md5": "f8738ccb9d495e4288c26e1a4e5e8252"
+    },
+    "player.js.bin": {
+      "size": 52499,
+      "md5": "5817e64042210bed0767aa2b2a7bb91f"
+    },
+    "tools_video.js.bin": {
+      "size": 151,
+      "md5": "082af2d079802c244dfd37683f14f841"
+    },
+    "images/0bfd2de0fe020bb16fc1e3dd084e6c69.png": {
+      "size": 3008,
+      "md5": "aaee36c5f99efaaeb1b8bddd01b03af6"
+    },
+    "images/5dbbdde87df91106da66c7368945c9a9.png": {
+      "size": 2164,
+      "md5": "0c4e7fcf288e6ff5cfb7dcc6923e2890"
+    },
+    "images/f51d14ca9a533d0252744210286c9205.png": {
+      "size": 2007,
+      "md5": "3d4a6ecaee023bfd933ec779e3572415"
+    },
+    "libs/libjsapi_bridge.so": {
+      "size": 5961328,
+      "md5": "b298cde5dd047579ec6335cc2c783724"
+    },
+    "libs/libjsapi_framelab.so": {
+      "size": 27016,
+      "md5": "a9c5e4bb529bd1382e03992046a87838"
+    },
+    "libs/libjsapi_labcores.so": {
+      "size": 104968,
+      "md5": "6c59e701626744c45e2f47a313c44612"
+    },
+    "rime/THIRD_PARTY_NOTICES.md": {
+      "size": 1067,
+      "md5": "2a01a3950d73e7f6642e153cfee9b4cb"
+    },
+    "rime/package.json": {
+      "size": 2193,
+      "md5": "084a34fb3188285b8e744f209bfa04d3"
+    },
+    "rime/licenses/boost-1.0.txt": {
+      "size": 1338,
+      "md5": "e4224ccaecb14d942c71d31bef20d78c"
+    },
+    "rime/licenses/leveldb-BSD-3-Clause.txt": {
+      "size": 1484,
+      "md5": "92d1b128950b11ba8495b64938fc164d"
+    },
+    "rime/licenses/marisa-trie-COPYING.md": {
+      "size": 2275,
+      "md5": "e759fcb612bd54a9ec6984d95014742b"
+    },
+    "rime/licenses/miniz-MIT.txt": {
+      "size": 1162,
+      "md5": "c41ee907cd38d2dac24eda44bd95ce35"
+    },
+    "rime/licenses/librime-BSD-3-Clause.txt": {
+      "size": 1513,
+      "md5": "e644d7ab18e9e31eb61c7574b714b7e5"
+    },
+    "rime/licenses/opencc-Apache-2.0.txt": {
+      "size": 9164,
+      "md5": "c068b8021fd4a49b66661a38e51f8629"
+    },
+    "rime/licenses/yaml-cpp-MIT.txt": {
+      "size": 1061,
+      "md5": "6a8aaf0595c2efc1a9c2e0913e9c1a2c"
+    },
+    "rime/licenses/wanxiang-pinyin-CC-BY-4.0.txt": {
+      "size": 18656,
+      "md5": "527dc6cad772ccb187d5bfe5af738204"
+    },
+    "assets/runtime/loli-frame-gpu": {
+      "size": 137768,
+      "md5": "a563f2f88e6ac09039c5d196a403f744"
+    },
+    "assets/runtime/loli-frame-lab": {
+      "size": 4273296,
+      "md5": "ade1f8da82b86497d9e3303b56777584"
+    },
+    "assets/runtime/assets/CJK-LICENSE.txt": {
+      "size": 1250,
+      "md5": "d90745632447b44a241d647b5b580788"
+    },
+    "assets/runtime/assets/CJK.ttf": {
+      "size": 4033420,
+      "md5": "ebc9b34d64380c1221b3f8a326475ca8"
+    },
+    "assets/runtime/assets/DejaVuSans.ttf": {
+      "size": 759720,
+      "md5": "18756952572508cb0948b3a884128a0f"
+    },
+    "assets/runtime/assets/FONT-LICENSE.txt": {
+      "size": 3859,
+      "md5": "425865e1c534c5788b1341d401f131d9"
+    },
+    "assets/runtime/assets/FREETYPE-LICENSE.txt": {
+      "size": 6743,
+      "md5": "9f37b4e6afa3fef9dba8932b16bd3f97"
+    },
+    "assets/runtime/assets/ios_icon.png": {
+      "size": 4327,
+      "md5": "ad25d1b4a42caabcfa64d543fbd2c8bc"
+    },
+    "assets/runtime/assets/NOTO-OFL.txt": {
+      "size": 4388,
+      "md5": "9e6561baca2756628871baf0c1e23539"
+    },
+    "assets/runtime/assets/orbit.svg": {
+      "size": 548,
+      "md5": "63881bb3dae3faf950131bb9092f1ad7"
+    },
+    "assets/runtime/assets/theme.css": {
+      "size": 1845,
+      "md5": "04c3471aa17db1a877e8e030a6f26040"
+    },
+    "assets/runtime/assets/mobile/bili-wordmark.png": {
+      "size": 5616,
+      "md5": "d1a34598e511f6bd72431072fba9d349"
+    },
+    "assets/runtime/assets/desktop/chaty1.png": {
+      "size": 5149,
+      "md5": "5c1fac06c0082aac19b879f053cda685"
+    },
+    "assets/runtime/assets/desktop/bili5.png": {
+      "size": 4331,
+      "md5": "5b7f1e7a2ac951dd3dcec2e0cbf50787"
+    },
+    "assets/runtime/assets/desktop/files1.png": {
+      "size": 4718,
+      "md5": "1805f9801217410e95cf78859759c0fc"
+    },
+    "assets/runtime/assets/desktop/music1.png": {
+      "size": 6924,
+      "md5": "f7ccf5c58247a4fcec432b6af7a4c665"
+    },
+    "assets/runtime/assets/desktop/assis0.png": {
+      "size": 7595,
+      "md5": "3bf098c57c60db964fe8b41a51993d99"
+    },
+    "assets/runtime/assets/desktop/qq2.png": {
+      "size": 5646,
+      "md5": "58b4053e7019ea6da96f41ea104e9c92"
+    },
+    "assets/runtime/assets/desktop/novel.png": {
+      "size": 5176,
+      "md5": "f177f4ca409e2b7977186dab89906fb8"
+    },
+    "assets/runtime/assets/desktop/shop2.png": {
+      "size": 36873,
+      "md5": "033c3bdfe28abc20fb58a4bf2a59809a"
+    },
+    "assets/runtime/assets/desktop/settings1.png": {
+      "size": 6549,
+      "md5": "937807a51bfd414ecf4a7f025d3bbe4d"
+    },
+    "assets/runtime/assets/desktop/timetable1.png": {
+      "size": 4801,
+      "md5": "7da232f8ecd4086312457efb128dd393"
+    },
+    "assets/runtime/assets/desktop/tools0.png": {
+      "size": 6143,
+      "md5": "2315df57215a685405c6a8388ec511f7"
+    },
+    "assets/runtime/assets/desktop/xc1.png": {
+      "size": 5714,
+      "md5": "5ad6271f1d15e28d21fa2a732d905d1b"
+    },
+    "assets/runtime/assets/desktop/xj1.png": {
+      "size": 5418,
+      "md5": "f915d62b305879f2d048c5c37139ba18"
+    },
+    "assets/runtime/assets/desktop/yuanchengkongzhi.icon.png": {
+      "size": 5058,
+      "md5": "53d009c6121e3f58e46bfb2dd7db6bb8"
+    },
+    "assets/runtime/assets/ports/angry.jpg": {
+      "size": 197622,
+      "md5": "abb78d713a62362acd77b2e9dcb9b399"
+    },
+    "assets/runtime/assets/ports/awkward.jpg": {
+      "size": 187701,
+      "md5": "c48458cc7e3f27fbce4a2257522d7c10"
+    },
+    "assets/runtime/assets/ports/bf.png": {
+      "size": 2164,
+      "md5": "0c4e7fcf288e6ff5cfb7dcc6923e2890"
+    },
+    "assets/runtime/assets/ports/confused.jpg": {
+      "size": 196131,
+      "md5": "1ab0b905d171aa1c2f63435d19b6fe23"
+    },
+    "assets/runtime/assets/ports/hug.jpg": {
+      "size": 192630,
+      "md5": "f55bed1ae036afe87338e229cb71a959"
+    },
+    "assets/runtime/assets/ports/hmph.jpg": {
+      "size": 203782,
+      "md5": "08c15e7310e7edcbdda90a74c07a7596"
+    },
+    "assets/runtime/assets/ports/peek.jpg": {
+      "size": 144855,
+      "md5": "9224fac4e6467885f927fce0fd26fe08"
+    },
+    "assets/runtime/assets/ports/scared.jpg": {
+      "size": 179314,
+      "md5": "16d777017cd4ae15fd66382384e94d3a"
+    },
+    "assets/runtime/assets/ports/play.png": {
+      "size": 2007,
+      "md5": "3d4a6ecaee023bfd933ec779e3572415"
+    },
+    "assets/runtime/assets/ports/sob.jpg": {
+      "size": 309829,
+      "md5": "5e8b4abf8509b31097db37618f540abe"
+    },
+    "assets/runtime/assets/ports/shy.jpg": {
+      "size": 213472,
+      "md5": "faa91a47f89f89dfd692c2598c3527be"
+    },
+    "assets/runtime/assets/ports/speechless.jpg": {
+      "size": 127718,
+      "md5": "33c2402aeb224ee507a492d4fa6fabcf"
+    },
+    "assets/runtime/assets/ports/wow.jpg": {
+      "size": 206723,
+      "md5": "172524bebcfd367ea8d443bd64138460"
+    },
+    "assets/runtime/assets/ports/yuanchengkongzhi.icon.png": {
+      "size": 5058,
+      "md5": "53d009c6121e3f58e46bfb2dd7db6bb8"
+    }
+  }
+}

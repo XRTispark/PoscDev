@@ -1,0 +1,760 @@
+0x000004	app.js
+0x000062	$falcon
+0x00006a	Page
+0x000072	off
+0x000076	trigger
+0x00007e	setTimeout
+0x000089	setInterval
+0x000095	clearTimeout
+0x0000a2	clearInterval
+0x0000b0	release
+sleep
+0x0000be	onLoad
+0x0000c5	onNewOptions
+0x0000d2	onShow
+0x0000d9	onHide
+0x0000e0	onUnload(beforeVueInstantiate
+0x0000fe	App
+0x000102	onLaunch
+0x00010b	onDestroy*requestAnimationFrame(cancelAnimationFrame
+0x000140	window
+0x000147	console
+0x00014f	log
+0x000153	production
+0x00015e	NODE_ENV
+0x000167	env
+0x00016b	process
+0x000173	yuki
+icatw
+0x00017e	lolicon
+0x000189	Pixiv Yuki%
+0x000196	:g 
+0x000198	 Pixiv 
+0x0001a7	c;u
+0x0001ac	+T\O
+0x0001b3	Oo`	
+0x0001b9	descFhttps://pixiv.yuki.sh/api/recommend
+0x0001e2	endpoint
+0x0001eb	type
+0x0001f0	key	
+0x0001f7	V{|
+0x0001fb	W
+label
+0x000203	select
+0x00020a	JSON 
+0x000214	penc
+0x000219	json	
+0x00021f	VGr
+0x000227	img
+0x00022b	options
+0x000233	size	
+0x000239	VGr:\
+0x000245	 regular
+0x000262	 small
+0x000279	 original
+0x00029a	WT
+0x0002a0	 i.pixiv.re
+0x0002b7	placeholder
+0x0002d0	hint
+0x0002e0	fieldsA
+0x0002e7	ACG 
+0x0002f8	
+N8n
+0x000303	k!k
+0x000310	|https://img.xjh.me/random_img.php?type=bg&ctype=acg&return=302
+0x000350	direct	
+0x000358	VGreg
+0x000369	xjh ACG
+0x000371	xjh-acg
+0x000379	paugram
+0x000381	$N*N
+0x00038a	[Km
+0x000391	 jpeg
+0x00039c	Lolicon%P
+0x0003bb	S	c
+0x0003bf	h~{[{	
+0x0003c8	>https://api.lolicon.app/setu/v2
+0x0003e9	tag	
+0x0003f6	Yuzz=
+0x00040e	+s3
+0x000416	Spe
+0x000423	:y 
+0x000425	 OR
+0x00042c	r18
+0x000435	hQt^
+0x000443	 R18
+0x00044b	Dhttps://api.paugram.com/wallpaper/
+0x00046f	Global$/userdisk/Pictures"/userdisk/Picture"/userdisk/picture$/userdisk/Favorite$/userdisk/favorite
+timer
+0x0004dc	data
+0x0004e1	waitText
+0x0004ea	saveDirName
+0x0004f6	noticeLines
+0x000502	fsZoomText
+0x00050d	fsCanIn
+0x000515	fsCanOut
+0x00051e	fsCanvasStyle
+0x00052c	computed
+0x000535	created
+0x00053d	beforeDestroy
+0x00054b	loadAll
+0x000553	persist
+0x00055b	applySource
+0x000567	loadDur
+0x00056f	switchSource
+0x00057c	shortName
+0x000586	tabClass
+0x00058f	optClass
+0x000598	optTextClass
+0x0005a5	pickOption
+0x0005b0	editField
+0x0005ba	startWait
+0x0005c4	stopWait
+0x0005cd	recordDur
+0x0005d7	upgradeToBig
+0x0005e4	maybeStopWait
+0x0005f2	fetchImage
+0x0005fd	waitForPaint
+0x00060a	onImgLoad
+0x000614	onImgError
+0x00061f	toggleSaveDir
+0x00062d	noop
+0x000632	showHelp
+0x00063b	closeHelp
+0x000645	openFullscreen
+0x000654	closeFullscreen
+0x000664	onStageClick
+0x000671	stopFsAnim
+0x00067c	clampFs
+0x000684	animateFs
+0x00068e	zoomIn
+0x000695	zoomOut
+0x00069d	zoomReset
+0x0006a7	onFsTouchStart
+0x0006b6	onFsTouchMove
+0x0006c4	onFsTouchEnd
+0x0006d1	download
+0x0006da	saveViaLocal
+0x0006e7	saveFrom
+0x0006f0	saveAskNow
+0x0006fb	saveAskWait
+0x000707	saveAskCancel
+0x000715	methods
+0x00071d	_withStripped
+0x00072b	render
+0x000732	staticRenderFns
+0x000742	_compiled
+0x00074c	data-v-58bc789a
+0x00075c	_scopeId
+0x000765	themes
+0x00076c	assign
+0x000773	16px
+0x000778	fontSize
+0x000781	#34495e
+color
+0x00078f	text
+0x000794	center
+0x00079b	justifyContent
+0x0007aa	alignItems
+0x0007b5	wrapper
+0x0007bd	10px
+0x0007c2	marginTop
+0x0007cc	8px
+0x0007d0	marginRight
+0x0007dc	marginBottom
+0x0007e9	marginLeft
+0x0007f4	paddingTop
+0x0007ff	12px
+0x000804	paddingRight
+0x000811	paddingBottom
+0x00081f	paddingLeft
+0x00082b	24px
+0x000830	#727272
+0x000838	borderRadius&0px 0px 5px #646566 boxShadow:active
+0x00086a	44px
+0x00086f	height
+0x000876	btn
+0x00087a	1020px
+width
+240px
+0x00088d	column
+0x000894	flexDirection
+0x0008a2	#f5f6f8
+0x0008aa	backgroundColor
+0x0008ba	root
+0x0008bf	row
+0x0008c3	#2c3e50
+0x0008cb	topbar
+0x0008d2	22px
+0x0008d7	#ffffff
+0x0008df	bold
+0x0008e4	fontWeight
+0x0008ef	20px
+title
+0x0008fa	tabs
+0x0008ff	40px
+0x000904	14px
+0x000909	tab
+0x00090d	#41b883
+tabOn
+0x00091b	#44566b
+0x000923	tabOff
+0x00092a	tab-text
+196px
+0x000939	body
+620px
+0x000944	left
+604px
+146px
+0x000955	#e8eaed
+0x00095d	img-box
+564px
+0x00096b	img-notice
+0x000976	6px
+0x00097a	26px
+0x00097f	lineHeight
+0x00098a	#5b6b7c
+0x000992	textAlign
+0x00099c	notice-line
+0x0009a8	18px
+0x0009ad	#8892a0
+0x0009b5	img-placeholder
+0x0009c5	absolute
+0x0009ce	position
+0x0009d7	58px
+0x0009dc	top
+0x0009e0	30px
+0x0009e5	loading-text
+0x0009f2	4px
+0x0009f6	13px
+0x0009fb	#55606e
+lines
+0x000a09	ellipsis
+0x000a12	textOverflow
+0x000a1f	meta-text
+112px
+0x000a2f	34px,rgba(255,255,255,0.88)
+0x000a4b	wait-wrap
+590px
+0x000a5b	#33404f
+0x000a63	wait-text
+200px rgba(0,0,0,0.62)
+0x000a84	fs-prog
+0x000a8c	1000px
+0x000a93	fs-prog-text
+400px
+right
+384px
+0x000ab2	96px
+0x000ab7	flex-start
+0x000ac2	field-row
+0x000acc	90px
+0x000ad1	15px
+0x000ad6	field-label
+294px
+0x000ae8	wrap
+0x000aed	flexWrap
+0x000af6	select-box
+0x000b01	opt
+optOn
+0x000b0b	#e0e4ea
+0x000b13	optOff
+0x000b1a	optTextOn
+0x000b24	optTextOff
+0x000b2f	1px
+0x000b33	borderWidth
+solid
+0x000b45	borderStyle
+0x000b51	#ccd2da
+0x000b59	borderColor
+0x000b65	input-box
+0x000b6f	input-value
+0x000b7b	actions
+0x000b83	btn-main
+0x000b8c	#5a8dee
+0x000b94	btn-sub
+0x000b9c	btn-text
+0x000ba5	#e67e22
+0x000bad	#cfd6df
+0x000bb5	help-btn
+0x000bbe	help-q
+900px
+210px
+0x000bd1	help-modal
+0x000bdc	2px
+0x000be0	help-panel
+876px
+0x000bf1	17px
+0x000bf6	help-title
+0x000c01	help-body
+0x000c0b	help-line
+helpP
+338px
+0x000c21	help-close
+0x000c2c	help-close-text
+760px
+110px
+0x000c48	ask-modal
+0x000c52	ask-panel
+736px
+0x000c62	ask-title
+0x000c6c	ask-row
+0x000c74	ask-btn
+0x000c7c	#4a90d9
+0x000c84	ask-main
+230px
+0x000c93	28px
+0x000c98	ask-wait
+0x000ca1	#95a5a6
+0x000ca9	ask-cancel
+0x000cb4	ask-text
+0x000cbd	#000000 fullscreen-layer
+0x000cd6	space-between rgba(0,0,0,0.55)
+0x000cf5	fs-bar
+0x000cfc	#cccccc
+0x000d04	fs-zoom-text
+0x000d11	fs-btns
+0x000d19	fs-btn
+0x000d20	#3a3f46
+0x000d28	fs-btn-on
+0x000d32	#26292d
+0x000d3a	fs-btn-off
+0x000d45	fs-btn-reset
+0x000d52	#4a4f57
+0x000d5a	fs-btn-close
+0x000d67	fs-btn-text
+0x000d73	hidden
+0x000d7a	overflow
+0x000d83	fs-stage
+0x000d8c	fs-canvas
+0x000d96	fullscreen-img
+style2src/pages/index/index.vue
+0x000dc5	__file*pages/index/index.vue
+pages
+0x000de8	almond_platform
+0x000df8	apollo_platform
+0x000e08	cherry_platform
+0x000e18	coco_platform
+0x000e26	d2_platform
+0x000e32	d3_platform
+0x000e3e	exam_platform
+0x000e4c	hermes_platform(hermes_plus_platform
+0x000e71	kiwi_platform
+0x000e7f	mango_platform
+0x000e8e	melon_platform
+0x000e9d	olive_platform
+0x000eac	orange_platform
+0x000ebc	p6_platform
+0x000ec8	peach_platform
+0x000ed7	pear_platform$pineapple_platform
+0x000ef8	plum_platform popcorn_platform
+0x000f17	x3s_platform
+0x000f24	y02_1_platform
+0x000f33	y02_platform
+0x000f40	y03_platform
+0x000f4d	y05_platform
+0x000f5a	y06_platform
+0x000f67	y07_platform
+0x000f74	y08_platform
+0x000f81	y09_platform
+0x000f8e	y09p_platform
+0x000f9c	y11_platform
+0x000fa9	y24_platform
+0x000fb6	addDesktop
+props
+0x000fc7	styles
+0x000fce	lessPaths
+0x000fd8	src
+0x000fdc	@
+alias
+0x000fe4	randompic
+1.7.9
+0x000ff4	version isSingleJsBundle
+0x00100d	__AppClazz&__loadModuleDefault
+0x00102c	__pages
+0x001034	falconOnTokens
+0x001043	timeoutTokens
+0x001051	intervalTokens
+0x001060	push
+0x001065	eventMap
+0x00106e	map
+0x001072	findIndex
+0x00107c	callback
+clear
+$root
+0x001091	$workspace
+0x00109c	$appid.useDefaultBasePageClass
+floor
+0x0010c1	random
+0x0010c8	indexOf
+0x0010d4	_t=
+0x0010d8	now$encodeURIComponent
+0x0010f1	c/540x540_70/
+0x0010ff	fileExists
+0x00110a	exists
+0x001113	filter
+mkdir
+jsapi
+0x001126	storage
+0x00112e	getStorage
+error
+parse
+0x001145	setStorage
+0x001150	stringify
+0x00115a	test
+0x00115f	readdir
+0x001167	readdir-fail
+0x001174	isArray
+0x00117c	bad-list
+slice
+0x00118b	sort
+0x001193	-
+round
+0x00119b	http
+0x0011a0	request
+0x0011a8	no-http-request
+0x0011b8	race
+0x0011bd	url
+0x0011c1	GET
+0x0011c5	method
+0x0011cc	timeout 
+0x0011d8	result
+0x0011df	warn
+0x0011e4	[RP] json 
+0x0011ef	ms len=
+0x0011f7	 ok
+0x0011fb	 head=
+0x001202	replace
+0x00120c	not-json 
+0x001216	throw 
+0x00121d	downloadFile
+0x00122a	no-downloadFile
+0x00123a	savePath
+0x001243	no-path 
+0x00124c	not-on-disk 
+0x001259	[RP] dl 
+0x001262	ms -> 
+0x00126d	}T-N
+0x001277	X[]
+0x00127c	path
+0x001281	landed
+0x001288	stat
+0x00128d	changedTouches
+0x00129c	touches
+0x0012a4	screenX
+pageX
+0x0012b2	screenY
+pageY
+0x0012c0	sourceIds
+0x0012ca	curSource
+0x0012d4	cfgMap
+0x0012db	curCfg
+0x0012e2	imgUrl
+0x0012e9	imgMeta
+0x0012fc	VGr0
+0x001306	imgHint
+0x00130e	loading
+0x001316	busy
+0x00131b	remoteUrl
+0x001325	bigUrl
+0x00132c	bigPath
+0x001334	thumbPath
+0x00133e	localMs
+0x001346	fallbackUrl
+0x001352	fellBack
+0x00135b	imgKey
+0x001362	waiting
+0x00136a	waitSec
+0x001372	durHist
+0x00137a	durBigHist
+etaMs
+0x00138b	helpShow
+0x001394	clsgJ
+0x0013be	/PID/
+0x0013c9	h~{
+0x0013cf	Q>f:y
+0x0013e3	\ch
+0x0013ee	 5~10 
+0x001424	N _
+0x001428	[te:\
+0x001436	l	g\O
+0x00144f	v/f 
+0x001452	 392KB~855KB 
+0x00147f	S	g
+0x001484	 10KB/s
+0x001499	f>f
+0x00149d	fba
+0x0014aa	e8^(u
+0x0014bb	penc0
+0x0014c4	 	g\O
+0x0014d0	0_N
+0x0014e9	0N(W
+0x0014ef	a/f
+0x001507	Q0
+0x001510	eHr
+0x001520	_1Y%
+0x00152a	VGrW[
+0x001547	,gHr
+0x001552	helpLines
+0x00155c	upgrading
+0x001566	bigShown
+0x00156f	pendingThumb
+0x00157c	pendingBig
+0x001587	saveAsk
+0x00158f	saveAfterBig
+0x00159c	picture
+0x0015a4	saveDir
+0x0015ac	mixSeq
+0x0015b3	fullscreen
+0x0015be	fsScale
+0x0015c6	fsX
+0x0015ca	fsY
+0x0015ce	fsTimer
+0x0015d6	fsDrag
+0x0015dd	fsSuppress
+0x0015e8	editingKey
+0x0015f3	-N 
+0x0015f8	]I{ 
+0x00160f	max
+0x00162c	S0O
+0x00163a	notice
+0x001646	translate(
+0x001651	px, 
+0x001656	px) scale(
+0x001663	transform
+0x00166d	center center
+0x00167b	transformOrigin0[RP] BUILD=1.7.9 created textEditFinished6[RP] registerTextEdit FAIL 
+0x0016d1	call
+0x0016d6	cfg_
+0x0016db	save_dir
+0x0016e4	favorite
+0x0016ed	dur_
+0x0016f2	durbig_
+0x0016fa	Yuki
+0x0016ff	Gateway
+0x001707	Setu
+0x00170c	setu
+0x001711	tab tabOn
+0x00171b	tab tabOff
+0x001726	opt optOn
+0x001730	opt optOff
+0x001742	find
+0x001747	startTextEdit
+0x001755	ZhCnPreferred
+0x001763	inputType	
+0x00176f	S_MR
+0x001779	maxlength
+0x001788	enterButtonText
+0x001798	ZhCNPreferred0[RP] startTextEdit FAIL 2/userdisk/randompic/cache
+0x0017da	S'Y
+0x0017de	V1ck(W
+0x0017f3	V'Y 
+0x0017f6	 10~30 
+0x00180b	Xba	
+0x001811	file://'Y
+0x00181e	]1\
+0x001826	[RP] big ready 
+0x001836	ms 
+0x00184a	SN0R
+0x001861	~>e'Y
+0x001869	[RP] big fail 
+0x001878	[RP] prune 
+0x001887	V?P
+0x001889	Pixiv Yuki 
+0x0018b8	zN
+0x0018bc	~\O
+0x0018d4	VGr.
+0x0018d7	...
+0x0018de	[RP] direct 
+0x0018ed	Bl-N.
+0x0018f8	[RP] fetch try
+0x001909	Blba
+0x001913	-N.
+0x00191e	Bl1Y%
+0x00192a	R{|
+0x00192e	l	g
+0x001932	S(u
+0x001947	~0R
+0x00194d	Sg
+0x001951	RhV
+0x001955	_ba
+0x00195b	Sbc 
+0x001972	 Lolicon 
+0x001998	g!bc*N
+0x0019a9	h~{Yuzz
+0x0019c0	g0R
+0x0019c4	VGr0W@W
+0x0019da	author
+0x0019e8	pid
+0x0019ec	PID:
+0x0019f5	:R18
+0x001a0b	tags
+0x001a11	h~{:
+0x001a2d	V1\/fte _
+0x001a4f	[RP] thumb 
+ big=
+0x001a7d	te _
+0x001a96	0R,g:g
+0x001aa3	9e(u(W
+0x001aaa	~0W@W>f:y&[RP] thumb dl fail 
+0x001ac8	abs
+0x001acc	urls
+thumb
+0x001ad7	original_url
+0x001ae4	user
+0x001aeb	account
+0x001af3	mini;
+0x001aff	V-N& 
+0x001b0e	 ~10KB/s
+0x001b21	V0R
+0x001b2b	R>f:y	
+0x001b32	([RP] paint-slow 20s 
+0x001b48	[RP] @load 
+0x001b54	[RP] @error ([RP] fallback small 
+0x001b81	]bc
+0x001b91	VGr>f:y1Y%
+0x001bae	S>f:y
+0x001bbe	N!kbc
+0x001bc4	N _#
+0x001bdf	~/f
+0x001beb	min
+0x001bef	pow
+0x001bf3	py [RP] fs drag -> 
+0x001c56	ck(W
+0x001c67	OX[
+0x001c79	S,g:goR,g
+0x001c8f	OX[1Y%
+0x001cab	Y6R 
+0x001cb9	[RP] save ok 
+B -> 
+0x001cd4	Q1Y%
+0x001cdf	V(W,g:g 
+0x001ce9	[RP] save fail 
+ src=
+0x001cff	/randompic
+0x001d0a	[RP] save root 
+0x001d1a	 = 
+match
+0x001d29	toLowerCase
+0x001d35	jpg
+0x001d39	randompic_
+0x001d44	getFullYear
+0x001d50	getMonth
+0x001d59	getDate
+0x001d61	getHours
+0x001d6a	getMinutes
+0x001d75	getSeconds
+0x001d80	.&downloadFileNoCache,no-downloadFileNoCache
+0x001dad	src-size-
+0x001db7	filePath
+0x001dc0	[RP] cp 
+0x001dd3	N&{ 
+0x001dd7	 src=
+0x001de1	
+ dst=
+size 
+0x001dee	I{'Y
+0x001e08	$createElement
+_self
+0x001e20	div
+0x001e24	staticClass
+0x001e30	_v	
+0x001e3c	_l
+click
+0x001e48	_s
+0x001e57	
+image
+0x001e5e	contain
+0x001e66	resize
+attrs
+0x001e73	load
+0x001e78	scroller
+0x001e81	vertical
+0x001e8a	scrollDirection	
+0x001ea8	X[0R:
+0x001eaf	touchstart
+0x001eba	touchmove
+0x001ec4	touchend
+0x001ecd	touchcancel
+0x001edb	>e 
+0x001ee5	>e'Y
+0x001eea	YMO
+0x001ef3	
+modal
+0x001efa	floating
+0x001f03	focusable+
+0x001f2a	Q0	g
+0x001f30	NHN:S+R
+0x001f3d	N%'Y
+0x001f48	S0R,g:g
+0x001f52	s(W
+0x001f56	OX[X[
+0x001f74	HQ
+0x001f7e	QX[
+0x001f87	nt
+0x001f8d	p	c
+0x001f92	eQ	
+0x001f9d	.js
+0x001fba		*g
+0x0020e1	*_ 
+0x0020e6	+_!
+0x0020eb	/_%
+0x002225	/l"
+0x002656	0M[
+0x002663	1T;
+0x00266b	2T\
+0x002673	3T]
+0x00267b	4T^
+0x002683	5T_
+0x00268b	6T`
+0x002693	7Ta
+0x00269b	8Tb
+0x0026a8	9Td
+0x0026b0	:Te
+0x0026b9	;Tf
+0x0026c1	<Tg
+0x0026c9	=Th
+0x0026d1	>Ti
+0x0026d9	?Tj
+0x0026e1	@Mk
+0x0026ed	ATl
+0x0026f5	BTm
+0x0026fd	CTn
+0x002705	DTo
+0x00270d	ETp
+0x002715	FTq
+0x00271d	GTr
+0x002725	HTs
+0x00272d	ITt
+0x002735	JTu
+0x00273d	KTv
+0x002745	LTw
+0x00274d	MTx
+0x002755	NTy
+0x00275d	OTz
+0x002765	PT{
+0x00276d	QT|
+0x002775	RT}
+0x00277d	ST~
+0x004287	L^(https?:\/\/[^/]+\/)(img-master\/.+)$
+0x0044f7	@l!
+0x0046e5	&^[0-9a-fA-F-]{14,}$
+0x004724	--09AFaf
+0x00473a	
+^[{[]
+0x00475a	[[{{
+0x004792	t^(textEditFinished|requestIMAppShow|apolloTextEditClosed)$
+0x00491d	./8
+0x004990	3l&
+0x004dd1	 N#
+0x004df6	\s+
+0x004e22	
+	  ��
+0x004e35	 
+ ( ) / / _ _ 
+0x006ad8	&^https?:\/\/([^/]+)
+0x006b53	$NO_IMAGE_AVAILABLE
+0x006f50	("data"\s*:\s*\[\s*\]
+0x0077be	MbP?
+0x0080fd	&\.(jpe?g|png|webp)$
+0x0093d6	G.l!

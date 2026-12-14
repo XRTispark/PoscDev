@@ -1,0 +1,9 @@
+{
+ "imp_Mglobal_bridge.bin": [
+  "t.js",
+  "bridge",
+  "gm",
+  "console",
+  "log"
+ ]
+}

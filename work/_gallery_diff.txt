@@ -1,0 +1,484 @@
+﻿diff --git a/projects/randompic/pages/index/index.js b/projects/randompic/pages/index/index.js
+index 7f6d3dc..070ef16 100644
+--- a/projects/randompic/pages/index/index.js
++++ b/projects/randompic/pages/index/index.js
+@@ -210,9 +210,12 @@ var HELP_LINES = [
+   '（旧版「图片直出」必失败：把图片字节当成 JSON 解析，本版已修）'
+ ];
+ 
+-// 设备上真实存在的目录：/userdisk/Pictures（相册）与 /userdisk/Favorite（收藏）
+-// 旧值 '/userdisk/picture' / '/userdisk/favorite' 均为小写、设备不存在，会导致保存落空
+-var SAVE_DIRS = ['/userdisk/Pictures', '/userdisk/Favorite'];
++// 自定义相册目录：保存的图片落到这里，相册也从这里读取（参考 loli 的 /userdisk/Pictures 相册）
++var ALBUM_DIR = '/userdisk/Favorite/Pictures';
++// 系统相册目录：一并纳入相册，方便查看以前保存的图
++var SYS_PIC_DIR = '/userdisk/Pictures';
++// 兼容旧字段，保存目录已固定为 ALBUM_DIR，不再轮转
++var SAVE_DIRS = [ALBUM_DIR];
+ 
+ // ================= 组件 =================
+ var script = {
+@@ -265,7 +268,7 @@ var script = {
+       pendingBig: '',
+ 
+       // --- 保存 ---
+-      saveDir: SAVE_DIRS[0],
++      saveDir: ALBUM_DIR,
+       saveDirName: 'Pictures',
+       picture: false,
+       saveAsk: false,
+@@ -290,6 +293,19 @@ var script = {
+       helpLines: HELP_LINES,
+       noticeLines: [],
+ 
++      // --- 相册 ---
++      galleryShow: false,
++      galleryList: [],        // [{name, path, size}]
++      galleryIdx: 0,
++      galleryBusy: false,
++      galleryMsg: '',
++      gallerySrc: '',         // file:// / base64:// / data:image/...;base64,
++      galleryKey: 0,          // 换图必须换 key
++      galleryLoadState: '',   // pending | ok
++      galleryStage: 0,        // 0=file:// 1=base64:// 2=data:（手动轮换或 error 降级）
++      galleryB64: '',         // 缓存当前图的 base64，避免重复读
++      galleryDelAsk: false,
++
+       // --- 编辑 ---
+       editingKey: '',
+       lastSavePath: '',
+@@ -336,7 +352,9 @@ var script = {
+         self.applySource();
+       });
+       this.storageGet('saveDirName', function (v) {
+-        if (v) { self.saveDirName = v; self.saveDir = self.dirOf(v); }
++        // 目录已固定为自定义相册目录，忽略旧存储值
++        self.saveDirName = ALBUM_DIR.split('/').pop();
++        self.saveDir = ALBUM_DIR;
+       });
+       this.storageGet('durHist', function (v) {
+         if (v) { try { self.durHist = JSON.parse(v) || []; } catch (e) {} }
+@@ -346,9 +364,9 @@ var script = {
+       });
+     },
+ 
++    // 保存目录固定为自定义相册目录；相册同时扫描系统相册目录
+     dirOf: function (name) {
+-      if (name === 'Favorite' || name === 'favorite') return '/userdisk/Favorite';
+-      return '/userdisk/Pictures';
++      return ALBUM_DIR;
+     },
+ 
+     persist: function () {
+@@ -766,13 +784,202 @@ var script = {
+     },
+ 
+     // ============ 保存 ============
++    // 保存目录已固定为自定义相册目录，此入口改为打开相册
+     toggleSaveDir: function () {
+-      var i = SAVE_DIRS.indexOf(this.saveDir);
+-      i = (i + 1) % SAVE_DIRS.length;
+-      this.saveDir = SAVE_DIRS[i];
+-      this.saveDirName = this.saveDir.split('/').pop();
+-      this.persist();
+-      console.warn('[RP] saveDir -> ' + this.saveDir);
++      this.openGallery();
++    },
++
++    // ============ 相册 ============
++    // 参考 loli：本地图用 file:// 喂给 image 组件，列目录靠 Shell 跑 find/ls，
++    // 读不到时再退回 base64 data URI（loli 也这么做，有 4MB 上限）。
++    fileSize: function (path) {
++      var out = this.shell('wc -c < "' + path + '" 2>/dev/null || echo 0');
++      var n = parseInt(('' + (out || '')).replace(/[^0-9]/g, '').slice(0, 12), 10);
++      return isNaN(n) ? 0 : n;
++    },
++
++    gallerySizeText: function (n) {
++      if (!n || n <= 0) return '?';
++      if (n >= 1024 * 1024) return (n / 1024 / 1024).toFixed(1) + 'MB';
++      return Math.round(n / 1024) + 'KB';
++    },
++
++    openGallery: function () {
++      this.galleryShow = true;
++      this.galleryDelAsk = false;
++      this.scanGallery();
++    },
++
++    closeGallery: function () {
++      this.galleryShow = false;
++      this.galleryDelAsk = false;
++      this.gallerySrc = '';
++      this.galleryMsg = '';
++      console.warn('[RP] gallery close');
++    },
++
++    scanGallery: function () {
++      var self = this;
++      if (this.galleryBusy) return;
++      this.galleryBusy = true;
++      this.galleryMsg = '正在扫描…';
++      // 两个目录：自定义相册目录优先，其次系统相册目录（以前保存的图）
++      var globs =
++        '"' + ALBUM_DIR + '"/*.jpg "' + ALBUM_DIR + '"/*.jpeg "' + ALBUM_DIR + '"/*.JPG ' +
++        '"' + ALBUM_DIR + '"/*.png "' + ALBUM_DIR + '"/*.webp ' +
++        '"' + SYS_PIC_DIR + '"/*.jpg "' + SYS_PIC_DIR + '"/*.JPG ' +
++        '"' + SYS_PIC_DIR + '"/*.jpeg "' + SYS_PIC_DIR + '"/*.png ' +
++        '"' + SYS_PIC_DIR + '"/*.webp';
++      var cmd = 'mkdir -p "' + ALBUM_DIR + '" 2>/dev/null; ' +
++        'for f in ' + globs + '; do ' +
++        '[ -f "$f" ] || continue; ' +
++        's=$(wc -c < "$f" 2>/dev/null || echo 0); ' +
++        'printf "%s\\t%s\\n" "$f" "$s"; ' +
++        'done | head -n 400';
++      console.warn('[RP] gallery scan');
++      var out = this.shell(cmd);
++      var album = [], sys = [];
++      var lines = ('' + (out || '')).split('\n');
++      for (var i = 0; i < lines.length; i++) {
++        var ln = lines[i].replace(/\r/g, '');
++        var p = ln.indexOf('\t');
++        if (p < 0) continue;
++        var path = ln.slice(0, p).replace(/^\s+|\s+$/g, '');
++        var size = parseInt(ln.slice(p + 1).replace(/[^0-9]/g, '').slice(0, 12), 10);
++        if (path.indexOf('/') !== 0) continue;
++        if (isNaN(size)) size = 0;
++        var name = path.split('/').pop();
++        var item = { name: name, path: path, size: size };
++        if (path.indexOf(ALBUM_DIR + '/') === 0) album.push(item);
++        else sys.push(item);
++      }
++      var byNameDesc = function (a, b) { return a.name < b.name ? 1 : (a.name > b.name ? -1 : 0); };
++      album.sort(byNameDesc);
++      sys.sort(byNameDesc);
++      var list = album.concat(sys).slice(0, 120);
++      this.galleryBusy = false;
++      this.galleryList = list;
++      this.galleryMsg = list.length ? '' : '相册为空，先保存一张图片吧';
++      console.warn('[RP] gallery count=' + list.length + ' album=' + album.length + ' sys=' + sys.length);
++      if (list.length) this.showGalleryIdx(0);
++      else { this.gallerySrc = ''; this.galleryKey++; }
++    },
++
++    showGalleryIdx: function (i) {
++      if (!this.galleryList.length) { this.gallerySrc = ''; return; }
++      if (i < 0) i = this.galleryList.length - 1;
++      if (i >= this.galleryList.length) i = 0;
++      this.galleryIdx = i;
++      this.galleryB64 = '';
++      this.galleryLoadState = 'pending';
++      this.galleryMsg = '';
++      // loli 约定：本地路径用 file:// 前缀（原子 7605：只支持 http(s)、file://、base64://）
++      this.galleryStage = 0;
++      this.gallerySrc = 'file://' + this.galleryList[i].path;
++      this.galleryKey++;
++      console.warn('[RP] gallery show #' + i + ' stage=0 ' + this.galleryList[i].path);
++    },
++
++    // 设备 image 组件的 load/error 事件历史上并不总是触发（远程图曾出现既不 load 也不 error）。
++    // 所以不做定时自动换源 —— 那会把「可能已经正常显示」的 file:// 图换掉。
++    // 只在收到明确 error 时自动降级一级；用户看不到图时点「换方式」手动轮换。
++    onGalleryLoad: function () {
++      console.warn('[RP] gallery loaded stage=' + this.galleryStage);
++      this.galleryLoadState = 'ok';
++    },
++
++    onGalleryError: function () {
++      console.warn('[RP] gallery error stage=' + this.galleryStage);
++      if (this.galleryStage >= 2) { this.galleryMsg = '预览失败'; return; }
++      this.galleryFallback();
++    },
++
++    gallerySchemeName: function () {
++      return ['file', 'base64', 'data'][this.galleryStage] || 'file';
++    },
++
++    // 读本地图转 base64（loli 原子 3931 / 3628：base64 -w 0，4MB 上限）
++    readGalleryB64: function (it) {
++      if (this.galleryB64) return this.galleryB64;
++      var sz = this.fileSize(it.path);
++      if (sz <= 0 || sz > 4 * 1024 * 1024) {
++        console.warn('[RP] gallery b64 skip size=' + sz);
++        return '';
++      }
++      var out = this.shell('base64 -w 0 "' + it.path + '" 2>/dev/null || ' +
++                           'base64 "' + it.path + '" 2>/dev/null | tr -d "\\n"');
++      var b64 = ('' + (out || '')).replace(/[\r\n\t ]/g, '');
++      console.warn('[RP] gallery b64 len=' + b64.length);
++      this.galleryB64 = b64;
++      return b64;
++    },
++
++    // 把当前图的显示方式设为指定级：0=file:// 1=base64:// 2=data:
++    // 原子 7605 列 base64://，原子 6061 列 data:image/jpeg;base64,，file:// 首选。
++    applyGalleryStage: function (stage) {
++      var it = this.galleryList[this.galleryIdx];
++      if (!it) return;
++      this.galleryStage = stage;
++      this.galleryLoadState = 'pending';
++      this.galleryMsg = '';
++      if (stage === 0) {
++        this.gallerySrc = 'file://' + it.path;
++      } else {
++        var b64 = this.readGalleryB64(it);
++        if (b64.length < 64) {
++          this.galleryMsg = '预览失败（读不到图片数据）';
++          console.warn('[RP] gallery b64 empty len=' + b64.length);
++          return;
++        }
++        var ext = it.path.split('.').pop().toLowerCase();
++        var mime = (ext === 'png') ? 'image/png' : (ext === 'webp' ? 'image/webp' : 'image/jpeg');
++        if (stage === 1) this.gallerySrc = 'base64://' + b64;
++        else this.gallerySrc = 'data:' + mime + ';base64,' + b64;
++      }
++      this.galleryKey++;
++      console.warn('[RP] gallery stage=' + this.galleryStage + ' src=' + this.gallerySrc.slice(0, 24));
++    },
++
++    // error 事件触发的自动降级（只降一级；到最终级停住）
++    galleryFallback: function () {
++      if (this.galleryStage >= 2) { this.galleryMsg = '预览失败'; return; }
++      this.applyGalleryStage(this.galleryStage + 1);
++    },
++
++    // 用户手动轮换：file:// -> base64:// -> data: -> file://
++    galleryCycleScheme: function () {
++      var next = this.galleryStage + 1;
++      if (next > 2) next = 0;
++      this.applyGalleryStage(next);
++    },
++
++    galleryStep: function (d) {
++      if (!this.galleryList.length) return;
++      this.showGalleryIdx(this.galleryIdx + d);
++    },
++
++    galleryPick: function (i) {
++      if (i === this.galleryIdx) return;
++      this.showGalleryIdx(i);
++    },
++
++    galleryDelete: function () {
++      if (!this.galleryList.length) return;
++      this.galleryDelAsk = true;
++    },
++
++    galleryDelCancel: function () {
++      this.galleryDelAsk = false;
++    },
++
++    galleryDelConfirm: function () {
++      var it = this.galleryList[this.galleryIdx];
++      this.galleryDelAsk = false;
++      if (!it) return;
++      var out = this.shell('rm -f "' + it.path + '" 2>&1; echo RC=$?');
++      console.warn('[RP] gallery del ' + it.path + ' out=' + out);
++      // 重新扫描；若删空则停在空相册
++      this.scanGallery();
+     },
+ 
+     download: function () {
+@@ -820,9 +1027,9 @@ var script = {
+       // 用 UI 里显示并被用户切换的目录（已修正为设备真实存在的目录）
+       var dir = this.saveDir;
+       if (!dir || typeof dir !== 'string' || dir.indexOf('/userdisk/') !== 0) {
+-        dir = '/userdisk/Pictures';
++        dir = ALBUM_DIR;
+         this.saveDir = dir;
+-        this.saveDirName = 'Pictures';
++        this.saveDirName = ALBUM_DIR.split('/').pop();
+       }
+       var dst = dir + '/' + name;
+ 
+@@ -842,6 +1049,8 @@ var script = {
+         self.imgHint = '已保存 ' + (Date.now() - t0) + 'ms';
+         console.warn('[RP] SAVED ' + dst + ' size=' + size + ' via=' + how);
+         self.saveAsk = false;
++        // 相册开着的话，保存成功后立即重新扫描，让新图出现在相册里
++        if (self.galleryShow) { try { self.scanGallery(); } catch (e) {} }
+       };
+       var mkDir = function () { self.shell('mkdir -p "' + dir + '" 2>/dev/null; echo DIR=$?'); };
+       var finalize = function (src, how) {
+@@ -1245,7 +1454,53 @@ var style_0 = { '_': {
+ 
+   // 进度条
+   fsProg: { width: '200px', height: '6px', backgroundColor: 'rgba(255,255,255,0.3)' },
+-  fsProgText: { fontSize: '13px', color: '#ffffff' }
++  fsProgText: { fontSize: '13px', color: '#ffffff' },
++
++  // 相册
++  galleryModal: { position: 'absolute', top: '0px', left: '0px',
++                  width: '1020px', height: '100%',
++                  backgroundColor: 'rgba(0,0,0,0.82)',
++                  display: 'flex', flexDirection: 'column' },
++  galleryBar: { height: '44px', backgroundColor: '#2c3e50',
++                display: 'flex', flexDirection: 'row', alignItems: 'center',
++                paddingLeft: '12px', paddingRight: '12px' },
++  galleryTitle: { fontSize: '17px', color: '#ffffff', fontWeight: 'bold', flex: 1 },
++  galleryBtn: { height: '32px', paddingLeft: '12px', paddingRight: '12px',
++                marginLeft: '8px', borderRadius: '4px', backgroundColor: '#3a4a5a',
++                display: 'flex', alignItems: 'center', justifyContent: 'center' },
++  galleryBtnDanger: { backgroundColor: '#c0392b' },
++  galleryBtnText: { fontSize: '14px', color: '#ffffff' },
++  galleryStage: { width: '1020px', flex: 1, display: 'flex',
++                  alignItems: 'center', justifyContent: 'center',
++                  overflow: 'hidden' },
++  galleryImg: { width: '100%', height: '100%' },
++  galleryFoot: { height: '60px', backgroundColor: 'rgba(0,0,0,0.55)',
++                 display: 'flex', flexDirection: 'row', alignItems: 'center',
++                 paddingLeft: '12px', paddingRight: '12px' },
++  galleryInfo: { flex: 1, fontSize: '14px', color: '#dddddd' },
++  galleryNav: { width: '56px', height: '40px', backgroundColor: '#3a4a5a',
++                borderRadius: '4px', marginLeft: '8px',
++                display: 'flex', alignItems: 'center', justifyContent: 'center' },
++  galleryNavText: { fontSize: '20px', color: '#ffffff', fontWeight: 'bold' },
++  galleryThumbs: { height: '64px', display: 'flex', flexDirection: 'row',
++                   alignItems: 'center', paddingLeft: '10px', paddingRight: '10px',
++                   backgroundColor: 'rgba(0,0,0,0.45)' },
++  galleryThumb: { width: '56px', height: '50px', borderRadius: '4px',
++                  marginRight: '8px', backgroundColor: '#444',
++                  display: 'flex', alignItems: 'center', justifyContent: 'center' },
++  galleryThumbOn: { backgroundColor: '#41b883' },
++  galleryThumbText: { fontSize: '12px', color: '#ffffff' },
++  galleryMsg: { fontSize: '16px', color: '#dddddd' },
++  galleryDelModal: { position: 'absolute', top: '0px', left: '0px',
++                     width: '1020px', height: '100%',
++                     backgroundColor: 'rgba(0,0,0,0.6)',
++                     display: 'flex', alignItems: 'center', justifyContent: 'center' },
++  galleryDelPanel: { width: '520px', backgroundColor: '#ffffff', borderRadius: '8px',
++                     paddingTop: '18px', paddingLeft: '18px', paddingRight: '18px',
++                     paddingBottom: '18px', display: 'flex', flexDirection: 'column' },
++  galleryDelTitle: { fontSize: '17px', color: '#2c3e50', fontWeight: 'bold',
++                     marginBottom: '16px' },
++  galleryDelRow: { display: 'flex', flexDirection: 'row' }
+ } };
+ 
+ // ================= Vue 2 渲染函数 =================
+@@ -1494,6 +1749,126 @@ var render = function () {
+     ]));
+   }
+ 
++  // ---- 相册 ----
++  if (_vm.galleryShow) {
++    var gList = _vm.galleryList || [];
++    var gLen = gList.length;
++    var gCur = gList[_vm.galleryIdx] || null;
++
++    var gBar = _c('div', { staticClass: ['galleryBar'] }, [
++      _c('text', { staticClass: ['galleryTitle'] },
++        [_vm._v('相册 · ' + _vm._s(gLen) + ' 张  /userdisk/Favorite/Pictures')]),
++      _c('div', { staticClass: ['galleryBtn'],
++                  on: { click: function () { _vm.galleryCycleScheme(); } } }, [
++        _c('text', { staticClass: ['galleryBtnText'],
++                     on: { click: function () { _vm.galleryCycleScheme(); } } },
++          [_vm._v('换方式·' + _vm._s(_vm.gallerySchemeName()))])
++      ]),
++      _c('div', { staticClass: ['galleryBtn'],
++                  on: { click: function () { _vm.scanGallery(); } } }, [
++        _c('text', { staticClass: ['galleryBtnText'],
++                     on: { click: function () { _vm.scanGallery(); } } }, [_vm._v('刷新')])
++      ]),
++      _c('div', { staticClass: ['galleryBtn', 'galleryBtnDanger'],
++                  on: { click: function () { _vm.galleryDelete(); } } }, [
++        _c('text', { staticClass: ['galleryBtnText'],
++                     on: { click: function () { _vm.galleryDelete(); } } }, [_vm._v('删除')])
++      ]),
++      _c('div', { staticClass: ['galleryBtn'],
++                  on: { click: function () { _vm.closeGallery(); } } }, [
++        _c('text', { staticClass: ['galleryBtnText'],
++                     on: { click: function () { _vm.closeGallery(); } } }, [_vm._v('关闭')])
++      ])
++    ]);
++
++    var gStageChild;
++    if (_vm.gallerySrc) {
++      gStageChild = _c('image', {
++        key: 'g_img_' + _vm.galleryKey,
++        staticClass: ['galleryImg'],
++        attrs: { src: _vm.gallerySrc, resize: 'contain' },
++        on: {
++          load: function () { _vm.onGalleryLoad(); },
++          error: function () { _vm.onGalleryError(); }
++        }
++      });
++    } else {
++      gStageChild = _c('text', { staticClass: ['galleryMsg'] },
++        [_vm._v(_vm.galleryMsg || '相册为空，先保存一张图片吧')]);
++    }
++    var gStage = _c('div', { staticClass: ['galleryStage'] }, [gStageChild]);
++
++    var gInfoTxt = gCur
++      ? '(' + _vm._s(_vm.galleryIdx + 1) + '/' + _vm._s(gLen) + ') ' +
++        _vm._s(gCur.name) + '  ' + _vm._s(_vm.gallerySizeText(gCur.size)) +
++        '  · 看不到图请点「换方式」'
++      : (_vm.galleryMsg || '');
++    var gFoot = _c('div', { staticClass: ['galleryFoot'] }, [
++      _c('text', { staticClass: ['galleryInfo'] }, [_vm._v(gInfoTxt)]),
++      _c('div', { staticClass: ['galleryNav'],
++                  on: { click: function () { _vm.galleryStep(-1); } } }, [
++        _c('text', { staticClass: ['galleryNavText'],
++                     on: { click: function () { _vm.galleryStep(-1); } } }, [_vm._v('‹')])
++      ]),
++      _c('div', { staticClass: ['galleryNav'],
++                  on: { click: function () { _vm.galleryStep(1); } } }, [
++        _c('text', { staticClass: ['galleryNavText'],
++                     on: { click: function () { _vm.galleryStep(1); } } }, [_vm._v('›')])
++      ])
++    ]);
++
++    // 缩略导航：只渲染当前附近的编号，避免长列表铺满
++    var thumbs = [];
++    if (gLen > 1) {
++      var start = _vm.galleryIdx - 6;
++      if (start < 0) start = 0;
++      var end = start + 14;
++      if (end > gLen) { end = gLen; start = end - 14; if (start < 0) start = 0; }
++      for (var ti = start; ti < end; ti++) {
++        (function (ix) {
++          var on = ix === _vm.galleryIdx;
++          thumbs.push(_c('div', {
++            staticClass: on ? ['galleryThumb', 'galleryThumbOn'] : ['galleryThumb'],
++            on: { click: function () { _vm.galleryPick(ix); } }
++          }, [
++            _c('text', { staticClass: ['galleryThumbText'],
++                         on: { click: function () { _vm.galleryPick(ix); } } },
++              [_vm._v('' + (ix + 1))])
++          ]));
++        })(ti);
++      }
++    }
++    var gThumbs = _c('div', { staticClass: ['galleryThumbs'] }, thumbs);
++
++    var gModalChildren = [gBar, gStage, gFoot, gThumbs];
++
++    // 删除确认浮层
++    if (_vm.galleryDelAsk && gCur) {
++      gModalChildren.push(_c('div', { staticClass: ['galleryDelModal'] }, [
++        _c('div', { staticClass: ['galleryDelPanel'] }, [
++          _c('text', { staticClass: ['galleryDelTitle'] },
++            [_vm._v('删除这张图片？ ' + _vm._s(gCur.name))]),
++          _c('div', { staticClass: ['galleryDelRow'] }, [
++            _c('div', { staticClass: ['askBtn', 'askCancel'],
++                        on: { click: function () { _vm.galleryDelConfirm(); } } }, [
++              _c('text', { staticClass: ['askText'],
++                           on: { click: function () { _vm.galleryDelConfirm(); } } },
++                [_vm._v('删除')])
++            ]),
++            _c('div', { staticClass: ['askBtn', 'askWait'],
++                        on: { click: function () { _vm.galleryDelCancel(); } } }, [
++              _c('text', { staticClass: ['askText'],
++                           on: { click: function () { _vm.galleryDelCancel(); } } },
++                [_vm._v('取消')])
++            ])
++          ])
++        ])
++      ]));
++    }
++
++    children.push(_c('div', { staticClass: ['galleryModal'] }, gModalChildren));
++  }
++
+   return _c('div', { staticClass: ['root'] }, children);
+ };
+ 

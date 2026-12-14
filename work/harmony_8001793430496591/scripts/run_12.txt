@@ -1,0 +1,1 @@
+    if [ "$CODE" != "200" ]; then echo "fail http=$CODE" > "$RES"; continue; fiM 

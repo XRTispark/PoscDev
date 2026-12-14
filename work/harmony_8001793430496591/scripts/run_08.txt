@@ -1,0 +1,1 @@
+          ( timeout -s KILL $((TM + 15)) curl -s -L -m "$TM" --speed-limit 3000 --speed-time 15 -r $S-$E -o /tmp/rp_pp_$j.bin "$URL" ) &2          PIDS="$PIDS $!"(          j=$((j+1))

@@ -1,0 +1,122 @@
+atom 表结束 0x10d7，之后按 [len][data] 提取字符串
+
+在 0x1637 处停止（len=106855 不合理）
+共提取 117 条，结束于 0x1637，剩余 32237 B 为指令流
+
+0x0010d7 n now
+0x0010db n encodeURIComponent
+0x0010ee n =
+0x0010f0 n c/540x540_70/
+0x0010fe n fileExists
+0x001109 n exists
+0x001110 n /
+0x001112 n filter
+0x001119 n mkdir
+0x00111f n jsapi
+0x001125 n storage
+0x00112d n getStorage
+0x001138 n error
+0x00113e n parse
+0x001144 n setStorage
+0x00114f n stringify
+0x001159 n test
+0x00115e n readdir
+0x001166 n readdir-fail
+0x001173 n isArray
+0x00117b n bad-list
+0x001184 n slice
+0x00118a n sort
+0x00118f n rm
+0x001192 n -
+0x001194 n round
+0x00119a n http
+0x00119f n request
+0x0011a7 n no-http-request
+0x0011b7 n race
+0x0011bc n url
+0x0011c0 n GET
+0x0011c4 n method
+0x0011cb n timeout 
+0x0011d4 n ms
+0x0011d7 n result
+0x0011de n warn
+0x0011e3 n [RP] json 
+0x0011ee n ms len=
+0x0011f6 n  ok
+0x0011fa n  head=
+0x001201 n replace
+0x001209 n  
+0x00120b n not-json 
+0x001215 n throw 
+0x00121c n downloadFile
+0x001229 n no-downloadFile
+0x001239 n savePath
+0x001242 n no-path 
+0x00124b n not-on-disk 
+0x001258 n [RP] dl 
+0x001261 n ms -> 
+0x001268 w  [命中图片缓存]
+0x00127b n path
+0x001280 n landed
+0x001287 n stat
+0x00128c n changedTouches
+0x00129b n touches
+0x0012a3 n screenX
+0x0012ab n pageX
+0x0012b1 n screenY
+0x0012b9 n pageY
+0x0012bf n sourceIds
+0x0012c9 n curSource
+0x0012d3 n cfgMap
+0x0012da n curCfg
+0x0012e1 n imgUrl
+0x0012e8 n imgMeta
+0x0012f0 w 点击「获取图片」开始
+0x001305 n imgHint
+0x00130d n loading
+0x001315 n busy
+0x00131a n remoteUrl
+0x001324 n bigUrl
+0x00132b n bigPath
+0x001333 n thumbPath
+0x00133d n localMs
+0x001345 n fallbackUrl
+0x001351 n fellBack
+0x00135a n imgKey
+0x001361 n waiting
+0x001369 n waitSec
+0x001371 n durHist
+0x001379 n durBigHist
+0x001384 n etaMs
+0x00138a n helpShow
+0x001393 n cls
+0x001397 w JSON 数据：先请求接口拿标题/作者/PID/标签，再显示图片；可以只取小档，实测快 5~10 倍。
+0x0013fe w 图片直出：不请求接口，服务端直接跳到一张完整尺寸的图，没有作者信息。
+0x001443 w 实测直出给的是 392KB~855KB 原图，而这条跨境线只有约 10KB/s，所以明显更慢。
+0x0014a2 w 建议：日常用「JSON 数据」——有作品信息、也更快。
+0x0014d9 w 只想快速刷一张、不在意是谁画的，再切「图片直出」。
+0x00150c w （旧版「图片直出」必失败：把图片字节当成 JSON 解析，本版已修）
+0x001551 n helpLines
+0x00155b n upgrading
+0x001565 n bigShown
+0x00156e n pendingThumb
+0x00157b n pendingBig
+0x001586 n saveAsk
+0x00158e n saveAfterBig
+0x00159b n picture
+0x0015a3 n saveDir
+0x0015ab n mixSeq
+0x0015b2 n fullscreen
+0x0015bd n fsScale
+0x0015c5 n fsX
+0x0015c9 n fsY
+0x0015cd n fsTimer
+0x0015d5 n fsDrag
+0x0015dc n fsSuppress
+0x0015e7 n editingKey
+0x0015f2 w 中 已等 
+0x0015fd w  · 预计还需 
+0x00160e n max
+0x001612 w  · 首次取图，暂无历史可估
+0x00162f w 相册
+0x001634 n 6e

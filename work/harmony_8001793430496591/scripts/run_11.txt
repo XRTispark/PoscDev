@@ -1,0 +1,1 @@
+    CODE=$(timeout -s KILL $((TM + 15)) curl -s -L -m "$TM" --speed-limit 3000 --speed-time 15 -D "$HDR" -o "$PART" -w '%{http_code}' "$URL")

@@ -1,0 +1,1 @@
+    CL2=$(grep -i "^content-length:" "$HDR" 2>/dev/null | tail -1 | tr -dc 0-9)P    if [ -n "$CL2" ]; then CL="$CL2"; fib  SZ2=$(stat -c %s "$PART" 2>/dev/null || echo 0)

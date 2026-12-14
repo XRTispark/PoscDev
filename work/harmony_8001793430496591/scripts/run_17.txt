@@ -1,0 +1,1 @@
+  if [ ! -s "$TMPJ" ]; then echo "fail noout" > "$RES"; continue; fin  TAIL=$(tail -c 2 "$TMPJ" | od -An -tx1 | tr -d " \n")

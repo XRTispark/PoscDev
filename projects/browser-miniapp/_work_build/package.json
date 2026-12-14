@@ -1,0 +1,26 @@
+{
+  "name": "browser-miniapp",
+  "appid": "8001793132491307",
+  "version": "1.0.0",
+  "icon": "icon.png",
+  "description": "S6P 词典笔浏览器小程序",
+  "quickjs": {
+    "version": "20200705",
+    "bigNum": false
+  },
+  "simulator": {
+    "path": "",
+    "page": ""
+  },
+  "single-js-bundle": true,
+  "scripts": {
+    "build": "aiot-cli -p",
+    "build:bin": "aiot-cli -q -p"
+  },
+  "devDependencies": {
+    "vue-template-compiler": "^2.6.14"
+  },
+  "dependencies": {
+    "falcon-ui": "^2.0.2"
+  }
+}

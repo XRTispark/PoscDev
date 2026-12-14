@@ -1,0 +1,1 @@
+  if [ "$TAIL" != "ffd9" ]; then echo "fail eoi=$TAIL" > "$RES"; continue; fi0  mv -f "$TMPJ" "$FINAL"d  FSZ=$(stat -c %s "$FINAL" 2>/dev/null || echo 0)>  echo "ok $CODE $FSZ" > "$RES"

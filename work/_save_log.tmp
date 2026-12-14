@@ -1,0 +1,765 @@
+Nov 14 23:04:39 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2945946656 [YWifiAdapterPrivate] [onNetworkStatusChanged] #notifyWifiStatus status:{"method":"get","event":"wifi","state":"0","wpa_state":"4","address":"f8:ed:ae:14:13:04","ssid":"WebServer-2571","ip_address":"19
+Nov 14 23:04:45 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2937558048 [YHttpOptions] [YHttpOptions] Http task is queued:id=285120500. stringify[method]=Get. url=https://dict.youdao.com/login/acc/hardware/list. timeout=10000. 
+Nov 14 23:04:45 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2477782048 [YHttpManager] [doRequest] id=285120500. stringify[ops->method]=Get. ops->url=https://dict.youdao.com/login/acc/hardware/list. 
+Nov 14 23:05:02 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2945946656 [YBatteryAdapter] [onBatteryChangedInfo] YBatteryAdapterPrivate::onBatteryChangedInfo:{"status":"Charging","capacity":91,"temperature":28}
+Nov 14 23:05:02 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:3070058512 (console(8080222437664451).warn.0): ======Pin=Develop=this.batteryInfoChange=charging=true=batteryInfo.getBatteryStatus()=true
+Nov 14 23:05:09 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2945946656 [YWifiAdapterPrivate] [onNetworkStatusChanged] #notifyWifiStatus status:{"method":"get","event":"wifi","state":"0","wpa_state":"4","address":"f8:ed:ae:14:13:04","ssid":"WebServer-2571","ip_address":"19
+Nov 14 23:05:16 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2937558048 [YHttpOptions] [YHttpOptions] Http task is queued:id=316443330. stringify[method]=Get. url=https://dict.youdao.com/login/acc/hardware/list. timeout=10000. 
+Nov 14 23:05:16 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2477782048 [YHttpManager] [doRequest] id=316443330. stringify[ops->method]=Get. ops->url=https://dict.youdao.com/login/acc/hardware/list. 
+Nov 14 23:05:39 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2945946656 [YWifiAdapterPrivate] [onNetworkStatusChanged] #notifyWifiStatus status:{"method":"get","event":"wifi","state":"0","wpa_state":"4","address":"f8:ed:ae:14:13:04","ssid":"WebServer-2571","ip_address":"19
+Nov 14 23:05:52 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2937558048 [YHttpOptions] [YHttpOptions] Http task is queued:id=352292304. stringify[method]=Get. url=https://dict.youdao.com/login/acc/hardware/list. timeout=10000. 
+Nov 14 23:05:52 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2477782048 [YHttpManager] [doRequest] id=352292304. stringify[ops->method]=Get. ops->url=https://dict.youdao.com/login/acc/hardware/list. 
+Nov 14 23:05:57 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2477782048 [YHttpManager] [commonHandle] request:352292304 failed:r.url=https://dict.youdao.com/login/acc/hardware/list?newjson=1&product=dictpen&appVersion=4.7.9&client=coco&deviceSn=7EB0900008700970&mid=Linux4.
+Nov 14 23:05:57 YoudaoDictionaryPen-970 local7.err miniapp[11997]: 11997:2477782048 [YUserCenterManager] [operator()] has parse error: r.text=. 
+Nov 14 23:06:09 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2945946656 [YWifiAdapterPrivate] [onNetworkStatusChanged] #notifyWifiStatus status:{"method":"get","event":"wifi","state":"0","wpa_state":"4","address":"f8:ed:ae:14:13:04","ssid":"WebServer-2571","ip_address":"19
+Nov 14 23:06:13 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2945946656 [YBatteryAdapter] [onBatteryChangedInfo] YBatteryAdapterPrivate::onBatteryChangedInfo:{"status":"Charging","capacity":92,"temperature":28}
+Nov 14 23:06:13 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:3070058512 (console(8080222437664451).warn.0): ======Pin=Develop=this.batteryInfoChange=charging=true=batteryInfo.getBatteryStatus()=true
+Nov 14 23:06:27 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2937558048 [YHttpOptions] [YHttpOptions] Http task is queued:id=387981912. stringify[method]=Get. url=https://dict.youdao.com/login/acc/hardware/list. timeout=10000. 
+Nov 14 23:06:27 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2477782048 [YHttpManager] [doRequest] id=387981912. stringify[ops->method]=Get. ops->url=https://dict.youdao.com/login/acc/hardware/list. 
+Nov 14 23:06:39 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2945946656 [YWifiAdapterPrivate] [onNetworkStatusChanged] #notifyWifiStatus status:{"method":"get","event":"wifi","state":"0","wpa_state":"4","address":"f8:ed:ae:14:13:04","ssid":"WebServer-2571","ip_address":"19
+Nov 14 23:07:03 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2937558048 [YHttpOptions] [YHttpOptions] Http task is queued:id=423974789. stringify[method]=Get. url=https://dict.youdao.com/login/acc/hardware/list. timeout=10000. 
+Nov 14 23:07:03 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2477782048 [YHttpManager] [doRequest] id=423974789. stringify[ops->method]=Get. ops->url=https://dict.youdao.com/login/acc/hardware/list. 
+Nov 14 23:07:09 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2945946656 [YWifiAdapterPrivate] [onNetworkStatusChanged] #notifyWifiStatus status:{"method":"get","event":"wifi","state":"0","wpa_state":"4","address":"f8:ed:ae:14:13:04","ssid":"WebServer-2571","ip_address":"19
+Nov 14 23:07:31 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2945946656 [YBatteryAdapter] [onBatteryChangedInfo] YBatteryAdapterPrivate::onBatteryChangedInfo:{"status":"Charging","capacity":93,"temperature":28}
+Nov 14 23:07:31 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:3070058512 (console(8080222437664451).warn.0): ======Pin=Develop=this.batteryInfoChange=charging=true=batteryInfo.getBatteryStatus()=true
+Nov 14 23:07:34 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2937558048 [YHttpOptions] [YHttpOptions] Http task is queued:id=454141861. stringify[method]=Get. url=https://dict.youdao.com/login/acc/hardware/list. timeout=10000. 
+Nov 14 23:07:34 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2477782048 [YHttpManager] [doRequest] id=454141861. stringify[ops->method]=Get. ops->url=https://dict.youdao.com/login/acc/hardware/list. 
+Nov 14 23:07:39 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2945946656 [YWifiAdapterPrivate] [onNetworkStatusChanged] #notifyWifiStatus status:{"method":"get","event":"wifi","state":"0","wpa_state":"4","address":"f8:ed:ae:14:13:04","ssid":"WebServer-2571","ip_address":"19
+Nov 14 23:08:04 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2937558048 [YHttpOptions] [YHttpOptions] Http task is queued:id=484292301. stringify[method]=Get. url=https://dict.youdao.com/login/acc/hardware/list. timeout=10000. 
+Nov 14 23:08:04 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2477782048 [YHttpManager] [doRequest] id=484292301. stringify[ops->method]=Get. ops->url=https://dict.youdao.com/login/acc/hardware/list. 
+Nov 14 23:08:09 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2945946656 [YWifiAdapterPrivate] [onNetworkStatusChanged] #notifyWifiStatus status:{"method":"get","event":"wifi","state":"0","wpa_state":"4","address":"f8:ed:ae:14:13:04","ssid":"WebServer-2571","ip_address":"19
+Nov 14 23:08:34 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2937558048 [YHttpOptions] [YHttpOptions] Http task is queued:id=514429261. stringify[method]=Get. url=https://dict.youdao.com/login/acc/hardware/list. timeout=10000. 
+Nov 14 23:08:34 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2477782048 [YHttpManager] [doRequest] id=514429261. stringify[ops->method]=Get. ops->url=https://dict.youdao.com/login/acc/hardware/list. 
+Nov 14 23:08:40 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2945946656 [YWifiAdapterPrivate] [onNetworkStatusChanged] #notifyWifiStatus status:{"method":"get","event":"wifi","state":"0","wpa_state":"4","address":"f8:ed:ae:14:13:04","ssid":"WebServer-2571","ip_address":"19
+Nov 14 23:08:55 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2945946656 [YBatteryAdapter] [onBatteryChangedInfo] YBatteryAdapterPrivate::onBatteryChangedInfo:{"status":"Charging","capacity":94,"temperature":28}
+Nov 14 23:08:55 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:3070058512 (console(8080222437664451).warn.0): ======Pin=Develop=this.batteryInfoChange=charging=true=batteryInfo.getBatteryStatus()=true
+Nov 14 23:09:04 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2937558048 [YHttpOptions] [YHttpOptions] Http task is queued:id=544597942. stringify[method]=Get. url=https://dict.youdao.com/login/acc/hardware/list. timeout=10000. 
+Nov 14 23:09:04 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2477782048 [YHttpManager] [doRequest] id=544597942. stringify[ops->method]=Get. ops->url=https://dict.youdao.com/login/acc/hardware/list. 
+Nov 14 23:09:10 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2945946656 [YWifiAdapterPrivate] [onNetworkStatusChanged] #notifyWifiStatus status:{"method":"get","event":"wifi","state":"0","wpa_state":"4","address":"f8:ed:ae:14:13:04","ssid":"WebServer-2571","ip_address":"19
+Nov 14 23:09:34 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2937558048 [YHttpOptions] [YHttpOptions] Http task is queued:id=574787648. stringify[method]=Get. url=https://dict.youdao.com/login/acc/hardware/list. timeout=10000. 
+Nov 14 23:09:34 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2477782048 [YHttpManager] [doRequest] id=574787648. stringify[ops->method]=Get. ops->url=https://dict.youdao.com/login/acc/hardware/list. 
+Nov 14 23:09:40 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2945946656 [YWifiAdapterPrivate] [onNetworkStatusChanged] #notifyWifiStatus status:{"method":"get","event":"wifi","state":"0","wpa_state":"4","address":"f8:ed:ae:14:13:04","ssid":"WebServer-2571","ip_address":"19
+Nov 14 23:10:04 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2937558048 [YHttpOptions] [YHttpOptions] Http task is queued:id=604976521. stringify[method]=Get. url=https://dict.youdao.com/login/acc/hardware/list. timeout=10000. 
+Nov 14 23:10:04 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2477782048 [YHttpManager] [doRequest] id=604976521. stringify[ops->method]=Get. ops->url=https://dict.youdao.com/login/acc/hardware/list. 
+Nov 14 23:10:10 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2945946656 [YWifiAdapterPrivate] [onNetworkStatusChanged] #notifyWifiStatus status:{"method":"get","event":"wifi","state":"0","wpa_state":"4","address":"f8:ed:ae:14:13:04","ssid":"WebServer-2571","ip_address":"19
+Nov 14 23:10:31 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2945946656 [YBatteryAdapter] [onBatteryChangedInfo] YBatteryAdapterPrivate::onBatteryChangedInfo:{"status":"Charging","capacity":95,"temperature":28}
+Nov 14 23:10:31 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:3070058512 (console(8080222437664451).warn.0): ======Pin=Develop=this.batteryInfoChange=charging=true=batteryInfo.getBatteryStatus()=true
+Nov 14 23:10:36 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2937558048 [YHttpOptions] [YHttpOptions] Http task is queued:id=636376001. stringify[method]=Get. url=https://dict.youdao.com/login/acc/hardware/list. timeout=10000. 
+Nov 14 23:10:36 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2477782048 [YHttpManager] [doRequest] id=636376001. stringify[ops->method]=Get. ops->url=https://dict.youdao.com/login/acc/hardware/list. 
+Nov 14 23:10:40 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2945946656 [YWifiAdapterPrivate] [onNetworkStatusChanged] #notifyWifiStatus status:{"method":"get","event":"wifi","state":"0","wpa_state":"4","address":"f8:ed:ae:14:13:04","ssid":"WebServer-2571","ip_address":"19
+Nov 14 23:11:07 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2937558048 [YHttpOptions] [YHttpOptions] Http task is queued:id=667127906. stringify[method]=Get. url=https://dict.youdao.com/login/acc/hardware/list. timeout=10000. 
+Nov 14 23:11:07 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2477782048 [YHttpManager] [doRequest] id=667127906. stringify[ops->method]=Get. ops->url=https://dict.youdao.com/login/acc/hardware/list. 
+Nov 14 23:11:10 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2945946656 [YWifiAdapterPrivate] [onNetworkStatusChanged] #notifyWifiStatus status:{"method":"get","event":"wifi","state":"0","wpa_state":"4","address":"f8:ed:ae:14:13:04","ssid":"WebServer-2571","ip_address":"19
+Nov 14 23:11:37 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2937558048 [YHttpOptions] [YHttpOptions] Http task is queued:id=697325854. stringify[method]=Get. url=https://dict.youdao.com/login/acc/hardware/list. timeout=10000. 
+Nov 14 23:11:37 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2477782048 [YHttpManager] [doRequest] id=697325854. stringify[ops->method]=Get. ops->url=https://dict.youdao.com/login/acc/hardware/list. 
+Nov 14 23:11:40 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2945946656 [YWifiAdapterPrivate] [onNetworkStatusChanged] #notifyWifiStatus status:{"method":"get","event":"wifi","state":"0","wpa_state":"4","address":"f8:ed:ae:14:13:04","ssid":"WebServer-2571","ip_address":"19
+Nov 14 23:12:08 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2937558048 [YHttpOptions] [YHttpOptions] Http task is queued:id=728624853. stringify[method]=Get. url=https://dict.youdao.com/login/acc/hardware/list. timeout=10000. 
+Nov 14 23:12:08 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2477782048 [YHttpManager] [doRequest] id=728624853. stringify[ops->method]=Get. ops->url=https://dict.youdao.com/login/acc/hardware/list. 
+Nov 14 23:12:10 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2945946656 [YWifiAdapterPrivate] [onNetworkStatusChanged] #notifyWifiStatus status:{"method":"get","event":"wifi","state":"0","wpa_state":"4","address":"f8:ed:ae:14:13:04","ssid":"WebServer-2571","ip_address":"19
+Nov 14 23:12:13 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2945946656 [YBatteryAdapter] [onBatteryChangedInfo] YBatteryAdapterPrivate::onBatteryChangedInfo:{"status":"Charging","capacity":96,"temperature":28}
+Nov 14 23:12:13 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:3070058512 (console(8080222437664451).warn.0): ======Pin=Develop=this.batteryInfoChange=charging=true=batteryInfo.getBatteryStatus()=true
+Nov 14 23:12:38 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2937558048 [YHttpOptions] [YHttpOptions] Http task is queued:id=758769619. stringify[method]=Get. url=https://dict.youdao.com/login/acc/hardware/list. timeout=10000. 
+Nov 14 23:12:38 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2477782048 [YHttpManager] [doRequest] id=758769619. stringify[ops->method]=Get. ops->url=https://dict.youdao.com/login/acc/hardware/list. 
+Nov 14 23:12:40 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2945946656 [YWifiAdapterPrivate] [onNetworkStatusChanged] #notifyWifiStatus status:{"method":"get","event":"wifi","state":"0","wpa_state":"4","address":"f8:ed:ae:14:13:04","ssid":"WebServer-2571","ip_address":"19
+Nov 14 23:13:08 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2937558048 [YHttpOptions] [YHttpOptions] Http task is queued:id=788904751. stringify[method]=Get. url=https://dict.youdao.com/login/acc/hardware/list. timeout=10000. 
+Nov 14 23:13:08 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2477782048 [YHttpManager] [doRequest] id=788904751. stringify[ops->method]=Get. ops->url=https://dict.youdao.com/login/acc/hardware/list. 
+Nov 14 23:13:10 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2945946656 [YWifiAdapterPrivate] [onNetworkStatusChanged] #notifyWifiStatus status:{"method":"get","event":"wifi","state":"0","wpa_state":"4","address":"f8:ed:ae:14:13:04","ssid":"WebServer-2571","ip_address":"19
+Nov 14 23:13:39 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2937558048 [YHttpOptions] [YHttpOptions] Http task is queued:id=819043414. stringify[method]=Get. url=https://dict.youdao.com/login/acc/hardware/list. timeout=10000. 
+Nov 14 23:13:39 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2477782048 [YHttpManager] [doRequest] id=819043414. stringify[ops->method]=Get. ops->url=https://dict.youdao.com/login/acc/hardware/list. 
+Nov 14 23:13:40 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2945946656 [YWifiAdapterPrivate] [onNetworkStatusChanged] #notifyWifiStatus status:{"method":"get","event":"wifi","state":"0","wpa_state":"4","address":"f8:ed:ae:14:13:04","ssid":"WebServer-2571","ip_address":"19
+Nov 14 23:14:04 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2945946656 [YBatteryAdapter] [onBatteryChangedInfo] YBatteryAdapterPrivate::onBatteryChangedInfo:{"status":"Charging","capacity":97,"temperature":28}
+Nov 14 23:14:04 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:3070058512 (console(8080222437664451).warn.0): ======Pin=Develop=this.batteryInfoChange=charging=true=batteryInfo.getBatteryStatus()=true
+Nov 14 23:14:09 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2937558048 [YHttpOptions] [YHttpOptions] Http task is queued:id=849187374. stringify[method]=Get. url=https://dict.youdao.com/login/acc/hardware/list. timeout=10000. 
+Nov 14 23:14:09 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2477782048 [YHttpManager] [doRequest] id=849187374. stringify[ops->method]=Get. ops->url=https://dict.youdao.com/login/acc/hardware/list. 
+Nov 14 23:14:10 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2945946656 [YWifiAdapterPrivate] [onNetworkStatusChanged] #notifyWifiStatus status:{"method":"get","event":"wifi","state":"0","wpa_state":"4","address":"f8:ed:ae:14:13:04","ssid":"WebServer-2571","ip_address":"19
+Nov 14 23:14:39 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2937558048 [YHttpOptions] [YHttpOptions] Http task is queued:id=879338641. stringify[method]=Get. url=https://dict.youdao.com/login/acc/hardware/list. timeout=10000. 
+Nov 14 23:14:39 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2477782048 [YHttpManager] [doRequest] id=879338641. stringify[ops->method]=Get. ops->url=https://dict.youdao.com/login/acc/hardware/list. 
+Nov 14 23:14:40 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2945946656 [YWifiAdapterPrivate] [onNetworkStatusChanged] #notifyWifiStatus status:{"method":"get","event":"wifi","state":"0","wpa_state":"4","address":"f8:ed:ae:14:13:04","ssid":"WebServer-2571","ip_address":"19
+Nov 14 23:15:09 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2937558048 [YHttpOptions] [YHttpOptions] Http task is queued:id=909530759. stringify[method]=Get. url=https://dict.youdao.com/login/acc/hardware/list. timeout=10000. 
+Nov 14 23:15:09 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2477782048 [YHttpManager] [doRequest] id=909530759. stringify[ops->method]=Get. ops->url=https://dict.youdao.com/login/acc/hardware/list. 
+Nov 14 23:15:10 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2945946656 [YWifiAdapterPrivate] [onNetworkStatusChanged] #notifyWifiStatus status:{"method":"get","event":"wifi","state":"0","wpa_state":"4","address":"f8:ed:ae:14:13:04","ssid":"WebServer-2571","ip_address":"19
+Nov 14 23:15:39 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2937558048 [YHttpOptions] [YHttpOptions] Http task is queued:id=939704009. stringify[method]=Get. url=https://dict.youdao.com/login/acc/hardware/list. timeout=10000. 
+Nov 14 23:15:39 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2477782048 [YHttpManager] [doRequest] id=939704009. stringify[ops->method]=Get. ops->url=https://dict.youdao.com/login/acc/hardware/list. 
+Nov 14 23:15:40 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2945946656 [YWifiAdapterPrivate] [onNetworkStatusChanged] #notifyWifiStatus status:{"method":"get","event":"wifi","state":"0","wpa_state":"4","address":"f8:ed:ae:14:13:04","ssid":"WebServer-2571","ip_address":"19
+Nov 14 23:15:59 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2945946656 [YBatteryAdapter] [onBatteryChangedInfo] YBatteryAdapterPrivate::onBatteryChangedInfo:{"status":"Charging","capacity":98,"temperature":28}
+Nov 14 23:15:59 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:3070058512 (console(8080222437664451).warn.0): ======Pin=Develop=this.batteryInfoChange=charging=true=batteryInfo.getBatteryStatus()=true
+Nov 14 23:16:09 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2937558048 [YHttpOptions] [YHttpOptions] Http task is queued:id=969865511. stringify[method]=Get. url=https://dict.youdao.com/login/acc/hardware/list. timeout=10000. 
+Nov 14 23:16:09 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2477782048 [YHttpManager] [doRequest] id=969865511. stringify[ops->method]=Get. ops->url=https://dict.youdao.com/login/acc/hardware/list. 
+Nov 14 23:16:10 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2945946656 [YWifiAdapterPrivate] [onNetworkStatusChanged] #notifyWifiStatus status:{"method":"get","event":"wifi","state":"0","wpa_state":"4","address":"f8:ed:ae:14:13:04","ssid":"WebServer-2571","ip_address":"19
+Nov 14 23:16:40 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2937558048 [YHttpOptions] [YHttpOptions] Http task is queued:id=1000015034. stringify[method]=Get. url=https://dict.youdao.com/login/acc/hardware/list. timeout=10000. 
+Nov 14 23:16:40 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2477782048 [YHttpManager] [doRequest] id=1000015034. stringify[ops->method]=Get. ops->url=https://dict.youdao.com/login/acc/hardware/list. 
+Nov 14 23:16:40 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2945946656 [YWifiAdapterPrivate] [onNetworkStatusChanged] #notifyWifiStatus status:{"method":"get","event":"wifi","state":"0","wpa_state":"4","address":"f8:ed:ae:14:13:04","ssid":"WebServer-2571","ip_address":"19
+Nov 14 23:17:10 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2945946656 [YWifiAdapterPrivate] [onNetworkStatusChanged] #notifyWifiStatus status:{"method":"get","event":"wifi","state":"0","wpa_state":"4","address":"f8:ed:ae:14:13:04","ssid":"WebServer-2571","ip_address":"19
+Nov 14 23:17:10 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2937558048 [YHttpOptions] [YHttpOptions] Http task is queued:id=1030204499. stringify[method]=Get. url=https://dict.youdao.com/login/acc/hardware/list. timeout=10000. 
+Nov 14 23:17:10 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2477782048 [YHttpManager] [doRequest] id=1030204499. stringify[ops->method]=Get. ops->url=https://dict.youdao.com/login/acc/hardware/list. 
+Nov 14 23:17:40 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2945946656 [YWifiAdapterPrivate] [onNetworkStatusChanged] #notifyWifiStatus status:{"method":"get","event":"wifi","state":"0","wpa_state":"4","address":"f8:ed:ae:14:13:04","ssid":"WebServer-2571","ip_address":"19
+Nov 14 23:17:40 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2937558048 [YHttpOptions] [YHttpOptions] Http task is queued:id=1060389947. stringify[method]=Get. url=https://dict.youdao.com/login/acc/hardware/list. timeout=10000. 
+Nov 14 23:17:40 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2477782048 [YHttpManager] [doRequest] id=1060389947. stringify[ops->method]=Get. ops->url=https://dict.youdao.com/login/acc/hardware/list. 
+Nov 14 23:18:08 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2945946656 [YBatteryAdapter] [onBatteryChangedInfo] YBatteryAdapterPrivate::onBatteryChangedInfo:{"status":"Charging","capacity":99,"temperature":28}
+Nov 14 23:18:08 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:3070058512 (console(8080222437664451).warn.0): ======Pin=Develop=this.batteryInfoChange=charging=true=batteryInfo.getBatteryStatus()=true
+Nov 14 23:18:10 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2945946656 [YWifiAdapterPrivate] [onNetworkStatusChanged] #notifyWifiStatus status:{"method":"get","event":"wifi","state":"0","wpa_state":"4","address":"f8:ed:ae:14:13:04","ssid":"WebServer-2571","ip_address":"19
+Nov 14 23:18:10 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2937558048 [YHttpOptions] [YHttpOptions] Http task is queued:id=1090753320. stringify[method]=Get. url=https://dict.youdao.com/login/acc/hardware/list. timeout=10000. 
+Nov 14 23:18:10 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2477782048 [YHttpManager] [doRequest] id=1090753320. stringify[ops->method]=Get. ops->url=https://dict.youdao.com/login/acc/hardware/list. 
+Nov 14 23:18:40 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2945946656 [YWifiAdapterPrivate] [onNetworkStatusChanged] #notifyWifiStatus status:{"method":"get","event":"wifi","state":"0","wpa_state":"4","address":"f8:ed:ae:14:13:04","ssid":"WebServer-2571","ip_address":"19
+Nov 14 23:18:40 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2937558048 [YHttpOptions] [YHttpOptions] Http task is queued:id=1120963998. stringify[method]=Get. url=https://dict.youdao.com/login/acc/hardware/list. timeout=10000. 
+Nov 14 23:18:40 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2477782048 [YHttpManager] [doRequest] id=1120963998. stringify[ops->method]=Get. ops->url=https://dict.youdao.com/login/acc/hardware/list. 
+Nov 14 23:19:10 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2945946656 [YWifiAdapterPrivate] [onNetworkStatusChanged] #notifyWifiStatus status:{"method":"get","event":"wifi","state":"0","wpa_state":"4","address":"f8:ed:ae:14:13:04","ssid":"WebServer-2571","ip_address":"19
+Nov 14 23:19:16 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2937558048 [YHttpOptions] [YHttpOptions] Http task is queued:id=1156256394. stringify[method]=Get. url=https://dict.youdao.com/login/acc/hardware/list. timeout=10000. 
+Nov 14 23:19:16 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2477782048 [YHttpManager] [doRequest] id=1156256394. stringify[ops->method]=Get. ops->url=https://dict.youdao.com/login/acc/hardware/list. 
+Nov 14 23:19:21 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2477782048 [YHttpManager] [commonHandle] request:1156256394 failed:r.url=https://dict.youdao.com/login/acc/hardware/list?newjson=1&product=dictpen&appVersion=4.7.9&client=coco&deviceSn=7EB0900008700970&mid=Linux4
+Nov 14 23:19:21 YoudaoDictionaryPen-970 local7.err miniapp[11997]: 11997:2477782048 [YUserCenterManager] [operator()] has parse error: r.text=. 
+Nov 14 23:19:40 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2945946656 [YWifiAdapterPrivate] [onNetworkStatusChanged] #notifyWifiStatus status:{"method":"get","event":"wifi","state":"0","wpa_state":"4","address":"f8:ed:ae:14:13:04","ssid":"WebServer-2571","ip_address":"19
+Nov 14 23:19:51 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2937558048 [YHttpOptions] [YHttpOptions] Http task is queued:id=1191771350. stringify[method]=Get. url=https://dict.youdao.com/login/acc/hardware/list. timeout=10000. 
+Nov 14 23:19:51 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2477782048 [YHttpManager] [doRequest] id=1191771350. stringify[ops->method]=Get. ops->url=https://dict.youdao.com/login/acc/hardware/list. 
+Nov 14 23:20:10 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2945946656 [YWifiAdapterPrivate] [onNetworkStatusChanged] #notifyWifiStatus status:{"method":"get","event":"wifi","state":"0","wpa_state":"4","address":"f8:ed:ae:14:13:04","ssid":"WebServer-2571","ip_address":"19
+Nov 14 23:20:13 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2945946656 [YBatteryAdapter] [onBatteryChangedInfo] YBatteryAdapterPrivate::onBatteryChangedInfo:{"status":"Charging","capacity":100,"temperature":28}
+Nov 14 23:20:13 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:3070058512 (console(8080222437664451).warn.0): ======Pin=Develop=this.batteryInfoChange=charging=true=batteryInfo.getBatteryStatus()=true
+Nov 14 23:20:22 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2937558048 [YHttpOptions] [YHttpOptions] Http task is queued:id=1222639404. stringify[method]=Get. url=https://dict.youdao.com/login/acc/hardware/list. timeout=10000. 
+Nov 14 23:20:22 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2477782048 [YHttpManager] [doRequest] id=1222639404. stringify[ops->method]=Get. ops->url=https://dict.youdao.com/login/acc/hardware/list. 
+Nov 14 23:20:40 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2945946656 [YWifiAdapterPrivate] [onNetworkStatusChanged] #notifyWifiStatus status:{"method":"get","event":"wifi","state":"0","wpa_state":"4","address":"f8:ed:ae:14:13:04","ssid":"WebServer-2571","ip_address":"19
+Nov 14 23:20:52 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2937558048 [YHttpOptions] [YHttpOptions] Http task is queued:id=1252802717. stringify[method]=Get. url=https://dict.youdao.com/login/acc/hardware/list. timeout=10000. 
+Nov 14 23:20:52 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2477782048 [YHttpManager] [doRequest] id=1252802717. stringify[ops->method]=Get. ops->url=https://dict.youdao.com/login/acc/hardware/list. 
+Nov 14 23:21:10 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2945946656 [YWifiAdapterPrivate] [onNetworkStatusChanged] #notifyWifiStatus status:{"method":"get","event":"wifi","state":"0","wpa_state":"4","address":"f8:ed:ae:14:13:04","ssid":"WebServer-2571","ip_address":"19
+Nov 14 23:21:23 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2937558048 [YHttpOptions] [YHttpOptions] Http task is queued:id=1283013687. stringify[method]=Get. url=https://dict.youdao.com/login/acc/hardware/list. timeout=10000. 
+Nov 14 23:21:23 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2477782048 [YHttpManager] [doRequest] id=1283013687. stringify[ops->method]=Get. ops->url=https://dict.youdao.com/login/acc/hardware/list. 
+Nov 14 23:21:40 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2945946656 [YWifiAdapterPrivate] [onNetworkStatusChanged] #notifyWifiStatus status:{"method":"get","event":"wifi","state":"0","wpa_state":"4","address":"f8:ed:ae:14:13:04","ssid":"WebServer-2571","ip_address":"19
+Nov 14 23:21:53 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2937558048 [YHttpOptions] [YHttpOptions] Http task is queued:id=1313214686. stringify[method]=Get. url=https://dict.youdao.com/login/acc/hardware/list. timeout=10000. 
+Nov 14 23:21:53 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2477782048 [YHttpManager] [doRequest] id=1313214686. stringify[ops->method]=Get. ops->url=https://dict.youdao.com/login/acc/hardware/list. 
+Nov 14 23:22:10 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2945946656 [YWifiAdapterPrivate] [onNetworkStatusChanged] #notifyWifiStatus status:{"method":"get","event":"wifi","state":"0","wpa_state":"4","address":"f8:ed:ae:14:13:04","ssid":"WebServer-2571","ip_address":"19
+Nov 14 23:22:23 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2937558048 [YHttpOptions] [YHttpOptions] Http task is queued:id=1343368043. stringify[method]=Get. url=https://dict.youdao.com/login/acc/hardware/list. timeout=10000. 
+Nov 14 23:22:23 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2477782048 [YHttpManager] [doRequest] id=1343368043. stringify[ops->method]=Get. ops->url=https://dict.youdao.com/login/acc/hardware/list. 
+Nov 14 23:22:40 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2945946656 [YWifiAdapterPrivate] [onNetworkStatusChanged] #notifyWifiStatus status:{"method":"get","event":"wifi","state":"0","wpa_state":"4","address":"f8:ed:ae:14:13:04","ssid":"WebServer-2571","ip_address":"19
+Nov 14 23:22:53 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2937558048 [YHttpOptions] [YHttpOptions] Http task is queued:id=1373634064. stringify[method]=Get. url=https://dict.youdao.com/login/acc/hardware/list. timeout=10000. 
+Nov 14 23:22:53 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2477782048 [YHttpManager] [doRequest] id=1373634064. stringify[ops->method]=Get. ops->url=https://dict.youdao.com/login/acc/hardware/list. 
+Nov 14 23:23:10 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2945946656 [YWifiAdapterPrivate] [onNetworkStatusChanged] #notifyWifiStatus status:{"method":"get","event":"wifi","state":"0","wpa_state":"4","address":"f8:ed:ae:14:13:04","ssid":"WebServer-2571","ip_address":"19
+Nov 14 23:23:23 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2937558048 [YHttpOptions] [YHttpOptions] Http task is queued:id=1403790253. stringify[method]=Get. url=https://dict.youdao.com/login/acc/hardware/list. timeout=10000. 
+Nov 14 23:23:23 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2477782048 [YHttpManager] [doRequest] id=1403790253. stringify[ops->method]=Get. ops->url=https://dict.youdao.com/login/acc/hardware/list. 
+Nov 14 23:23:40 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2945946656 [YWifiAdapterPrivate] [onNetworkStatusChanged] #notifyWifiStatus status:{"method":"get","event":"wifi","state":"0","wpa_state":"4","address":"f8:ed:ae:14:13:04","ssid":"WebServer-2571","ip_address":"19
+Nov 14 23:23:53 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2937558048 [YHttpOptions] [YHttpOptions] Http task is queued:id=1433955633. stringify[method]=Get. url=https://dict.youdao.com/login/acc/hardware/list. timeout=10000. 
+Nov 14 23:23:53 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2477782048 [YHttpManager] [doRequest] id=1433955633. stringify[ops->method]=Get. ops->url=https://dict.youdao.com/login/acc/hardware/list. 
+Nov 14 23:24:10 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2945946656 [YWifiAdapterPrivate] [onNetworkStatusChanged] #notifyWifiStatus status:{"method":"get","event":"wifi","state":"0","wpa_state":"4","address":"f8:ed:ae:14:13:04","ssid":"WebServer-2571","ip_address":"19
+Nov 14 23:24:24 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2937558048 [YHttpOptions] [YHttpOptions] Http task is queued:id=1464098455. stringify[method]=Get. url=https://dict.youdao.com/login/acc/hardware/list. timeout=10000. 
+Nov 14 23:24:24 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2477782048 [YHttpManager] [doRequest] id=1464098455. stringify[ops->method]=Get. ops->url=https://dict.youdao.com/login/acc/hardware/list. 
+Nov 14 23:24:40 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2945946656 [YWifiAdapterPrivate] [onNetworkStatusChanged] #notifyWifiStatus status:{"method":"get","event":"wifi","state":"0","wpa_state":"4","address":"f8:ed:ae:14:13:04","ssid":"WebServer-2571","ip_address":"19
+Nov 14 23:24:54 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2937558048 [YHttpOptions] [YHttpOptions] Http task is queued:id=1494253027. stringify[method]=Get. url=https://dict.youdao.com/login/acc/hardware/list. timeout=10000. 
+Nov 14 23:24:54 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2477782048 [YHttpManager] [doRequest] id=1494253027. stringify[ops->method]=Get. ops->url=https://dict.youdao.com/login/acc/hardware/list. 
+Nov 14 23:25:10 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2945946656 [YWifiAdapterPrivate] [onNetworkStatusChanged] #notifyWifiStatus status:{"method":"get","event":"wifi","state":"0","wpa_state":"4","address":"f8:ed:ae:14:13:04","ssid":"WebServer-2571","ip_address":"19
+Nov 14 23:25:24 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2937558048 [YHttpOptions] [YHttpOptions] Http task is queued:id=1524397083. stringify[method]=Get. url=https://dict.youdao.com/login/acc/hardware/list. timeout=10000. 
+Nov 14 23:25:24 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2477782048 [YHttpManager] [doRequest] id=1524397083. stringify[ops->method]=Get. ops->url=https://dict.youdao.com/login/acc/hardware/list. 
+Nov 14 23:25:40 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2945946656 [YWifiAdapterPrivate] [onNetworkStatusChanged] #notifyWifiStatus status:{"method":"get","event":"wifi","state":"0","wpa_state":"4","address":"f8:ed:ae:14:13:04","ssid":"WebServer-2571","ip_address":"19
+Nov 14 23:25:54 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2937558048 [YHttpOptions] [YHttpOptions] Http task is queued:id=1554626698. stringify[method]=Get. url=https://dict.youdao.com/login/acc/hardware/list. timeout=10000. 
+Nov 14 23:25:54 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2477782048 [YHttpManager] [doRequest] id=1554626698. stringify[ops->method]=Get. ops->url=https://dict.youdao.com/login/acc/hardware/list. 
+Nov 14 23:26:10 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2945946656 [YWifiAdapterPrivate] [onNetworkStatusChanged] #notifyWifiStatus status:{"method":"get","event":"wifi","state":"0","wpa_state":"4","address":"f8:ed:ae:14:13:04","ssid":"WebServer-2571","ip_address":"19
+Nov 14 23:26:11 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2945946656 [YParentControlPrivate] [onScreenStatusChanged] 屏幕熄灭
+Nov 14 23:26:11 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2945946656 [YParentControlPrivate] [onScreenStatusChanged] YParentControlPrivate onDisconnected
+Nov 14 23:26:11 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2945946656 [YParentControlPrivate] [onScreenStatusChanged] 持续时间：1929秒
+Nov 14 23:26:11 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2945946656 [YParentControlPrivate] [onScreenStatusChanged] onScreenStatusChanged------: 1929 date:20261114
+Nov 14 23:26:11 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2945946656 [YParentControlPrivate] [onScreenStatusChanged] onScreenStatusChanged---userid---: urs-phoneyd.67302c4bd74b4932b@163.com
+Nov 14 23:26:11 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2945946656 [YHttpOptions] [YHttpOptions] Http task is queued:id=1571235986. stringify[method]=PostPayload. url=https://hardware-app.youdao.com/hardware/report/dailylogs. timeout=10000. 
+Nov 14 23:26:11 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:3070058512 [YWifiAdapterPrivate] [stopWifiQualTimer] stopWifiQualTimer
+Nov 14 23:26:11 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2477782048 [YHttpManager] [doRequest] id=1571235986. stringify[ops->method]=PostPayload. ops->url=https://hardware-app.youdao.com/hardware/report/dailylogs. 
+Nov 14 23:26:11 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2582639648 (console(8001650599023931).warn.0): mediaPlayerService.js === MediaPlayerService onDisconnected
+Nov 14 23:31:13 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2945946656 [YBatteryAdapter] [onBatteryChangedInfo] YBatteryAdapterPrivate::onBatteryChangedInfo:{"status":"Discharging","capacity":100,"temperature":28}
+Nov 14 23:31:13 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:3070058512 (console(8080222437664451).warn.0): ======Pin=Develop=this.batteryInfoChange=charging=false=batteryInfo.getBatteryStatus()=false
+Nov 14 23:36:17 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2945946656 [YParentControlPrivate] [onScreenStatusChanged] 屏幕熄灭
+Nov 14 23:36:17 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2945946656 [YParentControlPrivate] [onScreenStatusChanged] YParentControlPrivate onDisconnected
+Nov 14 23:36:17 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2945946656 [YParentControlPrivate] [onScreenStatusChanged] onScreenStatusChanged------: 1929 date:20261114
+Nov 14 23:36:17 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2945946656 [YParentControlPrivate] [onScreenStatusChanged] onScreenStatusChanged---userid---: urs-phoneyd.67302c4bd74b4932b@163.com
+Nov 14 23:36:17 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2945946656 [YHttpOptions] [YHttpOptions] Http task is queued:id=2177688322. stringify[method]=PostPayload. url=https://hardware-app.youdao.com/hardware/report/dailylogs. timeout=10000. 
+Nov 14 23:36:17 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2477782048 [YHttpManager] [doRequest] id=2177688322. stringify[ops->method]=PostPayload. ops->url=https://hardware-app.youdao.com/hardware/report/dailylogs. 
+Nov 14 23:36:17 YoudaoDictionaryPen-970 local7.err bt-manager[1390]: 11-14 23:36:17.766708 ERROR  1390:3054740576:73 compiler_depend.ts:921  property_changed()  [####################] usr_power_off
+Nov 14 23:36:18 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2945946656 [YBluetoothAdapterPrivate] [onBluetoothDeviceStatusChanged] status={"state":"0","method":"close","profile":"bt"}. 
+Nov 14 23:36:18 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2945946656 [YBluetoothAdapterPrivate] [onBluetoothDeviceStatusChanged] status={"state":"0","method":"close","profile":"sdp"}. 
+Nov 14 23:36:18 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2945946656 [YBluetoothAdapterPrivate] [onBluetoothDeviceStatusChanged] status={"state":"0","method":"close","profile":"ble"}. 
+Nov 14 23:36:19 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2945946656 [YWifiAdapterPrivate] [onNetworkStatusChanged] #notifyWifiStatus status:{"method":"close","event":"wifi","state":"0"}
+Nov 14 23:36:19 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2945946656 [YSoundPlayerInterface] [WriteShmTask] @@@ === WriteShmTask, invalid len:0
+Nov 14 23:36:19 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2945946656 [JSDictPenHomeProxy] [onInternetConnectChanged] connect=0. ^[[91mwifiStatus={"method":"close","event":"wifi","state":"0"}. ^[[0m
+Nov 14 23:36:19 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2929169440 [YSoundPlayerInterface] [writeMsg] YSoundPlayerInterface::writeMsg, len: 0, data_:
+Nov 14 23:36:19 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2929169440 [YSoundPlayerInterface] [writeMsg] YSoundPlayerInterface::writeMsg, param:{"action":"netWorkChanged"}
+Nov 14 23:36:19 YoudaoDictionaryPen-970 local7.err wifi-manager[672]: 11-14 23:36:19.499100 ERROR  672:3063911472:73 compiler_depend.ts[172] wpa_mgr_ifconfig() SIOCGIFFLAGS return -1
+Nov 15 07:37:07 YoudaoDictionaryPen-970 local7.warn miniapp[11997]: 11997:2563916832 [YWebSocketPP] [operator()] pong timeout: wss://hardware-push-server.youdao.com/device_socket/7A1490F5654A48F0BE075401E9F69FF0
+Nov 15 09:11:47 YoudaoDictionaryPen-970 local7.warn SoundRecord[752]: 752:3027288080 [SoundRecord] [main] SoundRecord startup
+Nov 15 09:11:47 YoudaoDictionaryPen-970 local7.warn SoundRecord[752]: 752:3027288080 [YFollowWebsocket] [YFollowWebsocket] ::YFollowWebsocket(YFollowAdapter *ptr)
+Nov 15 09:11:47 YoudaoDictionaryPen-970 local7.warn SoundRecord[752]: 752:3009963040 [YThreadPool] [operator()] ThreadPool: add thread: RecordAdapter_1
+Nov 15 09:11:47 YoudaoDictionaryPen-970 local7.err SoundRecord[752]: 752:3027288080 [DALShmSync] [YShmSyncPrivate] YShmSyncPrivate::YShmSyncPrivate shmid : 65538
+Nov 15 09:11:47 YoudaoDictionaryPen-970 local7.err SoundRecord[752]: 752:3027288080 [DALShmSync] [YShmSyncPrivate] YShmSyncPrivate::YShmSyncPrivate semWrite value : 1
+Nov 15 09:11:47 YoudaoDictionaryPen-970 local7.err SoundRecord[752]: 752:3027288080 [DALShmSync] [YShmSyncPrivate] YShmSyncPrivate::YShmSyncPrivate semRead value : 0
+Nov 15 09:11:47 YoudaoDictionaryPen-970 local7.err SoundRecord[752]: 752:3027288080 [DALShmSync] [YShmSyncPrivate] YShmSyncPrivate::YShmSyncPrivate shmid : 98307
+Nov 15 09:11:47 YoudaoDictionaryPen-970 local7.err SoundRecord[752]: 752:3027288080 [DALShmSync] [YShmSyncPrivate] YShmSyncPrivate::YShmSyncPrivate semWrite value : 1
+Nov 15 09:11:47 YoudaoDictionaryPen-970 local7.err SoundRecord[752]: 752:3027288080 [DALShmSync] [YShmSyncPrivate] YShmSyncPrivate::YShmSyncPrivate semRead value : 0
+Nov 15 09:11:47 YoudaoDictionaryPen-970 local7.warn SoundRecord[752]: 752:3027288080 [SoundRecord] [main] SoundRecord startup : 1794705107816
+Nov 15 09:11:47 YoudaoDictionaryPen-970 local7.warn SoundRecord[752]: 752:3027288080 [SoundRecord] [main] SoundRecord startup complete : 1794705107941
+Nov 15 09:11:47 YoudaoDictionaryPen-970 local7.warn SoundRecord[752]: 752:3027288080 [SoundRecord] [main] SoundRecord startup time : 125
+Nov 15 09:11:48 YoudaoDictionaryPen-970 local7.err input_subsytem_monitor[925]: 925:3069394960 ubus[INPUT_SUB_MON_UBUS_INIT] Connected as aa333fad.
+Nov 15 09:11:49 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2945987616 [YWifiAdapterPrivate] [onNetworkListChanged] #notifyWifiList onNetworkListChanged
+Nov 15 09:11:49 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8080222437664451).warn.0): Entrance page try app update
+Nov 15 09:11:49 YoudaoDictionaryPen-970 local7.err miniapp[139]: 139:3070132240 Possibly unhandled promise rejection: 
+Nov 15 09:11:49 YoudaoDictionaryPen-970 local7.err miniapp[139]: 139:3070132240 TypeError: not a function
+Nov 15 09:11:49 YoudaoDictionaryPen-970 local7.err miniapp[139]: 139:3070132240     at <anonymous> (index-b78338c5.js)
+Nov 15 09:11:50 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2937599008 [YHeadSetAdapter] [getCurrentDeviceStatus]  @@@@@@@@@@@@@@@@@@@@@@@@ getCurrentDeviceStatus:  ads.is_digital_on: 0 ads.is_type_c_analog_on: 0 ads.is_3_5_mm_analog_on: 0 ads.is_bluetooth_on: 0 ads.is_speake
+Nov 15 09:11:50 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2937599008 [YHeadSetModulePrivate] [changeToAudioDevice] targetType=0. targetAddr=. 
+Nov 15 09:11:50 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2937599008 [YSoundPlayerInterface] [WriteShmTask] @@@ === WriteShmTask, invalid len:0
+Nov 15 09:11:50 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2929210400 [YSoundPlayerInterface] [writeMsg] YSoundPlayerInterface::writeMsg, len: 0, data_:
+Nov 15 09:11:50 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2929210400 [YSoundPlayerInterface] [writeMsg] YSoundPlayerInterface::writeMsg, param:{"action":"headSetStatusChanged","type":0,"macAddress":""}
+Nov 15 09:11:50 YoudaoDictionaryPen-970 local7.warn SoundPlayer[354]: 354:2974807072 [YSoundPlayer] [dataPlayResultMonitor] @@@@ ubus call headSetStatusChanged==action=nType=0strMacAddress
+Nov 15 09:11:50 YoudaoDictionaryPen-970 local7.err miniapp[139]: 139:2937599008 [YVolumeAdapter] [getVolume] YVolumeAdapterPrivate::get_volume res:0
+Nov 15 09:11:50 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2696750112 [YVolumeAdapter] [operator()] getVolumeCallBack--->0  is_okay:0
+Nov 15 09:11:50 YoudaoDictionaryPen-970 local7.err miniapp[139]: 139:3070132240 null
+Nov 15 09:11:50 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2937599008 [YHeadSetAdapter] [getHeadsetState]  @@@@@@@@@@@@@@@@@@@@@@@@ getHeadsetState:  ads.is_digital_on: 0 ads.is_type_c_analog_on: 0 ads.is_3_5_mm_analog_on: 0 ads.is_bluetooth_on: 0 ads.is_speaker_on: 1
+Nov 15 09:11:50 YoudaoDictionaryPen-970 local7.err miniapp[139]: 139:3070132240 [YOtaModule] [getVersionStep] YOtaModulePrivate::getUpdateStep+++-1
+Nov 15 09:11:50 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 [YHeadSetAdapter] [getHeadsetState]  @@@@@@@@@@@@@@@@@@@@@@@@ getHeadsetState:  ads.is_digital_on: 0 ads.is_type_c_analog_on: 0 ads.is_3_5_mm_analog_on: 0 ads.is_bluetooth_on: 0 ads.is_speaker_on: 1
+Nov 15 09:11:51 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2945987616 [YWifiAdapterPrivate] [onNetworkStatusChanged] #notifyWifiStatus status:{"method":"connect","event":"wifi","ssid":"WebServer-2571","state":"0"}
+Nov 15 09:11:51 YoudaoDictionaryPen-970 local7.err miniapp[139]: 139:2945987616 [YLogSpy] [flush] Can't flush : tag is not found:learningTrack
+Nov 15 09:11:51 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2945987616 [YSoundPlayerInterface] [WriteShmTask] @@@ === WriteShmTask, invalid len:0
+Nov 15 09:11:51 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2929210400 [YSoundPlayerInterface] [writeMsg] YSoundPlayerInterface::writeMsg, len: 0, data_:
+Nov 15 09:11:51 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2929210400 [YSoundPlayerInterface] [writeMsg] YSoundPlayerInterface::writeMsg, param:{"action":"netWorkChanged"}
+Nov 15 09:11:51 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2945987616 [YHttpOptions] [YHttpOptions] Http task is queued:id=711035489. stringify[method]=Get. url=https://hardware-app.youdao.com/hardware/yaccount/profile/info. timeout=10000. 
+Nov 15 09:11:51 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2654807072 [YLogSpy] [flush] cachedlogs.size()=0. 
+Nov 15 09:11:51 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2480632864 [YHttpManager] [doRequest] id=711035489. stringify[ops->method]=Get. ops->url=https://hardware-app.youdao.com/hardware/yaccount/profile/info. 
+Nov 15 09:11:51 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2945987616 [YWebSocketPP] [sendTextMessage] send text exception: Bad Connection
+Nov 15 09:11:51 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2945987616 [YHttpOptions] [YHttpOptions] Http task is queued:id=711076707. stringify[method]=PostPayload. url=https://hardware-push-server.youdao.com/device/getWSToken. timeout=10000. 
+Nov 15 09:11:51 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2920604704 [YParentControlPrivate] [operator()] reportStudyTimeByInternetConnect result:20261114 time :1929
+Nov 15 09:11:51 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2472244256 [YHttpManager] [doRequest] id=711076707. stringify[ops->method]=PostPayload. ops->url=https://hardware-push-server.youdao.com/device/getWSToken. 
+Nov 15 09:11:51 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 [YHeadSetAdapter] [getHeadsetState]  @@@@@@@@@@@@@@@@@@@@@@@@ getHeadsetState:  ads.is_digital_on: 0 ads.is_type_c_analog_on: 0 ads.is_3_5_mm_analog_on: 0 ads.is_bluetooth_on: 0 ads.is_speaker_on: 1
+Nov 15 09:11:51 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8080222437664451).warn.0): home-index===topAppId===from 8080222437664451 change to 8080222501178405=isTopChange=false
+Nov 15 09:11:51 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2945987616 [YHttpOptions] [YHttpOptions] Http task is queued:id=711113690. stringify[method]=Get. url=https://dict.youdao.com/login/acc/hardware/list. timeout=10000. 
+Nov 15 09:11:51 YoudaoDictionaryPen-970 local7.err miniapp[139]: 139:3070132240 [YOtaModule] [getVersionStep] YOtaModulePrivate::getUpdateStep+++-1
+Nov 15 09:11:51 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 [YWifiAdapterPrivate] [startWifiQualTimer] startWifiQualTimer
+Nov 15 09:11:51 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2945987616 [JSDictPenHomeProxy] [onInternetConnectChanged] connect=1. ^[[91mwifiStatus={"ssid":"WebServer-2571","method":"connect","event":"wifi","state":"0"}. ^[[0m
+Nov 15 09:11:51 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2455467040 [YHttpManager] [doRequest] id=711113690. stringify[ops->method]=Get. ops->url=https://dict.youdao.com/login/acc/hardware/list. 
+Nov 15 09:11:51 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2447078432 [YHttpOptions] [YHttpOptions] Http task is queued:id=711174578. stringify[method]=Get. url=https://rlogs.youdao.com/rlog.php. timeout=10000. 
+Nov 15 09:11:51 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2438689824 [APP_UPD] API [getUpdateInfo] called with appid [8080222501178405]
+Nov 15 09:11:51 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2611926048 [APP_UPD] [8080222501178405] markCheckPending
+Nov 15 09:11:51 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2611926048 [APP_UPD] [8080222501178405] doGlobalCb: 101 to 1 cbs
+Nov 15 09:11:51 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2611926048 [APP_UPD] Post doPendingChecks after (1000)ms
+Nov 15 09:11:51 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2945987616 [YHttpOptions] [YHttpOptions] Http task is queued:id=711147143. stringify[method]=PostMulti. url=https://dictpen-appstore.youdao.com//front/install/add_install. timeout=10000. 
+Nov 15 09:11:51 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2413524000 [YHttpManager] [doRequest] id=711147143. stringify[ops->method]=PostMulti. ops->url=https://dictpen-appstore.youdao.com//front/install/add_install. 
+Nov 15 09:11:51 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2405135392 [YHttpManager] [doRequest] id=711174578. stringify[ops->method]=Get. ops->url=https://rlogs.youdao.com/rlog.php. 
+Nov 15 09:11:51 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2565862432 (console(8001650599023931).warn.0): mediaPlayerService.js === startResume === timer -> checkAndResume
+Nov 15 09:11:51 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2565862432 (console(8001650599023931).warn.0): mediaPlayerService.js === checkAndResume === parseResumeAlbumInfo === paramsObj: {"playOptions":"{\"from\":\"youdaoListening\",\"articleItem\":{\"rowid\":\"17\",\"id\":\
+Nov 15 09:11:51 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2565862432 (console(8001650599023931).warn.0): mediaPlayerService.js === checkAndResume === parseResumeAlbumInfo === playInfoObj: {"play_album_unique_id":"usb_media_list_my_import_Music_/userdisk/Music/","media_list_
+Nov 15 09:11:51 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2565862432 (console(8001650599023931).warn.0): mediaPlayerService.js === checkAndResume === sart provider: {"params":{"playOptions":"{\"from\":\"youdaoListening\",\"articleItem\":{\"rowid\":\"17\",\"id\":\"bXlpbXBvcn
+Nov 15 09:11:51 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2472244256 [YWebSocketPP] [open] open url: wss://hardware-push-server.youdao.com/device_socket/9588B59D38D54AF9894AAABF73B09690
+Nov 15 09:11:51 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2480632864 [YLoginModule] [operator()] r.text={"data":{"app_identity":"","option_gender":"2","yid":"urs-phoneyd.67302c4bd74b4932b@163.com","nickname":"133******82","yname":null,"option_avatar":"https://shared.ydstati
+Nov 15 09:11:51 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2565862432 (console(8001650599023931).warn.0): mediaPlayerService.js === startNextProvider: params={"playOptions":"{\"from\":\"youdaoListening\",\"articleItem\":{\"rowid\":\"17\",\"id\":\"bXlpbXBvcnRfL3VzZXJkaXNrL011
+Nov 15 09:11:51 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2565862432 (console(8001650599023931).warn.0): mediaPlayerService.js === cacheResumeInfo === : this.mediaplayerParamsResumeInfo: {"media_source":"myimport","media_id_key":"myimport_/userdisk/Music/See You Again - Wiz
+Nov 15 09:11:51 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2480632864 [YHttpOptions] [YHttpOptions] Http task is queued:id=711474602. stringify[method]=Download. url=https://shared.ydstatic.com/dict/luna_comments/images/avatar.png?w=100. timeout=10000. 
+Nov 15 09:11:51 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2565862432 (console(8001650599023931).warn.0): mediaPlayerService.js === checkAndResume === playAlbum cb: 8080232418330628
+Nov 15 09:11:51 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2522813472 [YHttpManager] [doRequest] id=711474602. stringify[ops->method]=Download. ops->url=https://shared.ydstatic.com/dict/luna_comments/images/avatar.png?w=100. 
+Nov 15 09:11:51 YoudaoDictionaryPen-970 local7.err miniapp[139]: 139:2463855648 init->95 local dynamic_load_jsapi /userdisk/secondary/miniapp/data/mini_app/pkg/8080232418330628/b/libs/libjsapi_listening_1136217145.so
+Nov 15 09:11:51 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2413524000 [YAppStoreModulModule] [operator()] sucessfull httpPost url==:https://dictpen-appstore.youdao.com//front/install/add_install
+Nov 15 09:11:51 YoudaoDictionaryPen-970 local7.err miniapp[139]: 139:3070132240 [StartupTracing] WXInstance::onCreateFinish(3) time=16620
+Nov 15 09:11:51 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8080222501178405).warn.0): parentcontrol-service: onConnected!!!
+Nov 15 09:11:51 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2522813472 [YLoginModule] [saveInfo] file=/userdata/DictPenData/userAvatarPath. info=/userdata/DictPenData/userAvatar_1794705111474.jpg. 
+Nov 15 09:11:51 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2522813472 [YLoginModule] [operator()] avatarPath=/userdata/DictPenData/userAvatar_1794705111474.jpg. 
+Nov 15 09:11:51 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2522813472 [YHttpManager] [transferHandle] transfer:711474602 finished
+Nov 15 09:11:51 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2565862432 (console(8001650599023931).warn.0): mediaPlayerService.js === MediaPlayerService onConnected
+Nov 15 09:11:51 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8080222501178405).warn.0): stopVideoPlayer minis global
+Nov 15 09:11:51 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8080222501178405).warn.1): {"ocrStopChanged":{},"ocrStartChanged":{},"toastChanged":{},"homePageRefreshed":{},"systemDialogTriggered":{},"headSetDialogTriggered":{},"requestSentencesFollow":{},"te
+Nov 15 09:11:51 YoudaoDictionaryPen-970 local7.err miniapp[139]: 139:3070132240 [YVolumeAdapter] [getVolume] YVolumeAdapterPrivate::get_volume res:0
+Nov 15 09:11:51 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2696750112 [YVolumeAdapter] [operator()] getVolumeCallBack--->0  is_okay:0
+Nov 15 09:11:52 YoudaoDictionaryPen-970 local7.err miniapp[139]: 139:2463855648 listening~~~~~~~~~~~~~~~~custom_init_jsapis
+Nov 15 09:11:52 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2539590688 [YHttpManager] [isConnected] Get 204 response from: response.url=http://wifi.vivo.com.cn/generate_204. response.elapsed=0.09368. 
+Nov 15 09:11:52 YoudaoDictionaryPen-970 local7.err miniapp[139]: 139:2463855648 null
+Nov 15 09:11:52 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2463855648 [YListeningInstance] [_listening_app_create_objects] [app_ref_log] _listening_app_create_objects ------------------------------- 
+Nov 15 09:11:52 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2463855648 [YListeningInstance] [_listening_app_create_objects] [app_ref_log] _listening_app_create_objects --->>> YUsbAudioListModuleImp
+Nov 15 09:11:52 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2421912608 [APP_UPD] SendPendingCheck
+Nov 15 09:11:52 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2421912608 [APP_UPD] Do checking appid[8080222501178405] oldversion(2.7.7)
+Nov 15 09:11:52 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2421912608 [APP_UPD] sendCheckUpdate
+Nov 15 09:11:52 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2421912608 [YAppUpdaterModule] [appUpdateInfoCallback] appUpdateInfoCallback request: params=[{"appId": "8080222501178405", "curAppVersion": "2.7.7"}]. 
+Nov 15 09:11:52 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2421912608 [YHttpOptions] [YHttpOptions] Http task is queued:id=712191944. stringify[method]=PostPayload. url=https://hardware-iot.youdao.com/app/store/version/info/batch. timeout=10000. 
+Nov 15 09:11:52 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2447078432 [YHttpManager] [doRequest] id=712191944. stringify[ops->method]=PostPayload. ops->url=https://hardware-iot.youdao.com/app/store/version/info/batch. 
+Nov 15 09:11:52 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2463855648 [YListeningInstance] [_listening_app_create_objects] [app_ref_log] _listening_app_create_objects ---<<< YUsbAudioListModuleImp
+Nov 15 09:11:52 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2463855648 [YListeningInstance] [_listening_app_create_objects] [app_ref_log] _listening_app_create_objects ------------------------------- 
+Nov 15 09:11:52 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2463855648 (console(8080232418330628).warn.0): listening proxy init
+Nov 15 09:11:52 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2565862432 (console(8001650599023931).warn.0): mediaPlayerService.js === MediaPlayerService onConnected
+Nov 15 09:11:52 YoudaoDictionaryPen-970 local7.err miniapp[139]: 139:2463855648 startService(8001670662488112, learningCenter) package not found
+Nov 15 09:11:52 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2463855648 [YListeningInstance] [_listening_app_create_objects] [app_ref_log] _listening_app_create_objects ------------------------------- 
+Nov 15 09:11:52 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2463855648 [YListeningInstance] [_listening_app_create_objects] [app_ref_log] _listening_app_create_objects --->>> JSMyDownloadProxy
+Nov 15 09:11:52 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2463855648 [YListeningInstance] [_listening_app_create_objects] [app_ref_log] _listening_app_create_objects ---<<< JSMyDownloadProxy
+Nov 15 09:11:52 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2463855648 [YListeningInstance] [_listening_app_create_objects] [app_ref_log] _listening_app_create_objects ------------------------------- 
+Nov 15 09:11:52 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2463855648 [YListeningInstance] [_listening_app_create_objects] [app_ref_log] _listening_app_create_objects ------------------------------- 
+Nov 15 09:11:52 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2463855648 [YListeningInstance] [_listening_app_create_objects] [app_ref_log] _listening_app_create_objects --->>> JSUsbListenProxy
+Nov 15 09:11:52 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2463855648 [YListeningInstance] [_listening_app_create_objects] [app_ref_log] _listening_app_create_objects ---<<< JSUsbListenProxy
+Nov 15 09:11:52 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2912216096 [YYDListeningBaseDb] [operator()] ++++create table:success
+Nov 15 09:11:52 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2920604704 [YYDListeningBaseDb] [operator()] lw++++copyTableData table:failed
+Nov 15 09:11:52 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2463855648 [YListeningInstance] [_listening_app_create_objects] [app_ref_log] _listening_app_create_objects ------------------------------- 
+Nov 15 09:11:52 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2920604704 [YYDListeningBaseDb] [operator()] ++++reset some status table:success
+Nov 15 09:11:52 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2463855648 [YListeningInstance] [_listening_app_create_objects] [app_ref_log] _listening_app_create_objects ------------------------------- 
+Nov 15 09:11:52 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2463855648 [YListeningInstance] [_listening_app_create_objects] [app_ref_log] _listening_app_create_objects --->>> JSListenDownloaderProxy
+Nov 15 09:11:52 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2463855648 [YListeningInstance] [_listening_app_create_objects] [app_ref_log] _listening_app_create_objects ---<<< JSListenDownloaderProxy
+Nov 15 09:11:52 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2463855648 [YListeningInstance] [_listening_app_create_objects] [app_ref_log] _listening_app_create_objects ------------------------------- 
+Nov 15 09:11:52 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2565862432 [YMediaPlayerImp] [parseCustomPlayOptions]  close intensive read when device is not 128G
+Nov 15 09:11:52 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2565862432 [YRemoteDeviceConfig] [syncGetDeviceConfig]  syncGetDeviceConfig start -------------
+Nov 15 09:11:52 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2912216096 [YYDListeningBaseDb] [operator()] ++++create table:success
+Nov 15 09:11:52 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2565862432 [YHttpOptions] [YHttpOptions] Http task is queued:id=712336828. stringify[method]=Get. url=https://hardware-cloud-disk.youdao.com/cloud/device/getDeviceConfig. timeout=10000. 
+Nov 15 09:11:52 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2903827488 [YYDListeningBaseDb] [operator()] ++++reset some status table:success
+Nov 15 09:11:52 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2903827488 [YYDListeningBaseDb] [operator()] ++++addSomeFields:ALTER TABLE table_listen_category ADD COLUMN  content_type TEXT DEFAULT '' failed
+Nov 15 09:11:52 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2903827488 [YYDListeningBaseDb] [operator()] ++++addSomeFields:ALTER TABLE table_listen_category ADD COLUMN  subject TEXT DEFAULT '' failed
+Nov 15 09:11:52 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2920604704 [YYDListeningBaseDb] [operator()] ++++addSomeFields:ALTER TABLE table_listen_category ADD COLUMN  subtitle TEXT DEFAULT '' failed
+Nov 15 09:11:52 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2920604704 [YYDListeningBaseDb] [operator()] ++++addSomeFields:ALTER TABLE table_listen_category ADD COLUMN  pen_image TEXT DEFAULT '' failed
+Nov 15 09:11:52 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2920604704 [YYDListeningBaseDb] [operator()] ++++addSomeFields:ALTER TABLE table_listen_album ADD COLUMN  official_authorization INTEGER DEFAULT 0 failed
+Nov 15 09:11:52 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2920604704 [YYDListeningBaseDb] [operator()] ++++addSomeFields:ALTER TABLE table_listen_category ADD COLUMN  content_type TEXT DEFAULT '' failed
+Nov 15 09:11:52 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2920604704 [YYDListeningBaseDb] [operator()] ++++addSomeFields:ALTER TABLE table_listen_category ADD COLUMN  subject TEXT DEFAULT '' failed
+Nov 15 09:11:52 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2920604704 [YYDListeningBaseDb] [operator()] ++++addSomeFields:ALTER TABLE table_listen_category ADD COLUMN  subtitle TEXT DEFAULT '' failed
+Nov 15 09:11:52 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2920604704 [YYDListeningBaseDb] [operator()] ++++addSomeFields:ALTER TABLE table_listen_category ADD COLUMN  pen_image TEXT DEFAULT '' failed
+Nov 15 09:11:52 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2903827488 [YYDListeningBaseDb] [operator()] ++++addSomeFields:ALTER TABLE table_listen_album ADD COLUMN  official_authorization INTEGER DEFAULT 0 failed
+Nov 15 09:11:52 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2522813472 [YHttpManager] [doRequest] id=712336828. stringify[ops->method]=Get. ops->url=https://hardware-cloud-disk.youdao.com/cloud/device/getDeviceConfig. 
+Nov 15 09:11:52 YoudaoDictionaryPen-970 local7.err miniapp[139]: 139:2565862432 [YMediaPlayerImp] [resetIntensiveReadItems] resetIntensiveReadItems
+Nov 15 09:11:52 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2447078432 [YAppUpdaterModule] [operator()] appUpdateInfoCallback=request=finish== 0cprRes.text={"code":0,"data":{"app":[{"appId":"8080222501178405","env":"release","rollingBack":407,"version":"2.7.7"}],"appUpdateCou
+Nov 15 09:11:52 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2447078432 [YAppUpdaterModule] [operator()] appUpdateInfoCallback=request=finish== send params str={"code":0,"params":{"app":[{"appId":"8080222501178405","env":"release","rollingBack":407,"version":"2.7.7"}],"appUpda
+Nov 15 09:11:52 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2447078432 [APP_UPD] appid 8080222501178405 no updates, rbCode: 407
+Nov 15 09:11:52 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2611926048 [APP_UPD] [8080222501178405] markUpToDate
+Nov 15 09:11:52 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2611926048 [APP_UPD] [8080222501178405] doUpdateInfoCb: to 1 cbs
+Nov 15 09:11:52 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2611926048 [APP_UPD] [8080222501178405] doGlobalCb: 103 to 1 cbs
+Nov 15 09:11:52 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2565862432 (console(8001650599023931).warn.0): mediaPlayerService.js === resetResumeInfo === : this.mediaplayerParamsResumeInfo: {"media_source":"myimport","media_id_key":"myimport_/userdisk/Music/See You Again - Wiz
+Nov 15 09:11:52 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2565862432 (console(8001650599023931).warn.0): mediaPlayerService.js === handleLoadMediaResult === call setResumeMedia: {"media_source":"myimport","media_id_key":"myimport_/userdisk/Music/See You Again - Wiz Khalifa_
+Nov 15 09:11:52 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2565862432 [YMediaPlayerImp] [setPlayState]  setPlayState from=2 to=1
+Nov 15 09:11:52 YoudaoDictionaryPen-970 local7.err miniapp[139]: 139:2522813472 [YMediaPlayerCommon] [checkResponse]  checkResponse 0  {"data":{"server":{"modelVersion":17,"audioLimitSize":500,"supportLang":["zh-CHS","en"],"videoLimitSize":500,"openDetailReading":true,"openLangDetect"
+Nov 15 09:11:52 YoudaoDictionaryPen-970 local7.err miniapp[139]: 139:2522813472 [YMediaPlayerCommon] [checkResponse] document===json:{"data":{"server":{"modelVersion":17,"audioLimitSize":500,"supportLang":["zh-CHS","en"],"videoLimitSize":500,"openDetailReading":true,"openLangDetect":t
+Nov 15 09:11:52 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2522813472 [YRemoteDeviceConfig] [handleDeviceConfig]  handleDeviceConfig ===== m_aiSubtitleCheckMaxFileSizeKB: 512000
+Nov 15 09:11:52 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2522813472 [YRemoteDeviceConfig] [handleDeviceConfig]  handleDeviceConfig ===== m_aiSubtitleCheckMaxAudioDurationMs: 3600000
+Nov 15 09:11:52 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2522813472 [YRemoteDeviceConfig] [handleDeviceConfig]  handleDeviceConfig ===== m_aiSubtitleCheckMaxFileUploadTimeMs: 1800000
+Nov 15 09:11:52 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2522813472 [YRemoteDeviceConfig] [handleDeviceConfig]  handleDeviceConfig ===== m_aiSubtitleWaitTimeMS: 1800000
+Nov 15 09:11:52 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2522813472 [YRemoteDeviceConfig] [handleDeviceConfig]  handleDeviceConfig ===== m_aiSubtileCheckIntervalMs: 1500
+Nov 15 09:11:52 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2522813472 [YRemoteDeviceConfig] [handleDeviceConfig]  handleDeviceConfig ===== m_intensiveReadForbidden: 0
+Nov 15 09:11:52 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2522813472 [YRemoteDeviceConfig] [handleDeviceConfig]  handleDeviceConfig ===== m_intensiveReadMaintenance: 0
+Nov 15 09:11:52 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2522813472 [YRemoteDeviceConfig] [handleDeviceConfig]  handleDeviceConfig ===== m_aiSubtitleProducer: -字幕内容由AI生成-
+Nov 15 09:11:52 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2522813472 [YRemoteDeviceConfig] [operator()]  syncGetDeviceConfig end -------------
+Nov 15 09:11:52 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 [YWifiAdapterPrivate] [stopWifiQualTimer] stopWifiQualTimer
+Nov 15 09:11:52 YoudaoDictionaryPen-970 local7.err miniapp[139]: 139:3070132240 init->95 local dynamic_load_jsapi /userdisk/secondary/miniapp/data/mini_app/pkg/8080272425914438/b/libs/libjsapi_settings_1181290781.so
+Nov 15 09:11:52 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2945987616 [YBluetoothAdapterPrivate] [onBluetoothDeviceStatusChanged] status={"state":"0","method":"close","profile":"bt"}. 
+Nov 15 09:11:52 YoudaoDictionaryPen-970 local7.err miniapp[139]: 139:3070132240 null
+Nov 15 09:11:52 YoudaoDictionaryPen-970 local7.err miniapp[139]: 139:3070132240 [StartupTracing] WXInstance::onCreateFinish(4) time=17874
+Nov 15 09:11:52 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8080272425914438).warn.0): userCenter: onConnected!
+Nov 15 09:11:52 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2531202080 [YLoginModule] [queryUserInfo] use cached info
+Nov 15 09:11:53 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8080222437664451).warn.0): home-index===topAppId===from 8080222437664451 change to 8080272425914438=isTopChange=true
+Nov 15 09:11:53 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2438689824 [APP_UPD] API [getUpdateInfo] called with appid [8080272425914438]
+Nov 15 09:11:53 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2611926048 [APP_UPD] [8080272425914438] markCheckPending
+Nov 15 09:11:53 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2611926048 [APP_UPD] [8080272425914438] doGlobalCb: 101 to 1 cbs
+Nov 15 09:11:53 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2611926048 [APP_UPD] Post doPendingChecks after (1000)ms
+Nov 15 09:11:53 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 [YWifiAdapterPrivate] [stopWifiQualTimer] stopWifiQualTimer
+Nov 15 09:11:53 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2937599008 [YHttpOptions] [YHttpOptions] Http task is queued:id=713133149. stringify[method]=Get. url=https://hardware-app.youdao.com/hardware/report/deviceInfo. timeout=10000. 
+Nov 15 09:11:53 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2522813472 [YHttpManager] [doRequest] id=713133149. stringify[ops->method]=Get. ops->url=https://hardware-app.youdao.com/hardware/report/deviceInfo. 
+Nov 15 09:11:53 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2937599008 [JSDictPenHomeProxy] [checkLockState] ^[[91m"checkLockState"=checkLockState. ^[[0mcheckLockState online
+Nov 15 09:11:53 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2937599008 [YHttpOptions] [YHttpOptions] Http task is queued:id=713145922. stringify[method]=Get. url=fanyidan.youdao.com/fanyidanapi/activation/sys/lockStatus. timeout=10000. 
+Nov 15 09:11:53 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2396746784 [YHttpManager] [doRequest] id=713145922. stringify[ops->method]=Get. ops->url=fanyidan.youdao.com/fanyidanapi/activation/sys/lockStatus. 
+Nov 15 09:11:53 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2565862432 (console(8001650599023931).warn.0): mediaPlayerService.js === MediaPlayerService onDisconnected
+Nov 15 09:11:53 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8080272425914438).warn.0): initData this.isLogin:true
+Nov 15 09:11:53 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8080272425914438).warn.0): initData this.userIconPath:/userdata/DictPenData/userAvatar_1794705111474.jpg
+Nov 15 09:11:53 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2396746784 [JSDictPenHomeProxy] [operator()] ^[[91mr.text={"data":{"code":null,"lockStatus":0,"lockType":null,"lockTime":null,"lockMsg":null,"activationTime":1759407085000,"xinhuaExpireTime":1702310400000},"code":0,"m
+Nov 15 09:11:53 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2396746784 [JSDictPenHomeProxy] [postLockState] ^[[91mjsonStr={"checkSuccess":true,"isLocked":false,"tips":"","checkTime":"","from":"SYSTEM"}. ^[[0m
+Nov 15 09:11:53 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8080222437664451).warn.0): this.lockStateChanged=json= {"checkSuccess":true,"isLocked":false,"tips":"","checkTime":"","from":"SYSTEM"}
+Nov 15 09:11:53 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2396746784 [JSDictPenHomeProxy] [postLockState] ^[[91msuccess=1. ^[[0m
+Nov 15 09:11:54 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2421912608 [APP_UPD] SendPendingCheck
+Nov 15 09:11:54 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2421912608 [APP_UPD] Do checking appid[8080272425914438] oldversion(2.7.8)
+Nov 15 09:11:54 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2421912608 [APP_UPD] sendCheckUpdate
+Nov 15 09:11:54 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2421912608 [YAppUpdaterModule] [appUpdateInfoCallback] appUpdateInfoCallback request: params=[{"appId": "8080272425914438", "curAppVersion": "2.7.8"}]. 
+Nov 15 09:11:54 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2421912608 [YHttpOptions] [YHttpOptions] Http task is queued:id=714117720. stringify[method]=PostPayload. url=https://hardware-iot.youdao.com/app/store/version/info/batch. timeout=10000. 
+Nov 15 09:11:54 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2396746784 [YHttpManager] [doRequest] id=714117720. stringify[ops->method]=PostPayload. ops->url=https://hardware-iot.youdao.com/app/store/version/info/batch. 
+Nov 15 09:11:54 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2396746784 [YAppUpdaterModule] [operator()] appUpdateInfoCallback=request=finish== 0cprRes.text={"code":0,"data":{"app":[{"appId":"8080272425914438","env":"release","rollingBack":407,"version":"2.7.8"}],"appUpdateCou
+Nov 15 09:11:54 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2396746784 [YAppUpdaterModule] [operator()] appUpdateInfoCallback=request=finish== send params str={"code":0,"params":{"app":[{"appId":"8080272425914438","env":"release","rollingBack":407,"version":"2.7.8"}],"appUpda
+Nov 15 09:11:54 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2396746784 [APP_UPD] appid 8080272425914438 no updates, rbCode: 407
+Nov 15 09:11:54 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2611926048 [APP_UPD] [8080272425914438] markUpToDate
+Nov 15 09:11:54 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2611926048 [APP_UPD] [8080272425914438] doUpdateInfoCb: to 1 cbs
+Nov 15 09:11:54 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2611926048 [APP_UPD] [8080272425914438] doGlobalCb: 103 to 1 cbs
+Nov 15 09:11:55 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2455467040 [YHttpOptions] [YHttpOptions] Http task is queued:id=715716558. stringify[method]=Get. url=https://rlogs.youdao.com/rlog.php. timeout=10000. 
+Nov 15 09:11:55 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2522813472 [YHttpManager] [doRequest] id=715716558. stringify[ops->method]=Get. ops->url=https://rlogs.youdao.com/rlog.php. 
+Nov 15 09:11:55 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 [JSSettingsProxy] [setEnvValue] key=PASSWORD_CHECKED. value=1. 
+Nov 15 09:11:55 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 [YResourceManagerInterface] [setEnvValue] key=PASSWORD_CHECKED. value=1. 
+Nov 15 09:11:55 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 [JSSettingsProxy] [loadOptions] isOptionsOn=1. isKeepOn=1. 
+Nov 15 09:11:55 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 [JSSettingsProxy] [JSSettingsProxy] initDealers()=1. loadOptions()=1. 
+Nov 15 09:11:55 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 [YDictManagerDatabase] [YDictManagerDatabase] create YDictManagerDatabase
+Nov 15 09:11:55 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 [YDictManager] [YDictManager] create YDictManager
+Nov 15 09:11:55 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 [YDictManagerDatabase] [initDatabase] ---->>> open dict manager database <<<---
+Nov 15 09:11:55 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2912216096 [YDictManagerDatabase] [operator()] dbPath=/userdisk/secondary/miniapp/data/mini_app/pkg/8080272425914438//data/database/dicts.db. r.isValid()=1. 
+Nov 15 09:11:55 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2912216096 [YDictManagerDatabase] [operator()] ---->>> database opened <<<---
+Nov 15 09:11:55 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2912216096 [YDictManagerDatabase] [createTable] ---->>> create dict manager table <<<---
+Nov 15 09:11:55 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2920604704 [YDictManager] [onTableReady] table ready
+Nov 15 09:11:55 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2920604704 [YDictManager] [notifyDictsUpdate] notifyDictsUpdate
+Nov 15 09:11:55 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2920604704 [YDictManager] [getLocalDictList] type=. 
+Nov 15 09:11:55 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2903827488 [YDictManager] [operator()] dictList.size()=0. r.count()=0. 
+Nov 15 09:11:55 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2903827488 [YDictManager] [operator()] isSuccess=1. infoList.size()=0. 
+Nov 15 09:11:55 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2920604704 [YDictManagerDatabase] [operator()] ---->>> table created <<<---
+Nov 15 09:11:55 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 [YSpeedTest] [YSpeedTest] Construct
+Nov 15 09:11:55 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 [JSSettingsProxy] [getTestOptionsOn] isOptionsOn=1. 
+Nov 15 09:11:55 YoudaoDictionaryPen-970 local7.err miniapp[139]: 139:3070132240 [StartupTracing] WXInstance::onCreateFinish(5) time=20909
+Nov 15 09:11:56 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2903827488 [YHttpOptions] [YHttpOptions] Http task is queued:id=716027262. stringify[method]=PostPayload. url=https://hardware-app.youdao.com/hardware/control/reportSceneList. timeout=10000. 
+Nov 15 09:11:56 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2937599008 [YHttpOptions] [YHttpOptions] Http task is queued:id=716030594. stringify[method]=PostPayload. url=https://hardware-push-server.youdao.com/device/getWSToken. timeout=10000. 
+Nov 15 09:11:56 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2912216096 [YParentControlPrivate] [operator()] reportStudyTimeByInternetConnect result:20261114 time :1929
+Nov 15 09:11:56 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2396746784 [YHttpManager] [doRequest] id=716027262. stringify[ops->method]=PostPayload. ops->url=https://hardware-app.youdao.com/hardware/control/reportSceneList. 
+Nov 15 09:11:56 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2522813472 [YHttpManager] [doRequest] id=716030594. stringify[ops->method]=PostPayload. ops->url=https://hardware-push-server.youdao.com/device/getWSToken. 
+Nov 15 09:11:56 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2522813472 [YWebSocketPP] [open] open url: wss://hardware-push-server.youdao.com/device_socket/9588B59D38D54AF9894AAABF73B09690
+Nov 15 09:11:56 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2920604704 [YHttpOptions] [YHttpOptions] Http task is queued:id=716226282. stringify[method]=PostPayload. url=https://hardware-app.youdao.com/hardware/control/pullSceneList. timeout=10000. 
+Nov 15 09:11:56 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2522813472 [YHttpManager] [doRequest] id=716226282. stringify[ops->method]=PostPayload. ops->url=https://hardware-app.youdao.com/hardware/control/pullSceneList. 
+Nov 15 09:11:56 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2539590688 [YHttpManager] [isConnected] Get 204 response from: response.url=http://connectivitycheck.platform.hicloud.com/generate_204. response.elapsed=0.036512. 
+Nov 15 09:11:56 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2539590688 [YWebSocketPP] [sendTextMessage] send text exception: invalid state
+Nov 15 09:11:56 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2522813472 [YHttpOptions] [YHttpOptions] Http task is queued:id=716405976. stringify[method]=PostPayload. url=https://hardware-app.youdao.com/hardware/control/controlCallback. timeout=10000. 
+Nov 15 09:11:56 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2522813472 [YHttpOptions] [YHttpOptions] Http task is queued:id=716413426. stringify[method]=PostPayload. url=https://hardware-app.youdao.com/hardware/control/controlCallback. timeout=10000. 
+Nov 15 09:11:56 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2522813472 [YHttpOptions] [YHttpOptions] Http task is queued:id=716417126. stringify[method]=PostPayload. url=https://hardware-app.youdao.com/hardware/control/controlCallback. timeout=10000. 
+Nov 15 09:11:56 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2447078432 [YHttpManager] [doRequest] id=716405976. stringify[ops->method]=PostPayload. ops->url=https://hardware-app.youdao.com/hardware/control/controlCallback. 
+Nov 15 09:11:56 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2522813472 [YHttpOptions] [YHttpOptions] Http task is queued:id=716423041. stringify[method]=PostPayload. url=https://hardware-app.youdao.com/hardware/control/controlCallback. timeout=10000. 
+Nov 15 09:11:56 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2522813472 [YHttpOptions] [YHttpOptions] Http task is queued:id=716428581. stringify[method]=PostPayload. url=https://hardware-app.youdao.com/hardware/control/controlCallback. timeout=10000. 
+Nov 15 09:11:56 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2430301216 [YHttpManager] [doRequest] id=716413426. stringify[ops->method]=PostPayload. ops->url=https://hardware-app.youdao.com/hardware/control/controlCallback. 
+Nov 15 09:11:56 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2396746784 [YHttpManager] [doRequest] id=716417126. stringify[ops->method]=PostPayload. ops->url=https://hardware-app.youdao.com/hardware/control/controlCallback. 
+Nov 15 09:11:56 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2522813472 [YHttpOptions] [YHttpOptions] Http task is queued:id=716451327. stringify[method]=PostPayload. url=https://hardware-app.youdao.com/hardware/control/controlCallback. timeout=10000. 
+Nov 15 09:11:56 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2413524000 [YHttpManager] [doRequest] id=716423041. stringify[ops->method]=PostPayload. ops->url=https://hardware-app.youdao.com/hardware/control/controlCallback. 
+Nov 15 09:11:56 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2405135392 [YHttpManager] [doRequest] id=716428581. stringify[ops->method]=PostPayload. ops->url=https://hardware-app.youdao.com/hardware/control/controlCallback. 
+Nov 15 09:11:56 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2522813472 [YHttpOptions] [YHttpOptions] Http task is queued:id=716462726. stringify[method]=PostPayload. url=https://hardware-app.youdao.com/hardware/control/controlCallback. timeout=10000. 
+Nov 15 09:11:56 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2377430048 [YHttpManager] [doRequest] id=716451327. stringify[ops->method]=PostPayload. ops->url=https://hardware-app.youdao.com/hardware/control/controlCallback. 
+Nov 15 09:11:56 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2522813472 [YHttpOptions] [YHttpOptions] Http task is queued:id=716487664. stringify[method]=PostPayload. url=https://hardware-app.youdao.com/hardware/control/controlCallback. timeout=10000. 
+Nov 15 09:11:56 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2522813472 [YHttpOptions] [YHttpOptions] Http task is queued:id=716513328. stringify[method]=PostPayload. url=https://hardware-app.youdao.com/hardware/control/controlCallback. timeout=10000. 
+Nov 15 09:11:56 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2522813472 [YHttpOptions] [YHttpOptions] Http task is queued:id=716524741. stringify[method]=PostPayload. url=https://hardware-app.youdao.com/hardware/control/controlCallback. timeout=10000. 
+Nov 15 09:11:56 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2522813472 [YHttpOptions] [YHttpOptions] Http task is queued:id=716560109. stringify[method]=PostPayload. url=https://hardware-app.youdao.com/hardware/control/controlCallback. timeout=10000. 
+Nov 15 09:11:56 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2522813472 [YHttpOptions] [YHttpOptions] Http task is queued:id=716573364. stringify[method]=PostPayload. url=https://hardware-app.youdao.com/hardware/control/controlCallback. timeout=10000. 
+Nov 15 09:11:56 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2522813472 [YHttpOptions] [YHttpOptions] Http task is queued:id=716583064. stringify[method]=PostPayload. url=https://hardware-app.youdao.com/hardware/control/controlCallback. timeout=10000. 
+Nov 15 09:11:56 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2522813472 [YHttpOptions] [YHttpOptions] Http task is queued:id=716605769. stringify[method]=PostPayload. url=https://hardware-app.youdao.com/hardware/control/controlCallback. timeout=10000. 
+Nov 15 09:11:56 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2522813472 [YHttpOptions] [YHttpOptions] Http task is queued:id=716618216. stringify[method]=PostPayload. url=https://hardware-app.youdao.com/hardware/control/controlCallback. timeout=10000. 
+Nov 15 09:11:56 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2522813472 [YHttpOptions] [YHttpOptions] Http task is queued:id=716651407. stringify[method]=PostPayload. url=https://hardware-app.youdao.com/hardware/control/controlCallback. timeout=10000. 
+Nov 15 09:11:56 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2522813472 [YHttpOptions] [YHttpOptions] Http task is queued:id=716663682. stringify[method]=PostPayload. url=https://hardware-app.youdao.com/hardware/control/controlCallback. timeout=10000. 
+Nov 15 09:11:56 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2522813472 [YHttpOptions] [YHttpOptions] Http task is queued:id=716669126. stringify[method]=PostPayload. url=https://hardware-app.youdao.com/hardware/control/controlCallback. timeout=10000. 
+Nov 15 09:11:56 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2522813472 [YHttpOptions] [YHttpOptions] Http task is queued:id=716679547. stringify[method]=PostPayload. url=https://hardware-app.youdao.com/hardware/control/controlCallback. timeout=10000. 
+Nov 15 09:11:56 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2369041440 [YHttpManager] [doRequest] id=716462726. stringify[ops->method]=PostPayload. ops->url=https://hardware-app.youdao.com/hardware/control/controlCallback. 
+Nov 15 09:11:56 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2455467040 [YHttpManager] [doRequest] id=716513328. stringify[ops->method]=PostPayload. ops->url=https://hardware-app.youdao.com/hardware/control/controlCallback. 
+Nov 15 09:11:56 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2430301216 [YHttpManager] [doRequest] id=716583064. stringify[ops->method]=PostPayload. ops->url=https://hardware-app.youdao.com/hardware/control/controlCallback. 
+Nov 15 09:11:56 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2405135392 [YHttpManager] [doRequest] id=716679547. stringify[ops->method]=PostPayload. ops->url=https://hardware-app.youdao.com/hardware/control/controlCallback. 
+Nov 15 09:11:56 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2396746784 [YHttpManager] [doRequest] id=716669126. stringify[ops->method]=PostPayload. ops->url=https://hardware-app.youdao.com/hardware/control/controlCallback. 
+Nov 15 09:11:56 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2413524000 [YHttpManager] [doRequest] id=716663682. stringify[ops->method]=PostPayload. ops->url=https://hardware-app.youdao.com/hardware/control/controlCallback. 
+Nov 15 09:11:56 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2377430048 [YHttpManager] [doRequest] id=716651407. stringify[ops->method]=PostPayload. ops->url=https://hardware-app.youdao.com/hardware/control/controlCallback. 
+Nov 15 09:11:56 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2369041440 [YHttpManager] [doRequest] id=716618216. stringify[ops->method]=PostPayload. ops->url=https://hardware-app.youdao.com/hardware/control/controlCallback. 
+Nov 15 09:11:57 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2455467040 [YHttpManager] [doRequest] id=716573364. stringify[ops->method]=PostPayload. ops->url=https://hardware-app.youdao.com/hardware/control/controlCallback. 
+Nov 15 09:11:57 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2430301216 [YHttpManager] [doRequest] id=716605769. stringify[ops->method]=PostPayload. ops->url=https://hardware-app.youdao.com/hardware/control/controlCallback. 
+Nov 15 09:11:57 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2405135392 [YHttpManager] [doRequest] id=716560109. stringify[ops->method]=PostPayload. ops->url=https://hardware-app.youdao.com/hardware/control/controlCallback. 
+Nov 15 09:11:57 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2396746784 [YHttpManager] [doRequest] id=716487664. stringify[ops->method]=PostPayload. ops->url=https://hardware-app.youdao.com/hardware/control/controlCallback. 
+Nov 15 09:11:57 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2413524000 [YHttpManager] [doRequest] id=716524741. stringify[ops->method]=PostPayload. ops->url=https://hardware-app.youdao.com/hardware/control/controlCallback. 
+Nov 15 09:11:57 YoudaoDictionaryPen-970 local7.err miniapp[139]: 139:3070132240 [StartupTracing] WXInstance::onCreateFinish(6) time=22854
+Nov 15 09:12:01 YoudaoDictionaryPen-970 local7.err miniapp[139]: 139:3070132240 CpuProf JSAPI 1597ms: proto SystemInfo.setAdbEnable
+Nov 15 09:12:02 YoudaoDictionaryPen-970 local7.err miniapp[139]: 139:3070132240 Animation has started.
+Nov 15 09:12:03 YoudaoDictionaryPen-970 local7.err miniapp[139]: 139:3070132240 Animation has started.
+Nov 15 09:12:04 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 [JSSettingsProxy] [getTestOptionsOn] isOptionsOn=1. 
+Nov 15 09:12:04 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8080272425914438).warn.0): [vue-i18n] already installed.
+Nov 15 09:12:05 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8080272425914438).warn.0): [vue-i18n] already installed.
+Nov 15 09:12:05 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8080272425914438).warn.0): userCenter service off token:1
+Nov 15 09:12:05 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8080272425914438).warn.0): userCenter service off token:2
+Nov 15 09:12:05 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 [YLogManagerModule] [appUseTimeUploadCallback] appid=8080272425914438. now=1794705125. m_AppUICreatedTime[appid]=1794705112. duration=13. 
+Nov 15 09:12:05 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8080222437664451).warn.0): dictpen-home===pageShowing
+Nov 15 09:12:05 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2595148832 [YHttpOptions] [YHttpOptions] Http task is queued:id=725680814. stringify[method]=Get. url=https://rlogs.youdao.com/rlog.php. timeout=10000. 
+Nov 15 09:12:05 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8080222437664451).warn.0): dictpen-home===this.showFrom:
+Nov 15 09:12:05 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8080222437664451).warn.1): undefined
+Nov 15 09:12:05 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8080222437664451).warn.2): theme-pineapple
+Nov 15 09:12:05 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2472244256 [YHttpManager] [doRequest] id=725680814. stringify[ops->method]=Get. ops->url=https://rlogs.youdao.com/rlog.php. 
+Nov 15 09:12:05 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 [YMigrateConfiger] [modifyOSUpdate] modifyOSUpdate, envJson: {"OSUpdateCounts":0,"migrateCounts":0}
+Nov 15 09:12:05 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 [YMigrateConfiger] [modifyOSUpdate] modifyOSUpdate, key: migrateCounts, value: 0
+Nov 15 09:12:05 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 [YOtaModule] [setDataMigrateCounts] @@@migrate --->setDataMigrateCounts is: 0
+Nov 15 09:12:05 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 [YMigrateConfiger] [modifyOSUpdate] modifyOSUpdate, envJson: {"OSUpdateCounts":0,"migrateCounts":0}
+Nov 15 09:12:05 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 [YMigrateConfiger] [modifyOSUpdate] modifyOSUpdate, key: OSUpdateCounts, value: 0
+Nov 15 09:12:05 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 [YOtaModule] [setDataOSUpdateCounts] @@@migrate --->setDataOSUpdateCounts is: 0
+Nov 15 09:12:05 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8080222437664451).warn.0): home-index===topAppId===from 8080272425914438 change to 8080222437664451=isTopChange=true
+Nov 15 09:12:05 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2396746784 [APP_UPD] API [getUpdateInfo] called with appid [8080222437664451]
+Nov 15 09:12:05 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2611926048 [APP_UPD] [8080222437664451] markCheckPending
+Nov 15 09:12:05 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2611926048 [APP_UPD] [8080222437664451] doGlobalCb: 101 to 1 cbs
+Nov 15 09:12:05 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2611926048 [APP_UPD] Post doPendingChecks after (1000)ms
+Nov 15 09:12:06 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2421912608 [APP_UPD] SendPendingCheck
+Nov 15 09:12:06 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2421912608 [APP_UPD] Do checking appid[8080222437664451] oldversion(2.7.7)
+Nov 15 09:12:06 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2421912608 [APP_UPD] sendCheckUpdate
+Nov 15 09:12:06 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2421912608 [YAppUpdaterModule] [appUpdateInfoCallback] appUpdateInfoCallback request: params=[{"appId": "8080222437664451", "curAppVersion": "2.7.7"}]. 
+Nov 15 09:12:06 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2421912608 [YHttpOptions] [YHttpOptions] Http task is queued:id=726706822. stringify[method]=PostPayload. url=https://hardware-iot.youdao.com/app/store/version/info/batch. timeout=10000. 
+Nov 15 09:12:06 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2472244256 [YHttpManager] [doRequest] id=726706822. stringify[ops->method]=PostPayload. ops->url=https://hardware-iot.youdao.com/app/store/version/info/batch. 
+Nov 15 09:12:06 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2472244256 [YAppUpdaterModule] [operator()] appUpdateInfoCallback=request=finish== 0cprRes.text={"code":0,"data":{"app":[{"appId":"8080222437664451","env":"release","rollingBack":407,"version":"2.7.7"}],"appUpdateCou
+Nov 15 09:12:06 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2472244256 [YAppUpdaterModule] [operator()] appUpdateInfoCallback=request=finish== send params str={"code":0,"params":{"app":[{"appId":"8080222437664451","env":"release","rollingBack":407,"version":"2.7.7"}],"appUpda
+Nov 15 09:12:06 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2472244256 [APP_UPD] appid 8080222437664451 no updates, rbCode: 407
+Nov 15 09:12:06 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2611926048 [APP_UPD] [8080222437664451] markUpToDate
+Nov 15 09:12:06 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2611926048 [APP_UPD] [8080222437664451] doUpdateInfoCb: to 1 cbs
+Nov 15 09:12:06 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2611926048 [APP_UPD] [8080222437664451] doGlobalCb: 103 to 1 cbs
+Nov 15 09:12:07 YoudaoDictionaryPen-970 local7.err miniapp[139]: 139:2438689824 [DynamicLib](8080272425914438 libjsapi_settings_1181290781.so 0xf62c40)has no jsapi_check_unload symbol; ignore dlclose. may cause memleak??
+Nov 15 09:12:08 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2603537440 [YHttpOptions] [YHttpOptions] Http task is queued:id=728980566. stringify[method]=Get. url=https://rlogs.youdao.com/rlog.php. timeout=10000. 
+Nov 15 09:12:08 YoudaoDictionaryPen-970 local7.err miniapp[139]: 139:3070132240 init->95 local dynamic_load_jsapi /userdisk/secondary/miniapp/data/mini_app/pkg/8001687764241341/b/libs/libjsapi_bridge_1044881457.so
+Nov 15 09:12:09 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2480632864 [YHttpManager] [doRequest] id=728980566. stringify[ops->method]=Get. ops->url=https://rlogs.youdao.com/rlog.php. 
+Nov 15 09:12:09 YoudaoDictionaryPen-970 local7.err miniapp[139]: 139:3070132240 [StartupTracing] WXInstance::onCreateFinish(7) time=33619
+Nov 15 09:12:09 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8080222437664451).warn.0): home-index===topAppId===from 8080222437664451 change to 8001687764241341=isTopChange=true
+Nov 15 09:12:09 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2396746784 [APP_UPD] API [getUpdateInfo] called with appid [8001687764241341]
+Nov 15 09:12:09 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2611926048 [APP_UPD] [8001687764241341] markCheckPending
+Nov 15 09:12:09 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2611926048 [APP_UPD] [8001687764241341] doGlobalCb: 101 to 1 cbs
+Nov 15 09:12:09 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2611926048 [APP_UPD] Post doPendingChecks after (1000)ms
+Nov 15 09:12:10 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2421912608 [APP_UPD] SendPendingCheck
+Nov 15 09:12:10 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2421912608 [APP_UPD] Do checking appid[8001687764241341] oldversion(2.0.106)
+Nov 15 09:12:10 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2421912608 [APP_UPD] sendCheckUpdate
+Nov 15 09:12:10 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2421912608 [YAppUpdaterModule] [appUpdateInfoCallback] appUpdateInfoCallback request: params=[{"appId": "8001687764241341", "curAppVersion": "2.0.106"}]. 
+Nov 15 09:12:10 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2421912608 [YHttpOptions] [YHttpOptions] Http task is queued:id=730472933. stringify[method]=PostPayload. url=https://hardware-iot.youdao.com/app/store/version/info/batch. timeout=10000. 
+Nov 15 09:12:10 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2480632864 [YHttpManager] [doRequest] id=730472933. stringify[ops->method]=PostPayload. ops->url=https://hardware-iot.youdao.com/app/store/version/info/batch. 
+Nov 15 09:12:10 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2945987616 [YBatteryAdapter] [onBatteryChangedInfo] YBatteryAdapterPrivate::onBatteryChangedInfo:{"status":"Charging","capacity":93,"temperature":19}
+Nov 15 09:12:10 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2929210400 [YSoundPlayerInterface] [writeMsg] YSoundPlayerInterface::writeMsg, len: 64, data_:{"fileName":"/oem/YoudaoDictPen/output/localsound/charging.mp3"}H
+Nov 15 09:12:10 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2929210400 [YSoundPlayerInterface] [writeMsg] YSoundPlayerInterface::writeMsg, param:{"uuid":"15e74f8f889f41f691b7af70f49835e9","action":"playFile","position":"0","playBackRate":"1.000000","isInterruptPowerOff":"1","
+Nov 15 09:12:10 YoudaoDictionaryPen-970 local7.warn SoundPlayer[354]: 354:2974807072 [YSoundPlayer] [dataPlayResultMonitor] @@@@ ubus call playFile==action=uuid15e74f8f889f41f691b7af70f49835e9=strFileName=/oem/YoudaoDictPen/output/localsound/charging.mp3=lPosition=0=fPlayBackRate=1=isI
+Nov 15 09:12:10 YoudaoDictionaryPen-970 local7.warn SoundPlayer[354]: 354:2974807072 [YMediaPlayer] [stop] YMediaPlayer::stop end1
+Nov 15 09:12:10 YoudaoDictionaryPen-970 local7.warn SoundPlayer[354]: 354:2974807072 [YAudioOutput] [stopOutput] YAudioOutputPrivate::stopOutput
+Nov 15 09:12:10 YoudaoDictionaryPen-970 local7.warn SoundPlayer[354]: 354:2985292832 [YMediaPlayer] [openAudioFile] YMediaPlayer::openAudioFile===fileName==/oem/YoudaoDictPen/output/localsound/charging.mp3
+Nov 15 09:12:10 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2480632864 [YAppUpdaterModule] [operator()] appUpdateInfoCallback=request=finish== 0cprRes.text={"code":0,"data":{"app":[{"appId":"8001687764241341","env":"release","rollingBack":407,"version":"2.0.106"}],"appUpdateC
+Nov 15 09:12:10 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2480632864 [YAppUpdaterModule] [operator()] appUpdateInfoCallback=request=finish== send params str={"code":0,"params":{"app":[{"appId":"8001687764241341","env":"release","rollingBack":407,"version":"2.0.106"}],"appUp
+Nov 15 09:12:10 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2480632864 [APP_UPD] appid 8001687764241341 no updates, rbCode: 407
+Nov 15 09:12:10 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2611926048 [APP_UPD] [8001687764241341] markUpToDate
+Nov 15 09:12:10 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2611926048 [APP_UPD] [8001687764241341] doUpdateInfoCb: to 1 cbs
+Nov 15 09:12:10 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2611926048 [APP_UPD] [8001687764241341] doGlobalCb: 103 to 1 cbs
+Nov 15 09:12:10 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8080222437664451).warn.0): ======Pin=Develop=this.batteryInfoChange=charging=true=batteryInfo.getBatteryStatus()=true
+Nov 15 09:12:10 YoudaoDictionaryPen-970 local7.warn SoundPlayer[354]: 354:2985292832 [YMediaPlayer] [reinitialize] @@@@ YMediaPlayer::run === reinitialize === need reinitialize
+Nov 15 09:12:10 YoudaoDictionaryPen-970 local7.warn SoundPlayer[354]: 354:2985292832 [YMediaPlayer] [run] @@@@ YMediaPlayer::run before
+Nov 15 09:12:10 YoudaoDictionaryPen-970 local7.warn SoundPlayer[354]: 354:2994971680 [YAudioOutput] [openOutputDevice] @@@@ YAudioOutputImp::openOutputDevice Resample 3
+Nov 15 09:12:10 YoudaoDictionaryPen-970 local7.warn SoundPlayer[354]: 354:2994971680 [YAudioOutput] [getChannelSampleRate] YAudioOutputPrivate::getChannelSampleRate==m_deviceType=0==m_strMacAddress=
+Nov 15 09:12:10 YoudaoDictionaryPen-970 local7.warn SoundPlayer[354]: 354:2994971680 [YAudioOutput] [isNeedReSample] YAudioOutputPrivate::isNeedReSample===minChannel==2=maxChannel=2=minSampleRate=48000=maxSampleRate=48000
+Nov 15 09:12:10 YoudaoDictionaryPen-970 local7.warn SoundPlayer[354]: 354:2994971680 [YAudioOutput] [openOutputDevice] @@@@ YAudioOutputPrivate::openOutputDevice isNeedResample 1
+Nov 15 09:12:10 YoudaoDictionaryPen-970 local7.warn SoundPlayer[354]: 354:2994971680 [YFfmpegPrivate] [YFfmpegPrivate] @@@ YFfmpegPrivate::YFfmpegPrivate(YFfmpeg* ptr):
+Nov 15 09:12:10 YoudaoDictionaryPen-970 local7.warn SoundPlayer[354]: 354:2994971680 [YFfmpegPrivate] [initPcmResample] @@@ YFfmpegPrivate::initPcmResample==
+Nov 15 09:12:10 YoudaoDictionaryPen-970 local7.warn SoundPlayer[354]: 354:2994971680 [YFfmpegPrivate] [initPcmResample] src_nb_channels==2=dst_nb_channels=2
+Nov 15 09:12:10 YoudaoDictionaryPen-970 local7.warn SoundPlayer[354]: 354:2994971680 [YFfmpegPrivate] [initPcmResample] src_rate==44100=dst_rate=48000
+Nov 15 09:12:10 YoudaoDictionaryPen-970 local7.warn SoundPlayer[354]: 354:2994971680 [YFfmpegPrivate] [initPcmResample] src_nb_samples==1764
+Nov 15 09:12:10 YoudaoDictionaryPen-970 local7.warn SoundPlayer[354]: 354:2994971680 [YAudioOutput] [openOutputDevice] m_bRateChannelChange====0=m_audioDevice.channels=2=m_audioDevice.rate=48000=m_deviceType==0=m_strMacAddress==
+Nov 15 09:12:10 YoudaoDictionaryPen-970 local7.warn SoundPlayer[354]: 354:2994971680 [YAudioOutput] [openOutputDevice] =m_audioDevice.pcm_handle=m_audioModule->open = before=0
+Nov 15 09:12:11 YoudaoDictionaryPen-970 local7.warn SoundPlayer[354]: 354:2994971680 [YAudioOutput] [openOutputDevice] =m_audioDevice.pcm_handle=m_audioModule->open = after=0xb1f15858
+Nov 15 09:12:11 YoudaoDictionaryPen-970 local7.warn SoundPlayer[354]: 354:2994971680 [YAudioOutput] [openOutputDevice] open=======success====m_bIsCloseOutput==1
+Nov 15 09:12:11 YoudaoDictionaryPen-970 local7.warn SoundPlayer[354]: 354:2985292832 [YMediaPlayer] [run] =ffmepg end m_packageSize=0
+Nov 15 09:12:11 YoudaoDictionaryPen-970 local7.warn SoundPlayer[354]: 354:2985292832 [YMediaPlayer] [run] @@@@ YMediaPlayer::run  decode end
+Nov 15 09:12:11 YoudaoDictionaryPen-970 local7.warn SoundPlayer[354]: 354:2985292832 [YMediaPlayer] [run] @@@@ YMediaPlayer::run end
+Nov 15 09:12:12 YoudaoDictionaryPen-970 local7.warn SoundPlayer[354]: 354:2994971680 [YAudioOutput] [run] =read=end=streamInfo->uuid=15e74f8f889f41f691b7af70f49835e9
+Nov 15 09:12:12 YoudaoDictionaryPen-970 local7.warn SoundPlayer[354]: 354:2994971680 [YFfmpegPrivate] [deInnitPcmResample] @@@ YFfmpegPrivate::deInnitPcmResample==start
+Nov 15 09:12:12 YoudaoDictionaryPen-970 local7.warn SoundPlayer[354]: 354:2994971680 [YFfmpegPrivate] [deInnitPcmResample] @@@ YFfmpegPrivate::deInnitPcmResample==end
+Nov 15 09:12:12 YoudaoDictionaryPen-970 local7.warn SoundPlayer[354]: 354:2994971680 [YAudioOutput] [closeOutput] @@@@ YAudioOutputPrivate::closeOutput m_bIsCloseOutput=0=m_deviceType==0
+Nov 15 09:12:12 YoudaoDictionaryPen-970 local7.warn SoundPlayer[354]: 354:2994971680 [YAudioOutput] [closeOutput] =m_audioDevice.pcm_handle=0xb1f15858 m_isQuickStop 0
+Nov 15 09:12:12 YoudaoDictionaryPen-970 local7.warn SoundPlayer[354]: 354:2994971680 [YAudioOutput] [closeOutput] @@@@ YAudioOutputPrivate::closeOutput close success : 0
+Nov 15 09:12:13 YoudaoDictionaryPen-970 local7.err miniapp[139]: 139:3070132240 [StartupTracing] WXInstance::onCreateFinish(8) time=37836
+Nov 15 09:12:14 YoudaoDictionaryPen-970 local7.err miniapp[139]: 139:3070132240 Animation has started.
+Nov 15 09:12:16 YoudaoDictionaryPen-970 local7.err miniapp[139]: 139:2405135392 [FileManager] jquick_network_download_url_to_file https://api.loliyc.com/avatar?cache=420552 
+Nov 15 09:12:17 YoudaoDictionaryPen-970 local7.err miniapp[139]: 139:2369041440 [FileManager] jquick_network_download_url_to_file https://api.loliyc.com/avatar?cache=1 
+Nov 15 09:12:21 YoudaoDictionaryPen-970 local7.err miniapp[139]: 139:3070132240 [StartupTracing] WXInstance::onCreateFinish(9) time=46103
+Nov 15 09:12:22 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2937599008 [YHttpOptions] [YHttpOptions] Http task is queued:id=742240328. stringify[method]=Get. url=https://dict.youdao.com/login/acc/hardware/list. timeout=10000. 
+Nov 15 09:12:22 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2352264224 [YHttpManager] [doRequest] id=742240328. stringify[ops->method]=Get. ops->url=https://dict.youdao.com/login/acc/hardware/list. 
+Nov 15 09:12:23 YoudaoDictionaryPen-970 local7.err miniapp[139]: 139:2405135392 [FileManager] jquick_network_download_url_to_file https://api.loliyc.com/avatar?cache=7000608 
+Nov 15 09:12:23 YoudaoDictionaryPen-970 local7.err miniapp[139]: 139:2369041440 [FileManager] jquick_network_download_url_to_file https://sq.loliyc.com/a/posc/apps/8001687764241341.png 
+Nov 15 09:12:23 YoudaoDictionaryPen-970 local7.err miniapp[139]: 139:2335487008 [FileManager] jquick_network_download_url_to_file https://api.loliyc.com/avatar?cache=691770 
+Nov 15 09:12:35 YoudaoDictionaryPen-970 local7.err miniapp[139]: 139:2369041440 [FileManager] jquick_network_download_url_to_file https://auth.loliyc.com/page/res/avatar/default/810eb35456836ca2c191e34ab82bfed2.jpg?v=1793269684 
+Nov 15 09:12:35 YoudaoDictionaryPen-970 local7.err miniapp[139]: 139:2405135392 [FileManager] jquick_network_download_url_to_file https://api.loliyc.com/avatar?cache=7000226 
+Nov 15 09:12:37 YoudaoDictionaryPen-970 local7.err miniapp[139]: 139:2369041440 [FileManager] jquick_network_download_url_to_file https://auth.loliyc.com/page/res/avatar/default/b4f46381cf324af8942b811719ee1ebb.jpg?v=1793269686 
+Nov 15 09:12:38 YoudaoDictionaryPen-970 local7.err miniapp[139]: 139:2405135392 [FileManager] jquick_network_download_url_to_file https://auth.loliyc.com/page/res/avatar/default/93c77067febc81531adffe45e19a01ba.jpg?v=1793269682 
+Nov 15 09:12:39 YoudaoDictionaryPen-970 local7.err miniapp[139]: 139:2369041440 [FileManager] jquick_network_download_url_to_file https://api.loliyc.com/avatar?cache=7000837 
+Nov 15 09:12:39 YoudaoDictionaryPen-970 local7.err miniapp[139]: 139:2405135392 [FileManager] jquick_network_download_url_to_file http://43.240.127.120:66/media/86d52b1fce6bfabb135bdceae4e2769435076891.png 
+Nov 15 09:12:39 YoudaoDictionaryPen-970 local7.err miniapp[139]: 139:2369041440 [FileManager] jquick_network_download_url_to_file https://auth.loliyc.com/page/res/avatar/default/61d3c0b873db6aef5a9c66b20ee3fe80.jpg?v=1793269692 
+Nov 15 09:12:42 YoudaoDictionaryPen-970 local7.err miniapp[139]: 139:2405135392 [FileManager] jquick_network_download_url_to_file https://api.loliyc.com/avatar?cache=7000367 
+Nov 15 09:12:42 YoudaoDictionaryPen-970 local7.err miniapp[139]: 139:2369041440 [FileManager] jquick_network_download_url_to_file https://api.loliyc.com/avatar?cache=7000283 
+Nov 15 09:12:45 YoudaoDictionaryPen-970 local7.err miniapp[139]: 139:2405135392 [FileManager] jquick_network_download_url_to_file https://api.loliyc.com/avatar?cache=60%3A7d%3A09%3Acb%3A42%3A8f 
+Nov 15 09:12:46 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2937599008 [YParentControlPrivate] [operator()] checkOtaInstall begin
+Nov 15 09:12:46 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2945987616 [YOtaModule] [onSetUpdateVueContent] onSetUpdateVueContent--->0
+Nov 15 09:12:47 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2945987616 [YOtaModule] [onSetUpdateVueContent] onSetUpdateVueContent--->4.7.94
+Nov 15 09:12:47 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2945987616 [YResourceManagerInterface] [run] process=miniapp. 
+Nov 15 09:12:47 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2945987616 [YResourceManagerInterface] [bootProcess] now=1794705167. m_lastBoot=0. 
+Nov 15 09:12:47 YoudaoDictionaryPen-970 local7.warn ResourceManager[2055]: 2055:3070145328 [ResourceManager] [operator()] ResourceManager startup
+Nov 15 09:12:47 YoudaoDictionaryPen-970 local7.warn ResourceManager[2055]: 2055:3070145328 [YResourceManager] [YResourceManager] YResourceManager created
+Nov 15 09:12:47 YoudaoDictionaryPen-970 local7.warn ResourceManager[2055]: 2055:3070145328 [YDownloadManager] [YDownloadManagerPrivate] YDownloadManagerPrivate created
+Nov 15 09:12:47 YoudaoDictionaryPen-970 local7.warn ResourceManager[2055]: 2055:3057828896 [YThreadPool] [operator()] ThreadPool: add thread: ResourceManager_1
+Nov 15 09:12:47 YoudaoDictionaryPen-970 local7.warn ResourceManager[2055]: 2055:3070145328 [YDownloadManager] [updateSkuInfo] updateSkuInfo:region=CHN. hwCfg=PRO. serial=YDPS6-2. 
+Nov 15 09:12:47 YoudaoDictionaryPen-970 local7.warn ResourceManager[2055]: 2055:3070145328 [YDownloadManager] [YDownloadManager] YDownloadManager created
+Nov 15 09:12:47 YoudaoDictionaryPen-970 local7.warn ResourceManager[2055]: 2055:3070145328 [YResourceFileManager] [YResourceFileManagerPrivate] YResourceFileManagerPrivate created
+Nov 15 09:12:47 YoudaoDictionaryPen-970 local7.warn ResourceManager[2055]: 2055:3070145328 [YResourceFileManager] [YResourceFileManager] YResourceFileManager created
+Nov 15 09:12:47 YoudaoDictionaryPen-970 local7.warn ResourceManager[2055]: 2055:3070145328 [YResourceManager] [YResourceManagerPrivate] YResourceManagerPrivate created
+Nov 15 09:12:47 YoudaoDictionaryPen-970 local7.warn ResourceManager[2055]: 2055:3070145328 [YResourceManager] [entry] current state: Idle
+Nov 15 09:12:48 YoudaoDictionaryPen-970 local7.warn ResourceManager[2055]: 2055:3070145328 [YResourceManager] [entry] current state: CheckUpdate
+Nov 15 09:12:49 YoudaoDictionaryPen-970 local7.err miniapp[139]: 139:2851263520 [YButtonEventAdapter] [powerCb] YButtonEventAdapterPrivate=powerCb==id==0=action=0
+Nov 15 09:12:49 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2895438880 [YKeyEventTranslator] [onKeyPress]  key=Power
+Nov 15 09:12:49 YoudaoDictionaryPen-970 local7.err miniapp[139]: 139:2895438880 [YKeyEventTranslator] [notifyKeyPress]  key=Power ---> YKeyEventTranslatorPrivate === emit onKeyPress
+Nov 15 09:12:49 YoudaoDictionaryPen-970 local7.err miniapp[139]: 139:2895438880 JSButtonEventModuleProxy::onPowerButtonPress
+Nov 15 09:12:49 YoudaoDictionaryPen-970 local7.err miniapp[139]: 139:2895438880 JSButtonEventModuleProxy::onPowerButtonPress
+Nov 15 09:12:49 YoudaoDictionaryPen-970 local7.err miniapp[139]: 139:2895438880 JSButtonEventModuleProxy::onPowerButtonPress
+Nov 15 09:12:49 YoudaoDictionaryPen-970 local7.err miniapp[139]: 139:2895438880 JSButtonEventModuleProxy::onPowerButtonPress
+Nov 15 09:12:49 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 [YWifiAdapterPrivate] [stopWifiQualTimer] stopWifiQualTimer
+Nov 15 09:12:49 YoudaoDictionaryPen-970 local7.err miniapp[139]: 139:2851263520 [YButtonEventAdapter] [powerCb] YButtonEventAdapterPrivate=powerCb==id==0=action=1
+Nov 15 09:12:49 YoudaoDictionaryPen-970 local7.err miniapp[139]: 139:2895438880 [YKeyEventTranslator] [notifyKeyRelease]  key=Power ---> YKeyEventTranslatorPrivate === emit onKeyRelease
+Nov 15 09:12:49 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2945987616 [YParentControlPrivate] [onScreenStatusChanged] 屏幕熄灭
+Nov 15 09:12:49 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2945987616 [YParentControlPrivate] [onScreenStatusChanged] YParentControlPrivate onDisconnected
+Nov 15 09:12:49 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2945987616 [YParentControlPrivate] [onScreenStatusChanged] onScreenStatusChanged------: 1929 date:20261115
+Nov 15 09:12:49 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2945987616 [YParentControlPrivate] [onScreenStatusChanged] onScreenStatusChanged---userid---: urs-phoneyd.67302c4bd74b4932b@163.com
+Nov 15 09:12:49 YoudaoDictionaryPen-970 local7.err miniapp[139]: 139:2895438880 JSButtonEventModuleProxy::onPowerButtonRelese
+Nov 15 09:12:49 YoudaoDictionaryPen-970 local7.err miniapp[139]: 139:2895438880 JSButtonEventModuleProxy::onPowerButtonRelese
+Nov 15 09:12:49 YoudaoDictionaryPen-970 local7.err miniapp[139]: 139:2895438880 JSButtonEventModuleProxy::onPowerButtonRelese
+Nov 15 09:12:49 YoudaoDictionaryPen-970 local7.err miniapp[139]: 139:2895438880 JSButtonEventModuleProxy::onPowerButtonRelese
+Nov 15 09:12:49 YoudaoDictionaryPen-970 local7.warn ResourceManager[2055]: 2055:3070145328 [YDownloadManager] [getOnlineResourceInfoList] getOnlineResourceInfoList
+Nov 15 09:12:49 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2937599008 [YKeyEventTranslator] [operator()]  key=Power ---> YKeyEventTranslatorPrivate === click timer triggered
+Nov 15 09:12:49 YoudaoDictionaryPen-970 local7.err miniapp[139]: 139:2895438880 [YKeyEventTranslator] [operator()]  key=Power ---> YKeyEventTranslatorPrivate === emit onKeyClick
+Nov 15 09:12:49 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2895438880 [YButtonEventModule] [onPowerButtonClick] ::onPowerButtonClick()
+Nov 15 09:12:51 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2937599008 [YParentControlPrivate] [operator()] checkOtaInstall begin
+Nov 15 09:12:51 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2945987616 [YOtaModule] [onSetUpdateVueContent] onSetUpdateVueContent--->4.7.90
+Nov 15 09:12:52 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2945987616 [YOtaModule] [onSetUpdateVueContent] onSetUpdateVueContent--->4.7.94
+Nov 15 09:12:52 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2945987616 [YResourceManagerInterface] [run] process=miniapp. 
+Nov 15 09:12:52 YoudaoDictionaryPen-970 local7.warn ResourceManager[2055]: 2055:3048207392 [YResourceManager] [onTextMessageChanged] data={"from":"miniapp","to":"ResourceManager","cmd":"run","args":["miniapp"]}. len=72. 
+Nov 15 09:12:52 YoudaoDictionaryPen-970 local7.warn ResourceManager[2055]: 2055:3048207392 [YResourceManager] [onTextMessageChanged] sender=miniapp. 
+Nov 15 09:12:52 YoudaoDictionaryPen-970 local7.warn ResourceManager[2055]: 2055:3048207392 [YResourceManager] [run] run
+Nov 15 09:12:55 YoudaoDictionaryPen-970 local7.warn ResourceManager[2055]: 2055:3070145328 [YResourceManager] [react] e.m_code=0. e.m_message=No update requirement. e.m_isExternal=0. 
+Nov 15 09:12:55 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2945987616 [YResourceManagerInterface] [onTextMessageChanged] state=0. code=0. message=No update requirement. 
+Nov 15 09:12:55 YoudaoDictionaryPen-970 local7.err miniapp[139]: 139:2945987616 [YResourceModule] [onErrorOccured] resource=. version=. state=0. code=0. message=No update requirement. 
+Nov 15 09:12:55 YoudaoDictionaryPen-970 local7.err miniapp[139]: 139:2945987616 state:0, code:0, message:No update requirement
+Nov 15 09:12:55 YoudaoDictionaryPen-970 local7.warn ResourceManager[2055]: 2055:3070145328 [YResourceManager] [operator()] Check completed:1
+Nov 15 09:12:55 YoudaoDictionaryPen-970 local7.warn ResourceManager[2055]: 2055:3070145328 [YResourceManager] [entry] current state: Idle
+Nov 15 09:12:56 YoudaoDictionaryPen-970 local7.warn ResourceManager[2055]: 2055:3070145328 [ResourceManager] [operator()] ResourceManager startup complete
+Nov 15 09:12:56 YoudaoDictionaryPen-970 local7.warn ResourceManager[2055]: 2055:3070145328 [Measure] [~measure]  Measure_Time: 8868 milliseconds
+Nov 15 09:13:31 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2945987616 [YBatteryAdapter] [onBatteryChangedInfo] YBatteryAdapterPrivate::onBatteryChangedInfo:{"status":"Charging","capacity":94,"temperature":21}
+Nov 15 09:13:31 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8080222437664451).warn.0): ======Pin=Develop=this.batteryInfoChange=charging=true=batteryInfo.getBatteryStatus()=true
+Nov 15 09:15:01 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2945987616 [YBatteryAdapter] [onBatteryChangedInfo] YBatteryAdapterPrivate::onBatteryChangedInfo:{"status":"Charging","capacity":95,"temperature":21}
+Nov 15 09:15:01 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8080222437664451).warn.0): ======Pin=Develop=this.batteryInfoChange=charging=true=batteryInfo.getBatteryStatus()=true
+Nov 15 09:16:34 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2945987616 [YBatteryAdapter] [onBatteryChangedInfo] YBatteryAdapterPrivate::onBatteryChangedInfo:{"status":"Charging","capacity":96,"temperature":22}
+Nov 15 09:16:34 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8080222437664451).warn.0): ======Pin=Develop=this.batteryInfoChange=charging=true=batteryInfo.getBatteryStatus()=true
+Nov 15 09:18:12 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2945987616 [YBatteryAdapter] [onBatteryChangedInfo] YBatteryAdapterPrivate::onBatteryChangedInfo:{"status":"Charging","capacity":97,"temperature":23}
+Nov 15 09:18:12 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8080222437664451).warn.0): ======Pin=Develop=this.batteryInfoChange=charging=true=batteryInfo.getBatteryStatus()=true
+Nov 15 09:19:57 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2945987616 [YBatteryAdapter] [onBatteryChangedInfo] YBatteryAdapterPrivate::onBatteryChangedInfo:{"status":"Charging","capacity":98,"temperature":23}
+Nov 15 09:19:57 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8080222437664451).warn.0): ======Pin=Develop=this.batteryInfoChange=charging=true=batteryInfo.getBatteryStatus()=true
+Nov 15 09:21:51 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2945987616 [YBatteryAdapter] [onBatteryChangedInfo] YBatteryAdapterPrivate::onBatteryChangedInfo:{"status":"Charging","capacity":99,"temperature":23}
+Nov 15 09:21:51 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8080222437664451).warn.0): ======Pin=Develop=this.batteryInfoChange=charging=true=batteryInfo.getBatteryStatus()=true
+Nov 15 09:23:35 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2945987616 [YBatteryAdapter] [onBatteryChangedInfo] YBatteryAdapterPrivate::onBatteryChangedInfo:{"status":"Charging","capacity":100,"temperature":24}
+Nov 15 09:23:35 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8080222437664451).warn.0): ======Pin=Develop=this.batteryInfoChange=charging=true=batteryInfo.getBatteryStatus()=true
+Nov 15 09:33:33 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 [APP_UPD] Package(8001793430497120) removed from pms
+Nov 15 09:33:33 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8080222437664451).warn.0): pm name=randompic type=removed iconVisible=true
+Nov 15 09:33:34 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8080222437664451).warn.0): pm name=randompic type=installed iconVisible=true
+Nov 15 09:33:36 YoudaoDictionaryPen-970 local7.err miniapp[139]: 139:3070132240 init->95 local dynamic_load_jsapi /userdisk/secondary/miniapp/data/mini_app/pkg/8001793430497120/a/libs/libjsapi_bridge_537869804.so
+Nov 15 09:33:36 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8001793430497120).warn.0): [RP] app ready
+Nov 15 09:33:36 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8001793430497120).warn.0): [RP] setViewPort 1020
+Nov 15 09:33:36 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8001793430497120).warn.0): [RP] PageIndex onLoad
+Nov 15 09:33:36 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8001793430497120).warn.0): [RP] created
+Nov 15 09:33:36 YoudaoDictionaryPen-970 local7.err miniapp[139]: 139:2945987616 8001793430497120/preferences.json doesn't exist.
+Nov 15 09:33:36 YoudaoDictionaryPen-970 local7.err miniapp[139]: 139:2945987616 8001793430497120/preferences.json doesn't exist.
+Nov 15 09:33:36 YoudaoDictionaryPen-970 local7.err miniapp[139]: 139:2945987616 8001793430497120/preferences.json doesn't exist.
+Nov 15 09:33:36 YoudaoDictionaryPen-970 local7.err miniapp[139]: 139:2945987616 8001793430497120/preferences.json doesn't exist.
+Nov 15 09:33:36 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8001793430497120).warn.0): [RP] mounted, source=lolicon
+Nov 15 09:33:36 YoudaoDictionaryPen-970 local7.err miniapp[139]: 139:3070132240 [StartupTracing] WXInstance::onCreateFinish(10) time=1321028
+Nov 15 09:33:36 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8001793430497120).warn.0): [RP] applySource lolicon {"size":"small","proxy":"i.pixiv.re","tag":"","r18":"0"}
+Nov 15 09:33:37 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8001793430497120).warn.0): [RP] fetch #1 lolicon type=json
+Nov 15 09:33:38 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8001793430497120).warn.0): [RP] json ok len=456
+Nov 15 09:33:38 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8001793430497120).warn.0): [RP] img key=2 https://i.pixiv.re/c/540x540_70/img-master/img/2025/12/24/18/08/20/138986619_p0_master1200
+Nov 15 09:33:39 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8001793430497120).warn.0): [RP] BRIDGE 类型=object
+Nov 15 09:33:39 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8001793430497120).warn.0): [RP] BRIDGE 模块[7]: Shell|Video|Audio|Files|Fetch|RimeIme|Dbase
+Nov 15 09:33:39 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8001793430497120).warn.0): [RP] BR Shell[34]: exec,getStorageInfo,getSystemStatus,readFileChunkBase64Async,getScreenSize,reloadDriver,toggleAdb,setBtQuality,getWlan0Address,wifiEnableNetwork,wifiS
+Nov 15 09:33:39 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8001793430497120).warn.0): [RP] BR Video[41]: stop,resume,pause,play,startRecord,stopRecord,getState,stopAudio,getRecordInfo,seek,release,clearDanmakuOverlay,renderDanmakuFrame,configureDanmakuOve
+Nov 15 09:33:39 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8001793430497120).warn.0): [RP] BR Audio[11]: stop,resume,pause,play,setVolume,getState,seek,getAudioOutput,setAudioOutput,listAudioDevices,poll
+Nov 15 09:33:39 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8001793430497120).warn.0): [RP] BR Files[8]: searchFileIndexAsync,buildFileIndexAsync,getFileIndexStatusAsync,readFile,fsAction,listFiles,getSystemInfo,patchBluetoothAudio
+Nov 15 09:33:39 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8001793430497120).warn.0): [RP] BR Fetch[5]: fetch,fetchStream,downloadFile,WebSocket,release
+Nov 15 09:33:39 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8001793430497120).warn.0): [RP] BR RimeIme[11]: start,clearLearning,changePage,importLegacyWords,syncUserData,destroySession,clearComposition,selectCandidate,processKey,createSession,getStatus
+Nov 15 09:33:39 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8001793430497120).warn.0): [RP] BR Dbase[5]: remove,list,read,appendLog,write
+Nov 15 09:35:15 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 [YLogManagerModule] [appUseTimeUploadCallback] appid=8001793430497120. now=1794706515. m_AppUICreatedTime[appid]=1794706416. duration=99. 
+Nov 15 09:35:15 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 [YAppHelper] [getOsAppName] getOsAppName fail 
+Nov 15 09:35:15 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 [YAppHelper] [getOsAppCategory] getOsAppCategory fail 
+Nov 15 09:35:15 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 [YAppHelper] [getOsAppVersion] getOsAppVersion fail 
+Nov 15 09:35:15 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2945987616 [YHttpOptions] [YHttpOptions] Http task is queued:id=2115965138. stringify[method]=Get. url=https://rlogs.youdao.com/rlog.php. timeout=10000. 
+Nov 15 09:35:15 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 [APP_UPD] Package(8001793430497120) removed from pms
+Nov 15 09:35:15 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8080222437664451).warn.0): pm name=randompic type=removed iconVisible=true
+Nov 15 09:35:15 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2335487008 [YHttpManager] [doRequest] id=2115965138. stringify[ops->method]=Get. ops->url=https://rlogs.youdao.com/rlog.php. 
+Nov 15 09:35:17 YoudaoDictionaryPen-970 local7.err miniapp[139]: 139:2438689824 [DynamicLib](8001793430497120 libjsapi_bridge_537869804.so 0xdae7b0)has no jsapi_check_unload symbol; ignore dlclose. may cause memleak??
+Nov 15 09:35:40 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8080222437664451).warn.0): pm name=randompic type=installed iconVisible=true
+Nov 15 09:35:42 YoudaoDictionaryPen-970 local7.err miniapp[139]: 139:3070132240 init->95 local dynamic_load_jsapi /userdisk/secondary/miniapp/data/mini_app/pkg/8001793430497120/a/libs/libjsapi_bridge_609185014.so
+Nov 15 09:35:42 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8001793430497120).warn.0): [RP] app ready
+Nov 15 09:35:42 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8001793430497120).warn.0): [RP] setViewPort 1020
+Nov 15 09:35:42 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8001793430497120).warn.0): [RP] PageIndex onLoad
+Nov 15 09:35:42 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8001793430497120).warn.0): [RP] created
+Nov 15 09:35:42 YoudaoDictionaryPen-970 local7.err miniapp[139]: 139:2352264224 8001793430497120/preferences.json doesn't exist.
+Nov 15 09:35:42 YoudaoDictionaryPen-970 local7.err miniapp[139]: 139:2352264224 8001793430497120/preferences.json doesn't exist.
+Nov 15 09:35:42 YoudaoDictionaryPen-970 local7.err miniapp[139]: 139:2352264224 8001793430497120/preferences.json doesn't exist.
+Nov 15 09:35:42 YoudaoDictionaryPen-970 local7.err miniapp[139]: 139:2352264224 8001793430497120/preferences.json doesn't exist.
+Nov 15 09:35:42 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8001793430497120).warn.0): [RP] mounted, source=lolicon
+Nov 15 09:35:42 YoudaoDictionaryPen-970 local7.err miniapp[139]: 139:3070132240 [StartupTracing] WXInstance::onCreateFinish(11) time=1446812
+Nov 15 09:35:42 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8001793430497120).warn.0): [RP] applySource lolicon {"size":"small","proxy":"i.pixiv.re","tag":"","r18":"0"}
+Nov 15 09:35:43 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8001793430497120).warn.0): [RP] fetch #1 lolicon type=json
+Nov 15 09:35:44 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8001793430497120).warn.0): [RP] json ok len=404
+Nov 15 09:35:44 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8001793430497120).warn.0): [RP] img key=2 https://i.pixiv.re/c/540x540_70/img-master/img/2021/05/29/00/00/10/90158436_p0_master1200.
+Nov 15 09:35:44 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8001793430497120).warn.0): [RP] SAVEPROBE fire n=1
+Nov 15 09:35:44 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8001793430497120).warn.0): [RP] dl https://i.pixiv.re/c/540x540_70/img-master/img/2021/05/29/00/00/10/901 -> /userdisk/Pictures/rp_1794706544645.jpg
+Nov 15 09:35:44 YoudaoDictionaryPen-970 local7.err miniapp[139]: 139:2335487008 HttpApiExtension::downloadFile fail: savePath is empty!
+Nov 15 09:35:44 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8001793430497120).warn.0): [RP] dl ret object keys=[error,result] fields={result=<obj>} json={"error":3,"result":{"errorMessage":"savePath is empty!"}}
+Nov 15 09:35:44 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8001793430497120).warn.0): [RP] cache=
+Nov 15 09:35:44 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8001793430497120).warn.0): [RP] fallback curl: bad cachePath ""
+Nov 15 09:35:45 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8001793430497120).warn.0): [RP] cp(curl) out=RC=0
+Nov 15 09:35:45 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8001793430497120).warn.0): [RP] SAVED /userdisk/Pictures/rp_1794706544645.jpg size=37971 via=curl
+Nov 15 09:35:45 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8001793430497120).warn.0): [RP] BRIDGE 类型=object
+Nov 15 09:35:45 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8001793430497120).warn.0): [RP] BRIDGE 模块[7]: Shell|Video|Audio|Files|Fetch|RimeIme|Dbase
+Nov 15 09:35:45 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8001793430497120).warn.0): [RP] BR Shell[34]: exec,getStorageInfo,getSystemStatus,readFileChunkBase64Async,getScreenSize,reloadDriver,toggleAdb,setBtQuality,getWlan0Address,wifiEnableNetwork,wifiS
+Nov 15 09:35:45 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8001793430497120).warn.0): [RP] BR Video[41]: stop,resume,pause,play,startRecord,stopRecord,getState,stopAudio,getRecordInfo,seek,release,clearDanmakuOverlay,renderDanmakuFrame,configureDanmakuOve
+Nov 15 09:35:45 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8001793430497120).warn.0): [RP] BR Audio[11]: stop,resume,pause,play,setVolume,getState,seek,getAudioOutput,setAudioOutput,listAudioDevices,poll
+Nov 15 09:35:45 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8001793430497120).warn.0): [RP] BR Files[8]: searchFileIndexAsync,buildFileIndexAsync,getFileIndexStatusAsync,readFile,fsAction,listFiles,getSystemInfo,patchBluetoothAudio
+Nov 15 09:35:45 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8001793430497120).warn.0): [RP] BR Fetch[5]: fetch,fetchStream,downloadFile,WebSocket,release
+Nov 15 09:35:45 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8001793430497120).warn.0): [RP] BR RimeIme[11]: start,clearLearning,changePage,importLegacyWords,syncUserData,destroySession,clearComposition,selectCandidate,processKey,createSession,getStatus
+Nov 15 09:35:45 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8001793430497120).warn.0): [RP] BR Dbase[5]: remove,list,read,appendLog,write
+Nov 15 09:37:56 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 [YLogManagerModule] [appUseTimeUploadCallback] appid=8001793430497120. now=1794706676. m_AppUICreatedTime[appid]=1794706542. duration=134. 
+Nov 15 09:37:56 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 [YAppHelper] [getOsAppName] getOsAppName fail 
+Nov 15 09:37:56 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 [YAppHelper] [getOsAppCategory] getOsAppCategory fail 
+Nov 15 09:37:56 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 [YAppHelper] [getOsAppVersion] getOsAppVersion fail 
+Nov 15 09:37:56 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2586760224 [YHttpOptions] [YHttpOptions] Http task is queued:id=2276132804. stringify[method]=Get. url=https://rlogs.youdao.com/rlog.php. timeout=10000. 
+Nov 15 09:37:56 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 [APP_UPD] Package(8001793430497120) removed from pms
+Nov 15 09:37:56 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8080222437664451).warn.0): pm name=randompic type=removed iconVisible=true
+Nov 15 09:37:56 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2377430048 [YHttpManager] [doRequest] id=2276132804. stringify[ops->method]=Get. ops->url=https://rlogs.youdao.com/rlog.php. 
+Nov 15 09:37:57 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8080222437664451).warn.0): pm name=randompic type=installed iconVisible=true
+Nov 15 09:37:58 YoudaoDictionaryPen-970 local7.err miniapp[139]: 139:2438689824 [DynamicLib](8001793430497120 libjsapi_bridge_609185014.so 0xf4b9b8)has no jsapi_check_unload symbol; ignore dlclose. may cause memleak??
+Nov 15 09:37:59 YoudaoDictionaryPen-970 local7.err miniapp[139]: 139:3070132240 init->95 local dynamic_load_jsapi /userdisk/secondary/miniapp/data/mini_app/pkg/8001793430497120/a/libs/libjsapi_bridge_680436877.so
+Nov 15 09:37:59 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8001793430497120).warn.0): [RP] app ready
+Nov 15 09:37:59 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8001793430497120).warn.0): [RP] setViewPort 1020
+Nov 15 09:37:59 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8001793430497120).warn.0): [RP] PageIndex onLoad
+Nov 15 09:37:59 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8001793430497120).warn.0): [RP] created
+Nov 15 09:37:59 YoudaoDictionaryPen-970 local7.err miniapp[139]: 139:2945987616 8001793430497120/preferences.json doesn't exist.
+Nov 15 09:37:59 YoudaoDictionaryPen-970 local7.err miniapp[139]: 139:2945987616 8001793430497120/preferences.json doesn't exist.
+Nov 15 09:37:59 YoudaoDictionaryPen-970 local7.err miniapp[139]: 139:2945987616 8001793430497120/preferences.json doesn't exist.
+Nov 15 09:37:59 YoudaoDictionaryPen-970 local7.err miniapp[139]: 139:2945987616 8001793430497120/preferences.json doesn't exist.
+Nov 15 09:37:59 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8001793430497120).warn.0): [RP] mounted, source=lolicon
+Nov 15 09:37:59 YoudaoDictionaryPen-970 local7.err miniapp[139]: 139:3070132240 [StartupTracing] WXInstance::onCreateFinish(12) time=1584067
+Nov 15 09:37:59 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8001793430497120).warn.0): [RP] applySource lolicon {"size":"small","proxy":"i.pixiv.re","tag":"","r18":"0"}
+Nov 15 09:38:00 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8001793430497120).warn.0): [RP] fetch #1 lolicon type=json
+Nov 15 09:38:01 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8001793430497120).warn.0): [RP] json ok len=437
+Nov 15 09:38:01 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8001793430497120).warn.0): [RP] img key=2 https://i.pixiv.re/c/540x540_70/img-master/img/2025/10/23/19/03/32/136609162_p0_master1200
+Nov 15 09:38:01 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8001793430497120).warn.0): [RP] SAVEPROBE fire n=1
+Nov 15 09:38:01 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8001793430497120).warn.0): [RP] dl https://i.pixiv.re/c/540x540_70/img-master/img/2025/10/23/19/03/32/136 -> /userdisk/Pictures/rp_1794706681905.jpg
+Nov 15 09:38:01 YoudaoDictionaryPen-970 local7.err miniapp[139]: 139:2369041440 [FileManager] jquick_network_download_url_to_file https://i.pixiv.re/c/540x540_70/img-master/img/2025/10/23/19/03/32/136609162_p0_master1200.jpg 
+Nov 15 09:38:02 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8001793430497120).warn.0): [RP] BRIDGE 类型=object
+Nov 15 09:38:02 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8001793430497120).warn.0): [RP] BRIDGE 模块[7]: Shell|Video|Audio|Files|Fetch|RimeIme|Dbase
+Nov 15 09:38:02 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8001793430497120).warn.0): [RP] BR Shell[34]: exec,getStorageInfo,getSystemStatus,readFileChunkBase64Async,getScreenSize,reloadDriver,toggleAdb,setBtQuality,getWlan0Address,wifiEnableNetwork,wifiS
+Nov 15 09:38:02 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8001793430497120).warn.0): [RP] BR Video[41]: stop,resume,pause,play,startRecord,stopRecord,getState,stopAudio,getRecordInfo,seek,release,clearDanmakuOverlay,renderDanmakuFrame,configureDanmakuOve
+Nov 15 09:38:02 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8001793430497120).warn.0): [RP] BR Audio[11]: stop,resume,pause,play,setVolume,getState,seek,getAudioOutput,setAudioOutput,listAudioDevices,poll
+Nov 15 09:38:02 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8001793430497120).warn.0): [RP] BR Files[8]: searchFileIndexAsync,buildFileIndexAsync,getFileIndexStatusAsync,readFile,fsAction,listFiles,getSystemInfo,patchBluetoothAudio
+Nov 15 09:38:02 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8001793430497120).warn.0): [RP] BR Fetch[5]: fetch,fetchStream,downloadFile,WebSocket,release
+Nov 15 09:38:02 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8001793430497120).warn.0): [RP] BR RimeIme[11]: start,clearLearning,changePage,importLegacyWords,syncUserData,destroySession,clearComposition,selectCandidate,processKey,createSession,getStatus
+Nov 15 09:38:02 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8001793430497120).warn.0): [RP] BR Dbase[5]: remove,list,read,appendLog,write
+Nov 15 09:38:07 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8001793430497120).warn.0): [RP] dl ret object keys=[result] fields={result=/userdisk/Pictures/rp_1794706681905.jpg/17af3facc4950efd3a733b8fab974d17} json={"result":"/userdisk/Pictures/rp_179470668
+Nov 15 09:38:07 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8001793430497120).warn.0): [RP] cache=/userdisk/Pictures/rp_1794706681905.jpg/17af3facc4950efd3a733b8fab974d17
+Nov 15 09:38:07 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8001793430497120).warn.0): [RP] cp(lru) out=cp: '/userdisk/Pictures/rp_1794706681905.jpg/17af3facc4950efd3a733b8fab974d17' and '/userdisk/Pictures/rp_1794706681905.jpg/17af3facc4950efd3a733b8fab97
+Nov 15 09:38:07 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8001793430497120).warn.0): [RP] save fail: size=0 cp=cp: '/userdisk/Pictures/rp_1794706681905.jpg/17af3facc4950efd3a733b8fab974d17' and '/userdisk/Pictures/rp_1794706681905.jpg/17af3facc4950efd3a7
+Nov 15 09:40:15 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 [YLogManagerModule] [appUseTimeUploadCallback] appid=8001793430497120. now=1794706815. m_AppUICreatedTime[appid]=1794706679. duration=136. 
+Nov 15 09:40:15 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 [YAppHelper] [getOsAppName] getOsAppName fail 
+Nov 15 09:40:15 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 [YAppHelper] [getOsAppCategory] getOsAppCategory fail 
+Nov 15 09:40:15 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 [YAppHelper] [getOsAppVersion] getOsAppVersion fail 
+Nov 15 09:40:15 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2377430048 [YHttpOptions] [YHttpOptions] Http task is queued:id=2415656887. stringify[method]=Get. url=https://rlogs.youdao.com/rlog.php. timeout=10000. 
+Nov 15 09:40:15 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 [APP_UPD] Package(8001793430497120) removed from pms
+Nov 15 09:40:15 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8080222437664451).warn.0): pm name=randompic type=removed iconVisible=true
+Nov 15 09:40:15 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:2343875616 [YHttpManager] [doRequest] id=2415656887. stringify[ops->method]=Get. ops->url=https://rlogs.youdao.com/rlog.php. 
+Nov 15 09:40:16 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8080222437664451).warn.0): pm name=randompic type=installed iconVisible=true
+Nov 15 09:40:17 YoudaoDictionaryPen-970 local7.err miniapp[139]: 139:2438689824 [DynamicLib](8001793430497120 libjsapi_bridge_680436877.so 0xf1a508)has no jsapi_check_unload symbol; ignore dlclose. may cause memleak??
+Nov 15 09:40:19 YoudaoDictionaryPen-970 local7.err miniapp[139]: 139:3070132240 init->95 local dynamic_load_jsapi /userdisk/secondary/miniapp/data/mini_app/pkg/8001793430497120/a/libs/libjsapi_bridge_2145857940.so
+Nov 15 09:40:19 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8001793430497120).warn.0): [RP] app ready
+Nov 15 09:40:19 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8001793430497120).warn.0): [RP] setViewPort 1020
+Nov 15 09:40:19 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8001793430497120).warn.0): [RP] PageIndex onLoad
+Nov 15 09:40:19 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8001793430497120).warn.0): [RP] created
+Nov 15 09:40:19 YoudaoDictionaryPen-970 local7.err miniapp[139]: 139:2586760224 8001793430497120/preferences.json doesn't exist.
+Nov 15 09:40:19 YoudaoDictionaryPen-970 local7.err miniapp[139]: 139:2586760224 8001793430497120/preferences.json doesn't exist.
+Nov 15 09:40:19 YoudaoDictionaryPen-970 local7.err miniapp[139]: 139:2586760224 8001793430497120/preferences.json doesn't exist.
+Nov 15 09:40:19 YoudaoDictionaryPen-970 local7.err miniapp[139]: 139:2586760224 8001793430497120/preferences.json doesn't exist.
+Nov 15 09:40:19 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8001793430497120).warn.0): [RP] mounted, source=lolicon
+Nov 15 09:40:19 YoudaoDictionaryPen-970 local7.err miniapp[139]: 139:3070132240 [StartupTracing] WXInstance::onCreateFinish(13) time=1723607
+Nov 15 09:40:19 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8001793430497120).warn.0): [RP] applySource lolicon {"size":"small","proxy":"i.pixiv.re","tag":"","r18":"0"}
+Nov 15 09:40:20 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8001793430497120).warn.0): [RP] fetch #1 lolicon type=json
+Nov 15 09:40:21 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8001793430497120).warn.0): [RP] json ok len=461
+Nov 15 09:40:21 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8001793430497120).warn.0): [RP] img key=2 https://i.pixiv.re/c/540x540_70/img-master/img/2021/03/10/21/00/30/88354778_p0_master1200.
+Nov 15 09:40:21 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8001793430497120).warn.0): [RP] BRIDGE 类型=object
+Nov 15 09:40:21 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8001793430497120).warn.0): [RP] BRIDGE 模块[7]: Shell|Video|Audio|Files|Fetch|RimeIme|Dbase
+Nov 15 09:40:21 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8001793430497120).warn.0): [RP] BR Shell[34]: exec,getStorageInfo,getSystemStatus,readFileChunkBase64Async,getScreenSize,reloadDriver,toggleAdb,setBtQuality,getWlan0Address,wifiEnableNetwork,wifiS
+Nov 15 09:40:21 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8001793430497120).warn.0): [RP] BR Video[41]: stop,resume,pause,play,startRecord,stopRecord,getState,stopAudio,getRecordInfo,seek,release,clearDanmakuOverlay,renderDanmakuFrame,configureDanmakuOve
+Nov 15 09:40:21 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8001793430497120).warn.0): [RP] BR Audio[11]: stop,resume,pause,play,setVolume,getState,seek,getAudioOutput,setAudioOutput,listAudioDevices,poll
+Nov 15 09:40:21 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8001793430497120).warn.0): [RP] BR Files[8]: searchFileIndexAsync,buildFileIndexAsync,getFileIndexStatusAsync,readFile,fsAction,listFiles,getSystemInfo,patchBluetoothAudio
+Nov 15 09:40:21 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8001793430497120).warn.0): [RP] BR Fetch[5]: fetch,fetchStream,downloadFile,WebSocket,release
+Nov 15 09:40:21 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8001793430497120).warn.0): [RP] BR RimeIme[11]: start,clearLearning,changePage,importLegacyWords,syncUserData,destroySession,clearComposition,selectCandidate,processKey,createSession,getStatus
+Nov 15 09:40:21 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8001793430497120).warn.0): [RP] BR Dbase[5]: remove,list,read,appendLog,write
+Nov 15 09:40:23 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8001793430497120).warn.0): [RP] SAVEPROBE fire n=2
+Nov 15 09:40:23 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8001793430497120).warn.0): [RP] dl https://i.pixiv.re/c/540x540_70/img-master/img/2021/03/10/21/00/30/883 -> /userdisk/Pictures/rp_1794706823446.jpg
+Nov 15 09:40:23 YoudaoDictionaryPen-970 local7.err miniapp[139]: 139:2405135392 [FileManager] jquick_network_download_url_to_file https://i.pixiv.re/c/540x540_70/img-master/img/2021/03/10/21/00/30/88354778_p0_master1200.jpg 
+Nov 15 09:40:32 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8001793430497120).warn.0): [RP] dl ret object keys=[result] fields={result=/tmp/rp_dl_1794706823446/1712e24d50779357da1f7114583d0ee6} json={"result":"/tmp/rp_dl_1794706823446/1712e24d50779357da1f7
+Nov 15 09:40:32 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8001793430497120).warn.0): [RP] cache=/tmp/rp_dl_1794706823446/1712e24d50779357da1f7114583d0ee6
+Nov 15 09:40:32 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8001793430497120).warn.0): [RP] cp(downloadFile) out=RC=0
+Nov 15 09:40:32 YoudaoDictionaryPen-970 local7.warn miniapp[139]: 139:3070132240 (console(8001793430497120).warn.0): [RP] SAVED /userdisk/Pictures/rp_1794706823446.jpg size=39291 via=downloadFile

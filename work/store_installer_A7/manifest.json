@@ -1,0 +1,429 @@
+{
+  "appName": "学习计划",
+  "version": "1.2.4",
+  "appid": "8001782559140681",
+  "icon": "icon.png",
+  "quickjs": {
+    "version": "20200705",
+    "bigNum": false
+  },
+  "props": {
+    "addDesktop": {
+      "almond_platform": true,
+      "apollo_platform": true,
+      "cherry_platform": true,
+      "coco_platform": true,
+      "d2_platform": true,
+      "d3_platform": true,
+      "exam_platform": true,
+      "hermes_platform": true,
+      "hermes_plus_platform": true,
+      "kiwi_platform": true,
+      "mango_platform": true,
+      "melon_platform": true,
+      "olive_platform": true,
+      "orange_platform": true,
+      "p6_platform": true,
+      "peach_platform": true,
+      "pear_platform": true,
+      "pineapple_platform": true,
+      "plum_platform": true,
+      "popcorn_platform": true,
+      "x3s_platform": true,
+      "y02_platform": true,
+      "y02_1_platform": true,
+      "y03_platform": true,
+      "y05_platform": true,
+      "y06_platform": true,
+      "y07_platform": true,
+      "y08_platform": true,
+      "y09_platform": true,
+      "y09p_platform": true,
+      "y11_platform": true,
+      "y24_platform": true
+    },
+    "supportUnInstall": true
+  },
+  "cert": {
+    "AboutPanel-c56c75a7.js.bin": {
+      "size": 8507,
+      "md5": "c7962d809d862c6a1a2b8e810da1501c"
+    },
+    "AppCard-8d023f48.js.bin": {
+      "size": 10629,
+      "md5": "888195bf821f56b0489a7396cd9982a9"
+    },
+    "CategoryTabs-0d480c8d.js.bin": {
+      "size": 61810,
+      "md5": "914b7c52101b6b3b867decb763bd594f"
+    },
+    "DisplayRoot-fadb740e.js.bin": {
+      "size": 3978,
+      "md5": "c4766b5efbcb6819cb50b7909a8b34ae"
+    },
+    "Doudizhu-e34460ab.js.bin": {
+      "size": 604332,
+      "md5": "6ab050ce69e429562219ec8c0074b1df"
+    },
+    "EmptyState-31c427c8.js.bin": {
+      "size": 1895,
+      "md5": "cdfefd5e34ea168a50163404a093e0c8"
+    },
+    "GuideOverlay-45f38866.js.bin": {
+      "size": 21354,
+      "md5": "103c36ae09e4d29901137dfd81adf484"
+    },
+    "LockDialog-551a137a.js.bin": {
+      "size": 8535,
+      "md5": "dc84fb903827b96d50b02a7f8db00d3a"
+    },
+    "LogPanel-d520611b.js.bin": {
+      "size": 5499,
+      "md5": "ad8a914f8dc2a2d55f06857b376a1afd"
+    },
+    "PageToast-a95538a0.js.bin": {
+      "size": 5050,
+      "md5": "9809ffa15dc6e732f8ceef29e716d403"
+    },
+    "QuietClose-773e2d68.js.bin": {
+      "size": 2495,
+      "md5": "3fcd3a7ca9a70f92c1b65e3737b426ca"
+    },
+    "UiButton-933f873b.js.bin": {
+      "size": 11981,
+      "md5": "837ff6fbb32649614dc1ee3175435213"
+    },
+    "UiChip-2a81dfa3.js.bin": {
+      "size": 8756,
+      "md5": "2dfea39b787080975286433dcafcb950"
+    },
+    "UiLoading-a4e61b5b.js.bin": {
+      "size": 20355,
+      "md5": "f9d65b23165b437b4f0e7703ba799177"
+    },
+    "UiSwitch-ff2d9cef.js.bin": {
+      "size": 4857,
+      "md5": "d007eedd9b6eb72cfc152a4e6618c012"
+    },
+    "UiSection-3d324b4d.js.bin": {
+      "size": 1905,
+      "md5": "9e1ca6dfb041b20b3e814918ffcb2d41"
+    },
+    "UninstallDialog-04d7ec3d.js.bin": {
+      "size": 16007,
+      "md5": "8619f34fd42dab0eec2e5439259272eb"
+    },
+    "about.js.bin": {
+      "size": 4506,
+      "md5": "2fcec135c5c7ecc169434de6ff8e5329"
+    },
+    "add-8292ee90.js.bin": {
+      "size": 4766,
+      "md5": "4f9daae429fdc1e5f3ebc4113ccf71a9"
+    },
+    "adminmode.js.bin": {
+      "size": 31097,
+      "md5": "372878702ddfe7128c60a024b59b727d"
+    },
+    "app.js.bin": {
+      "size": 27363,
+      "md5": "81387d31cca2b999d7f62ca72bb40845"
+    },
+    "app_data-82fbbc35.js.bin": {
+      "size": 9672,
+      "md5": "778e45c5c4720b14fa7809d9524478af"
+    },
+    "appdata.js.bin": {
+      "size": 10619,
+      "md5": "90c2fa32e96f263ebb377f74cf94b6ab"
+    },
+    "apps-68e21edf.js.bin": {
+      "size": 644,
+      "md5": "ffb51db67b893cb39bf5cd5a9102d8e1"
+    },
+    "apps_manage.js.bin": {
+      "size": 14685,
+      "md5": "859d15418a5b4578cabef6855ad88a05"
+    },
+    "back-92c1d286.js.bin": {
+      "size": 1588,
+      "md5": "7aad504ee25bf3ffbab8e0a288209eab"
+    },
+    "base-page-ec2576af.js.bin": {
+      "size": 19825,
+      "md5": "817bd65a7808ee09770183ff42653efa"
+    },
+    "beta.js.bin": {
+      "size": 13069,
+      "md5": "0dc9d229825bcfe2abebca285193b633"
+    },
+    "beta_apply-bb17dc12.js.bin": {
+      "size": 7290,
+      "md5": "d583d1c4ae348845ff5bacf7caddd511"
+    },
+    "blocked.js.bin": {
+      "size": 1250,
+      "md5": "2b63724fd452f68e8bf7040a14619de2"
+    },
+    "calibrate.js.bin": {
+      "size": 6175,
+      "md5": "cf36ec1e747994d0611ad69f5921a2b6"
+    },
+    "client_log-c889c39f.js.bin": {
+      "size": 13964,
+      "md5": "e6f1cacbf263c18f530854031383eade"
+    },
+    "cover_parts-69974fa9.js.bin": {
+      "size": 7923,
+      "md5": "e89f5ba4938e870f78154105cc801ca4"
+    },
+    "debug_logs-6c7adc90.js.bin": {
+      "size": 1714,
+      "md5": "77bdd3db714ce8eb36b59a01150e490c"
+    },
+    "desktop_icon-693f41f8.js.bin": {
+      "size": 8663,
+      "md5": "467351bbc8ad7a1cdcf707427c0a0a94"
+    },
+    "devmode.js.bin": {
+      "size": 23917,
+      "md5": "e9d8bae144e7281bad221c0db5dacc1f"
+    },
+    "display-816d0615.js.bin": {
+      "size": 29426,
+      "md5": "dba558985d18974a68b37a52a84c8d14"
+    },
+    "display_mode-d554ee8c.js.bin": {
+      "size": 5286,
+      "md5": "583e3c023d4bab576978d6313d9d9a39"
+    },
+    "download_flow-46633c0e.js.bin": {
+      "size": 26280,
+      "md5": "848ad0819ae2fde7625029cc41345a84"
+    },
+    "entry_page-a81fa855.js.bin": {
+      "size": 2062,
+      "md5": "11f30553ac67fb81f83193964a55c10e"
+    },
+    "entry_plan-a6645f7f.js.bin": {
+      "size": 6408,
+      "md5": "566aae211cb745c4426817b861ef5fc9"
+    },
+    "feedback.js.bin": {
+      "size": 24048,
+      "md5": "9d89d64c6d9cf14a2c70b7b13ee444f9"
+    },
+    "icon-button-6c89d48e.js.bin": {
+      "size": 2827,
+      "md5": "23e400b21c8b6fdf14d616f9920ed33f"
+    },
+    "catalog_display-7b810158.js.bin": {
+      "size": 23686,
+      "md5": "3b2ce749d84eed424c4eaa252c2de9b4"
+    },
+    "icon_pref-1bb933bd.js.bin": {
+      "size": 3981,
+      "md5": "47f27eb5e7b050f785d4f9ddbc3af87b"
+    },
+    "icons-1ad881e0.js.bin": {
+      "size": 2262,
+      "md5": "83d0e55d2f0b8c033a13ef1214ce2fd8"
+    },
+    "index.js.bin": {
+      "size": 18326,
+      "md5": "6e5aca004fb90b7733fd070917a758d4"
+    },
+    "launcher.js.bin": {
+      "size": 17769,
+      "md5": "8528314e861ad9bbb6ec6133e449ce63"
+    },
+    "launcher_list-2bfa5498.js.bin": {
+      "size": 27466,
+      "md5": "b4ea63317ad9264f49135b64f090b557"
+    },
+    "local_io-d42d09ab.js.bin": {
+      "size": 20494,
+      "md5": "583f420253056233344f202d91cf2947"
+    },
+    "lock_flow-de1a5bde.js.bin": {
+      "size": 7628,
+      "md5": "9606c4417e8a04f3be2c40790c33abd9"
+    },
+    "log.js.bin": {
+      "size": 2092,
+      "md5": "72aee6181a8ceb8377b44dac20205152"
+    },
+    "native_files-8acce60f.js.bin": {
+      "size": 2440,
+      "md5": "3b213e9d7b17845655c129cfdc387e8c"
+    },
+    "native_text_editor-ff0b92cf.js.bin": {
+      "size": 2527,
+      "md5": "3f27ccae25671132941baf11183ff9c1"
+    },
+    "overlay_nav-f7348adc.js.bin": {
+      "size": 7305,
+      "md5": "65ec11b32220ccbd8058395a08e7feeb"
+    },
+    "page_util-b04755d3.js.bin": {
+      "size": 2978,
+      "md5": "512023990c06b00cf6765a7f4769eccc"
+    },
+    "pay_flow-d27b3c7e.js.bin": {
+      "size": 8079,
+      "md5": "4381eb0c12502115934668f35fc13f52"
+    },
+    "reviews-8ac1b465.js.bin": {
+      "size": 5762,
+      "md5": "a227e183f742c1f3f6825cdeb91c2270"
+    },
+    "reviews.js.bin": {
+      "size": 26402,
+      "md5": "ab59ab5bba8f090594ecce0fe5ee13eb"
+    },
+    "rich_text-a6a15692.js.bin": {
+      "size": 6379,
+      "md5": "b9c9120c1f76fb9df24d4875b1a74b10"
+    },
+    "screen_fit-9d726a26.js.bin": {
+      "size": 2376,
+      "md5": "b4387a61c9c4c61633593156a426a5bf"
+    },
+    "search-93640b9d.js.bin": {
+      "size": 3411,
+      "md5": "5cac1844a104024de63b300d43604466"
+    },
+    "self_control-ff4414c0.js.bin": {
+      "size": 8448,
+      "md5": "af913e9f8ea5d293cd0c4ed30288b8d8"
+    },
+    "selfcontrol.js.bin": {
+      "size": 18180,
+      "md5": "7801432768e80f07ad9653f44a38a3da"
+    },
+    "settings.js.bin": {
+      "size": 31830,
+      "md5": "779f3df97f11f41311d711c69eb66f79"
+    },
+    "sponsor.js.bin": {
+      "size": 35643,
+      "md5": "e813ca3bce2cc94f37d0997cd49b0f1d"
+    },
+    "store-4890f4f4.js.bin": {
+      "size": 71157,
+      "md5": "4ed62c8aa96f0b7bbc597bbde3df26d6"
+    },
+    "store.js.bin": {
+      "size": 213197,
+      "md5": "e567feef8c446dfff4c66b86be822d02"
+    },
+    "self_update_rules-5deb4e8a.js.bin": {
+      "size": 2332,
+      "md5": "82c423f50a9c82e3d8094fb839e4d797"
+    },
+    "system_keyboard-ba481cd3.js.bin": {
+      "size": 4974,
+      "md5": "14f1f4f7b7291572aaf781d9719dd806"
+    },
+    "uidebug.js.bin": {
+      "size": 22490,
+      "md5": "2863a0b0846b722d034d5adcc44afc11"
+    },
+    "update_all-def00b59.js.bin": {
+      "size": 7214,
+      "md5": "8b6f12a48e4359e240f390e8b39d2960"
+    },
+    "version_scan-1d47034f.js.bin": {
+      "size": 6943,
+      "md5": "c91dcb5a75fd592358d6fd4cb23bd0e0"
+    },
+    "libs/libcurl.so": {
+      "size": 424088,
+      "md5": "d6cf9ce1c801a63aa3a4bdcfbca7bf19"
+    },
+    "libs/libjsapi_bridge.so": {
+      "size": 425100,
+      "md5": "948f2ff3dc9538c5e3536a847398223b"
+    },
+    "libs/libjsapi_pstore_license.so": {
+      "size": 408316,
+      "md5": "f909ce4dee9a42e6b787d8972c03da83"
+    },
+    "libs/libsqlite3.so": {
+      "size": 902216,
+      "md5": "ee2858e8a554000d5cf3b866276e88db"
+    },
+    "assets/icons/campaign_info.png": {
+      "size": 634,
+      "md5": "d715effb2d365a2869c022adc8a77607"
+    },
+    "assets/icons/campaign_urgent.png": {
+      "size": 634,
+      "md5": "b7dd71eca2c0268892e7596ad7ace9dd"
+    },
+    "assets/icons/backspace_active.png": {
+      "size": 603,
+      "md5": "d4be05e2bd7671f370c2f75a360c3a15"
+    },
+    "assets/icons/campaign_warn.png": {
+      "size": 632,
+      "md5": "df43a09df477f18ab4a4bc2b44c8dabd"
+    },
+    "assets/icons/cancel_normal.png": {
+      "size": 956,
+      "md5": "901bada85046e4691eab5697ff6c117d"
+    },
+    "assets/icons/check_circle_ok.png": {
+      "size": 1005,
+      "md5": "956907ff99466706aef39b1ce12b80e8"
+    },
+    "assets/icons/error_bad.png": {
+      "size": 920,
+      "md5": "327dd5d9944e01369155a8c3d1e12b4f"
+    },
+    "assets/icons/inventory_2_dim.png": {
+      "size": 417,
+      "md5": "64ee56cc185352fdad465976b32824db"
+    },
+    "assets/icons/manage_search_dim.png": {
+      "size": 628,
+      "md5": "07299f69d278f1ff797344cc3dce69ef"
+    },
+    "assets/icons/pay_alipay.png": {
+      "size": 1268,
+      "md5": "9ac29283456d1ab5bd8cad36836e773c"
+    },
+    "assets/icons/pay_bank.png": {
+      "size": 691,
+      "md5": "cad0ae1f102c12c6f18c11e30eb086b4"
+    },
+    "assets/icons/pay_jdpay.png": {
+      "size": 858,
+      "md5": "6307931c7cfff1ce397de16f7100a5a4"
+    },
+    "assets/icons/pay_other.png": {
+      "size": 927,
+      "md5": "1f8ebe6f9a3d0bb9aacdcc805786e017"
+    },
+    "assets/icons/pay_qqpay.png": {
+      "size": 718,
+      "md5": "b887736d1e2d2aad77263639d5f06468"
+    },
+    "assets/icons/pay_wxpay.png": {
+      "size": 1348,
+      "md5": "34c1599df37a87ff1f4e02f6e441d95d"
+    },
+    "assets/icons/pstore.png": {
+      "size": 4796,
+      "md5": "0ec3df69c31b56ee465f567fe5c24dd7"
+    },
+    "assets/icons/search_normal.png": {
+      "size": 744,
+      "md5": "bedba32d3eed421fc36c07278c39a0b6"
+    },
+    "assets/icons/search_off_dim.png": {
+      "size": 922,
+      "md5": "ccfef5bf52908df8f9a47b3af6a2236a"
+    }
+  }
+}

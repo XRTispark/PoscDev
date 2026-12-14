@@ -1,0 +1,54 @@
+=== s1140  1140 B
+  前 24: 01 27 0c 61 70 70 2e 6a 73 2e 2e 2f 62 61 73 65 2d 70 61 67 65 2d 64 63
+  逐字节 leb 解读（从 0x01 起）:
+    [0] @0x01 bytes=27 0c    -> 787      (cont=yes)
+    [1] @0x03 bytes=61 70    -> 7216     (cont=yes)
+    [2] @0x05 bytes=70       -> 56       (cont=no)
+         ↳ 下一个若是 len=23 -> 'js../base-page-dca68d51'
+    [3] @0x06 bytes=2e       -> 23       (cont=no)
+    [4] @0x07 bytes=6a       -> 53       (cont=no)
+    [5] @0x08 bytes=73 2e    -> 3001     (cont=yes)
+
+=== s1393  1393 B
+  前 24: 01 2f 0c 61 70 70 2e 6a 73 02 65 02 61 02 6f 0e 24 66 61 6c 63 6f 6e 08
+  逐字节 leb 解读（从 0x01 起）:
+    [0] @0x01 bytes=2f 0c    -> 791      (cont=yes)
+    [1] @0x03 bytes=61 70    -> 7216     (cont=yes)
+    [2] @0x05 bytes=70       -> 56       (cont=no)
+    [3] @0x06 bytes=2e       -> 23       (cont=no)
+    [4] @0x07 bytes=6a       -> 53       (cont=no)
+    [5] @0x08 bytes=73 02    -> 185      (cont=yes)
+
+=== mine  18422 B
+  前 24: 01 ae 03 0c 61 70 70 2e 6a 73 02 74 02 65 02 6f 02 61 02 69 02 72 02 6e
+  逐字节 leb 解读（从 0x01 起）:
+    [0] @0x01 bytes=ae       -> 87       (cont=no)
+    [1] @0x02 bytes=03 0c    -> 769      (cont=yes)
+    [2] @0x04 bytes=61 70    -> 7216     (cont=yes)
+    [3] @0x06 bytes=70       -> 56       (cont=no)
+    [4] @0x07 bytes=2e       -> 23       (cont=no)
+    [5] @0x08 bytes=6a       -> 53       (cont=no)
+
+=== rp144  49533 B
+  前 24: 01 f3 06 0c 61 70 70 2e 6a 73 04 66 73 02 73 02 6e 02 69 02 74 02 65 02
+  逐字节 leb 解读（从 0x01 起）:
+    [0] @0x01 bytes=f3 06    -> 505      (cont=yes)
+         ↳ 下一个若是 len=6 -> 'app.js'
+    [1] @0x03 bytes=0c       -> 6        (cont=no)
+    [2] @0x04 bytes=61 70    -> 7216     (cont=yes)
+    [3] @0x06 bytes=70       -> 56       (cont=no)
+    [4] @0x07 bytes=2e       -> 23       (cont=no)
+    [5] @0x08 bytes=6a       -> 53       (cont=no)
+
+=== loli  12496 B
+  前 24: 01 fb 01 0c 61 70 70 2e 6a 73 38 2e 2f 72 75 6e 74 69 6d 65 2d 74 69 6d
+  逐字节 leb 解读（从 0x01 起）:
+    [0] @0x01 bytes=fb 01 0c -> 98429    (cont=yes)
+    [1] @0x04 bytes=61 70    -> 7216     (cont=yes)
+    [2] @0x06 bytes=70       -> 56       (cont=no)
+         ↳ 下一个若是 len=23 -> 'js8./runtime-timers-09d'
+    [3] @0x07 bytes=2e       -> 23       (cont=no)
+    [4] @0x08 bytes=6a       -> 53       (cont=no)
+    [5] @0x09 bytes=73 38    -> 3641     (cont=yes)
+         ↳ 下一个若是 len=23 -> '/runtime-timers-09d9248'
+

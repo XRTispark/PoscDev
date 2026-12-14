@@ -1,0 +1,14 @@
+atom_count = 449, 表起点 0x3
+
+atom0: 记录起 0x3, len 字段 6, 数据 @0x4..0xa = b'app.js'
+atom1: 记录起 0xa, len 字段 2, 数据 @0xb..0xd = b'fs'
+atom2: 记录起 0xd, len 字段 1, 数据 @0xe..0xf = b'e'
+atom3: 记录起 0xf, len 字段 1, 数据 @0x10..0x11 = b'i'
+atom4: 记录起 0x11, len 字段 1, 数据 @0x12..0x13 = b'a'
+
+=== fs 记录 ===
+记录区间 0xa .. 0xd  (3 字节: len字节 + 2 数据)
+删除后 count 变为 448
+
+在函数体中搜索可能引用 atom1 的指令（GET_ATOM 系列）：
+  函数体长度 37911 B

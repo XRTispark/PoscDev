@@ -1,0 +1,16 @@
+{
+  "appName": "随机图片-和谐",
+  "version": "1.4.4",
+  "appid": "8001793430496591",
+  "icon": "app_icon.png",
+  "quickjs": {
+    "version": "20200705",
+    "bigNum": false
+  },
+  "cert": {
+    "app.js.bin": {
+      "size": 49533,
+      "md5": "8253ec5509e43b7ea892c83ae8619b12"
+    }
+  }
+}

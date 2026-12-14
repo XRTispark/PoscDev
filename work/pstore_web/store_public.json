@@ -1,0 +1,367 @@
+{
+ "abis": [
+  {
+   "description": "",
+   "force_update": false,
+   "label": "S 系列",
+   "models": [
+    "S6",
+    "S6 Pro",
+    "S7",
+    "S7 Pro"
+   ],
+   "released_at": "2026-11-25 14:08:51.496Z",
+   "size": 2038919,
+   "value": "glibc-s",
+   "version": "1.2.4"
+  },
+  {
+   "description": "",
+   "force_update": false,
+   "label": "X 系列",
+   "models": [
+    "P5",
+    "P6",
+    "SpaceOne",
+    "SpaceX",
+    "SpaceX",
+    "SpaceX WiFi版",
+    "X3",
+    "X3",
+    "X3",
+    "X3S",
+    "X6",
+    "X7",
+    "X7",
+    "X7P",
+    "X7P长续航",
+    "听力宝YDL012",
+    "有道全面屏听力宝 M7"
+   ],
+   "released_at": "2026-11-25 14:08:52.099Z",
+   "size": 2141315,
+   "value": "glibc-x",
+   "version": "1.2.4"
+  },
+  {
+   "description": "",
+   "force_update": false,
+   "label": "X5 系列",
+   "models": [
+    "X5",
+    "X5 Plus",
+    "X8",
+    "X8P"
+   ],
+   "released_at": "2026-11-25 14:08:51.747Z",
+   "size": 2027892,
+   "value": "glibc-x5",
+   "version": "1.2.4"
+  },
+  {
+   "description": "",
+   "force_update": false,
+   "label": "A 系列",
+   "models": [
+    "A6 Pro",
+    "A7",
+    "A7P",
+    "A7S",
+    "A7S",
+    "A7p"
+   ],
+   "released_at": "2026-11-25 14:08:51.239Z",
+   "size": 2214674,
+   "value": "uclibc-a",
+   "version": "1.2.4"
+  }
+ ],
+ "models": [
+  {
+   "abi": "uclibc-a",
+   "abi_label": "A 系列",
+   "latest_version": "1.2.4",
+   "name": "A6 Pro",
+   "released_at": "2026-11-25 14:08:51.239Z",
+   "size": 2214674,
+   "sku_pattern": "OVERHEAD_A62_SKU_CHN_PRO"
+  },
+  {
+   "abi": "uclibc-a",
+   "abi_label": "A 系列",
+   "latest_version": "1.2.4",
+   "name": "A7",
+   "released_at": "2026-11-25 14:08:51.239Z",
+   "size": 2214674,
+   "sku_pattern": "OVERHEAD_Y09_SKU_CHN_PRO"
+  },
+  {
+   "abi": "uclibc-a",
+   "abi_label": "A 系列",
+   "latest_version": "1.2.4",
+   "name": "A7P",
+   "released_at": "2026-11-25 14:08:51.239Z",
+   "size": 2214674,
+   "sku_pattern": "OVERHEAD_Y09P_SKU_CHN_PLUS"
+  },
+  {
+   "abi": "uclibc-a",
+   "abi_label": "A 系列",
+   "latest_version": "1.2.4",
+   "name": "A7S",
+   "released_at": "2026-11-25 14:08:51.239Z",
+   "size": 2214674,
+   "sku_pattern": "OVERHEAD_Y15_SKU_CHN_STD"
+  },
+  {
+   "abi": "uclibc-a",
+   "abi_label": "A 系列",
+   "latest_version": "1.2.4",
+   "name": "A7S",
+   "released_at": "2026-11-25 14:08:51.239Z",
+   "size": 2214674,
+   "sku_pattern": "OVERHEAD_Y15_SKU_CHN_STD"
+  },
+  {
+   "abi": "uclibc-a",
+   "abi_label": "A 系列",
+   "latest_version": "1.2.4",
+   "name": "A7p",
+   "released_at": "2026-11-25 14:08:51.239Z",
+   "size": 2214674,
+   "sku_pattern": "OVERHEAD_Y09P_SKU_CHN_PRO"
+  },
+  {
+   "abi": "glibc-x",
+   "abi_label": "X 系列",
+   "latest_version": "1.2.4",
+   "name": "P5",
+   "released_at": "2026-11-25 14:08:52.099Z",
+   "size": 2141315,
+   "sku_pattern": "OVERHEAD_P51_SKU_CHN_PRO"
+  },
+  {
+   "abi": "glibc-x",
+   "abi_label": "X 系列",
+   "latest_version": "1.2.4",
+   "name": "P6",
+   "released_at": "2026-11-25 14:08:52.099Z",
+   "size": 2141315,
+   "sku_pattern": "OVERHEAD_P61_SKU_CHN_MAX"
+  },
+  {
+   "abi": "glibc-s",
+   "abi_label": "S 系列",
+   "latest_version": "1.2.4",
+   "name": "S6",
+   "released_at": "2026-11-25 14:08:51.496Z",
+   "size": 2038919,
+   "sku_pattern": "OVERHEAD_S61_SKU_CHN_PRO"
+  },
+  {
+   "abi": "glibc-s",
+   "abi_label": "S 系列",
+   "latest_version": "1.2.4",
+   "name": "S6 Pro",
+   "released_at": "2026-11-25 14:08:51.496Z",
+   "size": 2038919,
+   "sku_pattern": "OVERHEAD_S62_SKU_CHN_PRO"
+  },
+  {
+   "abi": "glibc-s",
+   "abi_label": "S 系列",
+   "latest_version": "1.2.4",
+   "name": "S7",
+   "released_at": "2026-11-25 14:08:51.496Z",
+   "size": 2038919,
+   "sku_pattern": "OVERHEAD_Y08_SKU_CHN_PLUS"
+  },
+  {
+   "abi": "glibc-s",
+   "abi_label": "S 系列",
+   "latest_version": "1.2.4",
+   "name": "S7 Pro",
+   "released_at": "2026-11-25 14:08:51.496Z",
+   "size": 2038919,
+   "sku_pattern": "OVERHEAD_Y08_SKU_CHN_PRO"
+  },
+  {
+   "abi": "glibc-x",
+   "abi_label": "X 系列",
+   "latest_version": "1.2.4",
+   "name": "SpaceOne",
+   "released_at": "2026-11-25 14:08:52.099Z",
+   "size": 2141315,
+   "sku_pattern": "OVERHEAD_Y03WG_SKU_CHN_PLUS"
+  },
+  {
+   "abi": "glibc-x",
+   "abi_label": "X 系列",
+   "latest_version": "1.2.4",
+   "name": "SpaceX",
+   "released_at": "2026-11-25 14:08:52.099Z",
+   "size": 2141315,
+   "sku_pattern": "OVERHEAD_Y07_SKU_CHN_PLUS"
+  },
+  {
+   "abi": "glibc-x",
+   "abi_label": "X 系列",
+   "latest_version": "1.2.4",
+   "name": "SpaceX",
+   "released_at": "2026-11-25 14:08:52.099Z",
+   "size": 2141315,
+   "sku_pattern": "OVERHEAD_Y16GS_SKU_CHN_PLUS"
+  },
+  {
+   "abi": "glibc-x",
+   "abi_label": "X 系列",
+   "latest_version": "1.2.4",
+   "name": "SpaceX WiFi版",
+   "released_at": "2026-11-25 14:08:52.099Z",
+   "size": 2141315,
+   "sku_pattern": "OVERHEAD_Y07WO_SKU_CHN_PLUS"
+  },
+  {
+   "abi": "glibc-x",
+   "abi_label": "X 系列",
+   "latest_version": "1.2.4",
+   "name": "X3",
+   "released_at": "2026-11-25 14:08:52.099Z",
+   "size": 2141315,
+   "sku_pattern": "OVERHEAD_D3_SKU_CHN_STD"
+  },
+  {
+   "abi": "glibc-x",
+   "abi_label": "X 系列",
+   "latest_version": "1.2.4",
+   "name": "X3",
+   "released_at": "2026-11-25 14:08:52.099Z",
+   "size": 2141315,
+   "sku_pattern": "OVERHEAD_D3_SKU_CHN_PRO"
+  },
+  {
+   "abi": "glibc-x",
+   "abi_label": "X 系列",
+   "latest_version": "1.2.4",
+   "name": "X3",
+   "released_at": "2026-11-25 14:08:52.099Z",
+   "size": 2141315,
+   "sku_pattern": "OVERHEAD_D3_SKU_CHN_X3"
+  },
+  {
+   "abi": "glibc-x",
+   "abi_label": "X 系列",
+   "latest_version": "1.2.4",
+   "name": "X3S",
+   "released_at": "2026-11-25 14:08:52.099Z",
+   "size": 2141315,
+   "sku_pattern": "OVERHEAD_X3S_SKU_CHN_STD"
+  },
+  {
+   "abi": "glibc-x5",
+   "abi_label": "X5 系列",
+   "latest_version": "1.2.4",
+   "name": "X5",
+   "released_at": "2026-11-25 14:08:51.747Z",
+   "size": 2027892,
+   "sku_pattern": "OVERHEAD_X51_SKU_CHN_PRO"
+  },
+  {
+   "abi": "glibc-x5",
+   "abi_label": "X5 系列",
+   "latest_version": "1.2.4",
+   "name": "X5 Plus",
+   "released_at": "2026-11-25 14:08:51.747Z",
+   "size": 2027892,
+   "sku_pattern": "OVERHEAD_X51_SKU_CHN_PLUS"
+  },
+  {
+   "abi": "glibc-x",
+   "abi_label": "X 系列",
+   "latest_version": "1.2.4",
+   "name": "X6",
+   "released_at": "2026-11-25 14:08:52.099Z",
+   "size": 2141315,
+   "sku_pattern": "OVERHEAD_X62_SKU_CHN_PLUS"
+  },
+  {
+   "abi": "glibc-x",
+   "abi_label": "X 系列",
+   "latest_version": "1.2.4",
+   "name": "X7",
+   "released_at": "2026-11-25 14:08:52.099Z",
+   "size": 2141315,
+   "sku_pattern": "OVERHEAD_Y01_SKU_CHN_PLUS"
+  },
+  {
+   "abi": "glibc-x",
+   "abi_label": "X 系列",
+   "latest_version": "1.2.4",
+   "name": "X7",
+   "released_at": "2026-11-25 14:08:52.099Z",
+   "size": 2141315,
+   "sku_pattern": "OVERHEAD_Y01_SKU_CHN_PRO"
+  },
+  {
+   "abi": "glibc-x",
+   "abi_label": "X 系列",
+   "latest_version": "1.2.4",
+   "name": "X7P",
+   "released_at": "2026-11-25 14:08:52.099Z",
+   "size": 2141315,
+   "sku_pattern": "OVERHEAD_Y02_SKU_CHN_PLUS"
+  },
+  {
+   "abi": "glibc-x",
+   "abi_label": "X 系列",
+   "latest_version": "1.2.4",
+   "name": "X7P长续航",
+   "released_at": "2026-11-25 14:08:52.099Z",
+   "size": 2141315,
+   "sku_pattern": "OVERHEAD_Y02-1_SKU_CHN_PLUS"
+  },
+  {
+   "abi": "glibc-x5",
+   "abi_label": "X5 系列",
+   "latest_version": "1.2.4",
+   "name": "X8",
+   "released_at": "2026-11-25 14:08:51.747Z",
+   "size": 2027892,
+   "sku_pattern": "OVERHEAD_Y18_SKU_CHN_PLUS"
+  },
+  {
+   "abi": "glibc-x5",
+   "abi_label": "X5 系列",
+   "latest_version": "1.2.4",
+   "name": "X8P",
+   "released_at": "2026-11-25 14:08:51.747Z",
+   "size": 2027892,
+   "sku_pattern": "OVERHEAD_Y18P_SKU_CHN_PLUS"
+  },
+  {
+   "abi": "glibc-x",
+   "abi_label": "X 系列",
+   "latest_version": "1.2.4",
+   "name": "听力宝YDL012",
+   "released_at": "2026-11-25 14:08:52.099Z",
+   "size": 2141315,
+   "sku_pattern": "REPEATER_RA1_SKU_CHN_PRO"
+  },
+  {
+   "abi": "glibc-x",
+   "abi_label": "X 系列",
+   "latest_version": "1.2.4",
+   "name": "有道全面屏听力宝 M7",
+   "released_at": "2026-11-25 14:08:52.099Z",
+   "size": 2141315,
+   "sku_pattern": "REPEATER_Y05_SKU_CHN_PLUS"
+  }
+ ],
+ "store": {
+  "description": "## 修复\n* 修复隐藏桌面图标时可能提示「安装失败」、应用被误删的问题\n\n## 变更\n* 显示 / 隐藏桌面图标不再卸载重装应用：只改安装文件和注册表，重启设备后生效；操作过程应用和它的数据始终保留",
+  "force_update": false,
+  "released_at": "2026-11-25 14:08:51.239Z",
+  "size": 2214674,
+  "version": "1.2.4"
+ }
+}

@@ -1,0 +1,343 @@
+=== module/importer [880..930] ===
+ 880|getDate
+ 881|getHours
+ 882|getMinutes
+ 883|getSeconds
+ 884|.
+ 885|Global
+ 886|fs
+ 887|mkdir
+ 888|race
+ 889|import-timeout
+ 890|[RP] compat no fs: 
+ 891|[RP] compat no global: 
+ 892|+global
+ 893|low
+ 894|[RP] MOD fs=
+ 895| global=
+ 896| level=
+ 897|\n
+ 898| | 
+ 899|[
+ 900|] 
+ 901| @@ 
+ 902|[RP] ERR 
+ 903|shift
+ 904|jsapi
+ 905|http
+ 906|storage
+ 907|[RP] BOOT ok compat=
+ 908|probe
+ 909| fs=
+ 910| GlobalCtor=
+ 911| falcon=
+ 912| jsapi=
+ 913| storage=
+ 914| http=
+ 915| tag=
+ 916|[RP] BOOT probe FAIL 
+ 917|readdir
+ 918|isArray
+ 919|path
+ 920|charAt
+ 921|fileExists
+ 922|exists
+ 923|favorite
+ 924|picture
+ 925|/userdisk/randompic
+ 926|[RP] 相册目录都不可用，改存 
+ 927|/randompic
+ 928|[RP] save root 
+ 929| = 
+=== sources [130..300] ===
+ 130|onShow
+ 131|onHide
+ 132|onUnload
+ 133|beforeVueInstantiate
+ 134|yuki
+ 135|icatw
+ 136|bing
+ 137|search
+ 138|gif
+ 139|custom
+ 140|id
+ 141|Pixiv Yuki
+ 142|随机 Pixiv 插画（含作品信息）
+ 143|desc
+ 144|https://pixiv.yuki.sh/api/recommend
+ 145|endpoint
+ 146|type
+ 147|key
+ 148|返回类型
+ 149|label
+ 150|select
+ 151|JSON 数据
+ 152|json
+ 153|图片直出
+ 154|img
+ 155|options
+ 156|size
+ 157|图片尺寸
+ 158|常规
+ 159|regular
+ 160|小图
+ 161|small
+ 162|原图
+ 163|original
+ 164|代理域名
+ 165|如 i.pixiv.re
+ 166|placeholder
+ 167|图片代理域名
+ 168|hint
+ 169|i.pixiv.re
+ 170|fields
+ 171|ACG 壁纸
+ 172|直连上游图站（每次都是新图）
+ 173|https://img.xjh.me/random_img.php?type=bg&ctype=acg&return=302
+ 174|direct
+ 175|图片来源
+ 176|自动轮换
+ 177|xjh ACG
+ 178|xjh-acg
+ 179|paugram
+ 180|DMoe 动漫
+ 181|dmoe
+ 182|Mtyqx 动漫
+ 183|mtyqx
+ 184|BT 动漫
+ 185|btstu-dm
+ 186|BT 萌系
+ 187|btstu-moe
+ 188|BT 风景
+ 189|btstu-fj
+ 190|BT 壁纸
+ 191|btstu-pc
+ 192|Picsum 摄影
+ 193|picsum
+ 194|均为实测返回 JPEG/PNG 的直连站
+ 195|Bing 每日
+ 196|Bing 官方每日壁纸（最近 8 天轮换）
+ 197|https://www.bing.com/HPImageArchive.aspx
+ 198|day
+ 199|日期
+ 200|最近 8 天轮换
+ 201|random
+ 202|只看今天
+ 203|每次获取换一天，避免总是同一张
+ 204|搜索
+ 205|关键词搜索：Bing / 360 / 二次元
+ 206|Bing 搜索
+ 207|360 搜索
+ 208|二次元搜索
+ 209|safebooru
+ 210|只做关键词搜索
+ 211|关键词
+ 212|如 风景 / 猫 / landscape
+ 213|二次元搜索用英文标签，空格分隔
+ 214|view
+ 215|展示方式
+ 216|多图选择
+ 217|grid
+ 218|单张轮换
+ 219|single
+ 220|多图：显示搜索结果点选查看
+ 221|动图
+ 222|GIF 动图（猫猫 / 二次元反应）
+ 223|搜索站点
+ 224|Bing 动图
+ 225|二次元动图
+ 226|填了关键词才会搜索
+ 227|搜索动图
+ 228|留空按类型随机；如 猫 / happy
+ 229|Bing 用中文/英文；二次元用英文标签
+ 230|动图类型
+ 231|随机二次元
+ 232|Nekos·抱抱
+ 233|nekos:hug
+ 234|Nekos·贴贴
+ 235|nekos:cuddle
+ 236|Nekos·亲亲
+ 237|nekos:kiss
+ 238|Nekos·敲打
+ 239|nekos:slap
+ 240|Nekos·投喂
+ 241|nekos:feed
+ 242|Nekos·得意
+ 243|nekos:smug
+ 244|Otaku·摸摸
+ 245|otaku:pat
+ 246|Otaku·挠痒
+ 247|otaku:tickle
+ 248|Otaku·挥手
+ 249|otaku:wave
+ 250|Otaku·跳舞
+ 251|otaku:dance
+ 252|Otaku·开心
+ 253|otaku:happy
+ 254|Otaku·害羞
+ 255|otaku:blush
+ 256|Otaku·哭
+ 257|otaku:cry
+ 258|Otaku·睡觉
+ 259|otaku:sleep
+ 260|Otaku·鼓掌
+ 261|otaku:clap
+ 262|Otaku·大笑
+ 263|otaku:laugh
+ 264|Otaku·微笑
+ 265|otaku:smile
+ 266|Otaku·点赞
+ 267|otaku:thumbsup
+ 268|Otaku·眨眼
+ 269|otaku:wink
+ 270|猫猫
+ 271|cat
+ 272|来自 nekos.life / otakugifs.xyz / thecatapi，均为 image/gif
+ 273|自定义接口
+ 274|图片直链、网页或返回图片地址的接口
+ 275|url
+ 276|接口 URL
+ 277|https://example.com/random.jpg
+ 278|可填图片直链或普通网页地址，支持 http/https
+ 279|bust
+ 280|破缓存
+ 281|不加
+ 282|加时间戳
+ 283|接口有缓存时选「加」
+ 284|https://api.paugram.com/wallpaper/
+ 285|https://www.dmoe.cc/random.php
+ 286|https://api.mtyqx.cn/api/random.php
+ 287|http://api.btstu.cn/sjbz/?lx=dongman
+ 288|http://api.btstu.cn/sjbz/?lx=moe
+ 289|http://api.btstu.cn/sjbz/?lx=fengjing
+ 290|http://api.btstu.cn/sjbz/?lx=pc
+ 291|https://picsum.photos/2040/400
+ 292|none
+ 293|/userdisk/Pictures
+ 294|/userdisk/Picture
+ 295|/userdisk/picture
+ 296|/userdisk/DCIM
+ 297|/userdisk/DCIM/Camera
+ 298|/userdisk/Camera
+ 299|/userdisk/Photo
+=== settings? [300..420] ===
+ 300|/userdisk/Photos
+ 301|/userdisk/Picture/Screenshots
+ 302|/userdisk/Screenshots
+ 303|/userdisk/Shots
+ 304|/userdisk/Favorite
+ 305|/userdisk/favorite
+ 306|/userdisk/FileShare/inbox
+ 307|/userdisk/randompic/cache
+ 308|console
+ 309|warn
+ 310|[RP] EVAL app.js compat=1
+ 311|requestAnimationFrame
+ 312|cancelAnimationFrame
+ 313|window
+ 314|log
+ 315|production
+ 316|NODE_ENV
+ 317|env
+ 318|process
+ 319|onLaunch
+ 320|screenFromTable
+ 321|screenFromSignal
+ 322|pickViewPort
+ 323|onDestroy
+ 324|c7b5a71c778f0ac2b1723c4b0b108137d417e81baf03abcd63089dca09229581
+ 325|timer
+ 326|t0
+ 327|/userdisk/randompic/update
+ 328|https://118-178-110-79.sslip.io
+ 329|http://118.178.110.79:8443
+ 330|8001793430496590
+ 331|data
+ 332|logLabel
+ 333|logBtnStyle
+ 334|searchResultsTitle
+ 335|searchSaveTitle
+ 336|searchSaveHint
+ 337|fsStatusText
+ 338|searchCellSize
+ 339|searchGridCellStyle
+ 340|searchGridScrollStyle
+ 341|searchSaveModalStyle
+ 342|searchSavePanelStyle
+ 343|updModalStyle
+ 344|updPanelStyle
+ 345|rootStyle
+ 346|fsLayerStyle
+ 347|bodyStyle
+ 348|leftStyle
+ 349|stageStyle
+ 350|settingsStyle
+ 351|settingsFieldsStyle
+ 352|mainMetaH
+ 353|mainActionH
+ 354|mainImgH
+ 355|imgBoxStyle
+ 356|fieldsStyle
+ 357|imgStyle
+ 358|waitStyle
+ 359|fsStageStyle
+ 360|waitText
+ 361|saveDirName
+ 362|logTitle
+ 363|logMessage
+ 364|metaLine
+ 365|noticeLines
+ 366|fsZoomText
+ 367|fsCanIn
+ 368|fsCanOut
+ 369|fsCanvasStyle
+ 370|computed
+ 371|created
+ 372|beforeDestroy
+ 373|showDiag
+ 374|closeDiag
+ 375|detectP5
+ 376|selfCheck
+ 377|loadAll
+ 378|persist
+ 379|saveCustom
+ 380|applySource
+ 381|loadDur
+ 382|switchSource
+ 383|shortName
+ 384|tabClass
+ 385|optClass
+ 386|optTextClass
+ 387|pickOption
+ 388|editField
+ 389|startWait
+ 390|stopWait
+ 391|recordDur
+ 392|fullFileUsable
+ 393|upgradeToBig
+ 394|maybeStopWait
+ 395|fetchImage
+ 396|customHost
+ 397|failCustom
+ 398|showCustomLocal
+ 399|loadCustom
+ 400|fetchCustomPageCandidates
+ 401|startCustomCandidates
+ 402|tryCustomCandidate
+ 403|recoverCustomPage
+ 404|fetchPhotoUrls
+ 405|fetchGifUrls
+ 406|searchKeyFor
+ 407|applySearchResults
+ 408|loadSearchImage
+ 409|showSearchUrl
+ 410|pickSearchResult
+ 411|closeSearchResults
+ 412|loadMoreSearchResults
+ 413|searchThumbError
+ 414|isSearchSelected
+ 415|onSearchCell
+ 416|toggleSearchMode
+ 417|selectAllSearch
+ 418|startBatchSave
+ 419|askSearchSave

@@ -1,0 +1,220 @@
+
+======================================================================
+区间 A：0x511100（含 list/write/remove）  (0x511100 .. 0x511300)
+======================================================================
+0x511100  /userdisk/loli/datas/                   
+0x511118  /userdata/applog/nloli/                   <-- 新增段
+0x511130  [Datas] Failed to create dir: %s, err: %s
+0x51115c  Dbase                                     <-- 新增段
+0x511164  write                                     <-- 新增段
+0x51116c  remove                                    <-- 新增段
+0x511174  list                                      <-- 新增段
+0x51117c  appendLog                                 <-- 新增段
+0x511188  general                                   <-- 新增段
+0x511190  [Datas] remove                          
+0x5111ac  .db                                       <-- 新增段
+0x5111b0  %04d-%02d-%02d                          
+0x5111c0  [Datas] write                             <-- 新增段
+0x5111dc  undefined                                 <-- 新增段
+0x5111e8  %04d-%02d-%02d %02d:%02d:%02d.%03lld      <-- 新增段
+0x511210   [                                        <-- 新增段
+0x511214  [Datas] read                              <-- 新增段
+0x511230  [Datas] read                              <-- 新增段
+0x511246   table=%s                                 <-- 新增段
+0x511250  [Datas] read                            
+0x511269   table=%s err=%s                          <-- 新增段
+0x51127c  ..                                        <-- 新增段
+0x511280  vector::reserve                           <-- 新增段
+0x511290  curl runtime not loaded                 
+0x5112a8  unknown error                           
+0x5112b8  Failed to resolve                         <-- 新增段
+0x5112cc  LOLIAPP_JSAPI_LIBDIR                      <-- 新增段
+0x5112e4  LOLIAPP_DEVICE                            <-- 新增段
+0x5112f4  /../lib                                   <-- 新增段
+0x5112fc  /../                                    
+
+======================================================================
+区间 B：0x512380（含 readFile/mkdir/cp/system）  (0x512380 .. 0x512900)
+======================================================================
+0x512380  Bluetooth audio                         
+0x512390  Success                                 
+0x512398  Invalid path                            
+0x5123a8  content                                   <-- 新增段
+0x5123b0  Cannot open file                        
+0x5123c4  version                                   <-- 新增段
+0x5123cc  0 B                                     
+0x5123d0  00:00:00                                
+0x5123dc  getSystemInfo                             <-- 新增段
+0x5123ec  listFiles                                 <-- 新增段
+0x5123f8  fsAction                                  <-- 新增段
+0x512404  readFile                                  <-- 新增段
+0x512410  getFileIndexStatusAsync                   <-- 新增段
+0x512428  buildFileIndexAsync                     
+0x51243c  searchFileIndexAsync                    
+0x512454  patchBluetoothAudio                       <-- 新增段
+0x512468  /userdisk/loli/indexes                  
+0x512480  folder                                    <-- 新增段
+0x512488  .xml                                      <-- 新增段
+0x512490  .sh                                       <-- 新增段
+0x512494  .js                                     
+0x512498  .jpg                                    
+0x5124a0  .jpeg                                     <-- 新增段
+0x5124a8  .jpe                                      <-- 新增段
+0x5124b0  .jfif                                     <-- 新增段
+0x5124b8  .png                                      <-- 新增段
+0x5124c0  .apng                                     <-- 新增段
+0x5124c8  .gif                                      <-- 新增段
+0x5124d0  .bmp                                      <-- 新增段
+0x5124d8  .dib                                      <-- 新增段
+0x5124e0  .webp                                     <-- 新增段
+0x5124e8  .svg                                      <-- 新增段
+0x5124f0  .tif                                      <-- 新增段
+0x5124f8  .tiff                                     <-- 新增段
+0x512500  .tga                                      <-- 新增段
+0x512508  .pcx                                      <-- 新增段
+0x512510  .ico                                      <-- 新增段
+0x512518  .ppm                                      <-- 新增段
+0x512520  .pgm                                      <-- 新增段
+0x512528  .pbm                                      <-- 新增段
+0x512530  .pam                                      <-- 新增段
+0x512538  .pnm                                      <-- 新增段
+0x512540  .dds                                      <-- 新增段
+0x512548  .psd                                      <-- 新增段
+0x512550  .exr                                      <-- 新增段
+0x512558  .dpx                                      <-- 新增段
+0x512560  .jp2                                      <-- 新增段
+0x512568  .j2k                                      <-- 新增段
+0x512570  .j2c                                      <-- 新增段
+0x512578  .jpf                                      <-- 新增段
+0x512580  .jpx                                      <-- 新增段
+0x512588  .sgi                                      <-- 新增段
+0x512590  .ras                                      <-- 新增段
+0x512598  .fits                                     <-- 新增段
+0x5125a0  .xbm                                      <-- 新增段
+0x5125a8  .xpm                                      <-- 新增段
+0x5125b0  .xwd                                      <-- 新增段
+0x5125b8  .mp4                                      <-- 新增段
+0x5125c0  img                                       <-- 新增段
+0x5125c4  .m4v                                    
+0x5125cc  .mov                                      <-- 新增段
+0x5125d4  .qt                                       <-- 新增段
+0x5125d8  .avi                                    
+0x5125e0  .mkv                                      <-- 新增段
+0x5125e8  .webm                                     <-- 新增段
+0x5125f0  .wmv                                      <-- 新增段
+0x5125f8  .asf                                      <-- 新增段
+0x512600  .flv                                      <-- 新增段
+0x512608  .f4v                                      <-- 新增段
+0x512610  .mpeg                                     <-- 新增段
+0x512618  .mpg                                      <-- 新增段
+0x512620  .mpe                                      <-- 新增段
+0x512628  .m1v                                      <-- 新增段
+0x512630  .m2v                                      <-- 新增段
+0x512638  .ts                                       <-- 新增段
+0x51263c  .m2ts                                   
+0x512644  .mts                                      <-- 新增段
+0x51264c  .vob                                      <-- 新增段
+0x512654  .3gp                                      <-- 新增段
+0x51265c  .3g2                                      <-- 新增段
+0x512664  .ogv                                      <-- 新增段
+0x51266c  .rm                                       <-- 新增段
+0x512670  .rmvb                                   
+0x512678  .mxf                                      <-- 新增段
+0x512680  .dv                                       <-- 新增段
+0x512684  .amv                                    
+0x51268c  .mp3                                      <-- 新增段
+0x512694  video                                     <-- 新增段
+0x51269c  .mp2                                      <-- 新增段
+0x5126a4  .mp1                                      <-- 新增段
+0x5126ac  .wave                                     <-- 新增段
+0x5126b4  .w64                                      <-- 新增段
+0x5126bc  .flac                                     <-- 新增段
+0x5126c4  .aac                                      <-- 新增段
+0x5126cc  .m4a                                      <-- 新增段
+0x5126d4  .m4b                                      <-- 新增段
+0x5126dc  .m4p                                      <-- 新增段
+0x5126e4  .ogg                                      <-- 新增段
+0x5126ec  .oga                                      <-- 新增段
+0x5126f4  .opus                                     <-- 新增段
+0x5126fc  .wma                                      <-- 新增段
+0x512704  .ape                                      <-- 新增段
+0x51270c  .ac3                                      <-- 新增段
+0x512714  .eac3                                     <-- 新增段
+0x51271c  .dts                                      <-- 新增段
+0x512724  .tta                                      <-- 新增段
+0x51272c  .tak                                      <-- 新增段
+0x512734  .wv                                       <-- 新增段
+0x512738  .aiff                                   
+0x512740  .aif                                      <-- 新增段
+0x512748  .aifc                                     <-- 新增段
+0x512750  .au                                       <-- 新增段
+0x512754  .snd                                    
+0x51275c  .caf                                      <-- 新增段
+0x512764  .ra                                       <-- 新增段
+0x512768  .spx                                    
+0x512770  .mka                                      <-- 新增段
+0x512778  .mpc                                      <-- 新增段
+0x512780  .mp+                                      <-- 新增段
+0x512788  .shn                                      <-- 新增段
+0x512790  .voc                                      <-- 新增段
+0x512798  .awb                                      <-- 新增段
+0x5127a0  .amr                                      <-- 新增段
+0x5127a8  audio                                     <-- 新增段
+0x5127b0  .apk                                      <-- 新增段
+0x5127b8  .ipk                                      <-- 新增段
+0x5127c0  .ko                                       <-- 新增段
+0x5127c4  arm                                     
+0x5127c8  /proc/mounts                            
+0x5127d8  rw,                                       <-- 新增段
+0x5127dc  rw                                      
+0x5127e0  /userdisk                               
+0x5127ec  used                                      <-- 新增段
+0x5127f4  percent                                   <-- 新增段
+0x5127fc  storage                                 
+0x512804  ram                                     
+0x512808  isRW                                    
+0x512810  EXT4                                      <-- 新增段
+0x512818  fsType                                    <-- 新增段
+0x512820  uptime                                    <-- 新增段
+0x512828  system                                    <-- 新增段
+0x512830  Invalid arguments                         <-- 新增段
+0x512844  cmd                                       <-- 新增段
+0x512848  touch                                   
+0x512850  Create file failed                        <-- 新增段
+0x512864  mkdir                                     <-- 新增段
+0x51286c  Create dir failed                         <-- 新增段
+0x512880  rm                                        <-- 新增段
+0x512884  Delete failed                             <-- 新增段
+0x512894  mv                                        <-- 新增段
+0x512898  rename                                    <-- 新增段
+0x5128a0  cp                                        <-- 新增段
+0x5128a4  to                                        <-- 新增段
+0x5128a8  Missing newPath                           <-- 新增段
+0x5128b8  --                                      
+0x5128bc  Move failed                               <-- 新增段
+0x5128c8  -rf                                     
+0x5128cc  Copy failed                             
+0x5128d8  write_atomic                            
+0x5128e8  expectedVersion                           <-- 新增段
+0x5128f8  File cha                                
+
+======================================================================
+区间 C：0x514240（含 exec/openPty）  (0x514240 .. 0x5142a0)
+======================================================================
+0x514240  on: close                               
+0x51424c  Shell                                     <-- 新增段
+0x514254  exec                                      <-- 新增段
+0x51425c  execAsync                                 <-- 新增段
+0x514268  openPty                                   <-- 新增段
+0x514270  writePty                                
+0x51427c  readPty                                   <-- 新增段
+0x514284  closePty                                
+0x514290  resizePty                                 <-- 新增段
+0x51429c  isPt                                      <-- 新增段
+
+======================================================================
+模块归属探测
+======================================================================
+0x511100 之前 200KB 内无模块日志
+0x512380 之前 200KB 内无模块日志
+0x514240 之前 200KB 内无模块日志

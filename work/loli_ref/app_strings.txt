@@ -1,0 +1,149 @@
+0x000004	app.js8./runtime-timers-09d92488.js$./base-2679ff94.js*./dualkey-73fdac50.js*./appdata-fc53a87c.js
+0x000095	$falcon
+0x00009d	Page
+0x0000a5	off
+0x0000a9	trigger
+0x0000b1	setTimeout
+0x0000bc	setInterval
+0x0000c8	clearTimeout
+0x0000d5	clearInterval
+0x0000e3	release
+sleep
+0x0000f1	doAutoLogin
+0x0000fd	onLoad
+0x000104	onNewOptions
+0x000111	onShow
+0x000118	onHide
+0x00011f	onUnload(beforeVueInstantiateVhttps://sq.loliyc.com/a/posc/spell_dict.txt
+0x000169	/spell_dict.txt
+0x000179	.tmp
+0x00017e	__loliAppFg
+0x00018a	App
+0x00018e	onLaunch
+0x000197	onDestroy*requestAnimationFrame(cancelAnimationFrame
+0x0001cc	window
+0x0001d3	production
+0x0001de	NODE_ENV
+0x0001e7	env
+0x0001eb	process*pages/index/index.vue.pages/index/desktop.vue
+0x000221	desktop*pages/tools/files.vue
+0x00023f	tools_files*pages/tools/video.vue
+0x000261	tools_video*pages/tools/fmpeg.vue
+0x000283	tools_fmpeg,pages/tools/camera.vue
+0x0002a6	tools_camera0pages/tools/keyboard.vue
+0x0002cc	tools_keyboard0pages/tools/settings.vue
+0x0002f4	tools_settings,pages/tools/reader.vue
+0x00031a	tools_reader.pages/tools/gallery.vue
+0x00033f	tools_gallery*pages/tools/shell.vue
+0x000363	tools_shell4pages/tools/amrinstall.vue tools_amrinstall(pages/apps/webui.vue
+0x0003b0	apps_webui(pages/apps/assis.vue
+0x0003d0	apps_assis(pages/apps/chaty.vue
+0x0003f0	apps_chaty(pages/apps/chats.vue
+0x000410	apps_chats(pages/apps/qqbot.vue
+0x000430	apps_qqbot(pages/apps/bilis.vue
+0x000450	apps_bilis(pages/apps/music.vue
+0x000470	apps_music(pages/apps/novel.vue
+0x000490	apps_novel(pages/apps/rccws.vue
+0x0004b0	apps_rccws&pages/apps/shop.vue
+0x0004cf	apps_shop4pages/apps/tools/index.vue
+0x0004f4	apps_tools(pages/apps/onion.vue
+0x000514	apps_onion0pages/apps/widthtest.vue
+0x000538	apps_widthtest(pages/apps/foods.vue
+0x00055c	apps_foods0pages/apps/timetable.vue
+0x000580	apps_timetable.pages/index/safemod.vue
+0x0005a7	safemod
+pages
+0x0005b5	styles
+0x0005bc	lessPaths
+style
+0x0005cc	options
+0x0005d4	landscape"screenOrientation
+0x0005f3	{hV
+2.1.9
+0x0005fd	version isSingleJsBundle
+0x000616	__AppClazz&__loadModuleDefault
+0x000635	rotate(0deg)
+0x000642	rotate(360deg)
+0x000651	transform&spindata-v-32d93e1a&spindata-v-87a9a13a,ai-spindata-v-7c8aa466
+0x00069a	opacityBpopupOverlayFadeIndata-v-2276708bDpopupOverlayFadeOutdata-v-2276708b"translateY(-50px)
+0x0006f9	translateY(0)<popupCardDropIndata-v-2276708b"translateY(-100%)>popupCardDropOutdata-v-2276708b8contentFadeIndata-v-2276708b translateY(34px)2shotRiseIndata-v-2276708b
+0x0007a0	scale(1)
+0x0007a9	scale(0.915)
+0x0007b6	scale(0.9)<shotPreviewZoomdata-v-2276708b"scale(1.02, 1.02)*scale(0.9325, 0.9704)*scale(0.9171, 0.9617)8shotFrameZoomdata-v-2276708b"translateY(-40px),cpEnterdata-v-2276708b,cpLeavedata-v-2276708bBpopupOverlayFadeIndata-v-bdfc8778DpopupOverlayFadeOutdata-v-bdfc8778<popupCardDropIndata-v-bdfc8778>popupCardDropOutdata-v-bdfc87788contentFadeIndata-v-bdfc8778,cpEnterdata-v-bdfc8778,cpLeavedata-v-bdfc8778 translateY(15px)2fade-in-updata-v-c0571468 translateY(20px).fadeInUpdata-v-1e2920d4 translateX(14px)
+0x0009af	translateX(0)0dtPanelIndata-v-1e2920d48biliEmbedSpindata-v-1e2920d4,ld-spindata-v-5d2ffa632fade-in-updata-v-5d2ffa63
+0x000a24	scale(1.1)
+0x000a2f	scale(1.2)(pulsedata-v-18aa5bf4
+0x000a4f	__KEYFRAMES
+0x000a5b	falconOnTokens
+0x000a6a	timeoutTokens
+0x000a78	intervalTokens
+0x000a87	push
+0x000a8c	eventMap
+0x000a95	map
+0x000a99	findIndex
+0x000aa6	callback
+clear
+0x000ab5	require
+0x000abd	bridge
+Datas
+Dbase
+Fetch
+0x000ad6	read"sys_login_session
+0x000af0	replace
+0x000af8	@qq.com
+0x000b00	trim
+fetch
+0x000b0b	POST
+0x000b10	method application/json
+0x000b28	Content-Type
+0x000b35	headers
+0x000b3d	stringify
+0x000b47	body
+0x000b4c	timeout
+0x000b54	verifySSL
+0x000b5e	json
+parse
+0x000b69	text
+0x000b6e	code
+0x000b73	cookie
+write
+0x000b80	console
+0x000b88	log8[BasePage] Auto-login error:
+$root
+0x000baf	$workspace
+0x000bba	$appid __loliAppFgHooks
+0x000bd2	execAsync
+0x000bdc	output
+0x000be3	wc -c < "
+0x000bef	rm -f "
+0x000bf7	parseInt
+0x000c00	cmp -s "
+0x000c09	" "
+0x000c0d	" && echo SAME
+0x000c1c	indexOf
+0x000c24	SAME
+0x000c29	mkdir -p "
+0x000c34	mv -f "
+0x000c3c	reload
+Shell
+Spell
+0x000c4f	downloadFile
+0x000c5c	poll
+error
+0x000c67	type<curl -k -L --max-time 110 -o "
+0x000c8b	setViewPort.useDefaultBasePageClass,sys_adaptation_configs
+0x000cc6	dualkeyShot
+Video&stopLocalHttpServer
+0x000cec	__pages
+0x000cf7	.js
+0x000f4f	/l"
+0x001fba		l7
+0x0027c3	lm
+0x0027cd	.l"
+0x0028c4	)/b
+0x002c37	/lZ
+0x002f41	/l<
+0x002f88	/l;
+0x002fcd	)/)
+0x00300d	G.l!
+0x003065	ffffff

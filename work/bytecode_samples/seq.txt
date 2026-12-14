@@ -1,0 +1,115 @@
+================================================================
+s1140  1140 B   head=01 27 0c 61 70 70 2e 6a 73 2e 2e 2f
+
+  [ 0] 0x0002 len=6    'app.js'
+  [ 1] 0x0009 len=23   './base-page-dca68d51.js'
+  [ 2] 0x0021 len=1    'B'
+  [ 3] 0x0023 len=3    'App'
+  [ 4] 0x0027 len=8    'BasePage'
+  [ 5] 0x0030 len=12   'DESIGN_WIDTH'
+  [ 6] 0x003d len=5    'App$1'
+  [ 7] 0x0043 len=7    '$falcon'
+  [ 8] 0x004b len=8    'onLaunch'
+  [ 9] 0x0054 len=6    'onShow'
+  [10] 0x005b len=6    'onHide'
+  [11] 0x0062 len=9    'onDestroy'
+  [12] 0x006c len=20   'pages/index/index.js'
+  [13] 0x0081 len=18   'pages/diag/diag.js'
+  [14] 0x0094 len=4    'diag'
+  [15] 0x0099 len=5    'pages'
+  [16] 0x009f len=6    'styles'
+  [17] 0x00a6 len=9    'lessPaths'
+  [18] 0x00b0 len=10   'theme-dark'
+  [19] 0x00bb len=5    'theme'
+  [20] 0x00c1 len=5    'style'
+  [21] 0x00c7 len=5    'alias'
+  [22] 0x00cd len=7    'options'
+  [23] 0x00d5 len=11   'bili-app-x5'
+  [24] 0x00e1 len=5    '2.3.0'
+  [25] 0x00e7 len=7    'version'
+  [26] 0x00ef len=16   'isSingleJsBundle'
+  [27] 0x0100 len=10   '__AppClazz'
+  [28] 0x010b len=19   '__loadModuleDefault'
+  [29] 0x011f len=11   'setViewPort'
+
+  → 读到 0x12b，剩余 841 B
+
+================================================================
+s1393  1393 B   head=01 2f 0c 61 70 70 2e 6a 73 02 65 02
+
+  [ 0] 0x0002 len=6    'app.js'
+  [ 1] 0x0009 len=1    'e'
+  [ 2] 0x000b len=1    'a'
+  [ 3] 0x000d len=1    'o'
+  [ 4] 0x000f len=7    '$falcon'
+  [ 5] 0x0017 len=4    'Page'
+  [ 6] 0x001c len=3    'App'
+  [ 7] 0x0020 len=8    'onLaunch'
+  [ 8] 0x0029 len=6    'onShow'
+  [ 9] 0x0030 len=6    'onHide'
+  [10] 0x0037 len=9    'onDestroy'
+  [11] 0x0041 len=20   'pages/index/index.js'
+  [12] 0x0056 len=19   'pages/page/page.vue'
+  [13] 0x006a len=4    'page'
+  [14] 0x006f len=5    'pages'
+  [15] 0x0075 len=6    'styles'
+  [16] 0x007c len=9    'lessPaths'
+  [17] 0x0086 len=5    'style'
+  [18] 0x008c len=7    'options'
+  [19] 0x0094 len=33   'services/parentcontrol-service.js'
+  [20] 0x00b6 len=21   'parentcontrol-service'
+  [21] 0x00cc len=8    'services'
+  [22] 0x00d5 len=16   'supportUnInstall'
+  [23] 0x00e6 len=13   'coco_platform'
+  [24] 0x00f4 len=15   'almond_platform'
+  [25] 0x0104 len=12   'x3s_platform'
+  [26] 0x0111 len=15   'apollo_platform'
+  [27] 0x0121 len=13   'plum_platform'
+  [28] 0x012f len=14   'melon_platform'
+  [29] 0x013e len=13   'exam_platform'
+
+  → 读到 0x14c，剩余 1061 B
+
+================================================================
+mine  18422 B   head=01 ae 03 0c 61 70 70 2e 6a 73 02 74
+
+  [ 0] 0x0002 len=769 cont=1  <不合理，停止>
+
+  → 读到 0x4，剩余 18418 B
+
+================================================================
+rp144  49533 B   head=01 f3 06 0c 61 70 70 2e 6a 73 04 66
+
+  [ 0] 0x0002 len=3    '\x0cap'
+  [ 1] 0x0006 len=56   '.js\x04fs\x02s\x02n\x02i\x02t\x02e\x02o\x02r\x02a\x02l\x02c\x02u\x02f\x02h\x02p\x02d\x02g\x02m\x02x\x02y\x02w\x02$\x02b\x02S\x02v\x02_'
+  [ 2] 0x003f len=1    'k'
+  [ 3] 0x0041 len=1    'C'
+  [ 4] 0x0043 len=1    'T'
+  [ 5] 0x0045 len=1    'P'
+  [ 6] 0x0047 len=1    'R'
+  [ 7] 0x0049 len=1    'D'
+  [ 8] 0x004b len=1    'j'
+  [ 9] 0x004d len=1    'A'
+  [10] 0x004f len=1    'O'
+  [11] 0x0051 len=1    'I'
+  [12] 0x0053 len=1    'N'
+  [13] 0x0055 len=1    'L'
+  [14] 0x0057 len=1    'E'
+  [15] 0x0059 len=1    'M'
+  [16] 0x005b len=1    'F'
+  [17] 0x005d len=1    'z'
+  [18] 0x005f len=1    'U'
+  [19] 0x0061 len=1    'B'
+  [20] 0x0063 len=1    'H'
+  [21] 0x0065 len=1    'J'
+  [22] 0x0067 len=1    'Y'
+  [23] 0x0069 len=1    'Z'
+  [24] 0x006b len=1    'X'
+  [25] 0x006d len=1    'G'
+  [26] 0x006f len=1    'K'
+  [27] 0x0071 len=1    'q'
+  [28] 0x0073 len=1    'V'
+  [29] 0x0075 len=1    'W'
+
+  → 读到 0x77，剩余 49414 B
+

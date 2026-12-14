@@ -1,0 +1,744 @@
+0x000004	tools_shell.js
+0x000013	bridge
+0x000030	d4http://103.40.14.174:27447
+0x00004d	#000000
+0x000055	#cc0000
+0x00005d	#00cc00
+0x000065	#cccc00
+0x00006d	#0000cc
+0x000075	#cc00cc
+0x00007d	#00cccc
+0x000085	#cccccc
+0x00008d	#444444
+0x000095	#ff3333
+0x00009d	#33ff33
+0x0000a5	#ffff33
+0x0000ad	#3333ff
+0x0000b5	#ff33ff
+0x0000bd	#33ffff
+0x0000c5	#ffffff
+0x0000cd	emptyLine
+reset
+0x0000dd	putCell
+0x0000e5	eraseRange
+0x0000f0	_rowToText
+0x0000fb	scrollUp
+0x000104	scrollDown
+0x00010f	lineFeed
+write
+0x00011e	_processChar
+0x00012b	_handleCSI
+0x000136	_handleSGR
+shell
+0x000147	data
+0x00014c	candidates
+0x000157	terminalLines
+0x000165	t9KeysSlice1
+0x000172	t9KeysSlice2
+0x00017f	t9KeysSlice3 currentSymbolSet
+0x00019d	symRows
+0x0001a5	computed
+0x0001ae	mounted
+0x0001b6	onShow
+0x0001bd	onHide
+0x0001c4	beforeDestroy
+0x0001d2	_sanitizePath
+0x0001e0	addScrollback
+0x0001ee	initShell
+0x0001f8	startReadLoop
+0x000206	startBlink
+0x000211	refreshScreen
+0x00021f	scrollToBottom
+0x00022e	onTermScroll
+0x00023b	writeTerminal,getInputLineFromScreen"scheduleInputSync"sendTerminalEnter
+0x000284	insertLogic
+0x000290	insert
+0x000297	backspace
+clear
+0x0002a7	getCase
+0x0002af	toggleShift&toggleSelectionMode"exitSelectionMode
+0x0002e1	moveCursor
+0x0002ec	focusEnd
+0x0002f5	toggleFilter
+0x000302	toggleSymMode$handleGenericInput,handleTerminalShortcut handleEditAction"toggleSysKeyboard
+0x00035d	openSysKeyboard closeSysKeyboard(normalizePinyinInput*normalizeUserWordDict
+0x0003a9	convertToT9Key.clearCompositionSession0appendCompositionSegment4finalizeCompositionSession0scheduleUserWordDictSave
+0x00041d	recordUserWord&buildUserCandidates*buildSystemCandidates updateCandidates$doUpdateCandidates
+0x00047a	charToT9Digit"handlePinyinInput"handleCNBackspace:resolveCandidateConsumeLength
+0x0004ca	selectCandidate&recordWordFrequency resetPinyinState
+0x0004ff	onCandidateTap
+0x00050e	handleCNSpace
+0x00051c	switchLayout(loadClipboardHistory(saveClipboardHistory*scheduleClipboardSave*addToClipboardHistory pasteFromHistory
+0x000590	removeClipItem*clearClipboardHistory
+0x0005b5	clipPreview
+0x0005c1	loadAiApiBase
+0x0005cf	loadAiApiKey
+0x0005dc	saveClawConfig
+0x0005eb	resetClawConfig
+0x0005fb	editClawApiBase
+0x00060b	editClawApiKey
+0x00061a	toggleClaw openClawKeyboard
+0x000636	getTermContext buildClawHistory
+0x000656	sendClawMessage
+0x000666	callClawAI"parseClawResponse
+0x000683	confirmCmd continueClawTask
+0x00069f	cleanup
+0x0006a7	goBack
+0x0006ae	methods
+0x0006b6	_withStripped
+0x0006c4	render
+0x0006cb	staticRenderFns
+0x0006db	_compiled
+0x0006e5	data-v-0292c828
+0x0006f5	_scopeId
+0x0006fe	themes
+0x000705	assign
+0x00070c	#121212
+0x000714	backgroundColor
+0x000724	100%
+width
+0x00072f	height
+0x000736	row
+0x00073a	flexDirection
+0x000748	1px
+0x00074c	borderWidth
+0x000758	#333333
+0x000760	borderColor
+0x00076c	wrapper
+380px
+0x00077a	#0d0d0d borderRightWidth
+0x000793	#2a2a2a borderRightColor
+0x0007ac	column
+0x0007b3	left-panel
+0x0007be	flex
+0x0007c3	10px
+0x0007c8	marginTop
+0x0007d2	marginRight
+0x0007de	marginBottom
+0x0007eb	marginLeft
+0x0007f6	4px
+0x0007fa	borderRadius
+0x000807	display-screen
+0x000816	8px
+0x00081a	paddingTop
+0x000825	paddingRight
+0x000832	paddingBottom
+0x000840	paddingLeft
+0x00084c	minHeight
+0x000856	display-inner
+0x000864	22px
+0x000869	#e0e0e0
+color
+0x000877	16px
+0x00087c	fontSize
+0x000885	monospace
+0x00088f	fontFamily(terminal-output-line
+0x0008af	#666666
+0x0008b7	12px(terminal-status-line
+0x0008d1	50px
+0x0008d6	#1a1a1a
+0x0008de	borderTopWidth
+0x0008ed	borderTopColor
+0x0008fc	nav-toolbar
+0x000908	#252525
+0x000910	2px
+0x000914	center
+0x00091b	justifyContent
+0x00092a	alignItems
+0x000935	nav-btn
+0x00093d	#aaaaaa
+0x000945	14px
+0x00094a	nav-icon
+0x000953	#1e1e1e
+0x00095b	keyboard-panel
+0x00096a	40px"borderBottomWidth"borderBottomColor
+0x000993	relative
+0x00099c	position"top-bar-container
+0x0009b7	tabs
+0x0009bc	#222222
+0x0009c4	#2f2f2f
+0x0009cc	tab-item
+0x0009d5	#007bff
+0x0009dd	tab-active
+0x0009e8	#888888
+0x0009f0	tab-text
+0x0009f9	bold
+0x0009fe	fontWeight
+0x000a09	tab-text-active
+0x000a19	36px
+0x000a1e	3px"term-shortcut-row
+0x000a34	28px
+0x000a39	#243040
+0x000a41	5px"term-shortcut-btn
+0x000a57	#cfe3ff$term-shortcut-text
+0x000a72	absolute
+0x000a7b	top
+0x000a7f	left
+right
+0x000a8a	bottom
+0x000a91	#2d2d2d
+0x000a99	zIndex
+0x000aa0	candidate-box
+0x000aae	#f0f0f0
+0x000ab6	pinyin-preview
+0x000ac5	pinyin-text
+0x000ad1	hidden
+0x000ad8	overflow candidate-scroll
+0x000af2	candidate-inner
+0x000b02	#3e3e3e
+0x000b0a	#4d4d4d
+0x000b12	candidate-word
+0x000b21	candidate-text
+0x000b30	borderLeftWidth
+0x000b40	borderLeftColor
+0x000b50	close-candidate
+0x000b60	20px
+0x000b65	close-icon
+0x000b70	keys-container
+0x000b7f	keys-area
+0x000b89	flex-row
+0x000b92	15px
+0x000b97	row-padded
+1.5px
+0x000ba8	key
+0x000bac	flex-start
+0x000bb7	key-wrapper
+0x000bc3	w-20
+0x000bc8	w-25
+0x000bcd	toggle-active
+0x000bdb	#262626
+0x000be3	special
+0x000beb	#383838
+0x000bf3	special-dark
+0x000c00	#0056b3
+0x000c08	action
+space
+0x000c15	18px
+0x000c1a	key-text
+0x000c23	#999999
+0x000c2b	special-text
+0x000c38	action-text
+0x000c44	small-text
+0x000c4f	text-white
+0x000c5a	t9-key
+0x000c61	#dddddd
+0x000c69	t9-main
+0x000c71	-2px
+0x000c76	t9-sub
+0x000c7d	#2b2b2b
+0x000c85	#3a3a3a
+0x000c8d	edit-key
+0x000c96	edit-highlight
+0x000ca5	44px
+0x000caa	space-between
+0x000cb8	action-bar"action-bar-spacer
+0x000cd5	6px
+0x000cd9	action-btn
+0x000ce4	rgba(0,0,0,0)
+0x000cf2	cancel
+0x000cf9	confirm
+0x000d01	action-btn-text
+0x000d11	cancel-text
+0x000d1d	confirm-text
+0x000d2a	clip-area
+0x000d34	maxHeight
+0x000d3e	clip-header-row
+0x000d4e	13px
+0x000d53	lineHeight clip-header-text
+0x000d6f	30px
+0x000d74	#3a2222
+0x000d7c	clip-clear-btn
+0x000d8b	#ff6666
+0x000d93	11px
+0x000d98	clip-clear-text clip-list-scroll
+0x000db9	80px
+0x000dbe	clip-empty-row
+0x000dcd	#555555
+0x000dd5	clip-empty-text
+0x000de5	clip-item
+0x000def	clip-item-left
+0x000dfe	24px
+0x000e03	textAlign
+0x000e0d	clip-index-text
+0x000e1d	ellipsis
+0x000e26	textOverflow
+0x000e33	clip-item-text
+0x000e42	clip-item-del
+0x000e50	clip-del-icon
+0x000e5e	#1a3a2a
+0x000e66	#2a5a3a,backgroundColor:active
+0x000e85	action-btn-sys
+0x000e94	#44cc88
+0x000e9c	sys-text
+0x000ea5	#0a1a0a
+0x000ead	sys-kb-area
+0x000eb9	sys-kb-hint
+0x000ec5	sys-kb-preview
+0x000ed4	#050a0a
+0x000edc	claw-overlay
+0x000ee9	claw-panel
+0x000ef4	#0a1a10
+0x000efc	#1a3a20
+solid"borderBottomStyle
+0x000f1c	claw-header
+0x000f28	#44ff88
+0x000f30	claw-title
+0x000f3b	#2a1010
+0x000f43	#5a2020
+0x000f4b	claw-close
+0x000f56	#ff5555
+0x000f5e	claw-close-t
+0x000f6b	claw-output
+0x000f77	claw-empty
+0x000f82	#336644
+0x000f8a	claw-empty-t
+0x000f97	7px
+0x000f9b	#0e1a10
+0x000fa3	borderStyle
+0x000faf	claw-msg
+0x000fb8	#33aa44
+0x000fc0	claw-role
+0x000fca	claw-content
+0x000fd7	#090e09
+0x000fdf	#1e3e1e
+0x000fe7	claw-cmd-row
+0x000ff4	#88ffaa
+0x000ffc	claw-cmd-txt
+0x001009	#1a4a1a
+0x001011	#2a7a2a
+0x001019	claw-cmd-btn
+0x001026	claw-cmd-btn-t
+0x001035	claw-cmd-result
+0x001045	claw-thinking
+0x001053	#44aa44
+0x00105b	claw-thinking-t
+0x00106b	34px
+0x001070	#0a1208
+0x001078	#1a3020
+0x001080	borderTopStyle
+0x00108f	claw-bottom
+0x00109b	26px
+0x0010a0	#101810
+0x0010a8	#1e3a1e
+0x0010b0	claw-input-box
+0x0010bf	claw-input-ph
+0x0010cd	#aaffaa
+0x0010d5	claw-input-val
+0x0010e4	48px
+0x0010e9	#2a2a10
+0x0010f1	#4a4a1a
+0x0010f9	claw-continue
+0x001107	claw-send
+0x001111	claw-btn-t
+0x00111c	#1a2a1a
+0x001124	#2a4a2a"claw-settings-btn
+0x00113e	#0d1a10&claw-settings-panel
+0x00115a	claw-set-row
+0x001167	#6a8a6a
+0x00116f	claw-set-label
+0x00117e	#ccffcc
+140px
+0x00118c	maxWidth
+0x001195	claw-set-val claw-set-actions
+0x0011b3	opacity:active
+0x0011c2	claw-set-btn
+0x0011cf	claw-set-btn-t
+style2src/pages/tools/shell.vue
+0x0011fe	__file
+0x001205	Global
+0x00120c	global_api_base
+0x00121c	trim
+0x001221	url
+0x001225	test
+0x00122a	https://
+0x001233	replace
+0x00123b	read
+0x001240	console
+error
+0x00124e	localStorage
+0x00125b	getItem
+0x001263	cols
+0x001268	rows
+0x00126d	screen
+0x001274	curX
+0x001279	curY
+0x00127e	attrFg
+0x001285	attrBg
+0x00128c	attrBold
+0x001295	attrReverse
+0x0012a1	scrollTop
+0x0012ab	scrollBot
+0x0012b5	savedX
+0x0012bc	savedY
+0x0012c5	parseState
+0x0012d0	parseParam
+0x0012db	_pendingCPR
+0x0012e7	_onScrollback
+0x0012f5	push
+0x001308	text
+0x00130d	splice
+0x001314	charCodeAt
+0x001321	min
+floor
+0x001337	charAt
+slice
+0x001346	map
+0x00134c	max
+0x001367	parseInt
+isNaN
+Fetch
+Dbase
+spell
+0x001388	buf
+0x00138c	scrollbackLines
+0x00139c	screenLines
+0x0013aa	cursorChar
+0x0013b8	z*g/T
+0x0013c0	statusText
+0x0013cb	ptyRunning
+0x0013d6	inputBuf
+0x0013df	readTimer
+0x0013e9	blinkTimer
+0x0013f4	autoScroll
+0x0013ff	termScrollTop
+0x00140d	_tabSyncTimer _pendingInitPath _lastPtyDataTime
+0x00143d	clipboard clipboardHistory
+0x001458	clipMaxHistory$clipboardSaveTimer
+0x00147a	userWordFreq
+0x001487	userWordDict"clearConfirmTimer
+0x0014a6	freqSaveTimer*userWordDictSaveTimer.composingOriginalBuffer,composingCommittedText"composingSegments
+0x00150b	useSysKb
+0x001514	sysKbUuid
+0x00151e	_sysKbHandler
+0x00152c	selectionActive
+0x00153c	selectionAnchor
+0x00154f	currentLayout
+0x00155d	pinyinBuffer
+0x00156a	candidateList
+0x001587	num
+0x00158e	sym
+0x001595	edit
+0x00159d	clip
+0x0015a5	isShifted
+0x0015af	isFilterOn
+0x0015ba	isSymEn
+0x0015cc	keysRow1
+0x0015db	keysRow2
+0x0015ec	keysRow3
+0x0015f5	char
+0x0015fa	ABC
+0x0015fe	main
+0x001603	DEF
+0x001607	GHI
+0x00160b	JKL
+0x00160f	MNO
+0x001613	PQRS
+0x001618	TUV
+0x00161c	WXYZ
+0x001621	t9AllKeys
+0x001652	cnSyms
+0x00166f	enSyms
+label
+0x00167c	val
+0x00168d	cls
+0x001691	DEL
+0x001695	back
+0x00169a	type
+Enter
+enter
+0x0016ab	numPadRows
+0x0016b6	Copy
+0x0016bb	copy
+0x0016c6	highlight
+Paste
+paste
+Clear
+0x0016e8	down
+0x0016f3	%
+start
+0x001700	end
+0x001704	Select
+0x00170b	select
+0x001712	editRows
+0x00171b	clawMode
+0x001724	clawInput
+0x00172e	clawMessages
+0x00173b	clawLoading showClawSettings
+0x001758	aiApiBase
+0x001762	aiApiKey
+0x00176b	deepseek
+0x001774	aiModel
+0x00177c	__pageContext
+0x00178a	setPageId
+0x001794	tools_shell
+Spell
+0x0017a6	init
+Datas0tools_keyboard_user_freq0tools_keyboard_user_dict
+0x0017e3	setTimeout
+$page
+0x0017f4	options
+0x0017fc	initPath
+0x001805	cd 
+0x00180b	clearTimeout
+0x001818	clearInterval
+0x001826	_candTimer
+Shell
+0x001837	openPty
+0x00183f	Bridge
+0x00184e	S(u
+0x001858	] Bridge
+0x00186f	[PTY
+0x001880	PTY
+0x001886	1Y%
+0x001891	] openPty
+0x0018b3	readPty
+0x0018bb	now
+0x0018bf	indexOf
+0x0018c7	Display all
+0x0018d3	possibilities
+0x0018e1	writePty
+0x0018ed	isPtyRunningP
+0x001907	setInterval
+0x001913	scrollHeight
+0x001920	clientHeight
+0x001939	lastIndexOf
+0x001945	substring
+0x001957	toUpperCase
+0x001963	toLowerCase
+0x001982	
+ctrlC
+0x00198a	
+ctrlZ
+0x001992	
+ctrlD
+0x00199b	esc
+0x0019a1	tab
+0x0019a5	del	nx
+0x0019ae	nzz
+0x0019b2	startTextEdit textEditFinished
+0x0019d1	off
+0x0019d5	stringify	
+0x0019e1	eQ}T
+0x0019e8	placeholder
+0x0019f4	autofocus
+0x0019fe	maxlength
+0x001a08	showCursor@confirmButtonDisabledOnTextEmpty
+0x001a34	ZhCNPreferred
+0x001a42	inputType*multiLinesEditVisible
+0x001a67	enterButtonText
+0x001a77	on
+parse
+0x001a80	editConfirmed
+0x001a8e	closeTextEdit
+0x001a9c	fromCharCode
+0x001aa9	isArray
+0x001ab1	word
+0x001ab6	pinyin
+0x001abd	initials
+0x001acb	t9Initials
+0x001ad6	unshift
+0x001ade	full
+0x001ae3	rank
+0x001ae8	user
+0x001aed	matchType
+0x001af7	consumeLength
+order
+0x001b0b	sort
+0x001b10	searchT9
+0x001b19	bind
+0x001b1e	search
+0x001b25	system
+0x001b2c	keys
+0x001b31	forEach
+0x001b39	changedTouches.tools_clipboard_history
+0x001b63	...
+0x001b67	ai_api_base
+0x001b73	ai_api_key
+0x001b7e	$falcon
+navTo
+0x001b8c	tools_keyboard
+0x001b9b	role
+0x001ba0	content
+0x001bab	cmds
+0x001bb0	
+```shell
+
+0x001bbb	cmd
+0x001bbf	
+```
+state
+0x001bca	output
+0x001bd1	assistant
+0x001be3	
+```
+
+0x001bee	
+
+
+fetch(/v1/chat/completions
+0x001c0c	POST
+0x001c11	method
+0x001c18	timeout application/json
+0x001c31	Content-Type
+0x001c3e	Bearer 
+0x001c46	Authorization
+0x001c54	headers
+model
+0x001c62	max_tokens_`O/fL
+0x001c71	Linux
+0x001c7b	L]eQ
+0x001c8a	RKb
+0x001c92	w-N
+0x001c98	VY
+0x001ca0	N(u`
+0x001ca3	```shell\n
+0x001cbb	\n```
+0x001ccc	messages
+0x001cd5	body
+0x001cda	Fetch
+0x001ce7	S(u
+_body
+0x001cf4	choices
+0x001d01	VY)
+0x001d0a	g1Y%
+0x001d12	Bl1Y%
+0x001d1b	safe
+0x001d20	pending	[
+0x001d39	]gbL
+0x001d55	~gbL
+0x001d61	vek
+0x001d67	0	[
+0x001d72	closePty
+0x001d7b	finish
+0x001d82	desktop
+0x001d8a	$createElement
+_self
+0x001da2	div
+0x001da6	staticClass
+click
+0x001dc0	_s
+0x001dc4	O(uZ
+0x001dd1	O(u
+0x001dec	eQ-N.
+0x001e0f	scroller
+0x001e18	terminal-bg
+0x001e24	vertical
+0x001e2d	scrollDirection
+attrs
+0x001e43	scroll
+0x001e53	horizontal
+0x001e5e	showScrollbar
+0x001e75	ESC
+0x001e79	TAB
+0x001e83	danger
+0x001e8a	Tab
+Shift
+Space
+0x001e9a	Filter
+0x001ea5	/Space
+0x001eb2	bcL
+0x001ebc	-N/
+0x001ed6	Qag
+0x001edc	ceQ	
+0x001ef1	Y6R
+0x001f04	Claw AI
+0x001f11	Base URL
+0x001f1a	API Key	b`Y
+0x001f30	d\O
+0x001f35	AI 
+0x001f3e	Q}T
+0x001f52	-N.
+0x001f61	Bl.
+0x001f6d	~
+term-
+0x001f75	touchend
+0x001f7e	cn-key
+lines
+0x001f8b	stopPropagation
+0x001fa4	#aaddff
+0x001fac	gbL
+0x00225d	2T 
+0x002265	3T!
+0x00226d	4T"
+0x002275	5T#
+0x00227d	6T$
+0x002285	7T%
+0x00228d	8T&
+0x002295	9T'
+0x00229d	:T(
+0x0022a5	;T)
+0x0022ad	<T*
+0x0022b5	=T+
+0x0022bd	>T,
+0x0022c5	?T-
+0x0022cd	@T.
+0x0022d5	AT/
+0x0022dd	BT0
+0x0022e5	CT1
+0x0022ed	DT2
+0x0022f5	ET3
+0x0022fd	FM4
+0x002309	GT5
+0x002311	HT6
+0x002319	IM7
+0x002325	JT8
+0x00232d	KT9
+0x002335	LT:
+0x00233d	MT;
+0x002345	NT<
+0x00234d	OT=
+0x002355	PT>
+0x00235d	QT?
+0x002365	RT@
+0x00236d	STA
+0x002375	TTB
+0x00237d	UTC
+0x002385	VTD
+0x00238d	WTE
+0x002395	XTF
+0x00239d	YTG
+0x0023a5	ZTH
+0x0023ad	[TI
+0x0023b5	\TJ
+0x0023bd	]TK
+0x0023c5	^TL
+0x0023cd	_TM
+0x0023d5	`TN
+0x0023dd	aTO
+0x0023e5	bTP
+0x0023ed	cTQ
+0x0023f5	dTR
+0x0023fd	eTS
+0x002405	fTT
+0x00240d	gTU
+0x002415	hTV
+0x003a14	jLj
+0x003b22	3Bt
+0x003bb3	/l%
+0x003bfb	^https?:\/\/
+0x003c4e	\/+$
+0x003ccd	*C|
+0x003fcd	\s+$
+0x003ffa	
+	  ��
+0x00400d	 
+ ( ) / / _ _ 
+0x004ea6	
+L!
+0x005859	6[;|$`(){}[\]<>#&!~*?\\\n\r]
+0x00588f	
+
+!!#$&&(*;<>?[]``{~
+0x0060bf	)/)
+0x00639f	\r\n
+0x006cbb	/l!
+0x006ef0		B(
+0x006f6f		B*
+0x008442	(l=
+0x0084c4	Tl:
+0x008555	Jl0
+0x008e43	GA3
+0x008fd6	J```(?:shell|bash|sh)?\n?([\s\S]*?)```
+0x00908d	F```(?:shell|bash|sh)?\n?[\s\S]*?```
+0x0091a8	elF
+0x00c510	333333

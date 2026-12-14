@@ -1,0 +1,13 @@
+{
+ "req_ctor.bin": [
+  "t.js",
+  "e",
+  "m",
+  "G",
+  "inst",
+  "require",
+  "Global",
+  "console",
+  "log"
+ ]
+}

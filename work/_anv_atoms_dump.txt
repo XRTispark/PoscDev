@@ -1,0 +1,883 @@
+   0|app.js
+   1|ok
+   2|s
+   3|n
+   4|i
+   5|t
+   6|e
+   7|o
+   8|r
+   9|a
+  10|l
+  11|c
+  12|u
+  13|f
+  14|h
+  15|p
+  16|d
+  17|g
+  18|m
+  19|x
+  20|y
+  21|w
+  22|$
+  23|b
+  24|S
+  25|v
+  26|_
+  27|k
+  28|C
+  29|T
+  30|P
+  31|R
+  32|D
+  33|j
+  34|A
+  35|O
+  36|I
+  37|N
+  38|L
+  39|E
+  40|M
+  41|F
+  42|z
+  43|U
+  44|B
+  45|H
+  46|J
+  47|Y
+  48|Z
+  49|X
+  50|G
+  51|K
+  52|q
+  53|V
+  54|W
+  55|Q
+  56|tt
+  57|et
+  58|st
+  59|nt
+  60|it
+  61|ot
+  62|rt
+  63|at
+  64|lt
+  65|ct
+  66|ut
+  67|ft
+  68|ht
+  69|pt
+  70|dt
+  71|gt
+  72|mt
+  73|xt
+  74|yt
+  75|wt
+  76|$falcon
+  77|Page
+  78|on
+  79|off
+  80|trigger
+  81|setTimeout
+  82|setInterval
+  83|clearTimeout
+  84|clearInterval
+  85|release
+  86|sleep
+  87|onLoad
+  88|onNewOptions
+  89|onShow
+  90|onHide
+  91|onUnload
+  92|beforeVueInstantiate
+  93|App
+  94|onLaunch
+  95|onDestroy
+  96|requestAnimationFrame
+  97|cancelAnimationFrame
+  98|window
+  99|console
+ 100|log
+ 101|production
+ 102|NODE_ENV
+ 103|env
+ 104|process
+ 105|yuki
+ 106|icatw
+ 107|id
+ 108|Pixiv Yuki
+ 109|随机 Pixiv 插画（含作品信息）
+ 110|desc
+ 111|https://pixiv.yuki.sh/api/recommend
+ 112|endpoint
+ 113|type
+ 114|key
+ 115|返回类型
+ 116|label
+ 117|select
+ 118|JSON 数据
+ 119|json
+ 120|图片直出
+ 121|img
+ 122|options
+ 123|size
+ 124|图片尺寸
+ 125|常规 regular
+ 126|regular
+ 127|小图 small
+ 128|small
+ 129|原图 original
+ 130|original
+ 131|代理域名
+ 132|如 i.pixiv.re
+ 133|placeholder
+ 134|图片代理域名
+ 135|hint
+ 136|i.pixiv.re
+ 137|fields
+ 138|Anime Gateway
+ 139|ACG 壁纸直连（每次都是新图）
+ 140|https://t.alcy.cc/pc
+ 141|direct
+ 142|图片来源
+ 143|自动轮换
+ 144|alcy 壁纸
+ 145|alcy-pc
+ 146|alcy 二次元
+ 147|alcy-moe
+ 148|xjh ACG
+ 149|xjh-acg
+ 150|paugram
+ 151|loliapi 竖屏
+ 152|loliapi
+ 153|竖屏请选 loliapi；其余为横屏
+ 154|https://t.alcy.cc/moe
+ 155|https://img.xjh.me/random_img.php?type=bg&ctype=acg&return=302
+ 156|https://api.paugram.com/wallpaper/
+ 157|https://www.loliapi.com/acg/pe/
+ 158|ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/
+ 159|Global
+ 160|/userdisk/Picture
+ 161|/userdisk/Pictures
+ 162|/userdisk/picture
+ 163|/userdisk/Favorite
+ 164|/userdisk/favorite
+ 165|randompic
+ 166|/userdisk/randompic_cfg
+ 167|.json
+ 168|.tmp
+ 169|why
+ 170|#!/bin/sh
+ 171|# $1=src $2=dir $3=name $4=res
+ 172|SRC="$1"; DIR="$2"; NAME="$3"; RES="$4"
+ 173|BASE="${DIR%/}/${NAME%.*}"
+ 174|TMPJ="$BASE.tmp.jpg"; FINAL="$BASE.jpg"
+ 175|rm -f "$TMPJ"
+ 176|if ! /bin/ffmpeg -v error -err_detect explode -i "$SRC" \
+ 177|      -vf "scale=w='min(iw,960)':h='min(ih,900)':force_original_aspect_ratio=decrease" \
+ 178|      -y "$TMPJ" >/dev/null 2>&1; then
+ 179|  echo "fail decode" > "$RES"; exit 0
+ 180|fi
+ 181|if [ ! -s "$TMPJ" ]; then echo "fail noout" > "$RES"; exit 0; fi
+ 182|TAIL=$(tail -c 2 "$TMPJ" | od -An -tx1 | tr -d " \n")
+ 183|if [ "$TAIL" != "ffd9" ]; then echo "fail eoi=$TAIL" > "$RES"; exit 0; fi
+ 184|mv -f "$TMPJ" "$FINAL"
+ 185|echo "ok 200 $(stat -c %s "$FINAL")" > "$RES"
+ 186|\n
+ 187|# $1=url $2=dir $3=name $4=timeout $5=res $6=done $7=prog
+ 188|URL="$1"; DIR="$2"; NAME="$3"; TM="${4:-90}"
+ 189|RES="$5"; DONE="$6"; PROG="$7"
+ 190|PART="$BASE.part"
+ 191|TMPJ="$BASE.tmp.jpg"
+ 192|FINAL="$BASE.jpg"
+ 193|HDR="/tmp/rp_dlhdr_$$.txt"
+ 194|N=6
+ 195|# 进度守护：每秒把已下载字节数写出去，JS 侧轮询显示「已下载 xxx KB」
+ 196|# 分段下载时 PART 还不存在，改统计各分段之和，进度条才不会一直卡在 0
+ 197|( while [ ! -f "$DONE" ]; do
+ 198|    S=$(stat -c %s "$PART" 2>/dev/null || echo 0)
+ 199|    if [ "$S" = "0" ]; then S=$(cat /tmp/rp_pp_*.bin 2>/dev/null | wc -c); fi
+ 200|    echo "$S" > "$PROG"
+ 201|    sleep 1
+ 202|  done ) &
+ 203|i=0
+ 204|NOPAR=0
+ 205|while [ $i -lt 2 ]; do
+ 206|  i=$((i+1))
+ 207|  rm -f "$PART" "$TMPJ" /tmp/rp_pp_*.bin /tmp/rp_probe.bin
+ 208|  CL=""
+ 209|  GOT=0
+ 210|  # ---- 自适应分段下载 ----
+ 211|  # 实测（同一台设备、同一个 CDN，反复跑）：
+ 212|  #   连接快时并发反而更慢：单路 6.8s / 6 路 33s —— 分段要等最慢的那一段；
+ 213|  #   连接慢时并发明显更快：单路 12~15s / 6 路 5s。
+ 214|  # 所以先花 64KB 探一下当前边缘节点的真实速率：慢才分段，快就老实单连接续传。
+ 215|  # 另外必须先确认服务端支持 Range：dmoe 会忽略 Range 直接回 200 全量，
+ 216|  # 不探测就并发会把同一张图重复下 N 份。
+ 217|  CL=$(curl -sIL -m 12 "$URL" 2>/dev/null | grep -i "^content-length:" | tail -1 | tr -dc 0-9)
+ 218|  if [ -n "$CL" ] && [ "$CL" -ge 400000 ]; then
+ 219|    S0=$(date +%s)
+ 220|    PC=$(timeout -s KILL 25 curl -s -L -m 20 --speed-limit 3000 --speed-time 12 -r 0-65535 -o "$PART" -w '%{http_code}' "$URL" 2>/dev/null)
+ 221|    S1=$(date +%s)
+ 222|    PS=$(stat -c %s "$PART" 2>/dev/null || echo 0)
+ 223|    if [ "$PC" = "206" ] && [ "$PS" = "65536" ]; then
+ 224|      DT=$((S1 - S0)); [ "$DT" -lt 1 ] && DT=1
+ 225|      RATE=$((65536 / DT))
+ 226|      if [ "$RATE" -lt 60000 ] && [ "$NOPAR" = "0" ]; then
+ 227|        # 慢连接：剩余部分切 N 段并发；分开写再按序拼接（并发 append 会串字节）
+ 228|        SZ=$(((CL - 65536) / N))
+ 229|        PIDS=""
+ 230|        j=0
+ 231|        while [ $j -lt $N ]; do
+ 232|          S=$((65536 + j * SZ)); E=$((S + SZ - 1))
+ 233|          [ $j -eq $((N - 1)) ] && E=$((CL - 1))
+ 234|          ( timeout -s KILL $((TM + 15)) curl -s -L -m "$TM" --speed-limit 3000 --speed-time 15 -r $S-$E -o /tmp/rp_pp_$j.bin "$URL" ) &
+ 235|          PIDS="$PIDS $!"
+ 236|          j=$((j+1))
+ 237|        done
+ 238|        # 只等这些下载进程：直接 `wait` 会把进度守护进程一起等住（它要等 DONE 才退，必然死锁）
+ 239|        for p in $PIDS; do wait $p; done
+ 240|        # 任一段大小不符就整体作废、退回单连接：宁慢勿错
+ 241|        OK=1; j=0
+ 242|          EXP=$((E - S + 1))
+ 243|          GS=$(stat -c %s /tmp/rp_pp_$j.bin 2>/dev/null || echo 0)
+ 244|          [ "$GS" = "$EXP" ] || OK=0
+ 245|        if [ "$OK" = "1" ]; then
+ 246|          cat /tmp/rp_pp_0.bin /tmp/rp_pp_1.bin /tmp/rp_pp_2.bin /tmp/rp_pp_3.bin /tmp/rp_pp_4.bin /tmp/rp_pp_5.bin >> "$PART" 2>/dev/null
+ 247|          GOT=1; CODE=206
+ 248|        else
+ 249|          # 并发不可靠，第二次尝试直接走单连接，避免最坏情况把超时叠满
+ 250|          NOPAR=1
+ 251|        fi
+ 252|      else
+ 253|        # 快连接：直接续传剩下的部分，已下的 64KB 不浪费
+ 254|        timeout -s KILL $((TM + 15)) curl -s -L -m "$TM" --speed-limit 3000 --speed-time 15 -r 65536- "$URL" >> "$PART" 2>/dev/null
+ 255|        S3=$(stat -c %s "$PART" 2>/dev/null || echo 0)
+ 256|        if [ "$S3" -gt 65536 ]; then GOT=1; CODE=206; fi
+ 257|      fi
+ 258|    fi
+ 259|  fi
+ 260|  if [ "$GOT" != "1" ]; then
+ 261|    CODE=$(timeout -s KILL $((TM + 15)) curl -s -L -m "$TM" --speed-limit 3000 --speed-time 15 -D "$HDR" -o "$PART" -w '%{http_code}' "$URL")
+ 262|    if [ "$CODE" != "200" ]; then echo "fail http=$CODE" > "$RES"; continue; fi
+ 263|    # 单连接必须以「本次响应」的 Content-Length 为准：
+ 264|    # 像 dmoe/random.php 这种 302 每次跳到不同图的地址，HEAD 拿到的长度属于另一张图，
+ 265|    # 拿它做校验会把好图判成 fail short（实测 1022532 vs 784913）
+ 266|    CL2=$(grep -i "^content-length:" "$HDR" 2>/dev/null | tail -1 | tr -dc 0-9)
+ 267|    if [ -n "$CL2" ]; then CL="$CL2"; fi
+ 268|  SZ2=$(stat -c %s "$PART" 2>/dev/null || echo 0)
+ 269|  if [ "$SZ2" -lt 1024 ]; then echo "fail tiny $SZ2" > "$RES"; continue; fi
+ 270|  # 长度校验：分段/单连接都必须与 Content-Length 一致，否则就是半张图（绿屏来源）
+ 271|  if [ -n "$CL" ] && [ "$SZ2" != "$CL" ]; then echo "fail short $SZ2/$CL" > "$RES"; continue; fi
+ 272|  # 严格解码 + 限制尺寸（宽<=960 高<=900，小图不放大，保持比例）
+ 273|  # 超大图（实测 5000x7000）在这里被缩到 643x900，原生解码器不会超限
+ 274|  if ! /bin/ffmpeg -v error -err_detect explode -i "$PART" \
+ 275|        -vf "scale=w='min(iw,960)':h='min(ih,900)':force_original_aspect_ratio=decrease" \
+ 276|        -y "$TMPJ" >/dev/null 2>&1; then
+ 277|    echo "fail decode" > "$RES"; continue
+ 278|  if [ ! -s "$TMPJ" ]; then echo "fail noout" > "$RES"; continue; fi
+ 279|  TAIL=$(tail -c 2 "$TMPJ" | od -An -tx1 | tr -d " \n")
+ 280|  if [ "$TAIL" != "ffd9" ]; then echo "fail eoi=$TAIL" > "$RES"; continue; fi
+ 281|  mv -f "$TMPJ" "$FINAL"
+ 282|  FSZ=$(stat -c %s "$FINAL" 2>/dev/null || echo 0)
+ 283|  echo "ok $CODE $FSZ" > "$RES"
+ 284|  break
+ 285|rm -f "$PART" "$TMPJ" "$HDR" /tmp/rp_pp_*.bin /tmp/rp_probe.bin
+ 286|echo done > "$DONE"
+ 287|data
+ 288|saveDirName
+ 289|fsZoomText
+ 290|fsCanIn
+ 291|fsCanOut
+ 292|fsCanvasStyle
+ 293|computed
+ 294|created
+ 295|beforeDestroy
+ 296|bootOnce
+ 297|loadAll
+ 298|persist
+ 299|applySource
+ 300|switchSource
+ 301|shortName
+ 302|tabClass
+ 303|optClass
+ 304|pickOption
+ 305|editField
+ 306|fetchImage
+ 307|onImgLoad
+ 308|onImgError
+ 309|toggleSaveDir
+ 310|openFullscreen
+ 311|closeFullscreen
+ 312|onStageClick
+ 313|stopFsAnim
+ 314|clampFs
+ 315|animateFs
+ 316|zoomIn
+ 317|zoomOut
+ 318|zoomReset
+ 319|onFsTouchStart
+ 320|onFsTouchMove
+ 321|onFsTouchEnd
+ 322|download
+ 323|methods
+ 324|_withStripped
+ 325|render
+ 326|staticRenderFns
+ 327|_compiled
+ 328|data-v-58bc789a
+ 329|_scopeId
+ 330|themes
+ 331|assign
+ 332|16px
+ 333|fontSize
+ 334|#34495e
+ 335|color
+ 336|text
+ 337|center
+ 338|justifyContent
+ 339|alignItems
+ 340|wrapper
+ 341|10px
+ 342|marginTop
+ 343|8px
+ 344|marginRight
+ 345|marginBottom
+ 346|marginLeft
+ 347|paddingTop
+ 348|paddingRight
+ 349|paddingBottom
+ 350|paddingLeft
+ 351|24px
+ 352|#727272
+ 353|borderRadius
+ 354|0px 0px 5px #646566
+ 355|boxShadow:active
+ 356|34px
+ 357|height
+ 358|btn
+ 359|936px
+ 360|width
+ 361|280px
+ 362|column
+ 363|flexDirection
+ 364|#f5f6f8
+ 365|backgroundColor
+ 366|root
+ 367|44px
+ 368|row
+ 369|#2c3e50
+ 370|topbar
+ 371|22px
+ 372|#ffffff
+ 373|bold
+ 374|fontWeight
+ 375|20px
+ 376|title
+ 377|tabs
+ 378|30px
+ 379|14px
+ 380|15px
+ 381|#44566b
+ 382|tab
+ 383|#41b883
+ 384|tab-on
+ 385|tab-text
+ 386|236px
+ 387|body
+ 388|560px
+ 389|left
+ 390|544px
+ 391|190px
+ 392|#e8eaed
+ 393|img-box
+ 394|18px
+ 395|#8892a0
+ 396|textAlign
+ 397|img-placeholder
+ 398|loading-text
+ 399|6px
+ 400|13px
+ 401|#55606e
+ 402|lines
+ 403|ellipsis
+ 404|textOverflow
+ 405|meta-text
+ 406|376px
+ 407|right
+ 408|360px
+ 409|130px
+ 410|flex-start
+ 411|4px
+ 412|field-row
+ 413|90px
+ 414|field-label
+ 415|268px
+ 416|wrap
+ 417|flexWrap
+ 418|select-box
+ 419|26px
+ 420|#e0e4ea
+ 421|opt
+ 422|opt-on
+ 423|12px
+ 424|opt-text
+ 425|1px
+ 426|borderWidth
+ 427|solid
+ 428|borderStyle
+ 429|#ccd2da
+ 430|borderColor
+ 431|input-box
+ 432|input-value
+ 433|actions
+ 434|btn-main
+ 435|#5a8dee
+ 436|btn-sub
+ 437|btn-text
+ 438|#e67e22
+ 439|absolute
+ 440|position
+ 441|top
+ 442|#000000
+ 443|fullscreen-layer
+ 444|36px
+ 445|space-between
+ 446|fs-bar
+ 447|#cccccc
+ 448|fs-zoom-text
+ 449|fs-btns
+ 450|fs-btn
+ 451|#3a3f46
+ 452|fs-btn-on
+ 453|#26292d
+ 454|fs-btn-off
+ 455|fs-btn-reset
+ 456|#4a4f57
+ 457|fs-btn-close
+ 458|fs-btn-text
+ 459|244px
+ 460|hidden
+ 461|overflow
+ 462|fs-stage
+ 463|fs-canvas
+ 464|fullscreen-img
+ 465|style
+ 466|src/pages/index/index.vue
+ 467|__file
+ 468|pages/index/index.vue
+ 469|pages
+ 470|styles
+ 471|lessPaths
+ 472|src
+ 473|@
+ 474|alias
+ 475|randompic-harmony
+ 476|1.4.4
+ 477|version
+ 478|isSingleJsBundle
+ 479|__AppClazz
+ 480|__loadModuleDefault
+ 481|__pages
+ 482|falconOnTokens
+ 483|timeoutTokens
+ 484|intervalTokens
+ 485|push
+ 486|eventMap
+ 487|map
+ 488|findIndex
+ 489|callback
+ 490|clear
+ 491|$root
+ 492|$workspace
+ 493|$appid
+ 494|useDefaultBasePageClass
+ 495|gateway
+ 496|https://api.icatw.site/api/v1/images/random?category=anime&orientation=any&refresh=
+ 497|now
+ 498|floor
+ 499|random
+ 500|indexOf
+ 501|?
+ 502|&
+ 503|_t=
+ 504|encodeURIComponent
+ 505|=
+ 506|urls
+ 507|url
+ 508|thumb
+ 509|original_url
+ 510|user
+ 511|isArray
+ 512|tags
+ 513|slice
+ 514|,
+ 515|fallbackUrl
+ 516|account
+ 517|author
+ 518|pid
+ 519|proxyUrl
+ 520|origin
+ 521|rp_
+ 522|replace
+ 523|.jpg
+ 524|wsrv.nl
+ 525|images.weserv.nl
+ 526|https://wsrv.nl/?url=
+ 527|&w=
+ 528|&h=
+ 529|&fit=inside&output=jpg&q=85&we=1
+ 530|c/540x540_70/
+ 531|/
+ 532|'
+ 533|'\''
+ 534|: > 
+ 535|printf '%s' '
+ 536|' | base64 -d 
+ 537|>>
+ 538|>
+ 539| 
+ 540| 2>/dev/null
+ 541|charCodeAt
+ 542|charAt
+ 543|channel
+ 544|fsErr
+ 545|shFail
+ 546|execShell
+ 547|readFile
+ 548|B 分段写入返回失败
+ 549|shell
+ 550|none
+ 551|writeFile
+ 552|warn
+ 553|[RP] fs.writeFile 不可用 -> shell 通道：
+ 554|mkdir -p 
+ 555|lastIndexOf
+ 556|/tmp/rp_direxist.txt
+ 557|rm -f 
+ 558|; [ -d 
+ 559| ] && echo yes > 
+ 560|yes
+ 561|/tmp/
+ 562|jsapi
+ 563|storage
+ 564|getStorage
+ 565|error
+ 566|stringify
+ 567|parse
+ 568|setStorage
+ 569|mv -f 
+ 570|mv/写入均失败
+ 571|写入命令失败
+ 572|写后读不到
+ 573|读回不一致(
+ 574|)
+ 575|写入失败
+ 576|文件未写入
+ 577|[RP] cfg save FAIL key=
+ 578| why=
+ 579| mirror=
+ 580|fail
+ 581| diag=
+ 582|[RP] launch write-fail 
+ 583|chmod 755 
+ 584|; setsid sh 
+ 585| </dev/null >/dev/null 2>&1 &
+ 586|[RP] launch exec-fail 
+ 587|/tmp/rp_body_
+ 588|/tmp/rp_res_
+ 589|.txt
+ 590|/tmp/rp_done_
+ 591|URL="$1"; TM="$2"; BODY="$3"; RES="$4"; DONE="$5"
+ 592|CODE=$(curl -s -L -m "$TM" -D /tmp/rp_hdr.txt -o "$BODY" -w '%{http_code}' "$URL")
+ 593|SZ=$(stat -c %s "$BODY" 2>/dev/null || echo 0)
+ 594|echo "http=$CODE size=$SZ" > "$RES"
+ 595|[RP] fetch url=
+ 596|/tmp/rp_json.sh
+ 597|write-fail
+ 598|code
+ 599|000
+ 600|hedgeMs
+ 601|c1
+ 602|nativeOnly
+ 603|relName
+ 604|_c1.jpg
+ 605|_c2.jpg
+ 606|_c1.tmp.jpg
+ 607|_c2.tmp.jpg
+ 608|[RP] publish-fail 
+ 609| size=
+ 610|path
+ 611|publish-fail
+ 612|every
+ 613|noCurl
+ 614|[RP] native failed, skip curl -> retry new url
+ 615|filter
+ 616|[RP] native all failed (
+ 617| | 
+ 618|) -> curl
+ 619|curlTimeout
+ 620|onProgress
+ 621|nativeTimeout
+ 622|no-api
+ 623|http
+ 624|downloadFile
+ 625|c0
+ 626|/tmp/rp_conv_
+ 627|.sh
+ 628|/tmp/rp_native
+ 629|race
+ 630|call
+ 631|savePath
+ 632|result
+ 633|errorMessage
+ 634|error=
+ 635|throw:
+ 636|[RP] native 
+ 637| no-path in 
+ 638|ms err=
+ 639|-
+ 640| raw=
+ 641|/tmp/rp_nsz_
+ 642|[ -s 
+ 643| ] && stat -c %s 
+ 644| > 
+ 645| || echo 0 > 
+ 646| ret=
+ 647|ms file=
+ 648| err=
+ 649|dl-fail 
+ 650|B/
+ 651|ms
+ 652|; sh 
+ 653|test
+ 654| ok=
+ 655| dl=
+ 656|ms size=
+ 657| reason=
+ 658|native-fail
+ 659|_rp=
+ 660|c2
+ 661|forEach
+ 662|/tmp/rp_size.txt
+ 663|[ -f 
+ 664| || echo -1 > 
+ 665|:
+ 666|/tmp/rp_dres_
+ 667|/tmp/rp_ddone_
+ 668|/tmp/rp_dprog_
+ 669|[RP] dl 
+ 670| -> 
+ 671|/tmp/rp_img.sh
+ 672|[RP] launched in 
+ 673|[RP] dl done in 
+ 674|ms, first-bytes at 
+ 675|[RP] dl timeout at 
+ 676|ms, bytes=
+ 677|timeout
+ 678|round
+ 679|cd 
+ 680| 2>/dev/null && ls -t rp_*.jpg 2>/dev/null | tail -n +
+ 681| | while read f; do rm -f "$f"; done
+ 682|/tmp/rp_md5.txt
+ 683|; md5sum 
+ 684| 2>/dev/null | cut -c1-12 > 
+ 685|last
+ 686|timer
+ 687|progress
+ 688|stop
+ 689|下载中 
+ 690| KB
+ 691|changedTouches
+ 692|touches
+ 693|pageX
+ 694|clientX
+ 695|pageY
+ 696|clientY
+ 697|sourceIds
+ 698|curSource
+ 699|cfgMap
+ 700|curCfg
+ 701|imgUrl
+ 702|imgMeta
+ 703|点击「获取图片」开始
+ 704|imgHint
+ 705|loading
+ 706|busy
+ 707|seq
+ 708|lastHash
+ 709|imgViewW
+ 710|imgViewH
+ 711|remoteUrl
+ 712|localImgPath
+ 713|picture
+ 714|saveDir
+ 715|fullscreen
+ 716|fsScale
+ 717|fsX
+ 718|fsY
+ 719|fsTimer
+ 720|fsDrag
+ 721|fsSuppress
+ 722|editingKey
+ 723|Picture
+ 724|Favorite
+ 725|%
+ 726|translate(
+ 727|px, 
+ 728|px) scale(
+ 729|transform
+ 730|center center
+ 731|transformOrigin
+ 732|_booted
+ 733| 2>/dev/null && rm -f rp_*.part rp_*.tmp.jpg rp_*_c1.jpg rp_*_c2.jpg 2>/dev/null; true
+ 734|_bootPromise
+ 735|textEditFinished
+ 736|editConfirmed
+ 737|/tmp/rp_probe_w.txt
+ 738|rp-probe-
+ 739|rm -f /tmp/rp_fs_flag.txt; [ -f /userdisk/randompic_force_shell ] && echo 1 > /tmp/rp_fs_flag.txt
+ 740|/tmp/rp_fs_flag.txt
+ 741|被 force_shell 开关强制跳过
+ 742|[RP] force shell channel by /userdisk/randompic_force_shell
+ 743|该固件没有 fs.writeFile
+ 744|写入后读不到
+ 745|写入内容不一致
+ 746|/tmp/rp_probe_s.txt
+ 747|[RP] write channel=
+ 748| fsErr=
+ 749| shFail=
+ 750|本地存储不可写，配置无法保存
+ 751|[RP] boot fail 
+ 752|cfg_
+ 753|save_dir
+ 754|favorite
+ 755|keys
+ 756|[RP] cfg 文件损坏，本次以镜像为准：
+ 757|[RP] cfg load keys=
+ 758| corrupt=
+ 759| file=
+ 760|unreadable
+ 761|配置未保存：
+ 762|[RP] cfg persist fail 
+ 763|Yuki
+ 764|Gateway
+ 765|tab tab-on
+ 766|opt opt-on
+ 767|请输入
+ 768|find
+ 769|startTextEdit
+ 770|ZhCnPreferred
+ 771|inputType
+ 772|maxlength
+ 773|完成
+ 774|enterButtonText
+ 775|请求中...
+ 776|换一张...
+ 777|site
+ 778|下载图片...
+ 779|本地存储不可写（脚本未落地）
+ 780|请在设置里检查存储权限/空间，或重启应用
+ 781|请求失败(HTTP 
+ 782|该分类没有可用图源（服务端）
+ 783|请检查网络或字段配置
+ 784|未解析到图片地址
+ 785|响应：
+ 786|下载图片
+ 787|重新下载
+ 788|换小图重试...
+ 789|[RP] fallback small 
+ 790|换小图重试
+ 791|转码重试...
+ 792|[RP] transcode fallback 
+ 793|转码重试
+ 794|[RP] duplicate hash=
+ 795| -> retry
+ 796|ex
+ 797|dl
+ 798|hash
+ 799|图片下载失败：
+ 800|已丢弃不完整的图片，请重试
+ 801|标题:
+ 802|作者:
+ 803|PID:
+ 804|来源:
+ 805|标签:
+ 806|  
+ 807|加载图片...
+ 808|[RP] img=
+ 809| local=
+ 810| md5=
+ 811|已获取
+ 812|图片显示失败
+ 813|图片已下载但无法显示
+ 814|max
+ 815|min
+ 816|pow
+ 817|px
+ 818|py
+ 819|abs
+ 820|[RP] fs drag -> 
+ 821| @
+ 822|请先获取图片
+ 823|includes
+ 824|.
+ 825|pop
+ 826|下载中...
+ 827|已保存到 
+ 828|[RP] copy fail 
+ 829|下载中
+ 830|下载失败
+ 831|[RP] save root 
+ 832| = 
+ 833|jpg
+ 834|toLowerCase
+ 835|jpeg
+ 836|getFullYear
+ 837|getMonth
+ 838|getDate
+ 839|getHours
+ 840|getMinutes
+ 841|getSeconds
+ 842|/tmp/rp_cp.txt
+ 843|; cp 
+ 844|; if [ -s 
+ 845| ]; then stat -c %s 
+ 846|; fi
+ 847|$createElement
+ 848|_self
+ 849|_c
+ 850|div
+ 851|staticClass
+ 852|_v
+ 853|随机图片 和谐版
+ 854|_l
+ 855|click
+ 856|_e
+ 857|_s
+ 858|加载中...
+ 859|image
+ 860|contain
+ 861|resize
+ 862|attrs
+ 863|load
+ 864|scroller
+ 865|vertical
+ 866|scrollDirection
+ 867|获取图片
+ 868|保存
+ 869|存到:
+ 870|缩放 
+ 871|缩小
+ 872|放大
+ 873|复位
+ 874|关闭
+ 875|touchstart
+ 876|touchmove
+ 877|touchend
+ 878|touchcancel
+ 879|fs_
+ 880|（点按输入）
+ 881|./
+ 882|.js

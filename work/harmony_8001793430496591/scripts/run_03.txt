@@ -1,0 +1,1 @@
+if [ "$TAIL" != "ffd9" ]; then echo "fail eoi=$TAIL" > "$RES"; exit 0; fi,mv -f "$TMPJ" "$FINAL"Zecho "ok 200 $(stat -c %s "$FINAL")" > "$RES"

@@ -1,0 +1,1860 @@
+   0	app.js
+   1	e
+   2	s
+   3	t
+   4	i
+   5	a
+   6	r
+   7	n
+   8	o
+   9	l
+  10	c
+  11	h
+  12	u
+  13	g
+  14	f
+  15	d
+  16	p
+  17	m
+  18	b
+  19	y
+  20	x
+  21	w
+  22	S
+  23	v
+  24	k
+  25	C
+  26	_
+  27	P
+  28	R
+  29	M
+  30	I
+  31	U
+  32	T
+  33	O
+  34	F
+  35	B
+  36	D
+  37	j
+  38	A
+  39	G
+  40	H
+  41	L
+  42	W
+  43	z
+  44	$
+  45	N
+  46	E
+  47	q
+  48	V
+  49	K
+  50	Y
+  51	J
+  52	X
+  53	Q
+  54	Z
+  55	tt
+  56	et
+  57	st
+  58	it
+  59	at
+  60	rt
+  61	nt
+  62	ot
+  63	lt
+  64	ct
+  65	ht
+  66	ut
+  67	gt
+  68	ft
+  69	dt
+  70	pt
+  71	mt
+  72	bt
+  73	yt
+  74	xt
+  75	wt
+  76	St
+  77	vt
+  78	kt
+  79	Ct
+  80	_t
+  81	Pt
+  82	Rt
+  83	Mt
+  84	It
+  85	Ut
+  86	Tt
+  87	Ot
+  88	Ft
+  89	Bt
+  90	Dt
+  91	jt
+  92	At
+  93	Gt
+  94	Ht
+  95	Lt
+  96	Wt
+  97	zt
+  98	$t
+  99	Nt
+ 100	Et
+ 101	qt
+ 102	Vt
+ 103	Kt
+ 104	Yt
+ 105	Jt
+ 106	Xt
+ 107	Qt
+ 108	Zt
+ 109	te
+ 110	ee
+ 111	se
+ 112	ie
+ 113	ae
+ 114	re
+ 115	ne
+ 116	oe
+ 117	le
+ 118	ce
+ 119	on
+ 120	off
+ 121	trigger
+ 122	setTimeout
+ 123	setInterval
+ 124	clearTimeout
+ 125	clearInterval
+ 126	release
+ 127	sleep
+ 128	onLoad
+ 129	onNewOptions
+ 130	onShow
+ 131	onHide
+ 132	onUnload
+ 133	beforeVueInstantiate
+ 134	yuki
+ 135	icatw
+ 136	bing
+ 137	search
+ 138	gif
+ 139	custom
+ 140	id
+ 141	Pixiv Yuki
+ 142	随机 Pixiv 插画（含作品信息）
+ 143	desc
+ 144	https://pixiv.yuki.sh/api/recommend
+ 145	endpoint
+ 146	type
+ 147	key
+ 148	返回类型
+ 149	label
+ 150	select
+ 151	JSON 数据
+ 152	json
+ 153	图片直出
+ 154	img
+ 155	options
+ 156	size
+ 157	图片尺寸
+ 158	常规
+ 159	regular
+ 160	小图
+ 161	small
+ 162	原图
+ 163	original
+ 164	代理域名
+ 165	如 i.pixiv.re
+ 166	placeholder
+ 167	图片代理域名
+ 168	hint
+ 169	i.pixiv.re
+ 170	fields
+ 171	ACG 壁纸
+ 172	直连上游图站（每次都是新图）
+ 173	https://img.xjh.me/random_img.php?type=bg&ctype=acg&return=302
+ 174	direct
+ 175	图片来源
+ 176	自动轮换
+ 177	xjh ACG
+ 178	xjh-acg
+ 179	paugram
+ 180	DMoe 动漫
+ 181	dmoe
+ 182	Mtyqx 动漫
+ 183	mtyqx
+ 184	BT 动漫
+ 185	btstu-dm
+ 186	BT 萌系
+ 187	btstu-moe
+ 188	BT 风景
+ 189	btstu-fj
+ 190	BT 壁纸
+ 191	btstu-pc
+ 192	Picsum 摄影
+ 193	picsum
+ 194	均为实测返回 JPEG/PNG 的直连站
+ 195	Bing 每日
+ 196	Bing 官方每日壁纸（最近 8 天轮换）
+ 197	https://www.bing.com/HPImageArchive.aspx
+ 198	day
+ 199	日期
+ 200	最近 8 天轮换
+ 201	random
+ 202	只看今天
+ 203	每次获取换一天，避免总是同一张
+ 204	搜索
+ 205	关键词搜索：Bing / 360 / 二次元
+ 206	Bing 搜索
+ 207	360 搜索
+ 208	二次元搜索
+ 209	safebooru
+ 210	只做关键词搜索
+ 211	关键词
+ 212	如 风景 / 猫 / landscape
+ 213	二次元搜索用英文标签，空格分隔
+ 214	view
+ 215	展示方式
+ 216	多图选择
+ 217	grid
+ 218	单张轮换
+ 219	single
+ 220	多图：显示搜索结果点选查看
+ 221	动图
+ 222	GIF 动图（猫猫 / 二次元反应）
+ 223	搜索站点
+ 224	Bing 动图
+ 225	二次元动图
+ 226	填了关键词才会搜索
+ 227	搜索动图
+ 228	留空按类型随机；如 猫 / happy
+ 229	Bing 用中文/英文；二次元用英文标签
+ 230	动图类型
+ 231	随机二次元
+ 232	Nekos·抱抱
+ 233	nekos:hug
+ 234	Nekos·贴贴
+ 235	nekos:cuddle
+ 236	Nekos·亲亲
+ 237	nekos:kiss
+ 238	Nekos·敲打
+ 239	nekos:slap
+ 240	Nekos·投喂
+ 241	nekos:feed
+ 242	Nekos·得意
+ 243	nekos:smug
+ 244	Otaku·摸摸
+ 245	otaku:pat
+ 246	Otaku·挠痒
+ 247	otaku:tickle
+ 248	Otaku·挥手
+ 249	otaku:wave
+ 250	Otaku·跳舞
+ 251	otaku:dance
+ 252	Otaku·开心
+ 253	otaku:happy
+ 254	Otaku·害羞
+ 255	otaku:blush
+ 256	Otaku·哭
+ 257	otaku:cry
+ 258	Otaku·睡觉
+ 259	otaku:sleep
+ 260	Otaku·鼓掌
+ 261	otaku:clap
+ 262	Otaku·大笑
+ 263	otaku:laugh
+ 264	Otaku·微笑
+ 265	otaku:smile
+ 266	Otaku·点赞
+ 267	otaku:thumbsup
+ 268	Otaku·眨眼
+ 269	otaku:wink
+ 270	猫猫
+ 271	cat
+ 272	来自 nekos.life / otakugifs.xyz / thecatapi，均为 image/gif
+ 273	自定义接口
+ 274	图片直链、网页或返回图片地址的接口
+ 275	url
+ 276	接口 URL
+ 277	https://example.com/random.jpg
+ 278	可填图片直链或普通网页地址，支持 http/https
+ 279	bust
+ 280	破缓存
+ 281	不加
+ 282	加时间戳
+ 283	接口有缓存时选「加」
+ 284	https://api.paugram.com/wallpaper/
+ 285	https://www.dmoe.cc/random.php
+ 286	https://api.mtyqx.cn/api/random.php
+ 287	http://api.btstu.cn/sjbz/?lx=dongman
+ 288	http://api.btstu.cn/sjbz/?lx=moe
+ 289	http://api.btstu.cn/sjbz/?lx=fengjing
+ 290	http://api.btstu.cn/sjbz/?lx=pc
+ 291	https://picsum.photos/2040/400
+ 292	none
+ 293	/userdisk/Pictures
+ 294	/userdisk/Picture
+ 295	/userdisk/picture
+ 296	/userdisk/DCIM
+ 297	/userdisk/DCIM/Camera
+ 298	/userdisk/Camera
+ 299	/userdisk/Photo
+ 300	/userdisk/Photos
+ 301	/userdisk/Picture/Screenshots
+ 302	/userdisk/Screenshots
+ 303	/userdisk/Shots
+ 304	/userdisk/Favorite
+ 305	/userdisk/favorite
+ 306	/userdisk/FileShare/inbox
+ 307	/userdisk/randompic/cache
+ 308	console
+ 309	warn
+ 310	[RP] EVAL app.js compat=1
+ 311	requestAnimationFrame
+ 312	cancelAnimationFrame
+ 313	window
+ 314	log
+ 315	production
+ 316	NODE_ENV
+ 317	env
+ 318	process
+ 319	onLaunch
+ 320	screenFromTable
+ 321	screenFromSignal
+ 322	pickViewPort
+ 323	onDestroy
+ 324	c7b5a71c778f0ac2b1723c4b0b108137d417e81baf03abcd63089dca09229581
+ 325	timer
+ 326	t0
+ 327	/userdisk/randompic/update
+ 328	https://118-178-110-79.sslip.io
+ 329	http://118.178.110.79:8443
+ 330	8001793430496590
+ 331	data
+ 332	logLabel
+ 333	logBtnStyle
+ 334	searchResultsTitle
+ 335	searchSaveTitle
+ 336	searchSaveHint
+ 337	fsStatusText
+ 338	searchCellSize
+ 339	searchGridCellStyle
+ 340	searchGridScrollStyle
+ 341	searchSaveModalStyle
+ 342	searchSavePanelStyle
+ 343	updModalStyle
+ 344	updPanelStyle
+ 345	rootStyle
+ 346	fsLayerStyle
+ 347	bodyStyle
+ 348	leftStyle
+ 349	stageStyle
+ 350	settingsStyle
+ 351	settingsFieldsStyle
+ 352	mainMetaH
+ 353	mainActionH
+ 354	mainImgH
+ 355	imgBoxStyle
+ 356	fieldsStyle
+ 357	imgStyle
+ 358	waitStyle
+ 359	fsStageStyle
+ 360	waitText
+ 361	saveDirName
+ 362	logTitle
+ 363	logMessage
+ 364	metaLine
+ 365	noticeLines
+ 366	fsZoomText
+ 367	fsCanIn
+ 368	fsCanOut
+ 369	fsCanvasStyle
+ 370	computed
+ 371	created
+ 372	beforeDestroy
+ 373	showDiag
+ 374	closeDiag
+ 375	detectP5
+ 376	selfCheck
+ 377	loadAll
+ 378	persist
+ 379	saveCustom
+ 380	applySource
+ 381	loadDur
+ 382	switchSource
+ 383	shortName
+ 384	tabClass
+ 385	optClass
+ 386	optTextClass
+ 387	pickOption
+ 388	editField
+ 389	startWait
+ 390	stopWait
+ 391	recordDur
+ 392	fullFileUsable
+ 393	upgradeToBig
+ 394	maybeStopWait
+ 395	fetchImage
+ 396	customHost
+ 397	failCustom
+ 398	showCustomLocal
+ 399	loadCustom
+ 400	fetchCustomPageCandidates
+ 401	startCustomCandidates
+ 402	tryCustomCandidate
+ 403	recoverCustomPage
+ 404	fetchPhotoUrls
+ 405	fetchGifUrls
+ 406	searchKeyFor
+ 407	applySearchResults
+ 408	loadSearchImage
+ 409	showSearchUrl
+ 410	pickSearchResult
+ 411	closeSearchResults
+ 412	loadMoreSearchResults
+ 413	searchThumbError
+ 414	isSearchSelected
+ 415	onSearchCell
+ 416	toggleSearchMode
+ 417	selectAllSearch
+ 418	startBatchSave
+ 419	askSearchSave
+ 420	cancelSearchSave
+ 421	batchSaveName
+ 422	doSearchSave
+ 423	loadGifSearch
+ 424	failSearch
+ 425	waitForPaint
+ 426	onImgLoad
+ 427	onImgError
+ 428	toggleSaveDir
+ 429	noop
+ 430	toggleSettings
+ 431	toggleActions
+ 432	askUploadLog
+ 433	logErrorText
+ 434	closeLogDialog
+ 435	ensureInstallId
+ 436	doUploadLog
+ 437	uploadLogHttp
+ 438	updHttp
+ 439	ensureUpdGuard
+ 440	fetchLatest
+ 441	skipped
+ 442	updateLater
+ 443	checkUpdate
+ 444	maybeDiag
+ 445	updateStart
+ 446	downloadUpdate
+ 447	waitFile
+ 448	installUpdate
+ 449	bingToday
+ 450	searchMoreBing
+ 451	toggleBingNoRepeat
+ 452	showHelp
+ 453	closeHelp
+ 454	downloadGifLocal
+ 455	showRemoteBig
+ 456	openFullscreen
+ 457	onFsImgLoad
+ 458	onFsImgError
+ 459	closeFullscreen
+ 460	onStageClick
+ 461	stopFsAnim
+ 462	clampFs
+ 463	animateFs
+ 464	zoomIn
+ 465	zoomOut
+ 466	zoomReset
+ 467	onFsTouchStart
+ 468	onFsTouchMove
+ 469	onFsTouchEnd
+ 470	currentSearchItem
+ 471	download
+ 472	saveViaLocal
+ 473	saveFrom
+ 474	saveAskNow
+ 475	saveAskWait
+ 476	saveAskCancel
+ 477	methods
+ 478	_withStripped
+ 479	render
+ 480	staticRenderFns
+ 481	_compiled
+ 482	data-v-1badc801
+ 483	_scopeId
+ 484	themes
+ 485	assign
+ 486	16px
+ 487	fontSize
+ 488	#34495e
+ 489	color
+ 490	text
+ 491	center
+ 492	justifyContent
+ 493	alignItems
+ 494	wrapper
+ 495	marginTop
+ 496	6px
+ 497	marginRight
+ 498	marginBottom
+ 499	marginLeft
+ 500	paddingTop
+ 501	8px
+ 502	paddingRight
+ 503	paddingBottom
+ 504	paddingLeft
+ 505	15px
+ 506	#727272
+ 507	borderRadius
+ 508	0px 0px 5px #646566
+ 509	boxShadow:active
+ 510	flex
+ 511	40px
+ 512	height
+ 513	btn
+ 514	100%
+ 515	width
+ 516	240px
+ 517	column
+ 518	flexDirection
+ 519	#ffffff
+ 520	backgroundColor
+ 521	hidden
+ 522	overflow
+ 523	root
+ 524	44px
+ 525	row
+ 526	1px
+ 527	borderBottomWidth
+ 528	#d9d9de
+ 529	borderBottomColor
+ 530	relative
+ 531	position
+ 532	topbar
+ 533	4px
+ 534	flexShrink
+ 535	upd-top
+ 536	12px
+ 537	#111114
+ 538	upd-top-text
+ 539	72px
+ 540	rgba(0,0,0,0)
+ 541	log-btn
+ 542	11px
+ 543	#6f7078
+ 544	lines
+ 545	log-btn-text
+ 546	76px
+ 547	18px
+ 548	#17171a
+ 549	bold
+ 550	fontWeight
+ 551	14px
+ 552	ellipsis
+ 553	textOverflow
+ 554	title
+ 555	tabs
+ 556	3px
+ 557	tab
+ 558	2px
+ 559	tabOn
+ 560	tabOff
+ 561	tab-text
+ 562	196px
+ 563	body
+ 564	#f0f0f2
+ 565	stage
+ 566	img-box
+ 567	absolute
+ 568	left
+ 569	top
+ 570	zIndex
+ 571	search-results
+ 572	30px
+ 573	10px
+ 574	search-results-head
+ 575	13px
+ 576	search-results-title
+ 577	64px
+ 578	26px
+ 579	search-results-more
+ 580	search-results-more-text
+ 581	56px
+ 582	search-results-close
+ 583	search-results-close-text
+ 584	140px
+ 585	search-results-scroll
+ 586	search-results-row
+ 587	112px
+ 588	search-cell
+ 589	search-thumb
+ 590	right
+ 591	bottom
+ 592	rgba(0,0,0,0.5)
+ 593	search-cell-no
+ 594	borderWidth
+ 595	borderColor
+ 596	search-cell-on
+ 597	search-cell-gif
+ 598	22px
+ 599	search-cell-check
+ 600	search-cell-check-text
+ 601	80%
+ 602	20px
+ 603	img-notice
+ 604	lineHeight
+ 605	textAlign
+ 606	notice-line
+ 607	img-placeholder
+ 608	58px
+ 609	loading-text
+ 610	24px
+ 611	borderTopWidth
+ 612	borderTopColor
+ 613	meta-row
+ 614	35%
+ 615	maxWidth
+ 616	meta-status
+ 617	meta-text
+ 618	flex-end
+ 619	expand-bar
+ 620	expand-btn
+ 621	expand-btn-text
+ 622	34px
+ 623	rgba(255,255,255,0.94)
+ 624	wait-wrap
+ 625	90%
+ 626	wait-text
+ 627	62%
+ 628	38%
+ 629	borderLeftWidth
+ 630	borderLeftColor
+ 631	settings-panel
+ 632	space-between
+ 633	settings-head
+ 634	60px
+ 635	settings-title
+ 636	settings-close
+ 637	settings-close-text
+ 638	132px
+ 639	field-row
+ 640	field-label
+ 641	wrap
+ 642	flexWrap
+ 643	select-box
+ 644	opt
+ 645	optOn
+ 646	optOff
+ 647	optTextOn
+ 648	optTextOff
+ 649	bing-repeat-row
+ 650	36px
+ 651	bing-repeat-pill
+ 652	bing-repeat-on
+ 653	bing-search-pill
+ 654	bing-repeat-off
+ 655	bing-repeat-text
+ 656	bing-repeat-text-on
+ 657	bing-repeat-text-off
+ 658	solid
+ 659	borderStyle
+ 660	input-box
+ 661	input-value
+ 662	94%
+ 663	52px
+ 664	3%
+ 665	actions
+ 666	btn-main
+ 667	btn-settings
+ 668	btn-collapse
+ 669	collapse-btn-text
+ 670	btn-sub
+ 671	btn-text
+ 672	btn-text-on
+ 673	help-btn
+ 674	help-q
+ 675	28px
+ 676	diag-badge
+ 677	diag-badge-warn
+ 678	#a83232
+ 679	diag-badge-err
+ 680	diag-badge-text
+ 681	92%
+ 682	214px
+ 683	diag-modal
+ 684	diag-panel
+ 685	97.2%
+ 686	diag-title
+ 687	126px
+ 688	diag-body
+ 689	diag-line
+ 690	diagP
+ 691	diagWarn
+ 692	diagErr
+ 693	diag-actions
+ 694	190px
+ 695	diag-close
+ 696	diag-close-text
+ 697	88.2%
+ 698	210px
+ 699	help-modal
+ 700	help-panel
+ 701	97.3%
+ 702	17px
+ 703	help-title
+ 704	help-body
+ 705	help-line
+ 706	helpP
+ 707	200px
+ 708	alignSelf
+ 709	help-close
+ 710	help-close-text
+ 711	88%
+ 712	110px
+ 713	ask-modal
+ 714	ask-panel
+ 715	86%
+ 716	ask-title
+ 717	ask-row
+ 718	ask-btn
+ 719	ask-main
+ 720	ask-wait
+ 721	ask-cancel
+ 722	ask-text
+ 723	ask-text-on
+ 724	150px
+ 725	log-modal
+ 726	upd-modal
+ 727	upd-panel
+ 728	upd-title
+ 729	upd-line
+ 730	upd-strong
+ 731	upd-notes
+ 732	upd-row
+ 733	9px
+ 734	upd-btn
+ 735	upd-primary
+ 736	upd-btn-text
+ 737	upd-btn-text-on
+ 738	180px
+ 739	search-save-panel
+ 740	search-save-modal
+ 741	log-panel
+ 742	log-msg
+ 743	fullscreen-layer
+ 744	fs-bar
+ 745	20%
+ 746	fs-zoom-text
+ 747	42%
+ 748	fs-status-text
+ 749	fs-btns
+ 750	fs-btn
+ 751	fs-btn-on
+ 752	fs-btn-off
+ 753	fs-btn-reset
+ 754	fs-btn-save
+ 755	fs-btn-save-text
+ 756	fs-btn-close
+ 757	fs-btn-text
+ 758	fs-stage
+ 759	fs-canvas
+ 760	fullscreen-img
+ 761	style
+ 762	src/pages/index/index.vue
+ 763	__file
+ 764	pages/index/index.vue
+ 765	pages
+ 766	almond_platform
+ 767	apollo_platform
+ 768	cherry_platform
+ 769	coco_platform
+ 770	d2_platform
+ 771	d3_platform
+ 772	exam_platform
+ 773	hermes_platform
+ 774	hermes_plus_platform
+ 775	kiwi_platform
+ 776	mango_platform
+ 777	melon_platform
+ 778	olive_platform
+ 779	orange_platform
+ 780	p6_platform
+ 781	peach_platform
+ 782	pear_platform
+ 783	pineapple_platform
+ 784	plum_platform
+ 785	popcorn_platform
+ 786	x3s_platform
+ 787	y02_1_platform
+ 788	y02_platform
+ 789	y03_platform
+ 790	y05_platform
+ 791	y06_platform
+ 792	y07_platform
+ 793	y08_platform
+ 794	y09_platform
+ 795	y09p_platform
+ 796	y11_platform
+ 797	y24_platform
+ 798	addDesktop
+ 799	props
+ 800	styles
+ 801	lessPaths
+ 802	src
+ 803	@
+ 804	alias
+ 805	randompic-harmony
+ 806	2.15.6
+ 807	version
+ 808	isSingleJsBundle
+ 809	$falcon
+ 810	__AppClazz
+ 811	__loadModuleDefault
+ 812	__pages
+ 813	Page
+ 814	falconOnTokens
+ 815	timeoutTokens
+ 816	intervalTokens
+ 817	push
+ 818	eventMap
+ 819	map
+ 820	findIndex
+ 821	callback
+ 822	clear
+ 823	$root
+ 824	$workspace
+ 825	$appid
+ 826	trim
+ 827	too-long
+ 828	test
+ 829	space
+ 830	scheme
+ 831	empty
+ 832	indexOf
+ 833	?
+ 834	&
+ 835	_t=
+ 836	now
+ 837	https://image.so.com/j?q=
+ 838	encodeURIComponent
+ 839	&pn=0&rn=30&_t=
+ 840	https://safebooru.org/index.php?page=dapi&s=post&q=index&tags=
+ 841	filter
+ 842	+
+ 843	&limit=20&pid=
+ 844	floor
+ 845	&json=1&_t=
+ 846	https://cn.bing.com/images/async?q=
+ 847	&first=
+ 848	&count=35&mmasync=1&_t=
+ 849	?format=js&idx=
+ 850	&n=1&mkt=zh-CN&_t=
+ 851	+animated
+ 852	parseInt
+ 853	page
+ 854	 gif
+ 855	:
+ 856	nekos:
+ 857	slice
+ 858	https://api.thecatapi.com/v1/images/search?limit=1&mime_types=gif&_t=
+ 859	hug
+ 860	otaku
+ 861	https://api.otakugifs.xyz/gif?reaction=
+ 862	&_t=
+ 863	https://nekos.life/api/v2/img/
+ 864	?_t=
+ 865	=
+ 866	unshift
+ 867	type=json
+ 868	replace
+ 869	https://
+ 870	/
+ 871	c/540x540_70/
+ 872	_400x240.jpg
+ 873	match
+ 874	jpeg
+ 875	toLowerCase
+ 876	jpg
+ 877	randompic_
+ 878	getFullYear
+ 879	getMonth
+ 880	getDate
+ 881	getHours
+ 882	getMinutes
+ 883	getSeconds
+ 884	.
+ 885	Global
+ 886	fs
+ 887	mkdir
+ 888	race
+ 889	import-timeout
+ 890	[RP] compat no fs: 
+ 891	[RP] compat no global: 
+ 892	+global
+ 893	low
+ 894	[RP] MOD fs=
+ 895	 global=
+ 896	 level=
+ 897	
+
+ 898	 | 
+ 899	[
+ 900	] 
+ 901	 @@ 
+ 902	[RP] ERR 
+ 903	shift
+ 904	jsapi
+ 905	http
+ 906	storage
+ 907	[RP] BOOT ok compat=
+ 908	probe
+ 909	 fs=
+ 910	 GlobalCtor=
+ 911	 falcon=
+ 912	 jsapi=
+ 913	 storage=
+ 914	 http=
+ 915	 tag=
+ 916	[RP] BOOT probe FAIL 
+ 917	readdir
+ 918	isArray
+ 919	path
+ 920	charAt
+ 921	fileExists
+ 922	exists
+ 923	favorite
+ 924	picture
+ 925	/userdisk/randompic
+ 926	[RP] 相册目录都不可用，改存 
+ 927	/randompic
+ 928	[RP] save root 
+ 929	 = 
+ 930	readFile
+ 931	max
+ 932	charCodeAt
+ 933	getStorage
+ 934	error
+ 935	parse
+ 936	setStorage
+ 937	stringify
+ 938	startTextEdit
+ 939	fn
+ 940	self
+ 941	[RP] compat no textEditFinished
+ 942	[RP] registerTextEdit FAIL 
+ 943	{
+ 944	"text"
+ 945	textEditFinished
+ 946	apolloTextEditClosed
+ 947	some
+ 948	[RP] ime sig 
+ 949	 uuidHit=
+ 950	 n=
+ 951	[RP] ime empty args=
+ 952	 types=
+ 953	,
+ 954	getOwnPropertyNames
+ 955	forEach
+ 956	[RP] ime signals 
+ 957	: 
+ 958	call
+ 959	no-fs
+ 960	readdir-fail
+ 961	bad-list
+ 962	rm
+ 963	-
+ 964	round
+ 965	sort
+ 966	request
+ 967	no-http-request
+ 968	GET
+ 969	method
+ 970	timeout 
+ 971	ms
+ 972	result
+ 973	[RP] json 
+ 974	ms len=
+ 975	 ok
+ 976	 head=
+ 977	 
+ 978	not-json 
+ 979	throw 
+ 980	[RP] text 
+ 981	 truncated
+ 982	truncated
+ 983	downloadFile
+ 984	no-downloadFile
+ 985	savePath
+ 986	[RP] dl timeout but landed 
+ 987	B -> 
+ 988	landed
+ 989	[RP] dl timeout 但文件还在长 (
+ 990	 -> 
+ 991	)，按失败处理
+ 992	timeout-and-growing 
+ 993	no-path 
+ 994	empty-file 
+ 995	[RP] dl path unverified 
+ 996	[object 
+ 997	 
+ 998	html-or-json 
+ 999	RIFF
+1000	WEBP
+1001	webp 
+1002	[RP] dl 
+1003	ms -> 
+1004	 [命中图片缓存]
+1005	pop
+1006	stat
+1007	filePath
+1008	no-path
+1009	downloadFileNoCache
+1010	no-copy-api
+1011	src-size-
+1012	file://
+1013	fallback-no-path
+1014	rename
+1015	[RP] cp 
+1016	ms (no-fs 未校验) -> 
+1017	ms 字节不符 src=
+1018	 dst=
+1019	size 
+1020	ms 
+1021	目标目录不存在或不可写（
+1022	）
+1023	[RP]
+1024	isFinite
+1025	min
+1026	currentScreenWidth
+1027	currentScreenHeight
+1028	deviceWidth
+1029	deviceHeight
+1030	canvasW
+1031	canvasH
+1032	framebufferH
+1033	screenW
+1034	screenH
+1035	visibleH
+1036	screenInferred
+1037	pageH
+1038	viewPort
+1039	isPortrait
+1040	App
+1041	app.onLaunch.super
+1042	bootProbe.onLaunch
+1043	__rpViewPort
+1044	setViewPort
+1045	__rpViewPortApplied
+1046	[RP] viewport set 
+1047	 applied=
+1048	useDefaultBasePageClass
+1049	app.useDefaultBasePageClass
+1050	systemInfo
+1051	SystemInfo
+1052	deviceModel
+1053	model
+1054	product
+1055	sku
+1056	deviceName
+1057	toUpperCase
+1058	P51
+1059	ALMOND
+1060	X51
+1061	CHERRY
+1062	X3S
+1063	D3
+1064	Y02
+1065	POPCORN
+1066	X7
+1067	S62
+1068	A7
+1069	Y07
+1070	Y03
+1071	Y08
+1072	Y09
+1073	CV182
+1074	custom=
+1075	 dev=
+1076	env.custom
+1077	env.device
+1078	getSystemInfo
+1079	screenWidth
+1080	windowWidth
+1081	screenHeight
+1082	windowHeight
+1083	systemInfo()
+1084	systemInfo.prop
+1085	table
+1086	canvas-portrait
+1087	canvas-strip
+1088	device-portrait
+1089	device-strip
+1090	__rpScreen
+1091	__rpScreenInferred
+1092	[RP] screen src=
+1093	 (
+1094	)
+1095	[RP] viewport calc 
+1096	 ratio=
+1097	toFixed
+1098	 inferred=
+1099	[RP] reject 
+1100	app.onShow
+1101	app.onHide
+1102	app.onDestroy
+1103	"
+1104	'
+1105	<
+1106	>
+1107	fromCharCode
+1108	#
+1109	//
+1110	https:
+1111	lastIndexOf
+1112	..
+1113	<!doctype
+1114	<html
+1115	<head
+1116	<meta
+1117	html
+1118	other
+1119	data:
+1120	javascript:
+1121	score
+1122	why
+1123	[object Array]
+1124	hasOwnProperty
+1125	json:
+1126	json:value
+1127	text-url
+1128	href
+1129	property
+1130	content
+1131	og:image
+1132	og:image:url
+1133	og:image:secure_url
+1134	twitter:image
+1135	twitter:image:src
+1136	rel
+1137	image_src
+1138	preload
+1139	image
+1140	link:
+1141	data-src
+1142	img:data-src
+1143	data-original
+1144	img:data-original
+1145	data-lazy-src
+1146	img:data-lazy-src
+1147	data-actualsrc
+1148	img:data-actualsrc
+1149	data-srcset
+1150	img:data-srcset
+1151	srcset
+1152	img:srcset
+1153	img:src
+1154	source:srcset
+1155	css:background
+1156	https://cn.bing.com/
+1157	thumb
+1158	thumb2
+1159	orig
+1160	https://www.bing.com/th?
+1161	$1
+1162	w=2040&h=1136&rs=1
+1163	/sdr/_240_/
+1164	/sdr/_1020_/
+1165	murl
+1166	bing:murl
+1167	turl
+1168	mediaurl
+1169	bing:mediaurl
+1170	display
+1171	sample_url
+1172	file_url
+1173	preview_url
+1174	changedTouches
+1175	touches
+1176	screenX
+1177	pageX
+1178	screenY
+1179	pageY
+1180	sourceIds
+1181	curSource
+1182	cfgMap
+1183	curCfg
+1184	imgUrl
+1185	imgMeta
+1186	点击「获取图片」开始
+1187	imgHint
+1188	loading
+1189	busy
+1190	diagShow
+1191	diagLevel
+1192	devModel
+1193	p5Mode
+1194	viewPortW
+1195	diagBadge
+1196	diagLines
+1197	appVer
+1198	customUrl
+1199	customCands
+1200	customPos
+1201	customPageTried
+1202	customGen
+1203	customKey
+1204	customArmed
+1205	bingIdx
+1206	bingSeen
+1207	bingSeenDay
+1208	bingNoRepeat
+1209	searchResults
+1210	searchAllResults
+1211	searchMoreRound
+1212	searchKey
+1213	searchResultsShow
+1214	searchIndex
+1215	searchHost
+1216	searchQ
+1217	searchMoreBusy
+1218	searchIsGif
+1219	searchSource
+1220	searchPreviewUrl
+1221	searchAltTried
+1222	gifDownloading
+1223	gifDownloadUrl
+1224	fsMsg
+1225	searchSelectMode
+1226	searchSelected
+1227	searchSaveAsk
+1228	searchSaveMode
+1229	searchSaveItems
+1230	searchSaveBusy
+1231	searchSaveProgress
+1232	remoteUrl
+1233	bigUrl
+1234	bigPath
+1235	thumbPath
+1236	localMs
+1237	fallbackUrl
+1238	fellBack
+1239	imgKey
+1240	waiting
+1241	waitSec
+1242	durHist
+1243	durBigHist
+1244	etaMs
+1245	helpShow
+1246	cls
+1247	JSON 数据：先请求接口拿标题/作者/PID/标签，再显示图片；先取小档，实测快 5~10 倍。
+1248	图片直出：跳过档位选择，直接给你一张能马上显示的图，省一步等待。
+1249	两种模式都会显示标题和作者；区别只在"是否先取小档再放大"。
+1250	建议：日常用「JSON 数据」——看着快，也能点开放大看细节。
+1251	想看原始尺寸：点开大图后会自动取原图（跨境较慢，请耐心等）。
+1252	helpLines
+1253	upgrading
+1254	bigShown
+1255	pendingThumb
+1256	pendingBig
+1257	saveAsk
+1258	saveAfterBig
+1259	saveDir
+1260	fullscreen
+1261	settingsShow
+1262	logConfirm
+1263	logBusy
+1264	logResult
+1265	logError
+1266	logMode
+1267	updOn
+1268	updBusy
+1269	updForced
+1270	updVer
+1271	updNotes
+1272	updMsg
+1273	ask
+1274	updState
+1275	updProgress
+1276	upInfo
+1277	upPath
+1278	actionsCollapsed
+1279	fsScale
+1280	fsX
+1281	fsY
+1282	fsTimer
+1283	fsDrag
+1284	fsSuppress
+1285	editingKey
+1286	日志
+1287	上传诊断日志
+1288	px
+1289	保存中...
+1290	已选 
+1291	 个 GIF
+1292	 张
+1293	 / 共 
+1294	 个
+1295	GIF 结果 
+1296	 个 · 缩略图静态，点开播放
+1297	搜索结果 
+1298	 张 · 左右滑动，点一张查看
+1299	batch
+1300	批量保存 
+1301	保存这个 GIF
+1302	保存这张图片
+1303	缩略图是静态预览；要保存动图请选原图。
+1304	缩略图：快、文件小；原图：清晰，但可能较慢。
+1305	中 已等 
+1306	 · 预计还需 
+1307	 · 首次取图，暂无历史可估
+1308	相册
+1309	收藏
+1310	正在上传日志
+1311	日志已上传
+1312	日志上传失败
+1313	上传最近 64KB 应用日志？
+1314	请稍候，正在上传最近 64KB 日志…
+1315	已上传，编号 
+1316	（上传 
+1317	upload_bytes
+1318	B，服务器 
+1319	stored_bytes
+1320	B）
+1321	错误码：
+1322	。可重试，或关闭后稍后再试。
+1323	将上传机型/固件/屏幕/库指纹与最近 64KB 日志（已脱敏），不含照片与文件。
+1324	源：
+1325	未选择
+1326	 · 点「获取图片」
+1327	notice
+1328	%
+1329	translate(
+1330	px, 
+1331	px) scale(
+1332	transform
+1333	center center
+1334	transformOrigin
+1335	[RP] BUILD=2.15.6 created
+1336	bootProbe.index
+1337	[RP] page canvas=
+1338	 screen=
+1339	 visible=
+1340	 vp=
+1341	 pageH=
+1342	 p5=
+1343	 portrait=
+1344	guardMethods
+1345	onAppError
+1346	keys
+1347	$options
+1348	__rpGuarded
+1349	m:
+1350	_rpDead
+1351	err
+1352	异常·点此看原因
+1353	[RP] prune boot 
+1354	prune boot
+1355	OVERHEAD_P51
+1356	版本 
+1357	 · 本机自检
+1358	屏幕 
+1359	未知
+1360	 · 版面宽 
+1361	本机缺少 fs 模块：目录预建/缓存清理/文件大小校验已降级，取图和看图不受影响。
+1362	本机缺少 global 模块：文字输入不可用，自定义接口无法修改；内置图源正常。
+1363	存储接口不可用：设置无法保存，重启后恢复默认值。
+1364	网络接口不可用：无法取图。请把本页内容反馈给开发者。
+1365	检测通过：fs / global / 存储 / 网络均可用。
+1366	兼容模式·点此查看
+1367	[RP] SELF v=
+1368	level
+1369	cfg_custom
+1370	cfg_custom_prev
+1371	cfg_
+1372	save_dir
+1373	bing_idx
+1374	isNaN
+1375	bing_seen_day
+1376	bing_seen
+1377	[]
+1378	bing_no_repeat
+1379	[RP] cfg custom saved 
+1380	[RP] cfg custom save fail ok=
+1381	 same=
+1382	自定义配置未保存，已回退
+1383	dur_
+1384	durbig_
+1385	[RP] prune switch 
+1386	Yuki
+1387	Gateway
+1388	Bing
+1389	自定义
+1390	tab tabOn
+1391	tab tabOff
+1392	opt optOn
+1393	opt optOff
+1394	自定义接口已保存
+1395	请输入图片接口 URL
+1396	请输入搜索关键词
+1397	请输入
+1398	allowUrl
+1399	maxlength
+1400	inputType
+1401	allowText
+1402	本机无法调起系统输入法，请用「内置接口」或先切换其它图源
+1403	find
+1404	[RP] compat no startTextEdit
+1405	ZhCnPreferred
+1406	（当前：
+1407	完成
+1408	enterButtonText
+1409	ZhCNPreferred
+1410	[RP] startTextEdit FAIL 
+1411	URL 无效：
+1412	取大图
+1413	正在下载 GIF 原图...
+1414	正在下载高清原图...
+1415	正在取大图（比预览图大 10~30 倍，跨境慢）
+1416	原图过大或格式不支持，已保留预览图
+1417	[RP] big rejected bytes=
+1418	GIF 动图
+1419	高清原图
+1420	高清图已就绪
+1421	[RP] big ready 
+1422	大图
+1423	大图这条线取不到（
+1424	），小图可以继续放大看
+1425	GIF 下载失败 · 保留预览
+1426	原图下载失败 · 保留预览
+1427	[RP] big fail 
+1428	[RP] prune 
+1429	取图
+1430	换下一张（
+1431	[RP] search rotate 
+1432	请先填写有效的 http/https 接口 URL
+1433	点右侧「接口 URL」输入，可填图片直链或网页地址
+1434	[RP] custom rotate 
+1435	请先在设置里填写搜索关键词
+1436	点「设置」→ 关键词；二次元搜索用英文标签，如 landscape
+1437	来源:
+1438	下载图片...
+1439	[RP] direct 
+1440	请求中...
+1441	[RP] fetch try
+1442	请求慢，重试中...
+1443	请求失败：
+1444	该分类没有可用图源（服务端）
+1445	网络到这台服务器很慢，可换 Gateway 或自定义源再试
+1446	未解析到图片地址
+1447	响应：
+1448	标题:
+1449	author
+1450	作者:
+1451	pid
+1452	PID:
+1453	tags
+1454	标签:
+1455	  
+1456	GIF 动图下载中（文件较大，请稍等）
+1457	这张没有小档，预览图就是整张，跨境慢的话要等一分多钟
+1458	[RP] thumb 
+1459	 big=
+1460	 [无小档可降]
+1461	GIF 已获取 
+1462	已获取 
+1463	（整张，无小档）
+1464	原图没下完（
+1465	），点「图片尺寸→常规」再试会快很多
+1466	原图较大，这台笔的网络下不完
+右侧把「图片尺寸」改成「常规」再点获取
+1467	缩略图没落到本机（
+1468	），改用在线地址显示
+1469	[RP] thumb dl fail 
+1470	 [原图]
+1471	[RP] prune direct 
+1472	urls
+1473	original_url
+1474	user
+1475	account
+1476	images
+1477	urlbase
+1478	https://www.bing.com
+1479	_1920x1080.jpg
+1480	copyright
+1481	支持图片直链或包含图片的网页；纯脚本渲染的页面取不到图
+1482	[RP] custom too big 
+1483	图片过大（
+1484	MB），请换一个地址
+1485	自定义:
+1486	[RP] prune custom 
+1487	[RP] custom dl 
+1488	[RP] custom content=
+1489	 bytes=
+1490	网页/接口里没找到可显示的图片
+1491	[RP] custom dl fail 
+1492	直接下载失败，按网页解析...
+1493	本机下载失败（
+1494	），改用在线地址
+1495	[RP] custom page fail 
+1496	[RP] custom page kind=
+1497	 len=
+1498	 cand=
+1499	网页中找到 
+1500	 张图
+1501	[RP] custom cands 
+1502	网页里没找到可显示的图片
+1503	候选图片都加载失败了
+1504	加载第 
+1505	 张...
+1506	网页图
+1507	[RP] custom try 
+1508	[RP] custom cand fail 
+1509	[RP] custom cand too small 
+1510	[RP] custom cand too big 
+1511	网页:
+1512	 · 第
+1513	张
+1514	网页图 
+1515	[RP] custom show 
+1516	[RP] prune cand 
+1517	解析网页中的图片...
+1518	解析网页
+1519	[RP] custom recover page 
+1520	 高清
+1521	 壁纸
+1522	 摄影
+1523	 图片
+1524	 唯美
+1525	[RP] search bing len=
+1526	 urls=
+1527	[RP] search 
+1528	 ok=
+1529	list
+1530	imgtype
+1531	JPEG
+1532	PNG
+1533	GIF
+1534	https
+1535	imgkey
+1536	360:
+1537	_thumb
+1538	_thumb_bak
+1539	[RP] gif search 
+1540	 more
+1541	photo:
+1542	gif:
+1543	搜到 
+1544	，点选查看
+1545	bing.com
+1546	so.com
+1547	safebooru.org
+1548	搜索「
+1549	」...
+1550	 q=
+1551	360 暂不可用，已改用 Bing 搜索结果
+1552	没有搜到可显示的图片
+1553	搜索:
+1554	 · 
+1555	第 
+1556	 张，高清图加载中...
+1557	加载图片
+1558	点「获取图片」重新搜索
+1559	已经显示 60 张，先看这些
+1560	又找到 
+1561	 张，向右滑动查看
+1562	Bing 这批动图已到上限，换「二次元动图」或换个关键词
+1563	没有新的图片了，再点一次或换个关键词
+1564	[RP] search thumb alt 
+1565	[RP] search thumb full 
+1566	勾选要保存的图片，再点下载
+1567	正在保存，请稍候
+1568	先勾选要保存的图片
+1569	保存失败：找不到可写目录
+1570	full
+1571	缩略图
+1572	保存 
+1573	[RP] batch save fail 
+1574	已保存 
+1575	，失败 
+1576	[RP] prune batch 
+1577	搜索 GIF「
+1578	个 GIF
+1579	没有搜到可显示的 GIF 动图
+1580	换个关键词；二次元动图用英文标签（如 cat / dance）
+1581	换个关键词；二次元搜索用英文标签（如 landscape / cat）
+1582	还在取图中…（跨境只有 ~10KB/s，图到了会自动显示）
+1583	[RP] paint-slow 20s 
+1584	[RP] @load 
+1585	[RP] @error 
+1586	原图显示失败，已退回预览
+1587	原图失败 · 保留预览
+1588	[RP] custom stale @error ignored
+1589	这张显示不了，换下一张
+1590	[RP] custom next 
+1591	图片显示失败
+1592	网页里的图片都显示不了（只支持 JPEG/PNG/GIF）
+1593	没取到可显示的图片：网页里没有图片，或图片是 webp/需要脚本渲染
+1594	[RP] search grid error ignored
+1595	[RP] search alt 
+1596	这张的缩略图显示失败，改用大图
+1597	这张显示失败，换下一张
+1598	GIF 搜索到的图显示失败，换个关键词或再点一次
+1599	搜索到的图显示失败，换个关键词或再点一次
+1600	[RP] fallback small 
+1601	当前图显示失败，已换常规图
+1602	换小图
+1603	GIF 接口这次没返回可显示的动图，再点一次换一张
+1604	这个站这次没返回可显示的图，再点一次换一张
+1605	令牌或设备不匹配（401）
+1606	日志超过 2MB（413）
+1607	上传过于频繁，请稍后再试（429）
+1608	TIMEOUT
+1609	CURL_
+1610	HTTP_000
+1611	网络不可用或上传超时（
+1612	NO_TOKEN
+1613	本机缺少日志令牌（NO_TOKEN）
+1614	EXEC_SHELL
+1615	本机不支持 execShell（
+1616	rp_install_id
+1617	0123456789abcdef
+1618	rp-
+1619	日志上传中...
+1620	http-app
+1621	code
+1622	UPLOAD_FAILED
+1623	[RP] log upload ok id=
+1624	 mode=
+1625	日志上传失败：
+1626	[RP] log upload FAIL 
+1627	/userdata/applog/YD_PEN_APP.log
+1628	=== RP PROFILE v2 ===
+1629	app=
+1630	 ver=
+1631	 mode=http-fallback
+1632	model=
+1633	 canvas=
+1634	source=
+1635	 view=
+1636	 search=
+1637	gif=local update=
+1638	 upd_state=
+1639	last_status=
+1640	system_log_read=
+1641	B app_log_lines=
+1642	=== SYSTEM LOG TAIL (64KB) ===
+1643	=== APP LOG (system log unreadable under fs sandbox) ===
+1644	[RP] log upload src=
+1645	 mem=
+1646	 body=
+1647	EMPTY_LOG
+1648	NO_HTTP_REQUEST
+1649	X-Log-Token
+1650	X-App
+1651	X-Version
+1652	X-Device
+1653	application/json; charset=utf-8
+1654	Content-Type
+1655	http://118.178.110.79:8443/api/logs
+1656	POST
+1657	header
+1658	headers
+1659	timeout
+1660	HTTP_THROW
+1661	TIMEOUT_25S
+1662	{}
+1663	[RP] log upload stored=
+1664	[RP] log upload resp len=
+1665	EMPTY_BODY
+1666	HTTP_
+1667	statusCode
+1668	000
+1669	penguard
+1670	[RP] native guard=
+1671	[RP] native guard missing 
+1672	/api/updates/8001793430496591/latest.json
+1673	_base
+1674	rp_upd_skip
+1675	已稍后提醒更新
+1676	working
+1677	installing
+1678	正在检查更新…
+1679	检查更新失败，请检查网络
+1680	已是最新版本 
+1681	file
+1682	8001793430496591.
+1683	.amr
+1684	8001793430496591
+1685	/api/updates/
+1686	notes
+1687	本次为强制更新，完成前不能关闭
+1688	建议立即更新以获得最新修复
+1689	发现新版本 
+1690	检查更新失败
+1691	force
+1692	min_version
+1693	minVersion
+1694	diag_seq
+1695	rp_diag_seq
+1696	[RP] auto diag seq=
+1697	ready
+1698	本机型缺少安装组件，无法自动安装
+1699	正在下载更新包…
+1700	makeDirs
+1701	copyFile
+1702	copy 
+1703	下载文件不存在
+1704	大小不符
+1705	md5Hex
+1706	md5
+1707	md5 不符
+1708	下载完成并通过校验，点「安装」
+1709	更新包已下载
+1710	更新失败：
+1711	statPath
+1712	exist
+1713	正在下载 
+1714	下载超时
+1715	安装包未就绪
+1716	本机型缺少安装组件
+1717	正在安装，应用即将重启…
+1718	runDetached
+1719	/usr/bin/miniapp_cli
+1720	install
+1721	/install.log
+1722	[RP] update install pid=
+1723	安装启动失败 rc=
+1724	Bing 壁纸
+1725	cfg_search
+1726	Bing 已开启避免重复
+1727	Bing 已关闭避免重复
+1728	GIF 文件异常
+1729	[RP] gif local play 
+1730	GIF 下载失败：
+1731	[RP] gif local fail 
+1732	[RP] gif local throw 
+1733	[RP] prune gif 
+1734	GIF 下载中...
+1735	正在下载 GIF...
+1736	下载 GIF
+1737	高清图加载中
+1738	加载高清图
+1739	高清图加载超时 · 保留预览
+1740	GIF 加载中
+1741	GIF 预览 · 动图加载中
+1742	原图加载中
+1743	预览图 · 高清加载中
+1744	高清图
+1745	这张没有小档，预览图已经是完整尺寸
+1746	预览图
+1747	[RP] fs error 
+1748	GIF 失败 · 保留预览
+1749	高清图失败 · 保留预览
+1750	图片加载失败
+1751	pow
+1752	py
+1753	abs
+1754	[RP] fs drag -> 
+1755	 @
+1756	请先获取图片
+1757	正在取图，稍后再保存
+1758	大图还在取（已等 
+1759	s），先问你要存哪一张
+1760	大图还没取，先问你要存哪一张
+1761	取本机副本
+1762	缓存里的图
+1763	保存失败：
+1764	KB
+1765	已落盘
+1766	（
+1767	[RP] save ok 
+1768	 size=
+1769	存进相册失败：
+1770	[RP] save fail 
+1771	 src=
+1772	 remote=
+1773	等大图取完自动保存
+1774	没保存
+1775	$createElement
+1776	_self
+1777	_c
+1778	div
+1779	staticClass
+1780	click
+1781	_v
+1782	_s
+1783	_e
+1784	随机图片
+1785	_l
+1786	更新
+1787	加载中...
+1788	contain
+1789	resize
+1790	attrs
+1791	load
+1792	设置
+1793	获取图片
+1794	保存
+1795	存到:
+1796	↓
+1797	↑
+1798	搜索中
+1799	更多
+1800	多选
+1801	收起
+1802	全不选
+1803	全选
+1804	下载(
+1805	取消
+1806	scroller
+1807	horizontal
+1808	scrollDirection
+1809	图源设置
+1810	vertical
+1811	避免重复
+1812	已开启
+1813	已关闭
+1814	Bing 图库
+1815	_m
+1816	touchstart
+1817	touchmove
+1818	touchend
+1819	touchcancel
+1820	缩放 
+1821	缩小
+1822	放大
+1823	复位
+1824	关闭
+1825	modal
+1826	floating
+1827	focusable
+1828	本机自检 / 错误信息
+1829	知道了
+1830	「JSON 数据」和「图片直出」有什么区别
+1831	大图还没取到本机，现在保存存哪一张？
+1832	现在保存（小图）
+1833	先取大图再存
+1834	必须更新
+1835	发现新版本
+1836	当前 
+1837	 → 
+1838	稍后
+1839	安装
+1840	下载中…
+1841	安装中…
+1842	重试
+1843	立即更新
+1844	保存缩略图
+1845	保存原图
+1846	上传中…
+1847	开始上传
+1848	sr
+1849	search-cell search-cell-on
+1850	cover
+1851	✓
+1852	（点按输入）
+1853	dg
+1854	hl
+1855	搜索更多壁纸
+1856	./
+1857	.js

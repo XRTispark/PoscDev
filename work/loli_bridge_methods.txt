@@ -1,0 +1,52 @@
+文件 10366512 B
+
+=== 命中的方法名（NUL 包围，精确匹配）===
+  readFile         1 处  0x512404
+  readdir          1 处  0x90b2af
+  listFiles        1 处  0x5123ec
+  list             1 处  0x511174
+  isDir            1 处  0x51319c
+  write            1 处  0x511164
+  touch            1 处  0x512848
+  mkdir            2 处  0x512864, 0x90b83b
+  rmdir            1 处  0x910a92
+  unlink           1 处  0x90a959
+  remove           2 处  0x51116c, 0x90bcf7
+  rm               2 处  0x512880, 0x53c1ee
+  delete           1 处  0x52f704
+  rename           2 处  0x512898, 0x90bdb5
+  mv               1 处  0x512894
+  cp               1 处  0x5128a0
+  exec             1 处  0x514254
+  system           2 处  0x512828, 0x90a4c5
+  popen            1 处  0x90b06d
+  getInfo          1 处  0x51641c
+  openPty          1 处  0x514268
+  write            1 处  0x511164
+  close            1 处  0x511a68
+
+=== 未命中 ===
+  read readText readBinary openFile loadFile readDir listDir scanDir stat statFile fileSize size exists fileExists isFile writeFile writeText writeBinary saveFile save appendFile append createFile mkDir makeDir mkdirs ensureDir removeDir del move copy execShell shell run spawn getPath getSize checksum md5 resize readLoop
+
+=== [bridge] Files 附近 600 字节的可读串 ===
+  , preferred=%s [%s]
+  [Video] VideoBridge 
+  =%s
+  bridge
+  [bridge] custom_init_jsapis 
+   bridge 
+  [bridge] module_init 
+  S6 
+  [bridge] Shell 
+  [bridge] Video 
+  [bridge] Audio 
+  [bridge] Files 
+  Fetch
+  [bridge] Fetch 
+  [bridge] RimeIme 
+  [bridge] Dbase 
+  mkdir -p /userdata/applog 2>/dev/null
+  [loli] 
+  : %s
+  /userdata/applog/loglevel
+  [loli] 

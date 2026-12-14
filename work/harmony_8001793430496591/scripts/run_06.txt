@@ -1,0 +1,1 @@
+  CL=$(curl -sIL -m 12 "$URL" 2>/dev/null | grep -i "^content-length:" | tail -1 | tr -dc 0-9)^  if [ -n "$CL" ] && [ "$CL" -ge 400000 ]; then$    S0=$(date +%s)

@@ -1,0 +1,1 @@
+CODE=$(curl -s -L -m "$TM" -D /tmp/rp_hdr.txt -o "$BODY" -w '%{http_code}' "$URL")\SZ=$(stat -c %s "$BODY" 2>/dev/null || echo 0)Fecho "http=$CODE size=$SZ" > "$RES"

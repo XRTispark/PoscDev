@@ -1,0 +1,15 @@
+=== 校准已知 atom ===
+atom107 len byte @0x1d1 = 0x04 -> lowbit 2
+atom108 len byte @0x1d4 = 0x14 -> lowbit 10  (期望 10)
+
+中文串: '随机 Pixiv 插画（含作品信息）'  字符数=18  UTF16字节=36
+
+atom109 数据 @0x1e4, 若长度=18 码元 则结束 @0x208
+结束后字节: 63 46 68 74 74 70 73 3a 2f 2f 70 69 78 69 76 2e 79 75 6b 69 2e 73 68 2f
+
+长度字节区间 0x1df..0x1e4: 25 8f 96 3a 67
+  lowbit @0x1df -> 1237906 (next 0x1e2) 
+  lowbit @0x1e0 -> 9671 (next 0x1e2) 
+  lowbit @0x1e1 -> 75 (next 0x1e2) 
+  lowbit @0x1e2 -> 29 (next 0x1e3) 
+  lowbit @0x1e3 -> 2099 (next 0x1e5) 

@@ -1,0 +1,17 @@
+# Custom manifest: only s6pro firmware, served through ghfast.top mirror.
+# Used with DICTPEN_MANIFEST to bypass the slow local 127.0.0.1:443 GitHub proxy.
+[[item]]
+id = "firmware-s6pro"
+what = "s6pro 的镜像：system + boot（S6pro / CV1826 / ext4）"
+check = "packs/s6pro/images/S6-1-pro-ro-system_b.img"
+how = "firmware"
+into = "packs/s6pro/images"
+release = "S6pro"
+base = "https://ghfast.top/https://github.com/lbdl0030/dictpen-rootfs/releases/download"
+also = ["packs/s6pro/images/S6-1-pro-ro-boot_b.img"]
+page = "https://github.com/lbdl0030/dictpen-rootfs/releases/tag/S6pro"
+connections = 8
+files = [
+  { upstream = "S6-1-pro-ro-system_b.img", local = "S6-1-pro-ro-system_b.img", md5 = "6e3b2107e37be3dbccc203ac79cb0f33", size = 1610612736 },
+  { upstream = "S6-1-pro-ro-boot_b.img", local = "S6-1-pro-ro-boot_b.img", md5 = "3f85a6da16fd0ec8a1afb67a5436f264", size = 16777216 },
+]

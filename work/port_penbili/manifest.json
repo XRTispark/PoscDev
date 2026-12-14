@@ -1,0 +1,56 @@
+{
+  "appName": "PenBili",
+  "version": "2.3.0",
+  "appid": "8002026091900004",
+  "icon": "app_icon.png",
+  "quickjs": {
+    "version": "20200705",
+    "bigNum": false
+  },
+  "cert": {
+    "app.js.bin": {
+      "size": 1140,
+      "md5": "6fbc63c4ee65ae4c7445b82055a7822f"
+    },
+    "app_icon.png": {
+      "size": 4939,
+      "md5": "f6d6bff7997bbba1e4925d225bba0236"
+    },
+    "base-page-dca68d51.js.bin": {
+      "size": 2171,
+      "md5": "83520723c579e188dc207c081a793336"
+    },
+    "diag.js.bin": {
+      "size": 13542,
+      "md5": "e13b6ecb8d12a8c932b1863bc2bfc1be"
+    },
+    "index.js.bin": {
+      "size": 86150,
+      "md5": "1cdeb990b83e58a49d0443bc84ed2570"
+    },
+    "libs/arm-coco/libjsapi_httpjson.so": {
+      "size": 15072,
+      "md5": "d1b6efb6c3993841a5d5b84aad4de687"
+    },
+    "libs/arm-coco/libjsapi_player.so": {
+      "size": 39868,
+      "md5": "04ab91a19f86ec145ecac4a4c99fac16"
+    },
+    "libs/libjsapi_httpjson_1029717893.so": {
+      "size": 21232,
+      "md5": "b7f448a9ab9819e65154149655e2638f"
+    },
+    "libs/libjsapi_player_1029717893.so": {
+      "size": 45936,
+      "md5": "aee4aeddeb71a3c4d50d283a14c4183e"
+    },
+    "player-13790b74.js.bin": {
+      "size": 31345,
+      "md5": "2086e8ea7dec02ad18b98a60f4ec8d10"
+    },
+    "libs/libjsapi_lolivideo.so": {
+      "size": 10366516,
+      "md5": "365c27f069f6beee1fddb377403a2e63"
+    }
+  }
+}

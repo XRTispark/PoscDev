@@ -1,0 +1,144 @@
+--- 64hex (atom 324) ---
+   320 screenFromTable
+   321 screenFromSignal
+   322 pickViewPort
+   323 onDestroy
+   324 c7b5a71c778f0ac2b1723c4b0b108137d417e81baf03abcd63089dca09229581
+   325 timer
+   326 t0
+   327 /userdisk/randompic/update
+   328 https://118-178-110-79.sslip.io
+--- appid-1off (atom 330) ---
+   326 t0
+   327 /userdisk/randompic/update
+   328 https://118-178-110-79.sslip.io
+   329 http://118.178.110.79:8443
+   330 8001793430496590
+   331 data
+   332 logLabel
+   333 logBtnStyle
+   334 searchResultsTitle
+--- update dir (atom 327) ---
+   323 onDestroy
+   324 c7b5a71c778f0ac2b1723c4b0b108137d417e81baf03abcd63089dca09229581
+   325 timer
+   326 t0
+   327 /userdisk/randompic/update
+   328 https://118-178-110-79.sslip.io
+   329 http://118.178.110.79:8443
+   330 8001793430496590
+   331 data
+--- sslip (atom 328) ---
+   324 c7b5a71c778f0ac2b1723c4b0b108137d417e81baf03abcd63089dca09229581
+   325 timer
+   326 t0
+   327 /userdisk/randompic/update
+   328 https://118-178-110-79.sslip.io
+   329 http://118.178.110.79:8443
+   330 8001793430496590
+   331 data
+   332 logLabel
+--- ip:8443 (atom 329) ---
+   325 timer
+   326 t0
+   327 /userdisk/randompic/update
+   328 https://118-178-110-79.sslip.io
+   329 http://118.178.110.79:8443
+   330 8001793430496590
+   331 data
+   332 logLabel
+   333 logBtnStyle
+--- pixiv yuki (atom 144) ---
+   140 id
+   141 Pixiv Yuki
+   142 随机 Pixiv 插画（含作品信息）
+   143 desc
+   144 https://pixiv.yuki.sh/api/recommend
+   145 endpoint
+   146 type
+   147 key
+   148 返回类型
+--- save root (atom 925) ---
+   921 fileExists
+   922 exists
+   923 favorite
+   924 picture
+   925 /userdisk/randompic
+   926 [RP] 相册目录都不可用，改存 
+   927 /randompic
+   928 [RP] save root 
+   929  = 
+--- inbox (atom 306) ---
+   302 /userdisk/Screenshots
+   303 /userdisk/Shots
+   304 /userdisk/Favorite
+   305 /userdisk/favorite
+   306 /userdisk/FileShare/inbox
+   307 /userdisk/randompic/cache
+   308 console
+   309 warn
+   310 [RP] EVAL app.js compat=1
+--- Pictures (atom 293) ---
+   289 http://api.btstu.cn/sjbz/?lx=fengjing
+   290 http://api.btstu.cn/sjbz/?lx=pc
+   291 https://picsum.photos/2040/400
+   292 none
+   293 /userdisk/Pictures
+   294 /userdisk/Picture
+   295 /userdisk/picture
+   296 /userdisk/DCIM
+   297 /userdisk/DCIM/Camera
+--- cfg_search (atom 1725) ---
+  1721 /install.log
+  1722 [RP] update install pid=
+  1723 安装启动失败 rc=
+  1724 Bing 壁纸
+  1725 cfg_search
+  1726 Bing 已开启避免重复
+  1727 Bing 已关闭避免重复
+  1728 GIF 文件异常
+  1729 [RP] gif local play 
+--- updates url (atom 1672) ---
+  1668 000
+  1669 penguard
+  1670 [RP] native guard=
+  1671 [RP] native guard missing 
+  1672 /api/updates/8001793430496591/latest.json
+  1673 _base
+  1674 rp_upd_skip
+  1675 已稍后提醒更新
+  1676 working
+
+=== stats ===
+zip entries: 90 ; libs: 87 ; atoms: 1858 ; app.js.bin: 131816 B
+atoms with CJK: 374 (20.1%)
+url atoms: 29
+  http
+  http-app
+  http://118.178.110.79:8443
+  http://118.178.110.79:8443/api/logs
+  http://api.btstu.cn/sjbz/?lx=dongman
+  http://api.btstu.cn/sjbz/?lx=fengjing
+  http://api.btstu.cn/sjbz/?lx=moe
+  http://api.btstu.cn/sjbz/?lx=pc
+  https
+  https:
+  https://
+  https://118-178-110-79.sslip.io
+  https://api.mtyqx.cn/api/random.php
+  https://api.otakugifs.xyz/gif?reaction=
+  https://api.paugram.com/wallpaper/
+  https://api.thecatapi.com/v1/images/search?limit=1&mime_types=gif&_t=
+  https://cn.bing.com/
+  https://cn.bing.com/images/async?q=
+  https://example.com/random.jpg
+  https://image.so.com/j?q=
+  https://img.xjh.me/random_img.php?type=bg&ctype=acg&return=302
+  https://nekos.life/api/v2/img/
+  https://picsum.photos/2040/400
+  https://pixiv.yuki.sh/api/recommend
+  https://safebooru.org/index.php?page=dapi&s=post&q=index&tags=
+  https://www.bing.com
+  https://www.bing.com/HPImageArchive.aspx
+  https://www.bing.com/th?
+  https://www.dmoe.cc/random.php

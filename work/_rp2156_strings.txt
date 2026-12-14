@@ -1,0 +1,1413 @@
+000004	app.js
+000318	trigger
+000326	setTimeout
+000337	setInterval
+000349	clearTimeout
+000362	clearInterval
+000376	release
+000384	sleep
+000390	onLoad
+000397	onNewOptions
+000410	onShow
+000417	onHide
+000424	onUnload(beforeVueInstantiate
+000454	yuki
+000459	icatw
+000465	bing
+000470	search
+000481	custom
+000491	Pixiv Yuki%
+000526	+T\O
+000539	descFhttps://pixiv.yuki.sh/api/recommend
+000580	endpoint
+000589	type
+000607	label
+000613	select
+000630	penc
+000635	json
+000653	options
+000661	size
+000667	VGr:\
+000680	regular
+000693	small
+000704	original
+000747	placeholder
+000772	hint
+000777	i.pixiv.re
+000788	fields
+000836	|https://img.xjh.me/random_img.php?type=bg&ctype=acg&return=302
+000900	direct
+000908	VGreg
+000925	xjh ACG
+000933	xjh-acg
+000941	paugram
+000964	dmoe
+000986	mtyqx
+001003	btstu-dm
+001023	btstu-moe
+001044	btstu-fj
+001064	btstu-pc
+001087	Ddq_
+001092	picsum)GW:N
+001197	Phttps://www.bing.com/HPImageArchive.aspx
+001265	random
+001299	MQ;`/f
+001313	d"}-sQ.
+001356	N!kCQ
+001391	N!kCQ
+001401	safebooru
+001412	SZPsQ.
+001475	N!kCQ
+001481	d"}(u
+001496	zz<h
+001505	view
+001510	U\:y
+001528	grid
+001533	US _n
+001542	single
+001555	>f:y
+001595	+s+s 
+001606	N!kCQ
+001643	N!kCQ
+001656	NsQ.
+001679	V'Yuzz
+001730	(u-N
+001745	N!kCQ(u
+001775	N!kCQ
+001798	nekos:hug
+001825	nekos:cuddle
+001855	nekos:kiss
+001878	reSb
+001883	nekos:slap
+001911	nekos:feed
+001939	nekos:smug
+001962	xdxd
+001967	otaku:pat
+001994	otaku:tickle
+002019	%cKb
+002024	otaku:wave
+002052	otaku:dance
+002081	otaku:happy
+002110	otaku:blush
+002137	otaku:cry
+002164	otaku:sleep
+002193	otaku:clap
+002221	otaku:laugh
+002250	otaku:smile
+002279	otaku:thumbsup
+002306	(w<w
+002311	otaku:wink
+002322	+s+s
+002327	catmeg
+002415	GW:N 
+002472	VGr0W@W
+002502	<https://example.com/random.jpg7
+002556	0W@W
+002589	bust
+002634	0Dhttps://api.paugram.com/wallpaper/<https://www.dmoe.cc/random.phpFhttps://api.mtyqx.cn/api/random.phpHhttp://api.btstu.cn/sjbz/?lx=dongman@http://api.btstu.cn/sjbz/?lx=moeJhttp://api.btstu.cn/sjbz/?lx=fengjing>http://api.btstu.cn/sjbz/?lx=pc<https://picsum.photos/2040/400
+002909	none$/userdisk/Pictures"/userdisk/Picture"/userdisk/picture
+002969	/userdisk/DCIM*/userdisk/DCIM/Camera /userdisk/Camera
+003023	/userdisk/Photo /userdisk/Photos:/userdisk/Picture/Screenshots*/userdisk/Screenshots
+003108	/userdisk/Shots$/userdisk/Favorite$/userdisk/favorite2/userdisk/FileShare/inbox2/userdisk/randompic/cache
+003214	console
+003222	warn2[RP] EVAL app.js compat=1*requestAnimationFrame(cancelAnimationFrame
+003296	window
+003307	production
+003318	NODE_ENV
+003331	process
+003339	onLaunch
+003348	screenFromTable screenFromSignal
+003381	pickViewPort
+003394	onDestroy
+003405	c7b5a71c778f0ac2b1723c4b0b108137d417e81baf03abcd63089dca09229581
+003470	timer
+003476	t04/userdisk/randompic/update>https://118-178-110-79.sslip.io4http://118.178.110.79:8443 8001793430496590
+003582	data
+003587	logLabel
+003596	logBtnStyle$searchResultsTitle
+003627	searchSaveTitle
+003643	searchSaveHint
+003658	fsStatusText
+003671	searchCellSize&searchGridCellStyle*searchGridScrollStyle(searchSaveModalStyle(searchSavePanelStyle
+003770	updModalStyle
+003784	updPanelStyle
+003798	rootStyle
+003808	fsLayerStyle
+003821	bodyStyle
+003831	leftStyle
+003841	stageStyle
+003852	settingsStyle&settingsFieldsStyle
+003886	mainMetaH
+003896	mainActionH
+003908	mainImgH
+003917	imgBoxStyle
+003929	fieldsStyle
+003941	imgStyle
+003950	waitStyle
+003960	fsStageStyle
+003973	waitText
+003982	saveDirName
+003994	logTitle
+004003	logMessage
+004014	metaLine
+004023	noticeLines
+004035	fsZoomText
+004046	fsCanIn
+004054	fsCanOut
+004063	fsCanvasStyle
+004077	computed
+004086	created
+004094	beforeDestroy
+004108	showDiag
+004117	closeDiag
+004127	detectP5
+004136	selfCheck
+004146	loadAll
+004154	persist
+004162	saveCustom
+004173	applySource
+004185	loadDur
+004193	switchSource
+004206	shortName
+004216	tabClass
+004225	optClass
+004234	optTextClass
+004247	pickOption
+004258	editField
+004268	startWait
+004278	stopWait
+004287	recordDur
+004297	fullFileUsable
+004312	upgradeToBig
+004325	maybeStopWait
+004339	fetchImage
+004350	customHost
+004361	failCustom
+004372	showCustomLocal
+004388	loadCustom2fetchCustomPageCandidates*startCustomCandidates$tryCustomCandidate"recoverCustomPage
+004484	fetchPhotoUrls
+004499	fetchGifUrls
+004512	searchKeyFor$applySearchResults
+004544	loadSearchImage
+004560	showSearchUrl pickSearchResult$closeSearchResults*loadMoreSearchResults searchThumbError isSearchSelected
+004666	onSearchCell toggleSearchMode
+004696	selectAllSearch
+004712	startBatchSave
+004727	askSearchSave cancelSearchSave
+004758	batchSaveName
+004772	doSearchSave
+004785	loadGifSearch
+004799	failSearch
+004810	waitForPaint
+004823	onImgLoad
+004833	onImgError
+004844	toggleSaveDir
+004858	noop
+004863	toggleSettings
+004878	toggleActions
+004892	askUploadLog
+004905	logErrorText
+004918	closeLogDialog
+004933	ensureInstallId
+004949	doUploadLog
+004961	uploadLogHttp
+004975	updHttp
+004983	ensureUpdGuard
+004998	fetchLatest
+005010	skipped
+005018	updateLater
+005030	checkUpdate
+005042	maybeDiag
+005052	updateStart
+005064	downloadUpdate
+005079	waitFile
+005088	installUpdate
+005102	bingToday
+005112	searchMoreBing$toggleBingNoRepeat
+005146	showHelp
+005155	closeHelp downloadGifLocal
+005182	showRemoteBig
+005196	openFullscreen
+005211	onFsImgLoad
+005223	onFsImgError
+005236	closeFullscreen
+005252	onStageClick
+005265	stopFsAnim
+005276	clampFs
+005284	animateFs
+005294	zoomIn
+005301	zoomOut
+005309	zoomReset
+005319	onFsTouchStart
+005334	onFsTouchMove
+005348	onFsTouchEnd"currentSearchItem
+005379	download
+005388	saveViaLocal
+005401	saveFrom
+005410	saveAskNow
+005421	saveAskWait
+005433	saveAskCancel
+005447	methods
+005455	_withStripped
+005469	render
+005476	staticRenderFns
+005492	_compiled
+005502	data-v-1badc801
+005518	_scopeId
+005527	themes
+005534	assign
+005541	16px
+005546	fontSize
+005555	#34495e
+005563	color
+005569	text
+005574	center
+005581	justifyContent
+005596	alignItems
+005607	wrapper
+005615	marginTop
+005629	marginRight
+005641	marginBottom
+005654	marginLeft
+005665	paddingTop
+005680	paddingRight
+005693	paddingBottom
+005707	paddingLeft
+005719	15px
+005724	#727272
+005732	borderRadius&0px 0px 5px #646566 boxShadow:active
+005782	flex
+005787	40px
+005792	height
+005803	100%
+005808	width
+005814	240px
+005820	column
+005827	flexDirection
+005841	#ffffff
+005849	backgroundColor
+005865	hidden
+005872	overflow
+005881	root
+005886	44px
+005895	1px"borderBottomWidth
+005917	#d9d9de"borderBottomColor
+005943	relative
+005952	position
+005961	topbar
+005972	flexShrink
+005983	upd-top
+005991	12px
+005996	#111114
+006004	upd-top-text
+006017	72px
+006022	rgba(0,0,0,0)
+006036	log-btn
+006044	11px
+006049	#6f7078
+006057	lines
+006063	log-btn-text
+006076	76px
+006081	18px
+006086	#17171a
+006094	bold
+006099	fontWeight
+006110	14px
+006115	ellipsis
+006124	textOverflow
+006137	title
+006143	tabs
+006160	tabOn
+006166	tabOff
+006173	tab-text
+006182	196px
+006188	body
+006193	#f0f0f2
+006201	stage
+006207	img-box
+006215	absolute
+006224	left
+006233	zIndex
+006240	search-results
+006255	30px
+006260	10px&search-results-head
+006285	13px(search-results-title
+006311	64px
+006316	26px&search-results-more0search-results-more-text
+006366	56px(search-results-close2search-results-close-text
+006418	140px*search-results-scroll$search-results-row
+006465	112px
+006471	search-cell
+006483	search-thumb
+006496	right
+006502	bottom
+006509	rgba(0,0,0,0.5)
+006525	search-cell-no
+006540	borderWidth
+006552	borderColor
+006564	search-cell-on
+006579	search-cell-gif
+006595	22px"search-cell-check,search-cell-check-text
+006645	20px
+006650	img-notice
+006661	lineHeight
+006672	textAlign
+006682	notice-line
+006694	img-placeholder
+006710	58px
+006715	loading-text
+006728	24px
+006733	borderTopWidth
+006748	borderTopColor
+006763	meta-row
+006776	maxWidth
+006785	meta-status
+006797	meta-text
+006807	flex-end
+006816	expand-bar
+006827	expand-btn
+006838	expand-btn-text
+006854	34px,rgba(255,255,255,0.94)
+006882	wait-wrap
+006896	wait-text
+006914	borderLeftWidth
+006930	borderLeftColor
+006946	settings-panel
+006961	space-between
+006975	settings-head
+006989	60px
+006994	settings-title
+007009	settings-close&settings-close-text
+007044	132px
+007050	field-row
+007060	field-label
+007072	wrap
+007077	flexWrap
+007086	select-box
+007101	optOn
+007107	optOff
+007114	optTextOn
+007124	optTextOff
+007135	bing-repeat-row
+007151	36px bing-repeat-pill
+007173	bing-repeat-on bing-search-pill
+007205	bing-repeat-off bing-repeat-text&bing-repeat-text-on(bing-repeat-text-off
+007279	solid
+007285	borderStyle
+007297	input-box
+007307	input-value
+007323	52px
+007331	actions
+007339	btn-main
+007348	btn-settings
+007361	btn-collapse"collapse-btn-text
+007392	btn-sub
+007400	btn-text
+007409	btn-text-on
+007421	help-btn
+007430	help-q
+007437	28px
+007442	diag-badge
+007453	diag-badge-warn
+007469	#a83232
+007477	diag-badge-err
+007492	diag-badge-text
+007512	214px
+007518	diag-modal
+007529	diag-panel
+007540	97.2%
+007546	diag-title
+007557	126px
+007563	diag-body
+007573	diag-line
+007583	diagP
+007589	diagWarn
+007598	diagErr
+007606	diag-actions
+007619	190px
+007625	diag-close
+007636	diag-close-text
+007652	88.2%
+007658	210px
+007664	help-modal
+007675	help-panel
+007686	97.3%
+007692	17px
+007697	help-title
+007708	help-body
+007718	help-line
+007728	helpP
+007734	200px
+007740	alignSelf
+007750	help-close
+007761	help-close-text
+007781	110px
+007787	ask-modal
+007797	ask-panel
+007811	ask-title
+007821	ask-row
+007829	ask-btn
+007837	ask-main
+007846	ask-wait
+007855	ask-cancel
+007866	ask-text
+007875	ask-text-on
+007887	150px
+007893	log-modal
+007903	upd-modal
+007913	upd-panel
+007923	upd-title
+007933	upd-line
+007942	upd-strong
+007953	upd-notes
+007963	upd-row
+007975	upd-btn
+007983	upd-primary
+007995	upd-btn-text
+008008	upd-btn-text-on
+008024	180px"search-save-panel"search-save-modal
+008066	log-panel
+008076	log-msg fullscreen-layer
+008101	fs-bar
+008112	fs-zoom-text
+008129	fs-status-text
+008144	fs-btns
+008152	fs-btn
+008159	fs-btn-on
+008169	fs-btn-off
+008180	fs-btn-reset
+008193	fs-btn-save fs-btn-save-text
+008222	fs-btn-close
+008235	fs-btn-text
+008247	fs-stage
+008256	fs-canvas
+008266	fullscreen-img
+008281	style2src/pages/index/index.vue
+008313	__file*pages/index/index.vue
+008342	pages
+008348	almond_platform
+008364	apollo_platform
+008380	cherry_platform
+008396	coco_platform
+008410	d2_platform
+008422	d3_platform
+008434	exam_platform
+008448	hermes_platform(hermes_plus_platform
+008485	kiwi_platform
+008499	mango_platform
+008514	melon_platform
+008529	olive_platform
+008544	orange_platform
+008560	p6_platform
+008572	peach_platform
+008587	pear_platform$pineapple_platform
+008620	plum_platform popcorn_platform
+008651	x3s_platform
+008664	y02_1_platform
+008679	y02_platform
+008692	y03_platform
+008705	y05_platform
+008718	y06_platform
+008731	y07_platform
+008744	y08_platform
+008757	y09_platform
+008770	y09p_platform
+008784	y11_platform
+008797	y24_platform
+008810	addDesktop
+008821	props
+008827	styles
+008834	lessPaths
+008850	alias"randompic-harmony
+008874	2.15.6
+008881	version isSingleJsBundle
+008906	$falcon
+008914	__AppClazz&__loadModuleDefault
+008945	__pages
+008953	Page
+008958	falconOnTokens
+008973	timeoutTokens
+008987	intervalTokens
+009002	push
+009007	eventMap
+009020	findIndex
+009030	callback
+009039	clear
+009045	$root
+009051	$workspace
+009062	$appid
+009069	trim
+009074	too-long
+009083	test
+009088	space
+009094	scheme
+009101	empty
+009107	indexOf
+009123	now2https://image.so.com/j?q=$encodeURIComponent
+009172	&pn=0&rn=30&_t=|https://safebooru.org/index.php?page=dapi&s=post&q=index&tags=
+009251	filter
+009260	&limit=20&pid=
+009275	floor
+009281	&json=1&_t=Fhttps://cn.bing.com/images/async?q=
+009329	&first=.&count=35&mmasync=1&_t=
+009361	?format=js&idx=$&n=1&mkt=zh-CN&_t=
+009396	+animated
+009406	parseInt
+009415	page
+009420	 gif
+009427	nekos:
+009434	slice
+009441	https://api.thecatapi.com/v1/images/search?limit=1&mime_types=gif&_t=
+009515	otakuNhttps://api.otakugifs.xyz/gif?reaction=
+009561	&_t=<https://nekos.life/api/v2/img/
+009597	?_t=
+009604	unshift
+009612	type=json
+009622	replace
+009630	https://
+009641	c/540x540_70/
+009655	_400x240.jpg
+009668	match
+009674	jpeg
+009679	toLowerCase
+009695	randompic_
+009706	getFullYear
+009718	getMonth
+009727	getDate
+009735	getHours
+009744	getMinutes
+009755	getSeconds
+009768	Global
+009778	mkdir
+009784	race
+009789	import-timeout&[RP] compat no fs: .[RP] compat no global: 
+009848	+global
+009860	[RP] MOD fs=
+009873	 global=
+009882	 level=
+009901	 @@ 
+009906	[RP] ERR 
+009916	shift
+009922	jsapi
+009928	http
+009933	storage([RP] BOOT ok compat=
+009962	probe
+009968	 fs=
+009973	 GlobalCtor=
+009986	 falcon=
+009995	 jsapi=
+010003	 storage=
+010013	 http=
+010020	 tag=*[RP] BOOT probe FAIL 
+010048	readdir
+010056	isArray
+010064	path
+010069	charAt
+010076	fileExists
+010087	exists
+010094	favorite
+010103	picture&/userdisk/randompic#[
+010159	9eX[ 
+010166	/randompic
+010177	[RP] save root 
+010197	readFile
+010210	charCodeAt
+010221	getStorage
+010232	error
+010238	parse
+010244	setStorage
+010255	stringify
+010265	startTextEdit
+010282	self>[RP] compat no textEditFinished6[RP] registerTextEdit FAIL 
+010349	"text" textEditFinished(apolloTextEditClosed
+010394	some
+010399	[RP] ime sig 
+010413	 uuidHit=
+010423	 n=([RP] ime empty args=
+010448	 types=
+010456	,&getOwnPropertyNames
+010478	forEach"[RP] ime signals 
+010507	call
+010512	no-fs
+010518	readdir-fail
+010531	bad-list
+010545	round
+010551	sort
+010556	request
+010564	no-http-request
+010584	method
+010591	timeout 
+010603	result
+010610	[RP] json 
+010621	ms len=
+010633	 head=
+010642	not-json 
+010652	throw 
+010659	[RP] text 
+010670	 truncated
+010681	truncated
+010691	downloadFile
+010704	no-downloadFile
+010720	savePath6[RP] dl timeout but landed 
+010757	B -> 
+010763	landed1[
+010819	 -> 
+010829	c1Y%
+010837	t(timeout-and-growing 
+010860	no-path 
+010869	empty-file 0[RP] dl path unverified 
+010906	[object 
+010917	html-or-json 
+010931	RIFF
+010936	WEBP
+010941	webp 
+010947	[RP] dl 
+010956	ms -> 
+010967	}T-N
+010986	stat
+010991	filePath
+011000	no-path&downloadFileNoCache
+011028	no-copy-api
+011040	src-size-
+011050	file:// fallback-no-path
+011075	rename
+011082	[RP] cp %m
+011111	*g!h
+011139	N&{ 
+011153	 dst=
+011159	size 
+011178	NX[(W
+011197	[RP]
+011202	isFinite
+011211	min$currentScreenWidth&currentScreenHeight
+011254	deviceWidth
+011266	deviceHeight
+011279	canvasW
+011287	canvasH
+011295	framebufferH
+011308	screenW
+011316	screenH
+011324	visibleH
+011333	screenInferred
+011348	pageH
+011354	viewPort
+011363	isPortrait
+011374	App$app.onLaunch.super$bootProbe.onLaunch
+011416	__rpViewPort
+011429	setViewPort&__rpViewPortApplied$[RP] viewport set 
+011480	 applied=.useDefaultBasePageClass6app.useDefaultBasePageClass
+011542	systemInfo
+011553	SystemInfo
+011564	deviceModel
+011576	model
+011582	product
+011594	deviceName
+011605	toUpperCase
+011621	ALMOND
+011632	CHERRY
+011650	POPCORN
+011684	CV182
+011690	custom=
+011698	 dev=
+011704	env.custom
+011715	env.device
+011726	getSystemInfo
+011740	screenWidth
+011752	windowWidth
+011764	screenHeight
+011777	windowHeight
+011790	systemInfo()
+011803	systemInfo.prop
+011819	table
+011825	canvas-portrait
+011841	canvas-strip
+011854	device-portrait
+011870	device-strip
+011883	__rpScreen$__rpScreenInferred [RP] screen src=
+011933	)&[RP] viewport calc 
+011955	 ratio=
+011963	toFixed
+011971	 inferred=
+011982	[RP] reject 
+011995	app.onShow
+012006	app.onHide
+012017	app.onDestroy
+012039	fromCharCode
+012057	https:
+012064	lastIndexOf
+012079	<!doctype
+012089	<html
+012095	<head
+012101	<meta
+012107	html
+012112	other
+012118	data:
+012124	javascript:
+012136	score
+012146	[object Array]
+012161	hasOwnProperty
+012176	json:
+012182	json:value
+012193	text-url
+012202	href
+012207	property
+012216	content
+012224	og:image
+012233	og:image:url&og:image:secure_url
+012266	twitter:image"twitter:image:src
+012302	image_src
+012312	preload
+012320	image
+012326	link:
+012332	data-src
+012341	img:data-src
+012354	data-original"img:data-original
+012386	data-lazy-src"img:data-lazy-src
+012418	data-actualsrc$img:data-actualsrc
+012452	data-srcset
+012464	img:data-srcset
+012480	srcset
+012487	img:srcset
+012498	img:src
+012506	source:srcset
+012520	css:background(https://cn.bing.com/
+012556	thumb
+012562	thumb2
+012569	orig0https://www.bing.com/th?
+012599	$1$w=2040&h=1136&rs=1
+012621	/sdr/_240_/
+012633	/sdr/_1020_/
+012646	murl
+012651	bing:murl
+012661	turl
+012666	mediaurl
+012675	bing:mediaurl
+012689	display
+012697	sample_url
+012708	file_url
+012717	preview_url
+012729	changedTouches
+012744	touches
+012752	screenX
+012760	pageX
+012766	screenY
+012774	pageY
+012780	sourceIds
+012790	curSource
+012800	cfgMap
+012807	curCfg
+012814	imgUrl
+012821	imgMeta
+012850	imgHint
+012858	loading
+012866	busy
+012871	diagShow
+012880	diagLevel
+012890	devModel
+012899	p5Mode
+012906	viewPortW
+012916	diagBadge
+012926	diagLines
+012936	appVer
+012943	customUrl
+012953	customCands
+012965	customPos
+012975	customPageTried
+012991	customGen
+013001	customKey
+013011	customArmed
+013023	bingIdx
+013031	bingSeen
+013040	bingSeenDay
+013052	bingNoRepeat
+013065	searchResults searchAllResults
+013096	searchMoreRound
+013112	searchKey"searchResultsShow
+013140	searchIndex
+013152	searchHost
+013163	searchQ
+013171	searchMoreBusy
+013186	searchIsGif
+013198	searchSource searchPreviewUrl
+013228	searchAltTried
+013243	gifDownloading
+013258	gifDownloadUrl
+013273	fsMsg searchSelectMode
+013296	searchSelected
+013311	searchSaveAsk
+013325	searchSaveMode
+013340	searchSaveItems
+013356	searchSaveBusy$searchSaveProgress
+013390	remoteUrl
+013400	bigUrl
+013407	bigPath
+013415	thumbPath
+013425	localMs
+013433	fallbackUrl
+013445	fellBack
+013454	imgKey
+013461	waiting
+013469	waitSec
+013477	durHist
+013485	durBigHist
+013496	etaMs
+013502	helpShow
+013511	clscJ
+013525	penc
+013570	Q>f:y
+013628	chMO
+013655	N>f:y
+013669	NekI{
+013677	0=$N
+013690	O>f:y
+013707	:S+R
+013712	S(W"
+013717	/f&THQ
+013730	Q>e'Y"
+013747	e8^(u
+013764	penc
+013789	_>e'Y
+013864	helpLines
+013874	upgrading
+013884	bigShown
+013893	pendingThumb
+013906	pendingBig
+013917	saveAsk
+013925	saveAfterBig
+013938	saveDir
+013946	fullscreen
+013957	settingsShow
+013970	logConfirm
+013981	logBusy
+013989	logResult
+013999	logError
+014008	logMode
+014016	updOn
+014022	updBusy
+014030	updForced
+014040	updVer
+014047	updNotes
+014056	updMsg
+014067	updState
+014076	updProgress
+014088	upInfo
+014095	upPath actionsCollapsed
+014119	fsScale
+014135	fsTimer
+014143	fsDrag
+014150	fsSuppress
+014161	editingKey
+014194	OX[-N.
+014335	batch
+014346	OX[ 
+014378	VGr')
+014387	V/fY
+014471	]I{ 
+014533	ck(W
+014562	N O1Y%
+014609	ck(W
+014658	N O 
+014664	upload_bytes
+014684	RhV 
+014690	stored_bytes
+014749	N O:g
+014764	O\U^/
+014811	N+TgqGr
+014860	notice
+014869	translate(
+014880	px, 
+014885	px) scale(
+014896	transform
+014906	center center
+014920	transformOrigin2[RP] BUILD=2.15.6 created
+014962	bootProbe.index"[RP] page canvas=
+014996	 screen=
+015005	 visible=
+015015	 vp=
+015020	 pageH=
+015028	 p5=
+015033	 portrait=
+015044	guardMethods
+015057	onAppError
+015068	keys
+015073	$options
+015082	__rpGuarded
+015097	_rpDead
+015124	V [RP] prune boot 
+015143	prune boot
+015154	OVERHEAD_P51
+015167	Hr,g 
+015180	,g:g
+015189	O\U^ 
+015215	S,g:g:
+015232	!jWW
+015297	0Q,g:g:
+015323	!jWW
+015372	nck8^
+015378	01X[
+015458	b,gu
+015562	[RP] SELF v=
+015575	level
+015581	cfg_custom
+015592	cfg_custom_prev
+015608	cfg_
+015613	save_dir
+015622	bing_idx
+015631	isNaN
+015637	bing_seen_day
+015651	bing_seen
+015664	bing_no_repeat,[RP] cfg custom saved :[RP] cfg custom save fail ok=
+015732	 same=
+015742	[INM
+015764	dur_
+015769	durbig_$[RP] prune switch 
+015796	Yuki
+015801	Gateway
+015809	Bing
+015821	tab tabOn
+015831	tab tabOff
+015842	opt optOn
+015852	opt optOff
+015910	d"}sQ.
+015927	allowUrl
+015936	maxlength
+015946	inputType
+015956	allowText9,g:g
+016011	RbcvQ
+016023	find8[RP] compat no startTextEdit
+016057	ZhCnPreferred
+016073	S_MR
+016085	enterButtonText
+016101	ZhCNPreferred0[RP] startTextEdit FAIL 
+016162	ck(W
+016191	ck(W
+016213	1ck(W
+016233	V'Y 
+016296	V0[RP] big rejected bytes=
+016358	[RP] big ready 
+016413	~>e'Y
+016479	[RP] big fail 
+016494	[RP] prune 
+016521	&[RP] search rotate 3
+016544	HQkX
+016639	0W@W&[RP] custom rotate 
+016666	HQ(W
+016681	d"}sQ.
+016714	N!kCQ
+016720	d"}(u
+016770	VGr.
+016780	[RP] direct 
+016795	Bl-N.
+016806	[RP] fetch try
+016823	Blba
+016844	Bl1Y%
+016905	Sbc 
+016950	VGr0W@W
+016972	author
+016990	PID:
+016995	tags
+017001	h~{:
+017007	  'G
+017068	V1\/fte _
+017102	[RP] thumb 
+017114	 big=
+017165	te _
+017202	VGr:\
+017269	VGr:\
+017309	0R,g:g
+017322	9e(u(W
+017329	~0W@W>f:y&[RP] thumb dl fail 
+017369	$[RP] prune direct 
+017389	urls
+017394	original_url
+017407	user
+017412	account
+017420	images
+017427	urlbase(https://www.bing.com
+017456	_1920x1080.jpg
+017471	copyright7/e
+017515	,g2n
+017534	V([RP] custom too big 
+017581	N*N0W@W
+017592	[IN:
+017597	$[RP] prune custom 
+017617	[RP] custom dl ([RP] custom content=
+017654	 bytes=
+017675	l~b0R
+017681	S>f:y
+017689	VGr([RP] custom dl fail 
+017745	,g:g
+017764	9e(u(W
+017771	~0W@W,[RP] custom page fail ,[RP] custom page kind=
+017823	 len=
+017829	 cand=
+017840	-N~b0R 
+017854	V$[RP] custom cands 
+017882	l~b0R
+017888	S>f:y
+017946	V [RP] custom try ,[RP] custom cand fail 6[RP] custom cand too small 2[RP] custom cand too big 
+018069	"[RP] custom show  [RP] prune cand 
+018118	VGr.
+018136	2[RP] custom recover page 
+018179	Ddq_
+018197	*[RP] search bing len=
+018220	 urls=
+018227	[RP] search 
+018240	 ok=
+018245	list
+018250	imgtype
+018258	JPEG
+018271	https
+018277	imgkey
+018284	360:
+018289	_thumb
+018296	_thumb_bak [RP] gif search 
+018324	 more
+018330	photo:
+018337	gif:
+018343	d0R 
+018360	bing.com
+018369	so.com
+018376	safebooru.org
+018406	 q=-3
+018429	]9e(u 
+018464	S>f:y
+018477	d"}:
+018552	~>f:y 
+018579	S~b0R 
+018639	N!kCQ
+018651	bbc*NsQ.
+018688	bbc*NsQ.
+018699	,[RP] search thumb alt .[RP] search thumb full 
+018774	ck(W
+018811	OX[1Y%
+018835	full
+018848	OX[ 
+018853	*[RP] batch save fail 
+018879	OX[ 
+018893	"[RP] prune batch 
+018913	d"} 
+018947	S>f:y
+018967	V?bc*NsQ.
+018982	N!kCQ
+019031	Gbc*NsQ.
+019045	N!kCQ
+019051	d"}(u
+019110	V-N& 
+019154	R>f:y
+019161	([RP] paint-slow 20s 
+019183	[RP] @load 
+019195	[RP] @error 
+019211	V>f:y1Y%
+019236	V1Y%
+019255	@[RP] custom stale @error ignored
+019291	 _>f:y
+019308	N _"[RP] custom next 
+019331	VGr>f:y1Y%
+019357	>f:y
+019409	S>f:y
+019441	VGr/f 
+019464	,g2n
+019469	g<[RP] search grid error ignored [RP] search alt 
+019530	V>f:y1Y%
+019541	9e(u'Y
+019552	 _>f:y1Y%
+019569	N _1G
+019582	d"}0R
+019590	V>f:y1Y%
+019601	bc*NsQ.
+019618	N!k)
+019623	d"}0R
+019631	V>f:y1Y%
+019642	bc*NsQ.
+019659	N!k([RP] fallback small 
+019684	S_MR
+019689	V>f:y1Y%
+019701	]bc8^
+019741	S>f:y
+019759	N!kbc
+019765	N _+
+019786	S>f:y
+019802	N!kbc
+019823	N9SM
+019901	TIMEOUT
+019909	CURL_
+019915	HTTP_000
+019947	NO_TOKEN%,g:g:
+019993	EXEC_SHELL!,g:g
+020037	rp_install_id 0123456789abcdef
+020077	N O-N.
+020089	http-app
+020098	code
+020103	UPLOAD_FAILED,[RP] log upload ok id=
+020140	 mode=
+020152	N O1Y%
+020161	*[RP] log upload FAIL >/userdata/applog/YD_PEN_APP.log*=== RP PROFILE v2 ===
+020238	app=
+020243	 ver=& mode=http-fallback
+020269	model=
+020276	 canvas=
+020285	source=
+020293	 view=
+020300	 search="gif=local update=
+020327	 upd_state=
+020339	last_status= system_log_read= B app_log_lines=<=== SYSTEM LOG TAIL (64KB) ===p=== APP LOG (system log unreadable under fs sandbox) ===([RP] log upload src=
+020495	 mem=
+020501	 body=
+020508	EMPTY_LOG
+020518	NO_HTTP_REQUEST
+020534	X-Log-Token
+020546	X-App
+020552	X-Version
+020562	X-Device>application/json; charset=utf-8
+020603	Content-TypeFhttp://118.178.110.79:8443/api/logs
+020652	POST
+020657	header
+020664	headers
+020672	timeout
+020680	HTTP_THROW
+020691	TIMEOUT_25S
+020703	{}.[RP] log upload stored=2[RP] log upload resp len=
+020756	EMPTY_BODY
+020767	HTTP_
+020773	statusCode
+020788	penguard$[RP] native guard=4[RP] native guard missing R/api/updates/8001793430496591/latest.json
+020885	_base
+020891	rp_upd_skip
+020918	working
+020926	installing
+020937	ck(W
+020959	e1Y%
+020984	eHr,g 
+020992	file"8001793430496591.
+021015	.amr 8001793430496591
+021037	/api/updates/
+021051	notes
+021057	,g!k:N:_6R
+021120	eHr,g 
+021135	e1Y%
+021141	force
+021147	min_version
+021159	minVersion
+021170	diag_seq
+021179	rp_diag_seq&[RP] auto diag seq=
+021211	ready!,g:g
+021250	ck(W
+021267	makeDirs
+021276	copyFile
+021285	copy 
+021300	NX[(W
+021315	md5Hex
+021386	e1Y%
+021394	statPath
+021403	exist
+021409	ck(W
+021434	S*g1\
+021442	,g:g
+021461	ck(W
+021472	^(usS
+021481	/T& 
+021486	runDetached(/usr/bin/miniapp_cli
+021519	install
+021527	/install.log0[RP] update install pid=
+021572	R1Y%
+021601	cfg_search
+021675	_8^([RP] gif local play 
+021718	([RP] gif local fail *[RP] gif local throw 
+021762	[RP] prune gif 
+021799	ck(W
+022000	[te:\
+022015	[RP] fs error 
+022062	V1Y%
+022102	abs [RP] fs drag -> 
+022139	ck(W
+022173	]I{ 
+022232	S,g:goR,g
+022254	OX[1Y%
+022277	[RP] save ok 
+022291	 size=
+022305	Q1Y%
+022313	[RP] save fail 
+022329	 src=
+022335	 remote=
+022344	I{'Y
+022370	$createElement
+022385	_self
+022398	staticClass
+022410	click
+022455	contain
+022463	resize
+022470	attrs
+022476	load
+022500	X[0R:
+022514	d"}-N
+022559	scroller
+022568	horizontal
+022579	scrollDirection
+022604	vertical
+022654	touchstart
+022665	touchmove
+022675	touchend
+022684	touchcancel
+022708	>e'Y
+022723	modal
+022729	floating
+022738	focusable
+022748	,g:g
+022790	penc
+022813	NHN:S+R%'Y
+022830	S0R,g:g
+022844	OX[X[
+022902	eHr,g
+022908	S_MR 
+022936	-N& 
+022945	-N& 
+022965	OX[)
+022985	N O-N& 
+023002	sr4search-cell search-cell-on
+023032	cover
+027007	V3_R
+027015	X3_S
+027023	Z3_T
+027031	\3_U
+027039	i3_a
+027047	k3_b
+038365	 ( ) / / _ _ 
+038390	*^https?:\/\/[^/?#\s]+
+038531	 ' * . 0 ^ ` 
+040680	 ( ) / / _ _ 
+040710	^[0-7]$
+040818	 ( ) / / _ _ 
+041053	0^https?:\/\/[^/]+\/(.+)$
+041204	P^(image\/)?(img-master|img-original|c)\/
+041400	^image\/
+041535	d^(https?:\/\/[^/]+\/)(?:image\/)?(img-master\/.+)$
+041972	\/th\?id=OHR\.
+042046	_1920x1080\.jpg
+042131	_1920x1080\.jpg
+042671	.\.(jpe?g|png|gif|webp)$
+046081	exist
+048152	^https?:\/\/
+048234	&^[0-9a-fA-F-]{14,}$
+048320	^[{[]
+048407	t^(textEditFinished|requestIMAppShow|apolloTextEditClosed)$
+050376	text|edit|input
+051050	\/+$
+052512	 ( ) / / _ _ 
+053253	 ( ) / / _ _ 
+054942	^\uFEFF
+054979	F^<(?:!doctype|html|head|body|\?xml)
+055159	^\{\s*"
+055232	 ( ) / / _ _ 
+055262	^\[\s*[\{\[]
+055340	 ( ) / / _ _ 
+056927	no\s*path
+057004	 ( ) / / _ _ 
+058680	^(\d+)x(\d+)$
+058953	333333
+062770	6\.(jpe?g|png|gif)(?:[?#]|$)
+062924	\.(svg|ico|webp|bmp|tiff?|avif|heic|heif|mp4|webm|css|js|json|html?|xml|pdf)(?:[?#]|$)
+063419	^(image|images|img|pic|pics|picture|photo|cover|thumbnail|thumb|original|originalurl|large|largeurl|medium|regular|small|mini|preview)$
+064106	R^(url|uri|src|source|path|href|imageurl)$
+064530	&#x([0-9a-f]+);
+064671	&#(\d+);
+064793	&quot;
+064844	&#0*39;
+064914	&apos;
+064965	&lt;
+065008	&gt;
+065051	&nbsp;
+065102	&amp;
+065552	^(https?:)
+065630	2^[a-zA-Z][a-zA-Z0-9+.-]*:
+065739	:^(https?:\/\/[^/?#]+)([^?#]*)
+066220	[?#]
+066660	^\uFEFF
+066697	X^<(?:!--|div|body|script|title|link|img|a)\b
+066932	<html[\s>]
+067006	 ( ) / / _ _ 
+067032	<meta[\s>]
+067106	 ( ) / / _ _ 
+067197	 ( ) / / _ _ 
+067223	&^https?:\/\/[^\s]+$
+067350	 ' * . 0 ^ ` 
+067544	([a-zA-Z_:][-a-zA-Z0-9_:.]*)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+))
+067743	 ( ) / / _ _ 
+067807	 ( ) / / _ _ 
+067986	 ' * . 0 ^ ` 
+068295	 ( ) / / _ _ 
+068430	^https?:\/\/
+068653	*^https?:\/\/[^/?#\s]+
+068794	 ' * . 0 ^ ` 
+068870	 ( ) / / _ _ 
+068895	v\b(?:spacer|pixel|blank|transparent|loading)\.(?:gif|png)\b
+069446	^['"]+|['"]+$
+069557	\\\/
+069594	\\+$
+069646	v(?:^|[\/_.-])(?:logo|icon|avatar|sprite|emoji)(?:[\/_.-]|$)
+072170	<base\b[^>]*>
+072260	<script\b[^>]*type\s*=\s*["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>
+072465	 ( ) / / _ _ 
+072529	 ( ) / / _ _ 
+072714	6<script\b[\s\S]*?<\/script>
+072835	2<style\b[\s\S]*?<\/style>
+072949	<meta\b[^>]*>
+073038	<link\b[^>]*>
+073127	<img\b[^>]*>
+073212	<source\b[^>]*>
+073310	background(?:-image)?\s*:\s*url\(\s*(?:\\?['"])?([^)'"]+?)(?:\\?['"])?\s*\)
+073513	 ( ) / / _ _ 
+073577	 ( ) / / _ _ 
+073650	 ( ) / / _ _ 
+073813	 ( ) / / _ _ 
+073843	^\uFEFF
+073946	 ( ) / / _ _ 
+074312	\.(svg|ico|webp|bmp|tiff?|avif|heic|heif|mp4|webm|css|js|json|html?|xml|pdf)(?:[?#]|$)
+074805	6\.(jpe?g|png|gif)(?:[?#]|$)
+075157	^['"]+|['"]+$
+075268	\\\/
+075305	^https?:\/\/
+075387	*^https?:\/\/[^/?#\s]+
+075528	 ' * . 0 ^ ` 
+075604	 ( ) / / _ _ 
+076143	*^https?:\/\/[^/?#\s]+
+076284	 ' * . 0 ^ ` 
+076360	 ( ) / / _ _ 
+076476	^https?:\/\/(?:[a-z0-9-]+\.)*(?:mm\.bing\.net|bing\.com|bing\.net)\/th\?([\s\S]+)$
+077001	@^https?:\/\/www\.bing\.com\/th\?
+077152	4([?&])(?:w|h|rs|c|qlt)=\d+
+077314	[?&]&+
+077379	[?&]+$
+078095	m="(.*?)"
+078157	8murl&quot;:&quot;(.*?)&quot;
+078297	("murl"\s*:\s*"(.*?)"
+078398	 ( ) / / _ _ 
+078462	 ( ) / / _ _ 
+078509	@mediaurl&quot;:&quot;(.*?)&quot;
+090255	^\uFEFF
+094871	&^https?:\/\/([^/]+)
+095270	$NO_IMAGE_AVAILABLE
+096283	^https?:\/\/
+096366	\.gif(?:[?#]|$)
+096622	&^https?:\/\/([^/]+)
+098148	&^https?:\/\/([^/]+)
+101053	^https?:\/\/
+101853	\.gif(?:[?#]|$)
+102074	 ( ) / / _ _ 
+102152	\.gif(?:[?#]|$)
+109270	6\.(jpe?g|png|gif)(?:[?#]|$)
+110149	"^rp-[0-9a-f]{16}$
+114055	\/+$
+114173	 ( ) / / _ _ 
+119706	MbP?
+119854	MbP?
+131738	G.l!
+
+===== CJK =====
+013841	荃X
+016254	荃Xba
+017079	荃Xba
+019117	荃X
+039910	赟$
+051753	趜$
+092353	赦i

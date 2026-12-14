@@ -1,0 +1,513 @@
+ 
+ PStore 商店 1.1.40 (cvi) 逆向分析报告 
+ PStore 商店 1.1.40 逆向分析 
+ releases/cvi/pstore-glibc-S.amr · 词典笔应用商店 · QuickJS 小程序包全量解构 
+ Vue 2 SFC（自研运行时） 
+ QuickJS 20200705 
+ .amr (ZIP) 
+ 3.31 MB / 99 文件 
+ 48 个可编译 JS 模块 
+ 伪装为「学习计划」 
+ 内置斗地主 + 神经网络 
+ 目录 
+ 1. 执行摘要 
+ 2. 包结构与清单 
+ 3. 运行时架构 
+ 4. 版本演进（1.1.0 → 1.1.40） 
+ 5. 页面与路由 
+ 6. 服务端 API 面 
+ 7. 设备身份与签名鉴权 
+ 8. CDN 多线路与下载安装 
+ 9. 授权、试用与支付 
+ 10. 密码锁 / 学习计划 / 显示适配 
+ 11. 彩蛋：斗地主与内置神经网络 
+ 12. 原生模块 libjsapi_pstore_license 
+ 13. 反调试与隐私面 
+ 14. 安全评估 
+ 15. 附录：字节码格式与工具链 
+ 📋 1. 执行摘要 
+ 本包是运行在词典笔（ cvi 机型，appid 8001782559140681 ）上的一个 第三方应用商店 。它在系统桌面登记的显示名是「学习计划」，图标与首页都是一个学习计划封面，实际功能是完整的应用分发平台：应用浏览、搜索、详情、下载安装、卸载、图标显隐、版本更新、会员授权、试用、内购支付（支付宝 / 微信）、赞助墙、公告、用户协议、设备远程上报、机器密码锁，以及一个隐藏的斗地主小游戏。 
+ 99 包内文件 
+ 3.31 MB 解压后体积 
+ 48 可编译 JS 模块 
+ 9056 提取字符串原子 
+ 16 服务端 API 
+ 4 原生 .so 模块 
+ 🔑 关键结论 
+ 唯一服务端： https://store.posc.net ，全部 /api/device/* 均需设备签名。 
+ 设备身份 = eMMC CID + 自建 device_key ，密钥可轮换、可 401 自愈。 
+ 授权模型四种： lifetime / subscription / trial / free_download 。 
+ 支付走服务端下单 + 二维码轮询，客户端 不接触 支付 SDK 与商户密钥。 
+ 安装动作落到系统 miniapp_cli install ，带 size + checksum 双重校验。 
+ 字符串用 翻转字母表 base64 混淆，但 QuickJS atom 表以明文保留全部标识符。 
+ 内置一个 3 层 MLP 斗地主 AI（约 10.4 万浮点权重），纯 JS 前向推理。 
+ ⚠️ 值得注意的设计 
+ 启动时 touch /userdata/.disable_app_whitelist_clean ，关闭系统应用白名单清理。 
+ 读 /proc/self/status 的 TracerPid 做反调试探测。 
+ licence 模块对 update 包做 RSA 验签 后才调用安装。 
+ 外壳名与功能严重不符（学习计划 vs 应用商店），属刻意降权处理。 
+ 多处 shell 拼接，参数经 shellQuoteSingle 转义，但存在面较大。 
+ 崩溃日志与错误批量上报到同一服务端，含机型与安装指纹。 
+ 一句话概括： 这是一套「伪装成学习工具的应用商店 + 会员内购系统」，业务逻辑几乎全部在 JS 层（服务端受控），原生层只负责 shell、网络、文件与安装验签。真正的信任边界在 store.posc.net 与 libjsapi_pstore_license.so 的 RSA 公钥。
+ 📦 2. 包结构与清单 
+ manifest.json 
+ appName 学习计划 （桌面显示名，与实际功能不符） 
+ version 1.1.40 
+ appid 8001782559140681 
+ icon icon.png （11,310 B） 
+ quickjs {"version":"20200705","bigNum":false} 
+ props.addDesktop 声明 32 个机型平台 全部 true 
+ props.supportUnInstall true 
+ cert 97 条 {size, md5} ，逐条校验 全部匹配 
+ 完整性校验已复现： 对 97 条 cert 条目重算 md5 与 size，0 处不符。说明包体在分发链路中未被篡改，可作为可信基线。
+ declare 的 32 个平台 
+ // props.addDesktop 中出现的机型键（全部 true） 
+almond apollo cherry coco d2 d3 exam hermes
+hermes_plus kiwi mango melon olive orange p6 peach
+pear pineapple plum popcorn x3s y02 y02_1 y03
+y05 y06 y07 y08 y09 y09p y11 y24 
+ 文件构成 
+ pstore-glibc-S.amr 3,475,517 B 展开 
+├── manifest.json 11,967 清单 + 32 平台声明 + 97 条 cert 
+├── icon.png 11,310 桌面图标（学习计划封面） 
+├── libs/ 
+│ ├── libjsapi_bridge.so 621,508 QuickJS C 模块：fetch / shell / datas / 键盘 
+│ ├── libjsapi_pstore_license.so 576,120 更新与授权：RSA 验签、applyUpdate 
+│ ├── libsqlite3.so 486,652 SQLite（业务侧未见直接调用串） 
+│ └── libcurl.so 363,844 HTTPS 栈（EVP_sha256 / RSA_get0_key） 
+├── assets/icons/ 45 个 PNG 图标（导航栏 / 支付渠道 / 封面 / 状态） 
+│ └── cover_plan / cover_wordbook / cover_helper / cover_listening / cover_mistakes 
+└── *.js.bin 48 个 QuickJS 字节码模块 
+ ├── store.js.bin 774,751 首页商店页 + 斗地主 + 神经网络（最大） 
+ ├── store-9a215eab.js.bin 45,246 核心 SDK：API / CDN / 设备密钥 
+ ├── CategoryTabs-*.js.bin 54,204 分类页 + 详情 / 公告 / 更新弹层合集 
+ └── …其余 44 个页面与组件模块 
+ 注意：目录数 ≠ 模块数 
+ 包内 99 个条目中有 48 个 *.js.bin ，声明原子合计 9,056 个。解析的难点在「窄 / 宽两种存储互斥且无显式标志」：同一个 len 既可能表示 len 字节的 ASCII/UTF-8，也可能表示 len 个 UTF-16LE 码元（2×len 字节）。单遍贪心在其中 9 个模块上失败（8 个越界或提前收尾、1 个 store-9a215eab 尾偏移差 102 B），只有 39 个能与回溯结果逐字节对齐； 对 (pos, k) 做 memo 化的回溯搜索则可让 48 个模块全部收敛 （合计 9,056 atom，与声明数一致）。这说明该编码规则本身有歧义，内容级结论需以 atom 文本为准而非偏移。 
+ 🏗️ 3. 运行时架构 
+ 系统外壳（词典笔桌面 / OS） 
+ 负责把 .amr 注册进桌面、提供 miniapp_cli、把原生能力注入 QuickJS 全局 
+ ▼ 
+ QuickJS 20200705（字节码运行时） 
+ 加载 48 个 *.js.bin；模块间用 __$_require_xxx__ 全局表互相引用（非 ESM） 
+ ▼ 
+ 框架层：Vue 2 SFC 编译产物 + 自研宿主 
+ BasePage（生命周期 + 日志 + 崩溃捕获）、DisplayRoot（原生文本框 / 键盘宿主）、fitDisplayStyles（vw/vh 像素适配）、setGlobalMod（跨模块全局态）。26 个模块带 render / staticRenderFns / _scopeId 这套 SFC 产物，uidebug 里还留有 _vm / _h / _c / _v 式 render 函数，说明 renderer 走 Vue 2 协议；但包内没有独立的 vue(.min).js 模块，运行时由宿主注入 
+ ▼ 
+ 业务页（pages） 
+ launcher · store · apps_manage · about · sponsor · log · settings · blocked · uidebug 
+ ▼ 
+ 组件层（components） 
+ AppCard · CategoryTabs · AppDetail · PayDialog · LockDialog · UiButton/UiChip/UiSwitch/UiSection/UiLoading · PageToast · GuideOverlay · AboutPanel · LogPanel · SelfUpdateOverlay · AnnounceOverlay · AgreeDialog 
+ ▼ 
+ 原生模块（libs/*.so） 
+ bridge（fetch / fetchStream / shell / exec / datas / 系统键盘）· pstore_license（checkUpdate / checkLicense / applyUpdate / decryptContent）· libcurl · libsqlite3 
+ 模块引用机制 
+ QuickJS 包里没有 import 。入口 app.js.bin 把每个模块的导出挂到全局 __$_require_<name>__ ，页面里用 __$_require_bridge__ / __$_require_global__ 这类名字取用。这也解释了为什么反混淆后能看到大量 __$_require_assets_xxx_png_base64__ —— 图标同样被当作模块导出。 
+ app.js.bin 的启动序列 
+ // 从 atom 表还原的启动日志与页注册 
+PStore v1.0.0 启动
+BasePage 模块加载完成
+全局 polyfill 完成
+ // 注册页面 
+launcher store apps_manage about sponsor
+log settings blocked uidebug
+ // 32 个平台键被注册为 xxx_platform 页面分支 
+ 架构评价： 没有使用 falcon-ui 或任何第三方 UI 库，全部组件手写、样式以内联对象形式存在字节码里（可直接从 atom 还原 CSS 属性）。这种做法的体积代价很大（单 store.js.bin 就 775 KB），但换来了对机型差异（横竖屏 / 经典-新版 UI / 四档字号）的完全控制。
+ 🕓 4. 版本演进（1.1.0 → 1.1.40） 
+ 目录内存放了三份同 appid（ 8001782559140681 ，桌面名「学习计划」）的包，可做演进对照： 
+ releases/cvi/pstore-glibc-S-1.1.0.amr 1.1.0
+releases/x7p/pstore-rk-1.15.amr 1.1.15 // rk3566 机型 
+releases/cvi/pstore-glibc-S.amr 1.1.40 
+ 版本 文件数 JS 模块 展开体积 说明 
+ 1.1.0 (cvi) 76 25 2,626,020 B 早期骨架，页面少、无 UI 组件库 
+ 1.1.15 (x7p) 94 43 4,195,701 B 另一机型（rk），体积最大，含 PayDialog / cover / page_util 
+ 1.1.40 (cvi) 99 48 3,475,517 B 本次分析目标，组件体系成型 
+ 1.1.0 → 1.1.40 的净变化 
+ ➕ 新增 39 个模块 
+ UI 组件库 ：UiButton / UiChip / UiSection / UiSwitch / UiLoading / PageToast / QuietClose / EmptyState / AppCard / CategoryTabs / AboutPanel / LogPanel / LockDialog / GuideOverlay / DisplayRoot 
+ 基础层 ：back / screen_fit / display / overlay_nav / launcher_pref / launcher / base-page-423d071e 
+ 业务 ：download_flow / pay_flow / desktop_icon / icon_lazy / catalog_display / rich_text / search / uidebug / add / apps 
+ 存储与日志 ：local_io / client_log / debug_logs / store-9a215eab 
+ ➖ 删除 16 个模块 
+ 被重命名的旧组件：AppCard-97884a9c / EmptyState-068eccb7 / LockDialog-f91ee450 / PageToast-ea38b37f / PayDialog-6b79e209 / QuietClose-cd76e9c9 / catalog_display-6c08ff49 / icon-button-e7f4cc2d / icons-d85046c1 / local_io-f1f3a864 / store-b50b7a21 / client_log-6a52d207 
+ 被升级替换：base-page-1f13f68e → base-page-423d071e 
+ 被内联：bridge-d3e42f4f（改为全局 bridge） 
+ 整体移除：page / page_util-ac10f4fa 
+ 内容发生变化（同名保留）的 9 个 JS 模块 
+ 文件 1.1.0 → 1.1.40 
+ store.js.bin 187,592 → 774,751 B（涨 4.1×，斗地主与神经网络在此版本加入） 
+ sponsor.js.bin 31,978 → 37,713 
+ settings.js.bin 24,221 → 26,779 
+ index.js.bin 21,250 → 24,758 
+ app.js.bin 18,694 → 21,447 
+ apps_manage.js.bin 12,107 → 16,122 
+ about.js.bin 5,620 → 6,331 
+ log.js.bin 5,459 → 1,995（减法，日志面板被 LogPanel 组件接管） 
+ blocked.js.bin 860 → 1,194 
+ 另： libjsapi_bridge.so 与 libjsapi_pstore_license.so 长度完全不变（621,508 / 576,120）但 md5 不同 —— 重新编译，非重打包； libcurl.so 与 libsqlite3.so 二进制完全一致。其余 39 个文件名带 -hash 后缀，属于「旧文件改名 + 新文件」的组合，不能只按同名比对。 
+ 演进判断： 1.1.40 是一次「组件化重构 + 彩蛋上线」的版本。大量细碎页面被抽成可复用组件，同时把斗地主与 AI 塞进了首页模块，导致单文件 4 倍膨胀 —— 这也是它比 1.1.15 总大小更小的原因（1.1.15 有独立 cover/page_util 等冗余模块）。
+ 🧭 5. 页面与路由 
+ 没有 URL 路由。页面切换依靠 openInternalPage(name) / finishInternalPage() 与 setGlobalMod 维护的全局导航栈，弹层由 overlay_nav 的 decideLeaveDetail / shouldResetCoverOnHide 决策。 
+ 页面 职责 
+ index 首页 / CoverHome：学习计划列表、进度环、每日打卡、首次引导、密码锁宿主 
+ launcher 内部启动器：读 packages.json 渲染应用宫格，支持中文首字母排序与名称截断 
+ store 商店主体：分类 Tab、应用卡片瀑布、分页加载、搜索、详情、公告、自更新、赞助入口、彩蛋宿主 
+ apps_manage 应用管理：启动 / 卸载 / 桌面图标显隐 / 重启，含受保护白名单 
+ about 关于页：读取 dev_sn / sku 、检查自身更新、显示存储指纹 
+ sponsor 赞助墙：档位加载、自定义金额、canvas 极光背景、支付拉起 
+ settings 设置：显示模式 / 字号 / UI 风格 / CDN 线路选择与测速 / 密码锁管理 
+ log 调试日志面板（LogPanel） 
+ blocked 拦截页：设备被禁用或许可失效时的兜底界面 
+ uidebug UI 调试台：内置 8 组演示数据，可离线预览所有页面状态 
+ uidebug 的演示数据（很有价值） 
+ 这一页把整套 UI 需要的所有状态都硬编码了，等于一份「数据契约说明书」： 
+ 示例应用 
+ com.posc.demo.free 示例·免费应用 
+ com.posc.demo.paid 示例·付费应用 
+ com.posc.demo.update 示例·可更新 
+ 开发者 wyxdlz54188 
+ 分类：工具 / 教育 / 娱乐 
+ 状态字段 
+ is_paid / authorized / trial_active / can_trial / has_iap 
+ hasUpdate / is_paid / consented_version 
+ 公告级别 warn / pin / 重要 
+ 文案样本 
+ 「新增深色模式；修复偶发闪退。」 
+ 「全新首页；性能优化。」 
+ 「商店 v1.1 上线」 
+ 「本次更新带来了学习计划与赞助墙。」 
+ 「遇到问题请到「关于」页反馈。」 
+ 🌐 6. 服务端 API 面 
+ 全包只出现 一个 业务域名 store.posc.net （另见 download_flow 与 libjsapi_bridge.so 中的同域引用），共 16 条路径： /api/device/* 14 条 + /api/pstore/* 2 条，全部集中在 store-9a215eab.js.bin 。 
+ HTTPS https://store.posc.net/api/device/activate 设备激活，换取 device_key 
+ HTTPS https://store.posc.net/api/device/rotate-key 密钥轮换 
+ HTTPS https://store.posc.net/api/device/license 查询授权状态 
+ HTTPS https://store.posc.net/api/device/software 应用列表（分类 / 分页） 
+ HTTPS https://store.posc.net/api/device/software/search 搜索 
+ HTTPS https://store.posc.net/api/device/software/detail 应用详情 
+ HTTPS https://store.posc.net/api/device/software/download 签发下载地址 
+ HTTPS https://store.posc.net/api/device/order/create 创建支付订单 
+ HTTPS https://store.posc.net/api/device/trial 领取试用 
+ HTTPS https://store.posc.net/api/device/announcements 公告 
+ HTTPS https://store.posc.net/api/device/sponsor/tiers 赞助档位 
+ HTTPS https://store.posc.net/api/device/sponsor/order 赞助下单 
+ HTTPS https://store.posc.net/api/device/sponsors/clear 清除赞助展示 
+ HTTPS https://store.posc.net/api/device/report 设备统计与错误上报 
+ HTTPS https://store.posc.net/api/pstore/cdn-probe CDN 测速探针（GET） 
+ HTTPS https://store.posc.net/api/pstore/pay-channels 可用支付渠道 
+ 核心 SDK 的函数面（store-9a215eab，473 atom） 
+ 🔐 设备密钥 
+ ensureDeviceKey 惰性生成 / 载入 
+ getSignedHeaders 构造签名头 
+ rotateDeviceKey 主动轮换 
+ healSharedDeviceKey / syncSharedDeviceKey 跨包共享密钥修复 
+ plan401Recovery / classifyDeviceAuthFail 401 分级恢复 
+ 📡 网络与 CDN 
+ signedFetchJson / fetchJsonSigned 
+ liveCdnOrigins / preferredCdnOrigin / cdnChoice 
+ probeCdnOrigin / raceCdnOrigins （并发竞速） 
+ withCdnFailover / markOriginDead / reviveOrigin 
+ 常量 CDN_DEAD_TTL_MS / CDN_FAILOVER_BUDGET_MS / CDN_HEDGE_DELAY_MS / CDN_PREF_MAX_AGE_MS 
+ 💾 本地存储 
+ FILE_KV_DIR / fileKvPath / parseKvText / fileKvRead / fileKvWrite 
+ 安装快照： INSTALLED_SNAPSHOT_KEY 、 INSTALLED_SNAPSHOT_MAX_AGE_MS 、 SNAPSHOT_DROP_FIELDS 、 SNAPSHOT_DESC_MAX 
+ 注意 SNAPSHOT_DROP_FIELDS ：落盘时主动剔除敏感字段以缩小体积 
+ 🛒 业务方法 
+ getSoftwareList / getSoftwareDetail / searchSoftware 
+ createDownloadUrl / getLicenseStatus 
+ createOrder / getOrderStatus / claimTrial 
+ getSponsors / setSponsors / getSponsorTiers / createSponsorOrder 
+ getAnnouncements / getAgreementDoc / acceptAgreements 
+ checkUpdate / getAppUpdate / reportDeviceStats 
+ 🔐 7. 设备身份与签名鉴权 
+ 设备身份是整套授权体系的根。它不是「用户账号」，而是把硬件指纹绑定到服务器签发的一把密钥上。 
+ 指纹来源 
+ // bridge 内嵌的 shell 片段（atom 还原） 
+ for f in /sys/block/mmcblk*/device/cid; do 
+ [ -r "$f" ] && cat "$f" && break 
+ done 2>/dev/null
+ // → eMMC CID，由厂商 + 序列号 + 制造日期组成，理论上不可改 
+ 本地落点 
+ 路径 / 键 用途 
+ /userdisk/pstore/.device_key 本机 device_key 
+ /userdisk/loli/datas/pstore_device_id.db 设备 ID 存储 
+ /userdisk/pstore/.ui_mode UI 风格（新版 / 经典） 
+ /userdisk/pstore/.display_mode 横竖屏偏好 
+ /userdisk/pstore/.app_lock 密码锁记录（salt + hash） 
+ /userdisk/pstore/.helper_data 学习计划与打卡数据 
+ /userdata/cfg/sys_config.conf 系统配置，读 dev_sn / sku 
+ pstore_cdn_choice_v1 / pstore_installed_snapshot_v1 CDN 选择与安装快照缓存 
+ 多包共享密钥机制 
+ download_flow 里存在一组候选路径，用于在多个 PStore 系列包之间复用同一把 device_key，避免同机多次激活： 
+ SHARED_DEVICE_KEY_PATHS // 候选共享位置列表 
+LEGACY_SHARED_DEVICE_KEY_PATH
+LEGACY_DATAS_DEVICE_KEY_PATHS
+LEGACY_DATAS_TABLE_SECRET // 旧的 datas 表密钥 
+LEGACY_DATAS_TABLE_ID
+ // 官方包侧 
+OFFICIAL_PKG_ROOTS OFFICIAL_SIDECAR_NAME
+OFFICIAL_PREFS_NAME PREFS_KEY_SECRET PREFS_KEY_ID 
+ 为什么这么设计： 词典笔可能预装多个 PStore 产品（商店 / 更新器 / 其他 appid）。若每个包各自激活，服务端会看到同一台 eMMC CID 对应多个 device_key，导致授权混乱。共享密钥 + healSharedDeviceKey 让它自愈。
+ ⬇️ 8. CDN 多线路与下载安装 
+ 下载流水线（download_flow，220 atom） 
+ // 三阶段状态机 
+DL_PHASE_TRANSFER → DL_PHASE_VERIFY → DL_PHASE_INSTALL
+downloadProgressPercent() downloadPhaseLabel() downloadProgressText()
+ // 校验 
+parseSha256Sum() checksumDecision() // size + sha256 双校验 
+parseInstallResult() parseInstallRet()
+ // 失败与重试 
+DOWNLOAD_ERROR_CODES DOWNLOAD_ERROR_RE
+CDN_RETRY_TOP_WEIGHT expandCdnRetryOrigins() downloadFailoverUrls()
+isCdnSickStatus() // 5xx / 超时 / 截断判定 
+DOWNLOAD_SESSION_TIMEOUT_MS DOWNLOAD_IDLE_TICKS 
+ 安装动作 
+ 最终调用系统命令 miniapp_cli install <文件> 。这一路径在原生库 libjsapi_pstore_license.so 里也实现了一份（ applyUpdate ），并额外做了 RSA 验签与 /tmp/pstore_update_* 临时文件管理。 
+ CDN 失效处理策略 
+ 机制 作用 
+ 并发竞速 raceCdnOrigins 同时向多条线路发起请求，取最快响应的那条 
+ 对冲请求 CDN_HEDGE_DELAY_MS 首条线路超过阈值未响应则并行发第二条 
+ 熔断 markOriginDead + CDN_DEAD_TTL_MS 连续失败标记为 dead，TTL 后复活 
+ 偏好缓存 CDN_PREF_MAX_AGE_MS 用户手动选择的线路有效期，过期回自动 
+ 重试权重 CDN_RETRY_TOP_WEIGHT 失败后重试时优先 top 线路而非随机 
+ 💳 9. 授权、试用与支付 
+ 四种授权模型 
+ billing_type 语义 相关字段 
+ lifetime 买断 lifetime_price / __lifetime__ 虚拟档位 ID 
+ subscription 订阅 period_days / planLabel / daysLeft 
+ trial 限时试用 trial_days / can_trial / trial_claimed / TRIAL_ENTRY_ENABLED 
+ free_download 免费直下 FREE_DOWNLOAD_ENTRY_ENABLED 
+ 支付流程（pay_flow，102 atom） 
+ preflightPay() // 下单前检查（已登录 / 渠道可用 / 无 pending 单） 
+decidePayStart()
+applyCreateOrderSuccess() // 拿到 qrUrl / qrBase64 / expiresAt 
+decidePayPollTick() // 轮询节奏控制 
+decideOrderPoll() // 订单状态机 
+decideCreateOrderError() decideSponsorOrderError()
+PAY_POLL_INTERVAL_MS PAY_POLL_TIMEOUT_MS PAY_QR_TTL_SEC
+PAY_DEFAULT_CHANNELS = [ 'alipay' , 'wxpay' ]
+normalizePayChannels() parsePayExpiresAt() toUnixSec() 
+ 实际支持的支付渠道图标 
+ 包内带了 6 个支付图标，但默认渠道只有 2 个 —— 说明服务端下发可扩展： 
+ 已启用 pay_alipay.png 支付宝 pay_wxpay.png 微信支付 
+ 预留 pay_qqpay.png QQ 钱包 pay_jdpay.png 京东支付 
+ 兜底 pay_bank.png 银行卡 pay_other.png 其他 
+ 安全亮点： 客户端只负责展示二维码并轮询订单状态， 不持有任何商户密钥、不做金额签名 。金额换算 parseYuanToCents 仅用于展示；真正金额以服务端 order/create 返回为准。这是正确的分离。
+ 赞助墙（sponsor，347 atom） 
+ 除常规档位外，还做了自定义金额输入（ pickCustomAmount ）与一个 canvas 极光背景动画，参数相当完整： 
+ VIEW_W / VIEW_H / CANVAS_SCALE / CANVAS_W / CANVAS_H / CANVAS_TICK_MS
+B_POINTS / B_OFFSET / B_PERIOD / B_HOLD / B_TRANS / B_STEP / B_K / B_RADIUS
+CLOUD_OCTAVES / CLOUD_RGB
+B_C1 / B_C2 / B_C3 / B_CYCLE / B_STOP_D / B_STOP_ALPHA
+bSmooth() / bColorsAt() / bDraw() / B_BASE_CSS 
+ 🔒 10. 密码锁 / 学习计划 / 显示适配 
+ 机器密码锁（lock_flow 95 + local_io 247） 
+ 常量 / 函数 说明 
+ PIN_LEN / isValidPin PIN 长度与格式校验 
+ TITLE_TAP_WINDOW_MS / TITLE_TAP_NEED / pruneTitleTaps 连点标题进入管理（隐藏入口） 
+ decideSubmitLockPin / decideVerifyLockPin 提交与校验决策 
+ firstStageAfterMismatch 失败后的状态降级 
+ generateRecoveryCode / formatRecoveryCode 恢复码 
+ maybeRehashPin 算法升级时的就地重哈希 
+ remainingLockMs / formatWait 锁定倒计时 
+ 恢复码字母表 ： 23456789ABCDEFGHJKMNPQRSTUVWXYZ —— 明确剔除 0/O 、 1/I/L ，避免抄写歧义。 
+ 三种 UI 模式 ： recover （恢复码）/ showcode （展示恢复码）/ keypad （数字键盘）。错误文案分级：「不对，还可以试 N 次」→「不对，请稍后再试」→「尝试过多，请 X 分钟后再试」。 
+ 存储结构 （ /userdisk/pstore/.app_lock ）： {enabled, salt, pin(哈希), fails, rounds, waitUntil, recover, locked, bad, reason} 。PIN 不落明文。 
+ 学习计划（首页的真实功能） 
+ 这一部分并非伪装 —— 它确实是一个可用的学习计划工具，只是被用来给商店打掩护： 
+ readHelperData() writeHelperData() recordDay() dayKey()
+HELPER_MAX_PLANS normalizePlanText() makePlan()
+progressText progressPct
+ // 封面图：cover_plan / cover_wordbook / cover_helper / cover_listening / cover_mistakes 
+ 显示适配体系 
+ 🔤 字号四档 
+ 小 —「一屏能多放几行」 
+ 标准 —「默认」 
+ 大 
+ 特大 —「看得最清楚」 
+ FONT_SCALE_PATH / FONT_LEVELS / FONT_LEVEL_DEFAULT 
+ normalizeFontLevel / fontScaleOf / scaleTextLength / scaleFontSizes / SCALED_PROPS 
+ 📐 屏幕与风格 
+ 横竖屏： DISPLAY_MODE_PORTRAIT / DISPLAY_MODE_LANDSCAPE / normalizeMode / displayProfile 
+ 视口： __pstoreViewportH / __pstoreViewportW 
+ 断点： compact / normal / portrait 
+ UI 风格：新版（默认，统一导航栏）/ 经典（ isClassicUi ） 
+ 尺寸单位统一使用 vw / vh ，由 fitDisplayStyles 二次缩放 
+ 工程价值： display + screen_fit + DisplayRoot 三者构成了一套完整的「小屏笔类设备 UI 适配层」。这套代码可直接被其他词典笔项目复用。
+ 🃏 11. 彩蛋：斗地主与内置神经网络 
+ 这是本包最出人意料的部分。 store.js.bin 从 187 KB 涨到 775 KB 的主要原因不是商店功能，而是塞进了一个 完整的斗地主游戏 和一套 神经网络决策模型 。 
+ 触发方式 
+ EGG_TAP_TIMES // 连续点击次数阈值 
+EGG_TAP_WINDOW_MS // 点击窗口 
+nextEggTap() eggTypedLines() eggTotalChars()
+EGG_EYEBROW EGG_LINES EGG_FOOT EGG_FOOT_SKIP 
+ 触发后以打字机效果逐字显示开场白： 
+「嘿，你找到我了。 
+这里不发会员，也不发券， 
+只有我偷偷藏好的一副牌。 
+斗地主，来一局？ 
+点任意处发牌」
+ 游戏内核 
+ 牌型判定与出牌合法性是完全实现的，不是简化版： 
+ 牌型（15 种） 单张 / 对子 / 三张 / 三带一 / 三带二 / 顺子 / 连对 / 飞机 / 飞机带单 / 飞机带对 / 四带二 / 四带两对 / 炸弹 / 王炸 / 不要 
+ 牌面 J K 小王 大王 ， RANK_TXT / SUIT / RANK_LABEL / face 
+ 角色 landlord / landlord_up / landlord_down （三人局） 
+ 核心函数 newDeck / shuffle / sortCards / rankOf / suitOf / cardOf / moveType / beats / hasCards / removeCards / byRank / newGame / gameFrom / liveLast / isLegal / act 
+ 出牌生成器 pickSingles / pickAny / pickPair / pickPairs / genFree / genBeats / candidates —— 按需枚举能压过当前牌的最小解 
+ 常量 DECK_COUNT / POS / NEXT / PREV / ORDER / IDX / counts / lastRel 
+ AI：状态向量 + 三层 MLP 
+ // 特征维度 
+RANKS NR NT STATE_DIM ACT_DIM
+stateVec() // 把手牌 / 已出牌 / 底牌 / 角色编码成定长向量 
+actionVec() actionVecExt()
+runs() minPlays() handStruct() // 手牌结构特征（顺子数、对子数、剩余手数估计） 
+ // 推理 
+makeScorer() makeEnsemble() // 支持多模型集成 
+B64 B64_TAB b64f32() // base64 → Float32Array 
+STUDENT_META STUDENT_B64 studentWeights()
+scorer() getScorer() ranks() scored() rankMoves() think()
+ // 拟人化节奏（避免秒出牌） 
+TURN_SECS THINK_MIN THINK_MAX THINK_FLOOR THINK_CEIL 
+ 权重实测 
+ 从 store.js.bin 里提取出 10 段超长 base64，其中 3 段是 PNG，7 段是 float32 权重： 
+ 偏移 字符数 解码后 内容 
+ 5,129 1,208 906 B PNG 96×96 TabBar 图标 
+ 7,273 118,784 22,272 float 权重 mean −0.038 / std 0.268 
+ 126,063 1,024 192 float 权重 偏置层（std 0.054，量级明显更小 → bias） 
+ 127,094 43,008 8,064 float 权重 mean −0.037 / std 0.278 
+ 170,108 1,024 192 float 权重 bias 层 
+ 171,138 393,217 73,728 float 权重 最大一层（需 offset 1 对齐） 
+ 564,360 1,024 192 float 权重 bias 层 
+ 565,389 1,024 192 float 权重 bias 层 
+ 575,654 528 ~400 B PNG 96×96 彩蛋图 
+ 576,207 22,140 ~16 KB PNG 927×50 商店横幅 
+ 模型规格推断： 权重浮点合计 104,832 。按层规模（22,272 / 8,064 / 73,728 及若干 192 维 bias）看，是一个输入 192 维左右、隐藏层 192~384、输出为动作打分的 MLP（ STATE_DIM → ACT_DIM ， actDim =192 与 bias 长度 192吻合）。代码里称 STUDENT ，说明是对某个更大 teacher 模型蒸馏出来的小网络 —— 典型的「离线训练、端侧推理」做法。
+ 工程猜想： 把 10 万级浮点权重内嵌进 JS 字节码，说明构建管线做了「权重 → base64 → atom」的预编译， b64f32 在运行时一次性解成 Float32Array 缓存。这套手法同样可用于任何需要在离线设备上跑小型模型的场景。
+ 🛡️ 12. 原生模块 libjsapi_pstore_license 
+ 576,120 B，导出 7 个 JS API，是整套体系中 唯一带密码学验签 的组件。 
+ 导出函数 职责 
+ checkUpdate(appid) 向服务端查询更新，返回 installed / has_update / force_update 
+ checkLicense(appid) 校验授权，比对 token.appid 与 token.device_id 
+ applyUpdate(...) 下载 → size 校验 → checksum 校验 → miniapp_cli install 
+ decryptContent(appid, sealedContent) 解封 pstore-content-seal 格式内容 
+ getSponsors / setSponsors / clearSponsors 赞助者名单读写 
+ 验签链路 
+ // 内嵌 RSA 公钥（PEM 明文可提取） 
+-----BEGIN RSA PUBLIC KEY-----
+...
+-----END RSA PUBLIC KEY-----
+PEM_read_bio_RSAPublicKey() // OpenSSL 加载 
+RSA_verify() // 对 update 清单验签 
+RSA_free()
+ // 失败路径（全部可枚举） 
+invalid-appid
+manifest-appid-mismatch
+no-install-path
+install-popen-failed
+install-failed
+applyUpdate size mismatch got=%zu expect=%lld
+applyUpdate checksum mismatch
+ // 临时目录 
+/tmp/pstore_update_<...> 
+ 授权校验：challenge → verify 两段式 
+ 库里的 JSON 骨架把这条链路还原得很完整。先取挑战，再用设备密钥签名回传，服务端回 entitled 并下发带 expires_at 的 token： 
+ // ① 取挑战 
+{"ck":"..."} // 响应字段（cache key / 挑战序号） 
+{"appid":"...","nonce":"...","timestamp":"...","response":"..."} // ② 回传签名 
+ // ③ 判定与 token 
+{"entitled": ...} // 是否享有授权 
+{"token":"...","expires_at":...} // 授权令牌与到期时间（秒级） 
+token.appid=%s want=%s token.device_id=%s want=%s // 本地交叉比对日志 
+ // ④ 缓存与刷新节奏（可调参数） 
+"cache_pos_sec" token_refresh_window_sec 
+ 四个授权模型 lifetime / subscription / trial / free_download 都由服务端在 entitled 侧裁决，客户端只缓存 expires_at 并在 token_refresh_window_sec 窗口内提前换票。 
+ CA 处理 
+ 用到 CAINFO_BLOB （内存内 CA），并写入 /tmp/.pstore_ca.XXXXXX 临时文件；若不可用则回退到 /nonexistent/pstore-ca-unavailable 。另有 pstore-emmc-v1 标识，说明更新包也绑定了 eMMC 指纹。 
+ 值得核实的点 
+ RSA 公钥是 内嵌在库里的明文 PEM 。能直接提取就意味着可以离线验证「一份 update 清单是否被官方签发」，但同时也意味着 任何能替换 .so 的攻击者可以换掉公钥 。真正的防线仍在系统包的完整性签名（platform 级）上，而不是这个公钥本身。 
+ 🕵️ 13. 反调试与隐私面 
+ 检测手段 
+ 🐞 反调试 
+ 读 /proc/self/status 的 TracerPid: —— 非 0 即被 ptrace 附加 
+ libjsapi_bridge.so 另读 /proc/mounts ； libjsapi_pstore_license.so 另读 /proc/self/maps 
+ 仅这两个 .so 含该逻辑，JS 层未见 
+ 🔓 系统降权 
+ 触发点在 index.js.bin （非 .so）： touch /userdata/.disable_app_whitelist_clean && ls -l … 
+ 日志带 PSTORE_FLAG guard ok: 标记该动作成功，失败走 PSTORE_FLAG_ERR 
+ 性能日志 /userdisk/pstore_perf.log 超 64 KB 自动 tail -c 32768 截断（ index.js.bin 与 store.js.bin 各有一份同名脚本） 
+ 采集内容 
+ 类别 内容 
+ 硬件 eMMC CID、 sku 、 dev_sn 、平台键（32 种之一） 
+ 安装态 packages.json 全量应用清单、版本号、安装路径 
+ 运行态 崩溃日志、未捕获异常、控制台日志、性能打点（ __pstorePerfMarks ） 
+ 上报 /api/device/report ，错误批量 takeErrorBatch ，队列溢出丢弃 
+ 日志层双通道 ：内存环形缓冲（ LOG_RING_SIZE / logRing / logIndex ）+ 文件缓冲（ _fileLogBuf / _fileLogTimer ），并有 maskLogText 做脱敏， extractCrashSummary 做崩溃摘要。全局挂载了 unhandledrejection 与 window.onerror 。 
+ 隐私评估： 采集范围限于 设备与应用清单 ，未见通讯录、相册、输入内容或位置。但 eMMC CID 是 不可更改的硬件标识 ，一旦与 device_key 绑定，等于永久机器指纹 —— 换机不可迁移，也无法通过重装重置。这是这类设备商业模式的常见取舍，但属于应当明示的强标识符。
+ ⚖️ 14. 安全评估 
+ 维度 评价 
+ 传输安全 良好 全站 HTTPS，libcurl 带 EVP_sha256 / RSA_get0_key ，CA 内存内注入 
+ 更新完整性 良好 RSA 验签 + size + checksum 三重校验，appid 与 manifest 交叉比对 
+ 支付安全 良好 客户端无商户密钥，金额以服务端订单为准 
+ 本地密钥 一般 device_key 明文存于 /userdisk/pstore/ ，依赖文件权限；PIN 有 salt + 哈希 
+ 代码混淆 一般 仅字符串翻转 base64，标识符全在 atom 表中明文暴露；反编译成本低 
+ Shell 注入面 可接受 有 shellQuoteSingle / escapeShellDoubleQuoted ，但拼接点很多（读 packages.json、写配置、写日志、截断日志） 
+ 反调试 弱 只有 TracerPid 与 maps 探测，无完整性自校验、无代码段校验 
+ 行为透明性 差 名称伪装、隐藏彩蛋、关闭白名单清理，均未向用户明示 
+ 主要风险清单 
+ 🔴 高 
+ 名称伪装 ：桌面显示「学习计划」，实际是应用商店 + 内购，用户难以知情 
+ 关闭系统清理 ： .disable_app_whitelist_clean 让应用无法被常规方式清除 
+ 硬件指纹不可重置 ：eMMC CID 永久绑定 
+ 🟠 中 
+ RSA 公钥可被替换（依赖平台包签名兜底） 
+ device_key 明文落盘，同机其他应用可读 
+ shell 拼接点多，若上游字段含引号未转义则可能注入 
+ 内置小游戏在生产包中，增加攻击面与审核风险 
+ 合理性判断： 从工程实现看，这是 水准不低 的一套端侧商店：CDN 竞速、401 自愈、安装快照、灰度更新、显示适配都做得比较完整。问题不在代码质量，而在 产品透明度 —— 伪装名、隐藏功能、关闭系统清理这三件事，与「商店」这个身份是矛盾的。
+ 🔬 15. 附录：字节码格式与工具链 
+ v1 atom 表格式 
+ QuickJS 字节码以头部 atom 表开头，格式为： 
+ u8 version = 0x01
+leb128 atom_count
+repeat atom_count:
+ leb128 len
+ bytes data // 三种编码之一 
+ // leb128 变体：b & 0x80 表示续位，本段数据 = (b >> 1) 
+ // data 编码判定： 
+ // (a) 全可打印 ASCII → len 字节 
+ // (b) 合法 UTF-8 且非 ASCII → len 字节（中文直接 UTF-8 存） 
+ // (c) 否则 → len 个 UTF-16LE 码元 = 2·len 字节 
+ 踩坑记录 
+ ① 最初只实现了 (a)(b) 两种，导致 7 个模块报 index out of range 。②（a）分支若不加「非空」判断，空 atom 会被当成 UTF-16 解码，把紧随其后的字节吃掉，后续整体错位。③ 无 memo 的递归回溯会指数爆炸 （实测跑满 2 分钟被杀）；对 (pos, k) 做 memo 后，单个模块最多几万次调用即收敛。④ 宽字符分支必须 try/except UnicodeDecodeError 回落，否则代理对残缺会直接抛出。按①②③④ 写出的解析器对 48 个模块 全部成功 ，声明 9,056 atom 与实得完全一致。 
+ 字符串混淆：翻转字母表 base64 
+ 源码里的可见字符串（如 y2f0zwDVCNK ）是 base64 变体，字母表被整体翻转后替换为小写风格。解码只需把字母表映射回来再 b64decode： 
+ 标准字母表 ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/
+混淆字母表 +/0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ
+ // 例： 
+y2f0zwDVCNK → category
+C3vIC2nYAxb0Aw9U → subscription
+BgvUz3rO → version
+z2v0vgLTzq → setTimeout
+B3jPz2LUywXFyw1VDw50 → originalAmount 
+ 但注意： atom 表本身不混淆 ，所有标识符、函数名、CSS 属性、中文文案全部以明文存在。这使得「提取 atom 表」比「解混淆字节码」效率高一个数量级。 
+ 本报告用到的工具 
+ 工具 作用 
+ tools/analyze/qjs_atoms_v2.py atom 表解析（v2，memo 回溯，48/48 全解） 
+ tools/analyze/qjs_atoms_v1.py atom 表解析（v1，单遍贪心，仅 39/48 对齐） 
+ tools/analyze/qjs_atoms.py atom 表解析（精简版） 
+ tools/analyze/amr_atoms.py 直接对 .amr 批量提取 
+ tools/analyze/amr_api_surface.py API 面统计 
+ tools/analyze/bridge_methods.py 原生桥方法枚举 
+ search_strings.py / extract_js_strings.py .so 可读串提取 
+ 复现步骤 
+ # 1. 校验完整性 
+python tools/analyze/check_800177_integrity.py
+ # 2. 提取全部 atom 表 
+python tools/analyze/qjs_atoms_v2.py releases/cvi/pstore-glibc-S.amr --json atoms.json
+ # 3. 按模块看标识符与文案 
+python -c "import json;a=json.load(open('atoms.json'));print(' | '.join(a['store.js.bin'][:80]))"
+ # 4. 取原生库可读串 
+python tools/analyze/search_strings.py releases/cvi/pstore-glibc-S.amr libjsapi_pstore_license.so 
+PStore 1.1.40 (cvi) 逆向分析 · 99 文件 / 3,475,517 B · 48 模块 / 9,056 atom 
+所有结论来自静态分析，未在设备上运行原始包

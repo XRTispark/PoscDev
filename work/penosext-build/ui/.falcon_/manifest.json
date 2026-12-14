@@ -1,0 +1,212 @@
+{
+  "appName": "PenTool",
+  "version": "1.2.11",
+  "appid": "8001749644971193",
+  "icon": "app_icon.png",
+  "quickjs": {
+    "version": "20200705",
+    "bigNum": false
+  },
+  "cert": {
+    "about.js.bin": {
+      "size": 5342,
+      "md5": "47bdec175998b9d3d65f24e1ef741cf9"
+    },
+    "ai.js.bin": {
+      "size": 9534,
+      "md5": "c4eb25e62f0d49510633a2d5fc2af354"
+    },
+    "aiHistory.js.bin": {
+      "size": 6495,
+      "md5": "6278231b16f7d9a83f796a2f36ee1f69"
+    },
+    "aiNav.js.bin": {
+      "size": 3404,
+      "md5": "b36c43e00b488cb5445a94fb01cabe01"
+    },
+    "aiSettings.js.bin": {
+      "size": 7370,
+      "md5": "db0516ed1270f4db11f1ee6d20138cba"
+    },
+    "app.js.bin": {
+      "size": 4012,
+      "md5": "4e18d593a67e94ef6dcf8057b6d73bd4"
+    },
+    "deviceinfo.js.bin": {
+      "size": 13366,
+      "md5": "0dc7f50b15d2c5f53a05026254e8b45b"
+    },
+    "fileEditor.js.bin": {
+      "size": 15995,
+      "md5": "12812d4aaf949452a1b6029bea37e170"
+    },
+    "fileManager.js.bin": {
+      "size": 22538,
+      "md5": "5144975ab8b3933b9475dd0db2324ae6"
+    },
+    "index.js.bin": {
+      "size": 3204,
+      "md5": "34f103695581d0881711da300df19cea"
+    },
+    "misc.js.bin": {
+      "size": 5537,
+      "md5": "8b721db4bbbb073abf60b0f7bf1a24a9"
+    },
+    "Loading-907319e0.js.bin": {
+      "size": 2468,
+      "md5": "84ed4ab3ac4f289440ce22dbcc52476f"
+    },
+    "refresh-613c7021.js.bin": {
+      "size": 110,
+      "md5": "99452674bd230596c3b930440381116a"
+    },
+    "shell.js.bin": {
+      "size": 8976,
+      "md5": "1ccdc988b2bbc90f620ee7889c155126"
+    },
+    "softKeyboard.js.bin": {
+      "size": 23837,
+      "md5": "11182d315c34527c46fc03bcce3872f5"
+    },
+    "softKeyboardUtils-36293cba.js.bin": {
+      "size": 536,
+      "md5": "d10d47cbd0a4eb9953c15abfbc27f9d7"
+    },
+    "timeUtils-f8d4257c.js.bin": {
+      "size": 415,
+      "md5": "1de15d641ece3bfb520c1d286e035588"
+    },
+    "ToastMessage-064257d0.js.bin": {
+      "size": 1651,
+      "md5": "93a7752bd9f969b8fc34fba93f299d3b"
+    },
+    "ToastMessage-fbc0b2f9.js.bin": {
+      "size": 1546,
+      "md5": "56380b9e4fc19e4de08e9fac8393ad5c"
+    },
+    "update.js.bin": {
+      "size": 26133,
+      "md5": "17259aaca1238ec7760a8e3aef328c0c"
+    },
+    "images/20267ef17f4d4f5b4b3535150d15c616.png": {
+      "size": 745,
+      "md5": "ce68c5158e78ddb9426067ca7484b0fe"
+    },
+    "images/20738fd4878f9e8bb767bc8807643f84.png": {
+      "size": 684,
+      "md5": "58d1a9b49c17e15297373df411881376"
+    },
+    "images/21a8bf04afe84e9c137242bc84164c58.png": {
+      "size": 764,
+      "md5": "92a588728ebdca7380876d353645067d"
+    },
+    "images/2797b6a62b2d95098bf5f93778313819.png": {
+      "size": 749,
+      "md5": "b15080e48ba3b3fade3e5de766fbc33e"
+    },
+    "images/33a34bdf36d34c310cf028e7b7d3a84e.png": {
+      "size": 739,
+      "md5": "a5828965483aa298a382ffd30ad412eb"
+    },
+    "images/373f15bf20c23e9bbc2af39fd81c0a39.png": {
+      "size": 684,
+      "md5": "545bc744cdb9fbaf7090b3947b503d7f"
+    },
+    "images/40bd5f89fbd13b24a7bf5b93d7bd097a.png": {
+      "size": 702,
+      "md5": "1a1d4c6527c37a8d676593d811b54a1e"
+    },
+    "images/4c3927e7b45144b0415917b3f8affdb8.png": {
+      "size": 258,
+      "md5": "a9d15e97c083fb5ddc659cfb58a093d3"
+    },
+    "images/4f98476976679254b6e5e0d9bc3740a1.png": {
+      "size": 722,
+      "md5": "a074a808ef1457d7a78083bad096caa1"
+    },
+    "images/5720b4f0bf01b244407fe6415b9d320e.png": {
+      "size": 684,
+      "md5": "545bc744cdb9fbaf7090b3947b503d7f"
+    },
+    "images/57a8f783bdcb0c5aaad4f89fb3587ee0.png": {
+      "size": 740,
+      "md5": "b7c19beaca627baafbc61bb7502d8624"
+    },
+    "images/60ebcc942451db6fd94303c4c4f934fc.png": {
+      "size": 695,
+      "md5": "b178e90087a9f8dae43e8f1f71b100d9"
+    },
+    "images/613e7eab492a3c5ad78b66d8f673dc11.png": {
+      "size": 755,
+      "md5": "7d80ca2cf3fab6b955ff2ffb4bb44e00"
+    },
+    "images/63c8f52c5a1de6721f2d7aed3b660179.png": {
+      "size": 739,
+      "md5": "a6a7a5fa130250b2a0487ab5f209a51a"
+    },
+    "images/6732b7088be431787d9675f116cc4e9f.png": {
+      "size": 702,
+      "md5": "7bfcdbd5c699482cf3a1caf9d84bbf3e"
+    },
+    "images/679028565e708ed28e8b0b69446d527f.png": {
+      "size": 677,
+      "md5": "4c326e867b3a6a9a4577cdc40086662f"
+    },
+    "images/6c84371139312ea55d57b00aa98cdd2e.png": {
+      "size": 685,
+      "md5": "0e64fc4749b7a8e1f40684e7b71935f3"
+    },
+    "images/74cb3359fee1c3d6f420c1c76f8b56c7.png": {
+      "size": 684,
+      "md5": "545bc744cdb9fbaf7090b3947b503d7f"
+    },
+    "images/7b9a472eefd4f94de0ebd7c4eb631a49.png": {
+      "size": 767,
+      "md5": "0fc79df920ceae0813b2aa8b422578f7"
+    },
+    "images/7eeeb6c281558d2053334008d1226dd0.png": {
+      "size": 699,
+      "md5": "7df3d96da07d1a305115c5650120cbbf"
+    },
+    "images/9d8d5d2ff5fb655ea5cd6ece7c543187.png": {
+      "size": 684,
+      "md5": "58d1a9b49c17e15297373df411881376"
+    },
+    "images/9e37af35ef770aa8836c1f120497cf8c.png": {
+      "size": 726,
+      "md5": "6127091a4ab3a07eaf0fa4bbcb60bf44"
+    },
+    "images/b0579518f9b0934ac2096dcc1096f74c.png": {
+      "size": 684,
+      "md5": "545bc744cdb9fbaf7090b3947b503d7f"
+    },
+    "images/c107d3b9a95d1c64fd3f7daa0062533e.png": {
+      "size": 264,
+      "md5": "80705a36edec56e5a6662a585913a51a"
+    },
+    "images/d590ff2091628a5fd01f14209a60f2ca.png": {
+      "size": 684,
+      "md5": "545bc744cdb9fbaf7090b3947b503d7f"
+    },
+    "images/e040b2128ee2b8f85769a09ed51ff7a1.png": {
+      "size": 302,
+      "md5": "acc03e2bdcd204aad85b6dda5e75fbc2"
+    },
+    "images/e311438287ce2e93edb1d53172d89f3a.png": {
+      "size": 684,
+      "md5": "58d1a9b49c17e15297373df411881376"
+    },
+    "images/e40d42ea1a810928bd70e5b471478bf2.png": {
+      "size": 684,
+      "md5": "58d1a9b49c17e15297373df411881376"
+    },
+    "images/f0c23c5891e5512b7e5a22e28976b9ee.png": {
+      "size": 684,
+      "md5": "58d1a9b49c17e15297373df411881376"
+    },
+    "images/f1f026563a878bf6967f3a678003fc35.png": {
+      "size": 704,
+      "md5": "ca068ef012760d3c24ad8c88118a7d68"
+    }
+  }
+}

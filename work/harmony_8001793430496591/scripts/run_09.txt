@@ -1,0 +1,1 @@
+          GS=$(stat -c %s /tmp/rp_pp_$j.bin 2>/dev/null || echo 0)H          [ "$GS" = "$EXP" ] || OK=0@        if [ "$OK" = "1" ]; then

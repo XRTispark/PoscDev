@@ -1,0 +1,69 @@
+name    = "x7"
+note    = "X7 / YDPX7 / RV1106 / aarch64+glibc（实验性：只有 system_a 镜像，没有 boot）"
+
+[platform]
+soc     = "rv1106"
+runtime = "rv1106-linux-erofs"
+kernel  = ""
+initrd  = ""
+
+[image]
+# 只用 system_a 一份镜像（已放在包内 images/，路径相对包目录）。
+# runtime 从不读 boot，packlib 也只把 rootfs 当必需文件。
+rootfs = "images/x7-system_a.img"
+
+[display]
+# 取自镜像自带 /etc/miniapp/resources/cfg.json 的 screen.width/height。
+# 该文件同时写着 direction/tp_direction=270、xoffset=0、yoffset=107、tp_xoffset=113，
+# 虚拟屏是 1:1 无旋转，所以那些都在 cfg_overlay 里归零。
+xres     = 960
+yres     = 266
+rotation = 270
+bpp      = 32
+
+[audio]
+# 本机板型（/etc/hostname=Orange-3562）的音频配置是 speaker=card0、
+# 数字耳机=card1；只有 card0 时 SoundPlayer 的 YAudioOutput 初始化失败，
+# 应用放音点即停（实测）。
+cards = 2
+
+[adapt]
+hooks       = ["patches/fixup.sh"]              # 存储 shim 安装（Q109）
+touchbridge = "patches/touchbridge.pl"         # 鼠标 -> 触摸桥（uinput）
+cfg_overlay = "patches/cfg.json.overrides"     # 归零旋转/偏移 + 指向桥的节点
+battery     = true                             # 伪造健康电量（VM 没有 PMIC）
+license     = true                             # 开机写开发凭证（框架自带脚本）
+ap          = true                             # wlan1 虚拟热点
+
+[state]
+# 8 GiB。容量只在**创建状态盘时**生效：改完要 `up --pack x7 --fresh`（或先删
+# vm/state-x7.img），否则已有的盘不会自动扩（dpctl.py 只在创建时用 size_mb）。
+size_mb = 8192
+
+# 暂不写 [checks]：镜像 2.5 GiB，每次 dpctl packs 都会算一遍 MD5，很慢。
+# 确认能跑之后要固定，就补上（用 certutil -hashfile 算）。
+[adapt.replace]
+# x7 的 falcon 期望 plane 格式 AR24(ARGB8888)，bochs-drm 只给 XR24(XRGB8888)；
+# 只改一条指令（0x2ca218 低半字 0x5241->0x5258），见 vm/_x7-probe/patch-fourcc.py。
+"patches/libfalcon.so" = "/usr/lib/libfalcon.so"
+# 厂商 logo 是给真机 480x960@32bpp 面板的裸帧数据（1843200 字节），falcon 启动时
+# 把整个文件 memcpy 进 framebuffer（960x266@32bpp，1021440 字节）直接越界写 -> SIGSEGV。
+# 这两份是按 VM 面板重制的裸帧（有道 logo 居中摆正），大小恰好 = pitch*height。
+"patches/logo-startup.bin" = "/etc/miniapp/resources/youdao_startup_logo.bmp"
+"patches/logo-ota.bin" = "/etc/miniapp/resources/youdao_ota_logo.bmp"
+# 64 位存储 shim（Q109）：x7 是 AArch64 + glibc 2.36，直接复用 x6 的 AArch64 shim
+# （只要求 GLIBC_2.17）。新增文件经 S00replace 装不上；这里只带进 initrd，落盘由
+# fixup.sh 做。
+"patches/libvmstorage.so" = "/usr/lib/vmstorage/libvmstorage.so"
+"patches/miniapp-wrapper.sh" = "/usr/lib/miniapp-wrapper.sh"
+# 音频 HAL 的板型键来自 DTS（不是 /usr/bin/get_pcba_version）：VM 里
+# model=linux,dummy-virt，查询键是 "unkown_V?"，原配置没有这一节 ->
+# youdao_hal_config_get 返回空 -> SoundPlayer 的 m_audioModule->init() 失败、
+# 放音点即停。这里补一节，内容取镜像自己的 RK3562_Orange_V0（speaker card0、
+# 数字耳机 card1），其余 28 节原样保留。
+"patches/youdao_hal_audio_config.json" = "/usr/configs/youdao_hal_audio_config.json"
+# 数字耳机在 HAL 里按 ALSA 别名 "tc_digital" 打开；真机由 S01systeminit 的
+# Orange 分支 bind /etc/asound.conf.VOrange-dvt 提供，VM 的 mixer 控件数不足
+# 48，那个后台循环永远不 bind。这里直接给 /etc/asound.conf 补同样的别名
+# （tc_digital / dhs_hwplug -> plughw:1,0），其余保持镜像原值。
+"patches/asound.conf" = "/etc/asound.conf"
