@@ -3,7 +3,11 @@
 
 用法:
     python build.py                # 编译 + 打包
-    python build.py --install      # 编译 + 打包 + 安装 + 启动
+    python build.py --install      # 编译 + 打包 + adb 安装 + 启动
+    python build.py --vm           # 编译 + 打包 + 通过 dictpen-vm 的 dpctl 部署到本地 VM
+
+Linux 下默认用仓库自带的 Linux 版 qjsc（vendor/aiot-vue-cli/.../linux/qjsc20200705），
+可用环境变量 QJSC / ADB 覆盖。
 """
 import os
 import sys
@@ -14,8 +18,21 @@ import subprocess
 import re
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-QJSC = os.path.join(ROOT, 'qjsc20200705.exe')
-ADB = r'E:\A DL\adb.exe'
+
+
+def find_qjsc():
+    if os.environ.get('QJSC'):
+        return os.environ['QJSC']
+    if os.name == 'nt':
+        return os.path.join(ROOT, 'qjsc20200705.exe')
+    repo = os.path.dirname(os.path.dirname(ROOT))
+    return os.path.join(repo, 'vendor', 'aiot-vue-cli', 'cli-libs', 'aiot-qjsc-tool',
+                        'assets', 'bin', 'linux', 'qjsc20200705')
+
+
+QJSC = find_qjsc()
+ADB = os.environ.get('ADB') or (r'E:\A DL\adb.exe' if os.name == 'nt' else 'adb')
+DPCTL = os.path.join(os.path.dirname(os.path.dirname(ROOT)), 'dictpen-vm', 'scripts', 'dpctl.py')
 
 APPID = '8001793430497111'
 VERSION = '1.0.0'
@@ -70,6 +87,7 @@ def build():
         'appid': APPID,
         'icon': '',
         'quickjs': {'version': '20200705', 'bigNum': False},
+        'props': {},
         'cert': cert,
     }
     out = os.path.join(ROOT, '%s.%s.amr' % (APPNAME, VERSION))
@@ -95,13 +113,28 @@ def install_and_run(amr):
     print(' ', adb(['shell', 'LD_LIBRARY_PATH=/oem/YoudaoDictPen/output/libs '
                              '/usr/bin/miniapp_cli install /tmp/deploy.amr']))
     print(' ', adb(['shell', 'LD_LIBRARY_PATH=/oem/YoudaoDictPen/output/libs '
-                             '/usr/bin/miniapp_cli start %s' % APPID]))
+                             '/usr/bin/miniapp_cli start %s index' % APPID]))
+
+
+def install_and_run_vm(amr):
+    print('\n部署到本地 VM（dictpen-vm/dpctl）:')
+    run = [sys.executable, DPCTL]
+    subprocess.run(run + ['put', amr, '/tmp/deploy.amr'], check=True)
+    cmd = ('LD_LIBRARY_PATH=/oem/YoudaoDictPen/output/libs '
+           '/usr/bin/miniapp_cli uninstall %s; '
+           'LD_LIBRARY_PATH=/oem/YoudaoDictPen/output/libs '
+           '/usr/bin/miniapp_cli install /tmp/deploy.amr; '
+           'LD_LIBRARY_PATH=/oem/YoudaoDictPen/output/libs '
+           '/usr/bin/miniapp_cli start %s index') % (APPID, APPID)
+    subprocess.run(run + ['sh', '-c', cmd], check=True)
 
 
 def main():
     amr = build()
     if '--install' in sys.argv:
         install_and_run(amr)
+    if '--vm' in sys.argv:
+        install_and_run_vm(amr)
 
 
 if __name__ == '__main__':
