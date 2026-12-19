@@ -10,6 +10,7 @@
   FetchTimeout    -> 超时
 """
 import gzip
+import http.cookiejar
 import io
 import re
 import socket
@@ -61,6 +62,11 @@ class NotFound(FetchError):
 class FetchTimeout(FetchError):
     error = 'timeout'
     message = '请求超时'
+
+
+class LoginFailed(FetchError):
+    error = 'login_failed'
+    message = '登录失败（账号或密码错误）'
 
 
 # ------------------------------------------------------------------ 白名单
@@ -280,56 +286,113 @@ def get_search(q, kind='forums_topic', page=1):
     return parse.parse_search(html, page)
 
 
-def login(auth, password):
-    """表单登录。成功后把会话 cookie 写进缓存。返回 status()。"""
+def _seed_jar(cookie_dict):
+    """把缓存里的 cookie 装进 CookieJar，好让登录重定向全程带上并收下 Set-Cookie。"""
+    jar = http.cookiejar.CookieJar()
+    for k, v in (cookie_dict or {}).items():
+        if not v:
+            continue
+        jar.set_cookie(http.cookiejar.Cookie(
+            0, k, v, None, False, ALLOW_HOST, True, False, '/', True,
+            True, None, False, None, None, {}))
+    return jar
+
+
+def login(auth, password, allow_retry=True):
+    """表单登录。成功后把会话 cookie 写进缓存。返回 status()。
+
+    IPS 4 登录必须带 `_processLogin=usernamepassword` 和登录页里的 `ref`，
+    且登录 cookie 是在 302 响应里下发的——所以要带 CookieJar 跟完整跳转。
+    """
     html = get_html(BASE + '/login/')[2]
     csrf = parse.parse_csrf(html)
     if not csrf:
-        raise FetchError('登录页没有 csrfKey')
+        raise FetchError('登录页没有 csrfKey（可能被 CF 挑战或站点改版）')
+    m = re.search(r'name=["\']ref["\'][^>]*value=["\']([^"\']*)["\']', html)
+    ref = m.group(1) if m else ''
 
     data = cookies.load()
     payload = urllib.parse.urlencode({
         'csrfKey': csrf,
+        'ref': ref,
         'auth': auth,
         'password': password,
-        'remember_me': 1,
-        'ref': '',
+        '_processLogin': 'usernamepassword',
+        'remember_me': '1',
     }).encode('utf-8')
+
+    # 不要带旧的登录 cookie，否则「输错密码」时也会被误判成已登录
+    seed = {k: v for k, v in (data.get('cookies') or {}).items()
+            if k not in cookies.LOGIN_COOKIES}
+    jar = _seed_jar(seed)
+    opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(jar))
     headers = {
         'User-Agent': data['ua'] or 'Mozilla/5.0',
-        'Cookie': cookies.cookie_header(data['cookies']),
-        'Content-Type': 'application/x-www-form-urlencoded',
         'Accept': ACCEPT_HTML,
         'Accept-Language': ACCEPT_LANG,
+        'Accept-Encoding': 'gzip',
+        'Content-Type': 'application/x-www-form-urlencoded',
         'Referer': BASE + '/login/',
+        'Origin': BASE,
     }
     req = urllib.request.Request(BASE + '/login/', data=payload, headers=headers)
     try:
-        resp = _opener().open(req, timeout=DEFAULT_TIMEOUT)
-        body = resp.read()
+        resp = opener.open(req, timeout=DEFAULT_TIMEOUT)
+        http_status = resp.getcode()
         hdrs = {k.lower(): v for k, v in resp.headers.items()}
+        body = resp.read()
     except urllib.error.HTTPError as e:
-        body = e.read()
+        http_status = e.code
         hdrs = {k.lower(): v for k, v in (e.headers or {}).items()}
+        try:
+            body = e.read()
+        except Exception:
+            body = b''
+    except socket.timeout:
+        raise FetchTimeout('登录请求超时')
+    except urllib.error.URLError as e:
+        if isinstance(getattr(e, 'reason', None), socket.timeout):
+            raise FetchTimeout('登录请求超时')
+        raise FetchError('登录网络错误: %s' % getattr(e, 'reason', e))
+
     if hdrs.get('content-encoding') == 'gzip' and body[:2] == b'\x1f\x8b':
         try:
             body = gzip.decompress(body)
         except Exception:
             pass
+
+    if http_status == 403 and _looks_like_challenge(body, hdrs):
+        if allow_retry:
+            cookies.ensure(force=True)
+            return login(auth, password, allow_retry=False)
+        raise ChallengeError()
+
     text = body.decode('utf-8', 'replace')
 
-    # 登录成功：页面不再是登录表单且出现 Sign Out
-    if 'Sign Out' in text or 'signout' in text.lower():
-        set_cookies = hdrs.get('set-cookie', '')
-        pairs = {}
-        for m in re.finditer(r'(ips4_[A-Za-z_]+)=([^;,\s]+)', set_cookies):
-            pairs[m.group(1)] = m.group(2)
-        if pairs:
-            cookies.set_login(pairs)
-        return status()
+    pairs = {}
+    for c in jar:
+        if c.value:
+            pairs[c.name] = c.value
+    # 兜底：从最终响应的 Set-Cookie 里再抠一遍
+    for mm in re.finditer(r'(ips4_[A-Za-z_]+)=([^;,\s]+)', hdrs.get('set-cookie', '')):
+        pairs[mm.group(1)] = mm.group(2)
+
+    if pairs.get('ips4_member_id'):
+        cookies.set_login(pairs)
+        st = status()
+        if st.get('loggedIn'):
+            return st
+        # cookie 拿到了但会话判定失败：再看一眼回来页面
+        if 'Sign Out' in text or 'signout' in text.lower():
+            return st
+        raise LoginFailed('登录已提交，但站点未保持登录态（cookie 可能被拒）', status=401)
 
     err = parse.parse_login_error(text)
-    raise FetchError(err or '登录失败：账号或密码错误', status=401)
+    if err:
+        raise LoginFailed(err, status=401)
+    if 'Sign Out' in text or 'signout' in text.lower():
+        return status()
+    raise LoginFailed('站点未返回登录 cookie：账号或密码可能不对（也可试试邮箱登录）', status=401)
 
 
 def logout():

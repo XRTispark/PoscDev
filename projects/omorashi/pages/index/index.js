@@ -522,7 +522,7 @@ var script = {
           return;
         }
         if (obj && obj.ok === false) {
-          self.errText = '中转错误：' + safeStr(obj.error || obj.detail || 'unknown');
+          self.errText = '中转错误：' + safeStr(obj.message || obj.detail || obj.error || 'unknown');
           console.warn('[OM] relay err ' + path + ' ' + self.errText);
           if (cb) cb(null);
           return;
@@ -797,7 +797,7 @@ var script = {
         if (!o) { self.errText = '登录无响应'; return; }
         self.loggedIn = !!o.loggedIn;
         self.user = safeStr(o.user);
-        if (!o.loggedIn) { self.errText = '登录失败：' + safeStr(o.detail || o.error || '账号或密码错'); return; }
+        if (!o.loggedIn) { self.errText = '登录失败：' + safeStr(o.detail || o.message || o.error || '账号或密码错'); return; }
         self.errText = '';
         self.loginPass = '';
         self.ping();

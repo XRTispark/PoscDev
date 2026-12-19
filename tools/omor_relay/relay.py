@@ -123,8 +123,9 @@ class Handler(BaseHTTPRequestHandler):
 
     def _fail(self, err, status=200):
         """错误一律 HTTP 200 + ok:false，设备侧只需判 ok。"""
+        msg = getattr(err, 'message', '') or str(err)
         self._json({'ok': False, 'error': getattr(err, 'error', 'error'),
-                    'message': getattr(err, 'message', str(err))}, status)
+                    'message': msg, 'detail': msg}, status)
 
     def _bytes(self, status, headers, body, *, ctype=None, download_name=None,
                cache='public, max-age=86400'):
@@ -309,6 +310,8 @@ class Handler(BaseHTTPRequestHandler):
             if not auth or not pwd:
                 raise F.FetchError('缺少账号或密码', status=400)
             st = F.login(auth, pwd)
+            if not st.get('loggedIn'):
+                raise F.LoginFailed('登录已提交但会话未保持登录态，请检查账号/密码')
             return self._json({'ok': True, 'loggedIn': st['loggedIn'],
                                'user': st['user'], 'cfOk': st['cfOk']})
 

@@ -116,8 +116,9 @@ cert 的 size/md5 与实际字节一致、`.js.bin` 首字节 `0x01`、
 包内 bridge 是 32 位 ARM ELF 且含 `openSystemVideo`/`downloadFile`、
 `props.addDesktop` 完整；缺 bridge 直接报错不出包。
 
-Release 产物：`releases/apps/omorashi.1.0.0.amr`（2,717,119 B，
-md5 `973c88faee29cb0aa697ba88782ffc88`）。已在 S6 Pro VM 上验证
+Release 产物：`releases/apps/omorashi.1.0.0.amr`（2,717,129 B，
+md5 `31007ff320f001240655b7c959beb61e`，
+sha256 `045e75e1fd93f810645f70a2d96186fb17199ec1b05a0c65afd136712a602a1a`）。已在 S6 Pro VM 上验证
 `miniapp_cli install/start` 返回 `ret:0` 并能正常出首页；
 真机 S6P 上用 `--install` 或 `adb push` 安装，运行时需 PC 侧先起
 `tools/omor_relay/relay.py`（默认中转 `http://192.168.101.31:3080`）。
@@ -210,3 +211,25 @@ python3 tools/device/vm_swipe.py 320 150 320 45 16        # QMP 注入慢速滑�
 - VM 上的日志不要 `: >` 截断（miniapp.real 持着 fd 会丢日志），直接 grep 追加内容。
 - 输入法（`gm.startTextEdit`）在 S6 Pro VM 上点输入框没有弹出键盘，搜索/登录/改 relay
   的**文字输入**还没在 VM 上验证，需要在 S6P 真机确认。
+
+## 十一、登录失败修复
+
+现象：设备端只弹「登录失败：fetch_error」，relay 日志里 `POST /api/login` 是 200。
+根因与修复：
+
+1. **登录表单字段不全**：IPS4 登录必须带 `_processLogin=usernamepassword` 和登录页里的
+   `ref`，此前漏了，站点当普通表单提交、不建立会话。`fetch.login` 已补齐。
+2. **302 下发的登录 cookie 没收**：`ips4_member_id` / `ips4_login_key` 在 302 响应头里，
+   旧实现用无 `CookieJar` 的 opener 跟随跳转，最终拿不到。改为 `http.cookiejar.CookieJar`
+   带缓存的非登录 cookie 发请求、自动收 `Set-Cookie`，成功后再 `cookies.set_login` 落盘。
+   seed 时排除 `LOGIN_COOKIES`，避免输错密码仍沿用旧会话误判登录成功。
+3. **错误原因被吞**：`relay._fail` 只回 `error`/`detail`，客户端只读 `o.detail || o.error`，
+   于是任何失败都显示 `fetch_error`。现在 `_fail` 同时回 `message`+`detail`，客户端优先显示
+   `detail || message || error`；`fetch.login` 区分出 `LoginFailed`（账号密码错 / 无 cookie）、
+   `FetchTimeout`、网络错误、缺 `csrfKey` 等情况。
+4. `parse.parse_csrf` 增加隐藏域 `name="csrfKey" value="..."` 写法匹配（之前只匹配 JS 变量）。
+5. `relay.py`/`cookies.py` 缺依赖或同目录模块时给出可操作的中文提示；新增 `start_relay.cmd`
+   与 `README.txt`，`releases/tools/omor_relay_windows.zip` 包含完整 4 个 py 文件。
+
+自测：假 IPS4 服务器覆盖「正确密码 / 错误密码 / 缺 csrf」三条路径均通过；
+真实站点的登录需在 Windows 本机 relay 上验证（云环境无 Edge/CF cookie）。

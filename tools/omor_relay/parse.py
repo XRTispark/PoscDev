@@ -749,11 +749,20 @@ def detect_login(page_html):
 
 
 def parse_csrf(page_html):
-    """从页面里取 csrfKey，登录 POST 需要。"""
+    """从页面里取 csrfKey，登录 POST 需要。
+
+    兼容：JS 变量 `csrfKey: "..."`、隐藏域 `name="csrfKey" value="..."`。
+    """
     m = re.search(r"csrfKey['\"]?\s*[:=]\s*['\"]([0-9a-f]{16,})['\"]", page_html, re.I)
     if m:
         return m.group(1)
     m = re.search(r'"csrfKey":"([0-9a-f]{16,})"', page_html, re.I)
+    if m:
+        return m.group(1)
+    m = re.search(r'name=["\']csrfKey["\'][^>]*value=["\']([0-9a-f]{16,})["\']', page_html, re.I)
+    if m:
+        return m.group(1)
+    m = re.search(r'value=["\']([0-9a-f]{16,})["\'][^>]*name=["\']csrfKey["\']', page_html, re.I)
     if m:
         return m.group(1)
     return ''
