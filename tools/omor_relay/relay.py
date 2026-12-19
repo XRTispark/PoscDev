@@ -222,6 +222,23 @@ class Handler(BaseHTTPRequestHandler):
             return self._json(dict(F.get_search(term, kind, self._int(q, 'page', 1)),
                                    ok=True))
 
+        # 设备端 $falcon.jsapi.http.request 的 POST 实测发不出 body（Content-Length: 0），
+        # 所以登录/登出同时支持 GET query，客户端统一走 GET。
+        if path == '/api/login':
+            auth = self._one(q, 'auth').strip()
+            pwd = self._one(q, 'password')
+            if not auth or not pwd:
+                raise F.FetchError('缺少账号或密码', status=400)
+            st = F.login(auth, pwd)
+            if not st.get('loggedIn'):
+                raise F.LoginFailed('登录已提交但会话未保持登录态，请检查账号/密码')
+            return self._json({'ok': True, 'loggedIn': st['loggedIn'],
+                               'user': st['user'], 'cfOk': st['cfOk']})
+
+        if path == '/api/logout':
+            st = F.logout()
+            return self._json({'ok': True, 'loggedIn': st['loggedIn'], 'user': ''})
+
         if path == '/api/img':
             u = F.check_url(self._one(q, 'u'))
             st, hdrs, body = F.get_bytes(u, referer='https://www.omorashi.org/')

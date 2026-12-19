@@ -27,9 +27,28 @@ var FS_PIC = '/userdisk/Favorite/Pictures';
 var FS_VIDEO = '/userdisk/Favorite/Videos';
 
 // ---------- 小工具 ----------
+// 设备文本渲染器遇到非 BMP 字符（emoji / 国旗，UTF-16 代理对）会渲染线程卡死→ANR，
+// 统一在显示前剔除代理对与零宽字符。
+function cleanText(s) {
+  var out = '', i, c;
+  for (i = 0; i < s.length; i++) {
+    c = s.charCodeAt(i);
+    // 非 BMP 代理对（emoji）与零宽/方向控制
+    if (c >= 0xD800 && c <= 0xDFFF) continue;
+    if (c === 0xFEFF || (c >= 0x200B && c <= 0x200F) || c === 0x2028 || c === 0x2029) continue;
+    // 变体选择符 + 符号/表情区（⭐ U+2B50、✨ U+2728、❤ U+2764 等）会让渲染线程卡死
+    if (c >= 0xFE00 && c <= 0xFE0F) continue;
+    if (c >= 0x2300 && c <= 0x23FF) continue;
+    if (c >= 0x2600 && c <= 0x27BF) continue;
+    if (c >= 0x2B00 && c <= 0x2BFF) continue;
+    out += s.charAt(i);
+  }
+  return out;
+}
+
 function safeStr(v) {
   if (v === null || v === undefined) return '';
-  if (typeof v === 'string') return v;
+  if (typeof v === 'string') return cleanText(v);
   if (typeof v === 'number' || typeof v === 'boolean') return '' + v;
   return '';
 }
@@ -250,7 +269,7 @@ var script = {
       user: '',
 
       sections: [],
-      forum: { id: 0, title: '', page: 1, pages: 1, topics: [] },
+      forum: { id: 0, title: '', slug: '', page: 1, pages: 1, topics: [] },
       topic: { id: 0, title: '', page: 1, pages: 1, posts: [] },
 
       viewer: { list: [], idx: 0, zoom: 1, x: 0, y: 0, drag: null, key: 0 },
@@ -552,22 +571,47 @@ var script = {
       if (api.http && typeof api.http.request === 'function') { fn = api.http.request; owner = api.http; }
       else if (api['http.request'] && typeof api['http.request'] === 'function') { fn = api['http.request']; owner = api; }
       if (!fn) { self.errText = '设备无 http.request'; if (cb) cb(null); return; }
+      var done = false;
+      var timer = setTimeout(function () {
+        if (done) return;
+        done = true;
+        console.warn('[OM] POST TIMEOUT ' + path);
+        self.errText = '请求超时：' + path;
+        if (cb) cb(null);
+      }, TIMEOUT_MS + 5000);
       var settle = function (raw) {
+        if (done) return;
+        done = true;
+        clearTimeout(timer);
         var txt = unwrapHttp(raw);
         var obj = null;
         try { obj = txt ? JSON.parse(txt) : null; } catch (e) { obj = null; }
-        if (!obj) { self.errText = '登录响应不可解析'; if (cb) cb(null); return; }
+        if (!obj) {
+          console.warn('[OM] post bad body ' + path + ' raw=' + describeVal(raw));
+          self.errText = '中转返回不可解析';
+          if (cb) cb(null);
+          return;
+        }
         if (cb) cb(obj);
       };
       try {
         var ret = fn.call(owner, {
           url: url, method: 'POST', timeout: TIMEOUT_MS,
-          headers: ['Content-Type: application/json'],
+          headers: { 'Content-Type': 'application/json' },
           data: JSON.stringify(body)
         });
-        if (ret && typeof ret.then === 'function') ret.then(settle, function () { if (cb) cb(null); });
-        else settle(ret);
+        if (ret && typeof ret.then === 'function') {
+          ret.then(settle, function (e) {
+            if (done) return;
+            done = true;
+            clearTimeout(timer);
+            console.warn('[OM] post reject ' + path + ': ' + e);
+            self.errText = '网络失败';
+            if (cb) cb(null);
+          });
+        } else settle(ret);
       } catch (e) {
+        if (!done) { done = true; clearTimeout(timer); }
         console.warn('[OM] post throw: ' + e);
         if (cb) cb(null);
       }
@@ -605,9 +649,12 @@ var script = {
 
     loadForums: function () {
       var self = this;
-      if (this.busy) return;
+      // 不因别的请求在跑就丢弃本次加载：旧实现 this.busy 卡死后首页/板块会静默不刷新
+      var seq = (this._forumsSeq || 0) + 1;
+      this._forumsSeq = seq;
       this.busy = true;
       this.apiGet('/api/forums', function (o) {
+        if (self._forumsSeq !== seq) return;
         self.busy = false;
         if (!o) return;
         self.sections = o.sections || [];
@@ -615,24 +662,29 @@ var script = {
       });
     },
 
-    openForum: function (id, title) {
+    openForum: function (id, title, slug) {
       var self = this;
-      this.forum = { id: id, title: title, page: 1, pages: 1, topics: [] };
+      this.forum = { id: id, title: title, slug: slug || '', page: 1, pages: 1, topics: [] };
       this.pushView('forum');
       this.loadForum(1);
     },
 
     loadForum: function (page) {
       var self = this;
-      if (this.busy) return;
+      var seq = (this._forumSeq || 0) + 1;
+      this._forumSeq = seq;
       this.busy = true;
       var p = page < 1 ? 1 : page;
-      this.apiGet('/api/forum?id=' + this.forum.id + '&page=' + p, function (o) {
+      var slug = safeStr(this.forum.slug);
+      var path = '/api/forum?id=' + this.forum.id + '&page=' + p + (slug ? '&slug=' + this.enc(slug) : '');
+      this.apiGet(path, function (o) {
+        if (self._forumSeq !== seq) return;
         self.busy = false;
         if (!o) return;
         self.forum = {
           id: o.forumId || self.forum.id,
           title: safeStr(o.title) || self.forum.title,
+          slug: self.forum.slug || '',
           page: o.page || p,
           pages: o.pages || 1,
           topics: o.topics || []
@@ -651,10 +703,12 @@ var script = {
 
     loadTopic: function (page) {
       var self = this;
-      if (this.busy) return;
+      var seq = (this._topicSeq || 0) + 1;
+      this._topicSeq = seq;
       this.busy = true;
       var p = page < 1 ? 1 : page;
       this.apiGet('/api/topic?id=' + this.topic.id + '&page=' + p, function (o) {
+        if (self._topicSeq !== seq) return;
         self.busy = false;
         if (!o) return;
         self.topic = {
@@ -792,9 +846,17 @@ var script = {
       var u = safeStr(this.loginUser), p = safeStr(this.loginPass);
       if (!u || !p) { this.errText = '用户名和密码都要填'; return; }
       this.busy = true;
-      this.apiPost('/api/login', { auth: u, password: p }, function (o) {
+      // 设备 http.request POST 实测不带 body，登录走 GET query
+      this.apiGet('/api/login?auth=' + this.enc(u) + '&password=' + this.enc(p), function (o) {
         self.busy = false;
-        if (!o) { self.errText = '登录无响应'; return; }
+        if (!o) {
+          if (self.errText && self.errText.indexOf('中转错误：') === 0) {
+            self.errText = '登录失败：' + self.errText.slice(5);
+          } else if (!self.errText) {
+            self.errText = '登录无响应';
+          }
+          return;
+        }
         self.loggedIn = !!o.loggedIn;
         self.user = safeStr(o.user);
         if (!o.loggedIn) { self.errText = '登录失败：' + safeStr(o.detail || o.message || o.error || '账号或密码错'); return; }
@@ -807,7 +869,7 @@ var script = {
 
     doLogout: function () {
       var self = this;
-      this.apiPost('/api/logout', {}, function (o) {
+      this.apiGet('/api/logout', function (o) {
         if (!o) return;
         self.loggedIn = !!o.loggedIn;
         self.user = safeStr(o.user);
@@ -826,10 +888,12 @@ var script = {
       var self = this;
       var q = safeStr(this.searchKey).replace(/^\s+|\s+$/g, '');
       if (!q) { this.errText = '请输入搜索关键词'; return; }
-      if (this.busy) return;
+      var seq = (this._searchSeq || 0) + 1;
+      this._searchSeq = seq;
       this.busy = true;
       var p = this.search.page < 1 ? 1 : this.search.page;
       this.apiGet('/api/search?q=' + this.enc(q) + '&type=forums_topic&page=' + p, function (o) {
+        if (self._searchSeq !== seq) return;
         self.busy = false;
         if (!o) return;
         self.search = {
@@ -1081,7 +1145,7 @@ function tx(_vm, cls, text, extra) {
     if (extra.on) data.on = extra.on;
     if (extra.key !== undefined) data.key = extra.key;
   }
-  return _vm._c('text', data, [_vm._v(_vm._s(text))]);
+  return _vm._c('text', data, [_vm._v(_vm._s(safeStr(text)))]);
 }
 
 // 设备点击不冒泡：容器与内部 text 都要绑 click，否则点文字无反应
@@ -1152,18 +1216,18 @@ var render = function () {
   // 状态条
   if (_vm.errText) {
     kids.push(_c('div', { key: 'banner', staticClass: ['banner', 'bannerErr'] }, [
-      _c('text', { staticClass: ['bannerTextErr'] }, [_vm._v(_vm._s(_vm.errText))])
+      _c('text', { staticClass: ['bannerTextErr'] }, [_vm._v(_vm._s(safeStr(_vm.errText)))])
     ]));
   } else if (_vm.view === 'home') {
     kids.push(_c('div', { key: 'banner', staticClass: ['banner'] }, [
-      _c('text', { staticClass: ['bannerText'] }, [_vm._v(_vm._s(_vm.healthText))])
+      _c('text', { staticClass: ['bannerText'] }, [_vm._v(_vm._s(safeStr(_vm.healthText)))])
     ]));
   }
 
   // 下载/保存等轻提示（toast 只设值不渲染的话用户永远看不到结果）
   if (_vm.toast) {
     kids.push(_c('div', { key: 'toast', staticClass: ['toastBar'] },
-      [_c('text', { staticClass: ['toastText'] }, [_vm._v(_vm._s(_vm.toast))])]));
+      [_c('text', { staticClass: ['toastText'] }, [_vm._v(_vm._s(safeStr(_vm.toast)))])]));
   }
 
   // 主体
@@ -1191,14 +1255,19 @@ var render = function () {
             ck.push(_c('text', { staticClass: ['cardMeta'] },
               [_vm._v(_vm._s('帖子 ' + safeStr(ff.posts) + ' · 最近 ' + safeStr(ff.lastPostBy)))]));
             return ck;
-          }, function () { _vm.openForum(ff.id, safeStr(ff.title)); }));
+          }, function () { _vm.openForum(ff.id, safeStr(ff.title), safeStr(ff.slug)); }));
         })(f);
       }
     }
   } else if (_vm.view === 'forum') {
     body.push(tx(_vm, 'secHead', safeStr(_vm.forum.title)));
     if (_vm.busy) body.push(tx(_vm, 'loading', '加载中…'));
-    if (!_vm.busy && !_vm.forum.topics.length) body.push(tx(_vm, 'empty', '本页暂无话题'));
+    if (!_vm.busy && !_vm.forum.topics.length && !_vm.errText) body.push(tx(_vm, 'empty', '本页暂无话题'));
+    if (!_vm.busy && !_vm.forum.topics.length && _vm.errText) {
+      body.push(tapBlock(_vm, 'btn', function () {
+        return [_c('text', { staticClass: ['btnText'] }, [_vm._v('重新加载本页')])];
+      }, function () { _vm.loadForum(_vm.forum.page || 1); }));
+    }
     for (i = 0; i < _vm.forum.topics.length; i++) {
       t = _vm.forum.topics[i];
       (function (tt) {
@@ -1224,7 +1293,12 @@ var render = function () {
       p = _vm.topic.posts[i];
       body.push(_vm.renderPost(p, i));
     }
-    if (!_vm.busy && !_vm.topic.posts.length) body.push(tx(_vm, 'empty', '本页暂无内容'));
+    if (!_vm.busy && !_vm.topic.posts.length && !_vm.errText) body.push(tx(_vm, 'empty', '本页暂无内容'));
+    if (!_vm.busy && !_vm.topic.posts.length && _vm.errText) {
+      body.push(tapBlock(_vm, 'btn', function () {
+        return [_c('text', { staticClass: ['btnText'] }, [_vm._v('重新加载本页')])];
+      }, function () { _vm.loadTopic(_vm.topic.page || 1); }));
+    }
   } else if (_vm.view === 'viewer') {
     // 全屏由独立分支渲染
     return _vm.renderViewer();
@@ -1233,7 +1307,7 @@ var render = function () {
     body.push(tx(_vm, 'fieldLabel', '中转地址（PC 上跑 relay.py 的地址）'));
     body.push(tapBlock(_vm, 'input', function () {
       return [_c('text', { staticClass: ['inputValue'] },
-        [_vm._v(_vm._s(_vm.settingsRelay || DEFAULT_RELAY))])];
+        [_vm._v(_vm._s(safeStr(_vm.settingsRelay) || DEFAULT_RELAY))])];
     }, function () { _vm.editField('relay'); }));
     body.push(_c('div', {
       staticClass: ['btn'], on: { click: function () { _vm.saveRelay(); } }
@@ -1244,7 +1318,7 @@ var render = function () {
     body.push(tx(_vm, 'fieldLabel', '账号'));
     body.push(tapBlock(_vm, 'input', function () {
       return [_c('text', { staticClass: ['inputValue'] },
-        [_vm._v(_vm._s(_vm.loginUser || 'username'))])];
+        [_vm._v(_vm._s(safeStr(_vm.loginUser) || 'username'))])];
     }, function () { _vm.editField('user'); }));
     body.push(tx(_vm, 'fieldLabel', '密码'));
     body.push(tapBlock(_vm, 'input', function () {
@@ -1265,7 +1339,7 @@ var render = function () {
   } else if (_vm.view === 'search') {
     body.push(tapBlock(_vm, 'input', function () {
       return [_c('text', { staticClass: ['inputValue'] },
-        [_vm._v(_vm._s(_vm.searchKey || '点这里输入搜索关键词'))])];
+        [_vm._v(_vm._s(safeStr(_vm.searchKey) || '点这里输入搜索关键词'))])];
     }, function () { _vm.editField('search'); }));
     body.push(_c('div', {
       staticClass: ['btn'], on: { click: function () { _vm.search.page = 1; _vm.doSearch(); } }

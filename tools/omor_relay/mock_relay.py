@@ -96,6 +96,24 @@ class H(BaseHTTPRequestHandler):
         path = u.path
         log('GET %s' % self.path)
 
+        if path == '/api/login':
+            auth = (q.get('auth') or [''])[0]
+            pwd = (q.get('password') or [''])[0]
+            if auth and pwd:
+                H.logged_in = True
+                H.user = auth
+                self._json({'ok': True, 'loggedIn': True, 'user': auth})
+            else:
+                self._json({'ok': False, 'error': 'login_failed',
+                            'message': '缺少账号或密码', 'detail': '缺少账号或密码'})
+            return
+
+        if path == '/api/logout':
+            H.logged_in = False
+            H.user = ''
+            self._json({'ok': True, 'loggedIn': False, 'user': ''})
+            return
+
         if path == '/api/health':
             self._json({'ok': True, 'cfOk': True, 'loggedIn': H.logged_in,
                         'user': H.user, 'version': 'mock-1.0'})

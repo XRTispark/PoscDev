@@ -175,6 +175,13 @@ def raw(url, *, binary=False, byte_range=None, referer=None, timeout=DEFAULT_TIM
         except Exception:
             pass
 
+    if status == 200 and not binary and _looks_like_challenge(body, hdrs):
+        if allow_retry:
+            cookies.ensure(force=True)
+            return raw(url, binary=binary, byte_range=byte_range, referer=referer,
+                       timeout=timeout, allow_retry=False, extra_headers=extra_headers)
+        raise ChallengeError()
+
     if status == 403 and _looks_like_challenge(body, hdrs):
         if allow_retry:
             cookies.ensure(force=True)
@@ -244,34 +251,55 @@ def forum_url(forum_id, slug='', page=1):
 
 
 def get_forum(forum_id, slug='', page=1):
-    """板块页。先用传入 slug；404 时回退为不带 slug 的 /forum/<id>/ 由站点跳转。"""
-    page = max(1, int(page or 1))
-    try:
-        html = get_html(forum_url(forum_id, slug, page))[2]
-    except NotFound:
-        # 站点对 /forum/<id>/ 会 301 到带 slug 的地址
-        url = '%s/forum/%d/' % (BASE, forum_id)
-        if page > 1:
-            url += 'page/%d/' % page
-        html = get_html(url)[2]
-    return parse.parse_forum(html, forum_id, page)
-
-
-def get_topic(topic_id, slug='', page=1):
-    """帖子页。slug 缺失时用 /topic/<id>-x/；两者都可能 404，最后回退 search。"""
+    """板块页。按 slug -> /forum/<id>/ -> /forum/<id>-x/ 依次试，解析为空换下一个。"""
     page = max(1, int(page or 1))
     candidates = []
     if slug:
-        candidates.append('%s/topic/%d-%s/' % (BASE, topic_id, slug))
-    candidates.append('%s/topic/%d-x/' % (BASE, topic_id))
+        candidates.append('%s/forum/%d-%s/' % (BASE, forum_id, slug))
+    candidates.append('%s/forum/%d/' % (BASE, forum_id))
+    candidates.append('%s/forum/%d-x/' % (BASE, forum_id))
     last_err = None
     for base in candidates:
         url = base + ('page/%d/' % page if page > 1 else '')
         try:
             html = get_html(url, referer=BASE + '/forums/')[2]
-            return parse.parse_topic(html, topic_id, page)
-        except NotFound as e:
+            res = parse.parse_forum(html, forum_id, page)
+            valid = bool(res.get('topics')) or 'data-role="tableRows"' in html \
+                or 'cForumTopicTable' in html or 'No topics' in html \
+                or 'There are no topics' in html
+            if valid:
+                return res
+            last_err = FetchError('板块页 %s 解析为空' % url)
+        except FetchError as e:
             last_err = e
+            if e.error in ('cf_expired', 'timeout', 'login_required') or getattr(e, 'status', 0) >= 500:
+                raise
+            continue
+    raise last_err or FetchError('板块页打开失败')
+
+
+def get_topic(topic_id, slug='', page=1):
+    """帖子页。slug 缺失时用 /topic/<id>-x/；404 或解析为空时换下一个。"""
+    page = max(1, int(page or 1))
+    candidates = []
+    if slug:
+        candidates.append('%s/topic/%d-%s/' % (BASE, topic_id, slug))
+    candidates.append('%s/topic/%d-x/' % (BASE, topic_id))
+    if slug:
+        candidates.append('%s/topic/%d-x/' % (BASE, topic_id))
+    last_err = None
+    for base in candidates:
+        url = base + ('page/%d/' % page if page > 1 else '')
+        try:
+            html = get_html(url, referer=BASE + '/forums/')[2]
+            res = parse.parse_topic(html, topic_id, page)
+            if res.get('posts') or 'data-role="commentFeed"' in html or 'cPost' in html:
+                return res
+            last_err = FetchError('帖子页 %s 解析为空' % url)
+        except FetchError as e:
+            last_err = e
+            if e.error in ('cf_expired', 'timeout', 'login_required') or getattr(e, 'status', 0) >= 500:
+                raise
             continue
     raise last_err or NotFound()
 

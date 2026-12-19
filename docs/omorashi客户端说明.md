@@ -116,9 +116,9 @@ cert 的 size/md5 与实际字节一致、`.js.bin` 首字节 `0x01`、
 包内 bridge 是 32 位 ARM ELF 且含 `openSystemVideo`/`downloadFile`、
 `props.addDesktop` 完整；缺 bridge 直接报错不出包。
 
-Release 产物：`releases/apps/omorashi.1.0.0.amr`（2,717,129 B，
-md5 `31007ff320f001240655b7c959beb61e`，
-sha256 `045e75e1fd93f810645f70a2d96186fb17199ec1b05a0c65afd136712a602a1a`）。已在 S6 Pro VM 上验证
+Release 产物：`releases/apps/omorashi.1.0.0.amr`（2,717,721 B，
+md5 `0d2b6eae6d390c0bfcae6b30d0dc6e74`，
+sha256 `069bff11dcefdecf13a7aff2dc9f8ed072b9346c91eb9d341e0554364698c8ef`）。已在 S6 Pro VM 上验证
 `miniapp_cli install/start` 返回 `ret:0` 并能正常出首页；
 真机 S6P 上用 `--install` 或 `adb push` 安装，运行时需 PC 侧先起
 `tools/omor_relay/relay.py`（默认中转 `http://192.168.101.31:3080`）。
@@ -231,5 +231,26 @@ python3 tools/device/vm_swipe.py 320 150 320 45 16        # QMP 注入慢速滑�
 5. `relay.py`/`cookies.py` 缺依赖或同目录模块时给出可操作的中文提示；新增 `start_relay.cmd`
    与 `README.txt`，`releases/tools/omor_relay_windows.zip` 包含完整 4 个 py 文件。
 
+6. **设备 POST 发不出 body（新发现）**：VM 抓包确认 `$falcon.jsapi.http.request` 的
+   `POST` 实际发成 `Content-Length: 0`、`application/x-www-form-urlencoded`，`data` 和
+   `headers` 都被忽略——所以即使 relay 修好，登录也收不到账号密码。现改为登录/登出走
+   `GET /api/login?auth=...&password=...`、`GET /api/logout`；relay 同时保留 POST 兼容。
+
 自测：假 IPS4 服务器覆盖「正确密码 / 错误密码 / 缺 csrf」三条路径均通过；
+VM + 真实站点 HTML 样本（`work/omor_probe/*.html`，由真实 `parse.py` 解析）跑通：
+首页 → 板块 25 条话题 → 视频帖（18 篇回复/12 个视频，下载到 `/userdisk/Favorite/Videos`
+并调用 `openSystemVideo` 成功）→ 图片帖（25 篇/28 张图，缩略图解码显示、全屏查看器加载原图）。
 真实站点的登录需在 Windows 本机 relay 上验证（云环境无 Edge/CF cookie）。
+
+## 十二、VM 联调中的两个关键修复
+
+1. **「本页暂无话题」/ 请求静默丢失**：旧 `loadForums/loadForum/loadTopic/doSearch` 都有
+   `if (this.busy) return;`，前一个请求（如登录/刷新）未回调或卡住时会静默吞掉后续请求，
+   页面就停在空列表。现改为各自维护请求序号（只采纳最新响应），不再阻止加载；加载失败时
+   显示错误并提供「重新加载本页」。
+2. **emoji / 符号导致渲染线程卡死→ANR**：真实帖子/标题含非 BMP emoji（💛💦👍😁）以及
+   BMP 符号（⭐ U+2B50、✨ U+2728、❤ U+2764），设备文本渲染器会卡死主线程 30s+ 被看门狗
+   杀掉（日志 `Blocked in handler on Main` / `Kill self after 1 second due to ANR`），表现为
+   页面停在「加载中…」或空白。现 `safeStr/tx/直接文本` 统一经 `cleanText` 过滤代理对、
+   变体选择符和符号区（U+2300–23FF / U+2600–27BF / U+2B00–2BFF）；VM 上真实 25 帖图文
+   页面不再 ANR。
