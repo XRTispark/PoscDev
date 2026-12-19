@@ -95,9 +95,25 @@ downloadFile({url:'<relay>/f/img/<hex>'})
 
 ```powershell
 cd projects\omorashi
-py -3 build.py              # qjsc 编译 + 打包 omorashi.1.0.0.amr
-py -3 build.py --install    # 再 push/install/start 到设备
+py -3 build.py                        # qjsc 编译 + 打包 omorashi.1.0.0.amr
+py -3 build.py --release              # 正式包：校验后复制到 releases\apps\
+py -3 build.py --install              # 再 push/install/start 到真机（adb）
+py -3 build.py --release --install    # 出正式包并装到真机
+build-release.cmd                     # Windows 一键出 release（可加 --install）
 ```
+
+Linux 同一条命令也能跑（自动选仓库 `vendor/` 下的 Linux 版 qjsc；
+可用环境变量 `QJSC` / `BRIDGE_SO` / `ADB` 覆盖，bridge 默认取
+`work/loli_ref/libjsapi_bridge.so`）。`build.py` 每次构建都会自检：
+cert 的 size/md5 与实际字节一致、`.js.bin` 首字节 `0x01`、
+包内 bridge 是 32 位 ARM ELF 且含 `openSystemVideo`/`downloadFile`、
+`props.addDesktop` 完整；缺 bridge 直接报错不出包。
+
+Release 产物：`releases/apps/omorashi.1.0.0.amr`（2,717,119 B，
+md5 `973c88faee29cb0aa697ba88782ffc88`）。已在 S6 Pro VM 上验证
+`miniapp_cli install/start` 返回 `ret:0` 并能正常出首页；
+真机 S6P 上用 `--install` 或 `adb push` 安装，运行时需 PC 侧先起
+`tools/omor_relay/relay.py`（默认中转 `http://192.168.101.31:3080`）。
 
 构建细节：`qjsc20200705.exe -m -M bridge -N <cname> -o x.c -c <name>`，
 从 C 里提 `const uint8_t[]` 字节，**首字节必须是 `0x01`**（字节码版本），
