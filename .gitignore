@@ -81,6 +81,8 @@ desktop.ini
 *.local.*
 .env
 .env.*
+# PStore 设备凭据里是 secret_key 明文，不入库（A7 的 device.json 是历史遗留，已被跟踪）
+tools/pstore_client/device_x7p.json
 
 # ---------- 10. 设备侧抓取记录 ---------------------------
 # work/device_* 里是从设备抓的 .so / .js.bin，默认排除，只留人类可读的分析文档
@@ -198,6 +200,9 @@ work/_dl_test.zip
 pstoredownload/
 work/pstore_ext/
 work/pstore_web/
+# 同一套流程的 X7P 机型产物（156 包 / 884.8MB，清单见 docs/PStore设备端接口逆向.md §八）
+pstoredownloadrk/
+work/pstore_ext_x7p/
 work/harmony_8001793430496591/
 work/store_installer_A7/
 

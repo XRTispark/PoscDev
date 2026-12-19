@@ -153,3 +153,27 @@ python pstore_client.py --download 8002048151526020
 
 `store` 自身那个包（`8001782559140681`）不在这个机型的授权列表里，
 要拿它的字节码得走 `/api/public/store/download`（公开端点，无需签名）。
+
+---
+
+## 八、X7P 机型拉取 `pstoredownloadrk/`
+
+`releases/x7p/pstore-glibc-X.amr` 的 X7P 版本用另一个 SKU：
+
+```
+OVERHEAD_Y02_SKU_CHN_PLUS  → 机型名 "X7P"，可见 165 个应用
+```
+
+设备凭据单独存 `tools/pstore_client/device_x7p.json`，批量脚本
+`tools/pstore_client/fetch_x7p.py`：
+
+```bash
+python tools/pstore_client/fetch_x7p.py --out pstoredownloadrk
+```
+
+结果 **`pstoredownloadrk/`**：
+
+- 156 个包，884.8 MB，sha256 与官方 `checksum` 全部一致，zip 完整性 156/156
+- 9 个 `download_url` 为空（未授权，没下载）：ASPN-番茄小说、作业精灵、多闪、
+  密码锁、投屏、看剧AI、秒表、笔上抖音、笔上远控
+- 分类：游戏 47 / 工具 41 / 娱乐 27 / 生活 18 / 教育 9 / 系统增强 5 / 未分类 9
