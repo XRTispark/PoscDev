@@ -38,9 +38,20 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-import cookies  # noqa: E402
-import fetch as F  # noqa: E402
-import parse  # noqa: E402
+try:
+    import cookies  # noqa: E402
+    import fetch as F  # noqa: E402
+    import parse  # noqa: E402
+except ModuleNotFoundError as _e:
+    _name = getattr(_e, 'name', '') or str(_e)
+    if _name == 'websocket':
+        raise SystemExit('缺少依赖 websocket-client，请先执行：\n'
+                         '  py -3 -m pip install websocket-client')
+    raise SystemExit('缺少同目录模块 %s。relay.py 不能单独运行，必须和 '
+                     'cookies.py / fetch.py / parse.py 放在同一个文件夹里：\n'
+                     '  cd tools\\omor_relay\n'
+                     '  py -3 relay.py --port 3080\n'
+                     '（Windows 可直接运行 start_relay.cmd）' % _name)
 
 VERSION = '1.0.0'
 DEFAULT_PORT = 3080

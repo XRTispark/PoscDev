@@ -33,6 +33,13 @@ py -3 relay.py --port 3080 --no-preflight   # 跳过启动自检（cf 有时慢�
 py -3 cookies.py --force              # cf_clearance 过期时手动重刷
 ```
 
+Windows 也可直接双击 `tools\omor_relay\start_relay.cmd`
+（自动选 `py -3`/`python`、缺 `websocket-client` 会自动 `pip install`）。
+**`relay.py` 不是单文件**：必须和 `cookies.py` / `fetch.py` / `parse.py`
+放在同一目录一起运行，单独拷走会报 `No module named 'cookies'`。
+可直接下载打包好的 [releases/tools/omor_relay_windows.zip](releases/tools/omor_relay_windows.zip)
+解压后运行 `start_relay.cmd`。
+
 客户端默认指向 `http://192.168.101.31:3080`（`index.js` 里的 `DEFAULT_RELAY`），
 可在应用「设置」页改。relay 只监听局域网并做 IP 白名单，非 127/局域网来源直接拒绝。
 
