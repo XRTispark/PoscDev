@@ -65,6 +65,11 @@ class App extends $falcon.App {
     } catch (e) {
       console.warn('[OM] setViewPort fail: ' + e);
     }
+    try {
+      $falcon.useDefaultBasePageClass(BasePage);
+    } catch (e) {
+      console.warn('[OM] useDefaultBasePageClass fail: ' + e);
+    }
   }
   onShow() { super.onShow(); }
   onHide() { super.onHide(); }

@@ -5,6 +5,22 @@
 // 缺这一行会导致 shell() 恒 null、sizeOf() 恒 0，保存链路全废。
 import bridge from 'bridge';
 
+// 单页模块内联 BasePage（模块间不共享作用域，app.js 里的 BasePage 此处不可见）
+class PageRes extends $falcon.Page {
+  constructor() { super(); this.falconOnTokens = []; }
+  on(n, c) { var t = $falcon.on(n, c); this.falconOnTokens.push([t, n]); return t; }
+  off(n, c) { $falcon.off(n, c); }
+  release() { this.falconOnTokens = []; }
+}
+class BasePage extends PageRes {
+  constructor() { super(); }
+  onLoad(options) {}
+  onShow() {}
+  onHide() {}
+  onUnload() { this.release(); }
+  beforeVueInstantiate() {}
+}
+
 var DEFAULT_RELAY = 'http://192.168.101.31:3080';
 var TIMEOUT_MS = 20000;
 var FS_PIC = '/userdisk/Favorite/Pictures';
@@ -113,8 +129,10 @@ var style_0 = { '_': {
 
   body: { width: W, flex: 1, display: 'flex', flexDirection: 'column',
           overflow: 'hidden' },
-  scroll: { width: W, flex: 1, display: 'flex', flexDirection: 'column',
-            paddingLeft: '10px', paddingRight: '10px', paddingTop: '8px' },
+  // scroller 不吃 flex:1，必须给明确高度（100% 跟随 body 的 flex 高度）
+  scroll: { width: W, height: '100%' },
+  scrollInner: { width: '100%', display: 'flex', flexDirection: 'column',
+                 paddingLeft: '10px', paddingRight: '10px', paddingTop: '8px' },
 
   secHead: { width: '100%', fontSize: '12px', color: '#7d7d8c', marginTop: '10px',
              marginBottom: '6px', letterSpacing: '1px' },
@@ -1066,12 +1084,31 @@ function tx(_vm, cls, text, extra) {
   return _vm._c('text', data, [_vm._v(_vm._s(text))]);
 }
 
+// 设备点击不冒泡：容器与内部 text 都要绑 click，否则点文字无反应
+function bindTap(node, handler) {
+  if (!node || typeof node !== 'object') return;
+  if (node.tag) {
+    if (!node.data) node.data = {};
+    if (!node.data.on) node.data.on = {};
+    if (!node.data.on.click) node.data.on.click = function () { handler(); };
+  }
+  var ch = node.children;
+  if (ch && ch.length) {
+    for (var i = 0; i < ch.length; i++) bindTap(ch[i], handler);
+  }
+}
+
 // 可点击的整块（点击不冒泡：容器与文字都绑）
+// 注意：子元素必须是扁平数组，嵌套数组（[childFn()]）在设备渲染器里会整块丢失
 function tapBlock(_vm, cls, childFn, handler) {
+  var kids = childFn();
+  if (!kids) kids = [];
+  if (!Array.isArray(kids)) kids = [kids];
+  for (var i = 0; i < kids.length; i++) bindTap(kids[i], handler);
   return _vm._c('div', {
     staticClass: [cls],
     on: { click: function () { handler(); } }
-  }, [childFn()]);
+  }, kids);
 }
 
 var render = function () {
@@ -1109,22 +1146,23 @@ var render = function () {
     }, [_c('text', { staticClass: ['topBtnTextOn'], on: { click: function () { _vm.goBack(); } } },
       [_vm._v('返回')])]));
   }
-  kids.push(_c('div', { staticClass: ['topbar'] }, topKids));
+  // root 的动态子节点必须带 key：跨视图增删子节点时无 key 会让框架错配节点（pager 被拉高吃掉半屏）
+  kids.push(_c('div', { key: 'topbar', staticClass: ['topbar'] }, topKids));
 
   // 状态条
   if (_vm.errText) {
-    kids.push(_c('div', { staticClass: ['banner', 'bannerErr'] }, [
+    kids.push(_c('div', { key: 'banner', staticClass: ['banner', 'bannerErr'] }, [
       _c('text', { staticClass: ['bannerTextErr'] }, [_vm._v(_vm._s(_vm.errText))])
     ]));
   } else if (_vm.view === 'home') {
-    kids.push(_c('div', { staticClass: ['banner'] }, [
+    kids.push(_c('div', { key: 'banner', staticClass: ['banner'] }, [
       _c('text', { staticClass: ['bannerText'] }, [_vm._v(_vm._s(_vm.healthText))])
     ]));
   }
 
   // 下载/保存等轻提示（toast 只设值不渲染的话用户永远看不到结果）
   if (_vm.toast) {
-    kids.push(_c('div', { staticClass: ['toastBar'] },
+    kids.push(_c('div', { key: 'toast', staticClass: ['toastBar'] },
       [_c('text', { staticClass: ['toastText'] }, [_vm._v(_vm._s(_vm.toast))])]));
   }
 
@@ -1268,7 +1306,7 @@ var render = function () {
         on: { click: function () { if (_vm.search.page < _vm.search.pages) { _vm.search.page++; _vm.doSearch(); } } }
       }, [_c('text', { staticClass: _vm.search.page < _vm.search.pages ? ['pagerText'] : ['pagerTextOff'] },
         [_vm._v('下一页 ›')])]));
-      searchPager = _c('div', { staticClass: ['pager'] }, sf);
+      searchPager = _c('div', { key: 'searchPager', staticClass: ['pager'] }, sf);
     }
   } else if (_vm.view === 'player') {
     var vv = _vm.player.video || {};
@@ -1296,8 +1334,16 @@ var render = function () {
     }
   }
 
-  kids.push(_c('div', { staticClass: ['body'] }, [
-    _c('div', { staticClass: ['scroll'] }, body)
+  // 滚动交给原生 scroller（div 不会滚动；device 上原生手势才顺滑）
+  kids.push(_c('div', { key: 'body', staticClass: ['body'] }, [
+    _c('scroller', {
+      staticClass: ['scroll'],
+      attrs: {
+        scrollDirection: 'vertical', 'scroll-direction': 'vertical',
+        showScrollbar: false, 'show-scrollbar': false,
+        overScroll: 24, 'over-scroll': 24, overFling: 60, 'over-fling': 60
+      }
+    }, [_c('div', { staticClass: ['scrollInner'] }, body)])
   ]));
 
   // 搜索分页条（主体之后）
@@ -1318,7 +1364,7 @@ var render = function () {
       on: { click: function () { if (cur.page < cur.pages) { _vm.view === 'forum' ? _vm.loadForum(cur.page + 1) : _vm.loadTopic(cur.page + 1); } } }
     }, [_c('text', { staticClass: cur.page < cur.pages ? ['pagerText'] : ['pagerTextOff'] },
       [_vm._v('下一页 ›')])]));
-    kids.push(_c('div', { staticClass: ['pager'] }, footer));
+    kids.push(_c('div', { key: 'pager', staticClass: ['pager'] }, footer));
   }
 
   return _c('div', { staticClass: ['root'] }, kids);
@@ -1367,7 +1413,8 @@ script.methods.renderPost = function (post, idx) {
     var wrap = [];
     for (var n = 0; n < list.length; n++) {
       (function (mm, theList) {
-        var src = _vm.relay + '/api/img?u=' + _vm.enc(mm.thumb || mm.full);
+        var item = theList[mm] || {};
+        var src = _vm.relay + '/api/img?u=' + _vm.enc(item.thumb || item.full);
         wrap.push(_c('image', {
           key: 'p' + idx + '_i' + mm + '_' + _vm.viewer.key,
           staticClass: ['thumb'],

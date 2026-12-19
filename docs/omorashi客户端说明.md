@@ -147,3 +147,43 @@ cd projects\omorashi; py -3 ..\..\tools\omor_relay\_check_ui.py   # 静态闸门
   重跑 `py -3 cookies.py --force` 即可。
 - 站内 HTML 懒加载：图片真实地址在 `data-src`，视频在 `data-video-src` / `<video>`。
 - 播放前必须先整包落盘（`openSystemVideo` 不吃 URL），大视频会有等待。
+- 云端 VM 是 S6 Pro（640×260，逻辑视口 1020×414），比 S6P（真机）小；
+  能在 VM 上跑通的布局在真机上应更宽松。
+
+## 十、本轮修复（云端 dictpen-vm 实测）
+
+在 S6 Pro VM（`1536M / 2 vCPU`，TCG 很慢，渲染一页十几秒）上用
+`tools/omor_relay/mock_relay.py` 起的模拟中转跑通了整条链路，同时修掉 5 个阻断性问题：
+
+1. **页面模块里没有 `BasePage`**：QuickJS `-m` 每个文件独立作用域，
+   `pages/index/index.js` 引用 app.js 的 `BasePage` 直接 `ReferenceError`，
+   页面根本挂不上。已在 index.js 顶部内联 `PageRes/BasePage`，并在 app.js
+   补 `$falcon.useDefaultBasePageClass(BasePage)`。
+2. **`tapBlock` 子节点嵌套数组丢内容**：`_c('div', ..., [childFn()])` 在设备渲染器里
+   整棵子树不渲染（首页卡片/论坛行/输入框全是空壳）。改成扁平传递 `kids`。
+3. **`tapBlock` 内部 text 没绑 click**：设备点击不冒泡，点卡片文字无反应。
+   新增 `bindTap()` 递归给子节点补 `data.on.click`。
+4. **页面内容不能滚动**：div 不会滚动，且 `scroller` 不吃 `flex: 1`。
+   主体改为 `<scroller>` + `height: '100%'`，内容包一层 `scrollInner`。
+5. **root 动态子节点无 key**：跨视图增删子节点时框架错配节点，
+   forum/topic 的 pager 被拉成半屏高（body 只剩 180 逻辑高）。
+   给 root 的 topbar/banner/toast/body/searchPager/pager 都加了 `key`。
+6. 另外修了帖子缩略图取错值（`mm.thumb` 其中 `mm` 是下标），缩略图此前 src 为空。
+
+已实测通过：首页 → 板块列表/翻页 → 话题列表 → 话题内容滚动 → 缩略图 →
+全屏查看器（翻页、缩放 150%、保存 `/userdisk/Favorite/Pictures/om_*.jpg`）→
+视频下载落盘并 `openSystemVideo`（返回 `{ok,url,port}`）。
+
+### VM 联调方法
+
+```sh
+python3 tools/omor_relay/mock_relay.py --port 3080        # 模拟中转（无外网/CF 时）
+# 构建时把 DEFAULT_RELAY 暂改为 http://10.0.2.2:3080（SLIRP 网关）
+python3 tools/device/vm_swipe.py 320 150 320 45 16        # QMP 注入慢速滑动（VM 无触屏注入命令）
+```
+
+- 模拟中转覆盖 `health/forums/forum/topic/search/login/img/media/attach`，
+  日志在 `/tmp/mock_relay.log`；样片可放 `/tmp/demo.mp4`。
+- VM 上的日志不要 `: >` 截断（miniapp.real 持着 fd 会丢日志），直接 grep 追加内容。
+- 输入法（`gm.startTextEdit`）在 S6 Pro VM 上点输入框没有弹出键盘，搜索/登录/改 relay
+  的**文字输入**还没在 VM 上验证，需要在 S6P 真机确认。
