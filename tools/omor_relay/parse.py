@@ -756,6 +756,12 @@ def parse_csrf(page_html):
     m = re.search(r'"csrfKey":"([0-9a-f]{16,})"', page_html, re.I)
     if m:
         return m.group(1)
+    m = re.search(r'name=["\']csrfKey["\'][^>]*value=["\']([0-9a-f]{16,})["\']', page_html, re.I)
+    if m:
+        return m.group(1)
+    m = re.search(r'value=["\']([0-9a-f]{16,})["\'][^>]*name=["\']csrfKey["\']', page_html, re.I)
+    if m:
+        return m.group(1)
     return ''
 
 

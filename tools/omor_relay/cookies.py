@@ -23,7 +23,11 @@ import time
 import urllib.parse
 import urllib.request
 
-import websocket  # type: ignore
+try:
+    import websocket  # type: ignore
+except ImportError:
+    raise SystemExit('缺少依赖 websocket-client，请先执行：\n'
+                     '  py -3 -m pip install websocket-client')
 
 BASE = 'https://www.omorashi.org'
 CACHE_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '.cache')
