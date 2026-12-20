@@ -1,38 +1,34 @@
 # -*- coding: utf-8 -*-
-"""omorashi.org 词典笔客户端 构建脚本（基于 randompic/build.py 实测链）。
+"""omorashi.org 词典笔客户端 构建脚本（Windows / Linux 通用）。
 
 用法:
-    python build.py                # 编译 + 打包
-    python build.py --install      # 编译 + 打包 + 安装 + 启动
+    python3 build.py                 # 编译 + 打包
+    python3 build.py --release       # 编译 + 打包 + 校验 + 复制到 releases/apps/
+    python3 build.py --install       # 编译 + 打包 + 安装 + 启动（有 adb 设备时）
 """
 import os
 import sys
 import json
+import shutil
 import zipfile
 import hashlib
 import subprocess
 import re
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-QJSC = os.path.join(ROOT, 'qjsc20200705.exe')
-ADB = r'E:\A DL\adb.exe'
+REPO = os.path.abspath(os.path.join(ROOT, '..', '..'))
 
 APPID = '8001793430497121'
 VERSION = '1.0.0'
 APPNAME = 'omorashi'
 
-# 页面模块：包内文件名 -> 源文件
 MODULES = [
     ('app.js.bin', os.path.join(ROOT, 'app.js')),
     ('index.js.bin', os.path.join(ROOT, 'pages', 'index', 'index.js')),
 ]
 
-# loli 的 bridge：提供 Shell / Video / http.downloadFile 等原生能力
-SO_SRC = r'E:\A CODING\LoliCVi\work\loli_ref\libjsapi_bridge.so'
 SO_KEY = 'libs/libjsapi_bridge.so'
-WITH_SO = os.path.exists(SO_SRC)
 
-# 桌面图标必需：缺 props 时 packages.json 记 props=null，从桌面点击启动会黑屏
 PROPS = {
     'addDesktop': {
         'almond_platform': True, 'apollo_platform': True, 'cherry_platform': True,
@@ -50,14 +46,59 @@ PROPS = {
 }
 
 
-def compile_module(js_path, out_bin):
+def find_qjsc():
+    env = os.environ.get('QJSC')
+    if env and os.path.isfile(env):
+        return env
+    win = os.path.join(ROOT, 'qjsc20200705.exe')
+    if sys.platform.startswith('win') and os.path.isfile(win):
+        return win
+    lin = os.path.join(REPO, 'vendor', 'aiot-vue-cli', 'cli-libs', 'aiot-qjsc-tool',
+                       'assets', 'bin', 'linux', 'qjsc20200705')
+    if os.path.isfile(lin):
+        return lin
+    if os.path.isfile(win):
+        return win
+    raise SystemExit('找不到 qjsc20200705：\n'
+                     '  Windows 把 qjsc20200705.exe 放到 %s\n'
+                     '  Linux 确认 vendor/.../linux/qjsc20200705 存在，或设环境变量 QJSC' % ROOT)
+
+
+def find_bridge_so():
+    env = os.environ.get('BRIDGE_SO')
+    if env and os.path.isfile(env):
+        return env
+    p = os.path.join(REPO, 'work', 'loli_ref', 'libjsapi_bridge.so')
+    if os.path.isfile(p):
+        return p
+    win = r'E:\A CODING\LoliCVi\work\loli_ref\libjsapi_bridge.so'
+    if os.path.isfile(win):
+        return win
+    raise SystemExit('找不到 libjsapi_bridge.so（缺它保存/播放/下载全废）：\n'
+                     '  放到 work/loli_ref/libjsapi_bridge.so，或设置环境变量 BRIDGE_SO')
+
+
+def find_adb():
+    env = os.environ.get('ADB')
+    if env:
+        return env
+    p = shutil.which('adb')
+    if p:
+        return p
+    win = r'E:\A DL\adb.exe'
+    if os.path.isfile(win):
+        return win
+    return 'adb'
+
+
+def compile_module(qjsc, js_path, out_bin):
     """用 qjsc 编译单个 js 模块 -> .js.bin。必须在文件所在目录、用相对文件名。"""
     d = os.path.dirname(js_path)
     name = os.path.basename(js_path)
     cfile = os.path.join(d, name + '.c')
     cname = 'qjsc_' + re.sub(r'[^A-Za-z0-9_]', '_', name)
 
-    r = subprocess.run([QJSC, '-m', '-M', 'bridge', '-N', cname, '-o', cfile, '-c', name],
+    r = subprocess.run([qjsc, '-m', '-M', 'bridge', '-N', cname, '-o', cfile, '-c', name],
                        cwd=d, capture_output=True)
     if r.returncode != 0 or not os.path.exists(cfile):
         raise SystemExit('编译失败 %s:\n%s' % (name, r.stderr.decode('utf-8', 'replace')))
@@ -70,7 +111,6 @@ def compile_module(js_path, out_bin):
     data = bytes(vals)
     open(out_bin, 'wb').write(data)
     os.remove(cfile)
-    # qjsc -c 会顺带写调试映射，必须清掉
     for junk in (out_bin + '.json', os.path.join(d, name + '.bin.json'), cfile + '.json'):
         if os.path.exists(junk):
             os.remove(junk)
@@ -82,16 +122,65 @@ def compile_module(js_path, out_bin):
     return data
 
 
+def verify_amr(amr):
+    """打包后自检：清单/cert/字节码版本/bridge 都必须对，缺一个都装不上或功能废。"""
+    with zipfile.ZipFile(amr) as z:
+        names = z.namelist()
+        for need in ('manifest.json', 'app.js.bin', 'index.js.bin', SO_KEY):
+            if need not in names:
+                raise SystemExit('AMR 缺少条目: %s' % need)
+        man = json.loads(z.read('manifest.json').decode('utf-8'))
+        if man.get('appid') != APPID or man.get('appName') != APPNAME:
+            raise SystemExit('manifest appid/appName 不对')
+        q = (man.get('quickjs') or {}).get('version')
+        if q != '20200705':
+            raise SystemExit('manifest quickjs.version=%r，需要 20200705' % q)
+        add = ((man.get('props') or {}).get('addDesktop') or {})
+        if len(add) < 30:
+            raise SystemExit('props.addDesktop 不完整: %d' % len(add))
+        cert = man.get('cert') or {}
+        for k, v in cert.items():
+            data = z.read(k)
+            if len(data) != v.get('size') or hashlib.md5(data).hexdigest() != v.get('md5'):
+                raise SystemExit('cert 校验失败: %s' % k)
+        for jb in ('app.js.bin', 'index.js.bin'):
+            data = z.read(jb)
+            if data[0] != 0x01:
+                raise SystemExit('%s 首字节不是 0x01' % jb)
+        so = z.read(SO_KEY)
+        if not (so[:4] == b'\x7fELF' and so[4] == 1 and
+                int.from_bytes(so[18:20], 'little') == 40):
+            raise SystemExit('bridge 不是 ELF32 ARM')
+        if b'openSystemVideo' not in so or b'downloadFile' not in so:
+            raise SystemExit('bridge 缺少 openSystemVideo/downloadFile')
+    print('校验通过: %s' % os.path.basename(amr))
+
+
+def publish_release(amr):
+    outdir = os.path.join(REPO, 'releases', 'apps')
+    os.makedirs(outdir, exist_ok=True)
+    dst = os.path.join(outdir, os.path.basename(amr))
+    shutil.copy2(amr, dst)
+    data = open(dst, 'rb').read()
+    print('发布: %s (%d B)' % (dst, len(data)))
+    print('  md5    %s' % hashlib.md5(data).hexdigest())
+    print('  sha256 %s' % hashlib.sha256(data).hexdigest())
+    return dst
+
+
 def build():
+    qjsc = find_qjsc()
+    if not os.access(qjsc, os.X_OK):
+        os.chmod(qjsc, 0o755)
+    so_src = find_bridge_so()
     print('编译模块:')
     files = {}
     for bin_name, src in MODULES:
-        files[bin_name] = compile_module(src, os.path.join(ROOT, bin_name))
+        files[bin_name] = compile_module(qjsc, src, os.path.join(ROOT, bin_name))
 
-    if WITH_SO:
-        with open(SO_SRC, 'rb') as f:
-            files[SO_KEY] = f.read()
-        print('  %-20s %6d B (bridge)' % (SO_KEY, len(files[SO_KEY])))
+    with open(so_src, 'rb') as f:
+        files[SO_KEY] = f.read()
+    print('  %-20s %6d B (bridge)' % (SO_KEY, len(files[SO_KEY])))
 
     cert = {k: {'size': len(v), 'md5': hashlib.md5(v).hexdigest()}
             for k, v in files.items()}
@@ -109,18 +198,21 @@ def build():
         z.writestr('manifest.json', json.dumps(manifest, indent=2, ensure_ascii=False))
         for k, v in files.items():
             z.writestr(k, v)
-
+    verify_amr(out)
     print('\n输出: %s (%d B)' % (out, os.path.getsize(out)))
     return out
 
 
 def adb(args):
-    r = subprocess.run([ADB] + args, capture_output=True)
+    r = subprocess.run([find_adb()] + args, capture_output=True)
     return r.stdout.decode('utf-8', 'replace').strip()
 
 
 def device_ready():
-    out = adb(['devices'])
+    try:
+        out = adb(['devices'])
+    except OSError:
+        return []
     lines = [l for l in out.splitlines()[1:] if l.strip()]
     return [l for l in lines if '\tdevice' in l]
 
@@ -140,7 +232,12 @@ def install_and_run(amr):
 
 
 def main():
+    if '-h' in sys.argv or '--help' in sys.argv:
+        print(__doc__)
+        return
     amr = build()
+    if '--release' in sys.argv:
+        publish_release(amr)
     if '--install' in sys.argv:
         install_and_run(amr)
 

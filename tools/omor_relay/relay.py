@@ -38,9 +38,20 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-import cookies  # noqa: E402
-import fetch as F  # noqa: E402
-import parse  # noqa: E402
+try:
+    import cookies  # noqa: E402
+    import fetch as F  # noqa: E402
+    import parse  # noqa: E402
+except ModuleNotFoundError as _e:
+    _name = getattr(_e, 'name', '') or str(_e)
+    if _name == 'websocket':
+        raise SystemExit('缺少依赖 websocket-client，请先执行：\n'
+                         '  py -3 -m pip install websocket-client')
+    raise SystemExit('缺少同目录模块 %s。relay.py 不能单独运行，必须和 '
+                     'cookies.py / fetch.py / parse.py 放在同一个文件夹里：\n'
+                     '  cd tools\\omor_relay\n'
+                     '  py -3 relay.py --port 3080\n'
+                     '（Windows 可直接运行 start_relay.cmd）' % _name)
 
 VERSION = '1.0.0'
 DEFAULT_PORT = 3080
@@ -112,8 +123,9 @@ class Handler(BaseHTTPRequestHandler):
 
     def _fail(self, err, status=200):
         """错误一律 HTTP 200 + ok:false，设备侧只需判 ok。"""
+        msg = getattr(err, 'message', '') or str(err)
         self._json({'ok': False, 'error': getattr(err, 'error', 'error'),
-                    'message': getattr(err, 'message', str(err))}, status)
+                    'message': msg, 'detail': msg}, status)
 
     def _bytes(self, status, headers, body, *, ctype=None, download_name=None,
                cache='public, max-age=86400'):
@@ -210,6 +222,23 @@ class Handler(BaseHTTPRequestHandler):
             return self._json(dict(F.get_search(term, kind, self._int(q, 'page', 1)),
                                    ok=True))
 
+        # 设备端 $falcon.jsapi.http.request 的 POST 实测发不出 body（Content-Length: 0），
+        # 所以登录/登出同时支持 GET query，客户端统一走 GET。
+        if path == '/api/login':
+            auth = self._one(q, 'auth').strip()
+            pwd = self._one(q, 'password')
+            if not auth or not pwd:
+                raise F.FetchError('缺少账号或密码', status=400)
+            st = F.login(auth, pwd)
+            if not st.get('loggedIn'):
+                raise F.LoginFailed('登录已提交但会话未保持登录态，请检查账号/密码')
+            return self._json({'ok': True, 'loggedIn': st['loggedIn'],
+                               'user': st['user'], 'cfOk': st['cfOk']})
+
+        if path == '/api/logout':
+            st = F.logout()
+            return self._json({'ok': True, 'loggedIn': st['loggedIn'], 'user': ''})
+
         if path == '/api/img':
             u = F.check_url(self._one(q, 'u'))
             st, hdrs, body = F.get_bytes(u, referer='https://www.omorashi.org/')
@@ -298,6 +327,8 @@ class Handler(BaseHTTPRequestHandler):
             if not auth or not pwd:
                 raise F.FetchError('缺少账号或密码', status=400)
             st = F.login(auth, pwd)
+            if not st.get('loggedIn'):
+                raise F.LoginFailed('登录已提交但会话未保持登录态，请检查账号/密码')
             return self._json({'ok': True, 'loggedIn': st['loggedIn'],
                                'user': st['user'], 'cfOk': st['cfOk']})
 
