@@ -1,9 +1,10 @@
 """Extract atoms from the rewritten AMR's .js.bin files to confirm the
 Chinese UI strings and secret-gate logic actually survived qjsc bytecode
 compilation (tag=0x01, UTF-16LE wide atoms)."""
-import zipfile, json
+import zipfile, json, os, sys
 
-amr = r"E:\A CODING\LoliCVi\work\loli3-rewrite\ui\8001687764241399.3_0_0.amr"
+DEFAULT_AMR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "8001687764241399.3_0_0.amr")
+amr = sys.argv[1] if len(sys.argv) > 1 else DEFAULT_AMR
 
 
 def leb128(d, i):

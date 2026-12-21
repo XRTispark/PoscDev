@@ -1,6 +1,7 @@
-import zipfile, os
+import zipfile, os, sys
 
-amr = r"E:\A CODING\LoliCVi\work\loli3-rewrite\ui\8001687764241399.3_0_0.amr"
+DEFAULT_AMR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "8001687764241399.3_0_0.amr")
+amr = sys.argv[1] if len(sys.argv) > 1 else DEFAULT_AMR
 z = zipfile.ZipFile(amr)
 elf = []
 total_uncomp = 0
