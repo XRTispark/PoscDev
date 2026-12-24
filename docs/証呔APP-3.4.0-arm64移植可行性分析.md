@@ -94,9 +94,35 @@ S6P 是 ARMv7/Buildroot，连 32 位都不是，**无法执行**；且 `app.js.b
 | `account_http`（账号登录） | ❌ 无 ARM32 实现 | 登录/同步不可用（进入桌面可能受影响） |
 | `pstore_license`（商店授权/更新） | ❌ 无 ARM32 实现 | 商店更新/授权不可用 |
 | 截图（`captureScreenshot`） | ❌ CVI 库无此方法 | 「AI 超级截屏」不可用 |
-| 离线 OCR（tesseract） | ❌ AArch64 + glibc | 截图取字/OCR 降级为空 |
+| 离线 OCR（tesseract） | ❌ AArch64 + glibc；S6 的离线 OCR 是另一套（CVI NPU 笔尖扫描，见 §四·二） | 截图取字/OCR 降级为空 |
 | 离线词典（JSON） | 🟡 数据可读，但源码注释写明「当前未接入 ShotaAPP 桥」 | 大概率未启用 |
 | Rime 万象词库 | ❌ 包内只有元数据，需运行时下载 34.6 MB 并解包 77 MB | 空间/内存风险 |
+
+### 四·二、外援情报：`ls-jl/PenChat` 证实 S6 有离线 OCR（但形态不同）
+
+2026-12-24 核对 GitHub `ls-jl/PenChat` 的文档与依赖锁，确认 S6（CVI cv1826）上**确实存在可离线运行的 OCR**，
+但它不是 tesseract，也不是给普通 miniapp 用的：
+
+| 项 | 事实（来自 `docs/S6-ARMV7-DEV.md`、`docs/SCANNER-PLATFORMS.md`、`native/scanner/cvi-dependencies.lock.json`） |
+|---|---|
+| 模型 | `pintu_rgb32_int8_experimental.cvimodel`，18,001,072 B，INT8，`model_target=cv182x`，model_format 1.4 |
+| 推理库 | 设备自带 `/oem/YoudaoDictPen/output/libs/libcviruntime.so`（592,884 B，1.4.0 t2.2.0），**随设备、不分发**；只用 `CVI_NN_*` 公开 API |
+| 输入/输出 | NCHW `[32,3,144,80]` FP32（灰度复制成 RGB、尾帧 `[124,116,104]` 填充），九路输出按名称匹配 |
+| 采集 | 笔尖 sensor PAG7920 320×240 灰度；S6 视频节点 `/dev/video109`；有效纸面区 `[112,8,160,192]`；白光 GPIO 492 |
+| 形态 | **笔尖扫描 + 32 帧拼接 + NPU 推理**，用于键盘划扫输入；不是「传一张图返回文字」的通用 OCR |
+| 构建 | ARMv7 hard-float / GCC6 / glibc 2.23，另用 clang18 + GCC6 sysroot 编 C++17；产物 `8001792332371649.0_2_34-cv1826-s.amr` 已上机 |
+| 系统通道 | 还有「笔头扫描键 → 系统 OCR」交接，回调名 `scanWordResultChanged` / `apolloScanWordResultChanged`（証呔 的 `global-runtime` 也引用了它） |
+
+对本应用的含义：
+
+1. **不能直接救活截图 OCR**：証呔 的 OCR 是对 **屏幕截图** 调 tesseract；PenChat 的模型是在 320×240 笔尖灰度图上做
+   纸面文字拼接，训练域与输入形态都不同，不能拿来当通用图片 OCR。
+2. **也不是 JS 可调用的能力**：PenChat 是原生 LVGL 应用（自带 scanner 进程），OCR 没有暴露成 `libjsapi_*.so` 模块；
+   系统 OCR 只有「笔头扫描键触发」这一条链路，没有「传图片/传文本」入口（証呔 自己的 atom 里也写了这一点）。
+3. **真正的可复用点**：ARM32 hard-float 工具链、AMR 打包与架构/CRC 校验的现成实践，可用于给
+   `account_http` / `pstore_license` 写 ARM32 桩；以及 `$am`（S6 的模块名）、`/oem/.../libs` 等设备 ABI 事实。
+4. **结论修正**：S6 不是「没有 OCR」，而是「有笔尖扫描式离线 OCR，没有截屏式 OCR」。本应用要 OCR，
+   等于要新写一个 ARM32 原生模块把截图喂给 CVI 模型/系统 OCR —— 超出「换 .so + 改 cert」的移植范围。
 
 ---
 
