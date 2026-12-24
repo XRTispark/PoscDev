@@ -186,3 +186,27 @@ js.bin       94 个 / 46,574 atom / 全部 v1 tag=0x01
 ocr          tesseract 5 + 198 成员 / 全部 AArch64(0xB7) / Debian glibc
 dict         35 en + 16 zh JSON 分片（架构无关，28.03 MB）
 ```
+
+---
+
+## 八、试移植产物（POC，2026-12-24）
+
+产物：[`releases/cvi/証呔APP-3.4.0_cvi.amr`](../releases/cvi/証呔APP-3.4.0_cvi.amr)（16,390,012 B）
+构建脚本：[`work/zhengchi_port/build_cvi.py`](../work/zhengchi_port/build_cvi.py)
+
+| 项 | 原始 | 试移植后 |
+|---|---|---|
+| 大小 | 45,677,539 B | **16,390,012 B（−28.4 MB）** |
+| 条目 | 341 | 340（删 `assets/offline-ocr.tar.gz`） |
+| `libs/libjsapi_bridge.so` | 5,854,416 B AArch64 `899f37c9…` | **9,477,652 B ARM32 `55c1e593…`（`installed_cvi_spell.so`）** |
+| manifest keys | 6（无 props） | **7（`props: {}`）** |
+| cert | 340 项 | 339 项（全部 size+md5 通过） |
+| `.js.bin` | 94 个 tag=0x01 | 94 个 tag=0x01（未改动） |
+| 其余条目 | — | 逐文件 md5 与原始一致 |
+| appid / version / appName | `8001687764241400` / `3.4.0` / `计算器` | 不变 |
+
+结构校验结果：ZIP `testzip` 无损坏；cert 无缺失、无 md5/大小不符；除 `manifest.json` 外所有条目都在 cert 内。
+
+未做的事（留给上机决策）：`account_http` / `pstore_license` 仍为 AArch64（保留用于观察失败形态）；
+`assets/offline-dictionary/` 28 MB 仍保留；RimeIme 未提供（本包只补 `Spell`）。
+
