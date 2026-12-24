@@ -1,0 +1,162 @@
+# 証呔APP 3.4.0（arm64）移植可行性分析
+
+> 分析对象：`証呔APP-3.4.0-arm64.amr`（45,677,539 B，341 条目）
+> 分析时间：2026-12-24；基于本仓 `libs/installed_cvi_*.so` 与 `docs/接力开发交接文档.md` §三的既有事实
+> 结论：**结构上可移植，但功能面会大幅缩水**。详见第五节。
+
+---
+
+## 一、包体检
+
+| 项 | 值 |
+|---|---|
+| ZIP 完整性 | ✅ 341 条目，`testzip` 无损坏 |
+| appName | `计算器`（实际是计算器入口 + 隐藏桌面的 Loli 衍生全功能应用） |
+| appid / version | `8001687764241400` / `3.4.0` |
+| quickjs | `{"version":"20200705","bigNum":false}` |
+| manifest 顶层键 | **6 个**（`appName/version/appid/icon/quickjs/cert`）——**缺 `props`** |
+| cert | 340 项，**全部 size+md5 校验通过**；`manifest.json` 本身不在 cert 内（正常） |
+| 解压后总大小 | 67.87 MB |
+
+### 体积构成（解压后）
+
+| 部分 | 大小 | 说明 |
+|---|---|---|
+| `assets/offline-ocr.tar.gz` | 28.41 MB | Debian **aarch64/glibc** 版 tesseract 5 + 依赖（解包 198 个成员，含 31 MB `libicudata`） |
+| `assets/offline-dictionary/` | 28.03 MB | ECDICT/CC-CEDICT JSON 分片（35 个 en + 16 个 zh），**架构无关** |
+| `libs/*.so` | 6.11 MB | 3 个 **AArch64** 原生库 |
+| `*.js.bin` | 2.91 MB | 94 个 QuickJS v1 字节码 |
+| `images/` | 2.31 MB | 171 个 PNG |
+| `rime/` | 0.04 MB | **只有 package.json 与许可证**，真正的 34.6 MB 词库 zip 不在包内（运行时下载） |
+
+---
+
+## 二、原生层（决定移植上限）
+
+| 文件 | 大小 | 架构 | md5 | CVI 侧对应 |
+|---|---|---|---|---|
+| `libs/libjsapi_bridge.so` | 5,854,416 | ELF64 AArch64 | `899f37c9b283c668…` | ✅ 可换 9.4 MB CVI ARM32 库 |
+| `libs/libjsapi_account_http.so` | 16,552 | ELF64 AArch64 | `b209205daa7b8ed2…` | ❌ 无，仓内/设备上均无此模块 |
+| `libs/libjsapi_pstore_license.so` | 537,136 | ELF64 AArch64 | `70517cf9344ace28…` | ❌ 无（`pstore-rk-1.15` 里的同名库也是 AArch64） |
+
+该 bridge 的模块面（从符号扫描）：`SpellBridge / FilesBridge / ShellBridge / VideoBridge / FetchBridge / DatasBridge / ChatyBridge / CameraBridge / HttpServerBridge / McFastBridge`。
+
+CVI 9.4 MB 库（`installed_cvi_original.so`）注册的是 **RimeImeBridge + DatasBridge + FilesBridge + ShellBridge + VideoBridge + FetchBridge + Dbase + Audio**；
+`ChatyBridge / CameraBridge / McFastBridge / SpellBridge` 均**不存在**（`_spell.so` 只是把 RimeIme 改名成 Spell）。
+
+定点对比（JS 用到 vs CVI 库是否含该符号）：
+
+| API | 应用 JS | CVI spell 库 | CVI v2.0.89 库 |
+|---|---|---|---|
+| `startTextEdit / closeTextEdit` | 用 | ❌ | ❌ |
+| `captureScreenshot / screenshot` | 用 | ❌ | ❌ |
+| `listDir / removeFile` | 用 | ❌ | ❌ |
+| `registerPstoreLicenseModule` | 用 | ❌ | ❌ |
+| `openSystemVideo / downloadFile / rename / execAsync` | 用 | ✅ | ✅ |
+| `startLocalHttpServer / stopLocalHttpServer` | 用 | ✅ | ✅ |
+| `fetch / crypto / base64 / image / readFile` | 用 | ✅ | ✅ |
+
+**离线 OCR 包不可用**：`assets/offline-ocr.tar.gz` 内全部是 `class=2, machine=0xB7`（AArch64）+ Debian glibc 2.36 依赖，
+S6P 是 ARMv7/Buildroot，连 32 位都不是，**无法执行**；且 `app.js.bin` 启动时就会 `tar -xzf` 安装并对
+`/userdisk/shota-offline/ocr/shota-tesseract-ocr` 做 `--probe`，失败分支只打印 `OCR_BUNDLE_INVALID`（有兜底，不会崩）。
+另有 X7P 原厂 `libmini-nmt.so`、`*.rknn`（RKNN NPU）路径，S6P 无对应硬件。
+
+---
+
+## 三、JS 层（移植的有利面）
+
+- **94 个 `.js.bin` 全部是 QuickJS v1 字节码（首字节 `0x01`），共 46,574 个 atom，无一解析失败** → 与架构无关，S6P 的 QuickJS 2020-07-05 可直接读。
+- 框架与已在 S6P 跑通的 loli 1.15/1.16/1.17 CVI 包同代：同样使用 `isSingleJsBundle`、`$workspace`、`$appid`、`setViewPort`、`Page/App`、`require('bridge')`。**runtime 契约风险比预想小**。
+- `bridge-20b6ed55.js.bin` 自带降级：宿主无 `bridge` 模块时只 `console.warn("[bridge] 宿主无 bridge 模块，原生能力不可用")`，不会直接崩。
+- 模块使用面：`bridge(43 文件) / Dbase(33) / Shell(29) / Datas(27) / Fetch(24) / Files(14) / Video(10) / Spell(6) / RimeIme(2) / Chaty(4) / HttpServer(2) / Camera(2) / account_http(5) / pstore_license(3)`。
+- 页面：16 个主页面（计算器、桌面、files/video/camera/keyboard/settings/account/donation/reader/gallery/shell/amrinstall/pstore/spaceclean + penchat/qqbot/fusion/bilis/rccws/tools/timetable/comic/music/novel）+ 7 个 `apps_t2s_*`（输入法/朗读子系统）。
+
+### 启动链路依赖（`app.js.bin` → `desktop.js.bin`）
+
+- 计算器入口 → 输入 `1999` + 等号 → 进入隐藏桌面；入口码存 `Dbase`。
+- `app.js` 启动即安装/探测 OCR、下载 `spell_dict.txt`（`https://sq.shotayc.com/a/posc/spell_dict.txt`）、开 `Shell` 探针。
+- `desktop.js` 引 `account_http`、`pstore_license`（`registerPstoreLicenseModule`、`runPstoreUpdateCheck`），并含 `HttpServer` 停止逻辑。
+
+---
+
+## 四、能力对照（S6P + CVI 库 vs 本应用）
+
+| 能力 | S6P 可得性 | 影响 |
+|---|---|---|
+| 计算器 / 入口码 / 页面框架 / 主题 / 图片 | ✅ 纯 JS + Dbase | 可完整工作 |
+| 网络（Fetch/http）/ 下载 | ✅ | 可用 |
+| 文件、Shell、视频、音频 | ✅（CVI 库） | 基本可用 |
+| 输入法（Spell） | ✅ 需用 `installed_cvi_spell.so`（或 imefix 后的库） | 中文输入可用 |
+| 输入法（RimeIme） | ⚠️ 只有 `installed_cvi_original.so` 提供；与 Spell 二选一 | `apps_t2s_input` 同时 require 两者，可能降级 |
+| Chaty（AI 对话） | ❌ CVI 库无 ChatyBridge | AI 工作台/融合页/账号页不可用 |
+| Camera（拍照取字） | ❌ | 相机相关不可用 |
+| McFast | ❌（JS 未直接引用） | 影响有限 |
+| `account_http`（账号登录） | ❌ 无 ARM32 实现 | 登录/同步不可用（进入桌面可能受影响） |
+| `pstore_license`（商店授权/更新） | ❌ 无 ARM32 实现 | 商店更新/授权不可用 |
+| 截图（`captureScreenshot`） | ❌ CVI 库无此方法 | 「AI 超级截屏」不可用 |
+| 离线 OCR（tesseract） | ❌ AArch64 + glibc | 截图取字/OCR 降级为空 |
+| 离线词典（JSON） | 🟡 数据可读，但源码注释写明「当前未接入 ShotaAPP 桥」 | 大概率未启用 |
+| Rime 万象词库 | ❌ 包内只有元数据，需运行时下载 34.6 MB 并解包 77 MB | 空间/内存风险 |
+
+---
+
+## 五、结论
+
+**可移植性评级：B（有条件可移植，功能大幅缩水）**
+
+1. **能移植的部分**：ZIP/manifest/cert 规范、QuickJS v1 字节码、Vue 风格渲染、`$falcon` 契约都与 S6P 现有 CVI 包同代，
+   替换 `libs/libjsapi_bridge.so` 为 9.4 MB ARM32 库 + 同步 cert + 补 `props: {}` 即可产出结构合法的包。
+2. **移植后预期可用**：计算器入口 → 隐藏桌面 → 设置/文件/阅读器/音乐列表/视频等纯 JS + 通用桥功能；网络请求可用。
+3. **移植后必然不可用**：AI（Chaty）、相机、账号登录（account_http）、商店授权/在线更新（pstore_license）、
+   AI 超级截屏（截图 + OCR），以及依赖 RKNN/NMT 的原厂能力。
+4. **体积/资源风险**：67.87 MB 解压 + 28 MB 词典分片 + 运行时 34.6 MB Rime 词库，S6P 的内存与 `/userdisk` 空间需实测；
+   OCR 包（28.41 MB）在 S6P 上是纯死重，建议直接删除。
+5. **与「重写」路线对比**：本应用 90% 的价值集中在 AI/截屏/OCR/账号这些 **S6P 拿不到的原生能力**上；
+   如果目标是完整复刻，继续投入 `work/loli3-rewrite`（纯 JS + Vue 3）比硬移植更划算；如果只想要计算器外壳 + 部分工具，移植成本很低。
+
+---
+
+## 六、建议的下一步（按性价比排序）
+
+### 方案 A：POC 试移植（验证「能不能启动」）
+
+1. 复制包到 `work/`，替换 `libs/libjsapi_bridge.so` → `libs/installed_cvi_spell.so`（保 `Spell`；若要 `RimeIme` 则用 `installed_cvi_original.so`）。
+2. 同步 `manifest.cert` 中该文件的 size+md5；`manifest` 顶层补 `"props": {}`。
+3. 删除 `assets/offline-ocr.tar.gz`（及可选删除 `assets/offline-dictionary/`），同步 cert 条目，包体可从 45.7 MB 降到 ~17 MB（删词典则 ~11 MB）。
+4. `account_http` / `pstore_license` 先保留（AArch64，运行到 `require` 时会失败）；上机看是「桌面进不去」还是「只有对应页面报错」。
+5. 设备上电后按 `docs/CVI移植通用指南.md` 安装，重点验证：计算器→1999→桌面、设置、文件、阅读器；`adb logcat -s miniapp` 观察模块加载错误。
+
+### 方案 B：补齐私有原生库（成本中高）
+
+- 用 `vendor/penosext-toolchain`（ARMv7 glibc）重写 `libjsapi_account_http.so` 与 `libjsapi_pstore_license.so` 的 ARM32 桩/实现。
+- 前置工作：从 JS 侧提取这两个模块实际调用的方法名（字节码 atom + 调用点），确定最小 API 面；`pstore_license` 还涉及授权协议，逆向成本高。
+- Chaty/Camera/McFast 无源码，无法补齐，只能改 JS 走 HTTP 降级或删页面。
+
+### 方案 C：不移植，按需重写
+
+- 把「计算器入口 + 隐藏桌面」这套壳在 `work/loli3-rewrite` 里复刻，需要的功能（阅读器/音乐/文件）逐页做纯 JS 版；
+  原生能力按 `loli3` 的 P1-1 决策分批接 bridge。长期维护性最好。
+
+### 上机必须确认的未知项
+
+1. S6P 的 `miniapp_cli` runtime 是否接受 `isSingleJsBundle` 的单包布局（同代 CVI 包用过，风险低但需实证）。
+2. 缺 `account_http` 时 `desktop.js` 是整页失败还是局部降级。
+3. 67.87 MB 解压 + 词库下载后的 `/userdisk` 余量与启动内存。
+4. `props` 补齐后桌面点击是否不再黑屏（对应交接文档 §7.0.1 的已知根因）。
+
+---
+
+## 七、关键数据速查
+
+```
+amr          45,677,539 B / 341 条目 / 解压 67.87 MB
+appid        8001687764241400     version 3.4.0     appName 计算器
+quickjs      20200705             manifest keys 6（无 props）
+cert         340 项全过（manifest 不计入）
+bridge       5,854,416 B  AArch64  md5 899f37c9b283c6682a2c3c2307af5db9
+account_http   16,552 B  AArch64  md5 b209205daa7b8ed289e941d034900e91
+pstore_license 537,136 B AArch64  md5 70517cf9344ace28c53ed22d1ecdff30
+js.bin       94 个 / 46,574 atom / 全部 v1 tag=0x01
+ocr          tesseract 5 + 198 成员 / 全部 AArch64(0xB7) / Debian glibc
+dict         35 en + 16 zh JSON 分片（架构无关，28.03 MB）
+```
