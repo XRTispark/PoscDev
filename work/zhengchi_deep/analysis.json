@@ -1,0 +1,948 @@
+{
+  "source": "/workspace/.uploads/5c7cf921-e264-485e-8842-571d775ce4e6_証呔APP-3.4.0-arm64.amr",
+  "cvi_lib": "/workspace/libs/installed_cvi_spell.so",
+  "package": {
+    "entries": 341,
+    "bytes": 45677539,
+    "md5": "3258a216efaadf1f38687ac0ce128576"
+  },
+  "manifest": {
+    "appid": "8001687764241400",
+    "appName": "计算器",
+    "version": "3.4.0",
+    "keys": [
+      "appName",
+      "appid",
+      "cert",
+      "icon",
+      "quickjs",
+      "version"
+    ],
+    "cert_count": 340,
+    "has_props": false
+  },
+  "atoms": {
+    "bundles": 94,
+    "parsed": 94,
+    "total": 46574,
+    "empty_bundles": []
+  },
+  "module_matrix": {
+    "bridge": {
+      "bundles": 43,
+      "bundle_names": [
+        "Filer-ea79f18a.js.bin",
+        "account-runtime-c22b7967.js.bin",
+        "ai-client-a52848d9.js.bin",
+        "app.js.bin",
+        "apps_bilis.js.bin",
+        "apps_comic.js.bin"
+      ],
+      "app_bridge_has": true,
+      "cvi_has": true,
+      "cvi_marker": [
+        "ShellBridge",
+        "FilesBridge"
+      ]
+    },
+    "Spell": {
+      "bundles": 6,
+      "bundle_names": [
+        "app.js.bin",
+        "apps_t2s_input.js.bin",
+        "global-runtime-d819ace8.js.bin",
+        "settings-ccf1e0bb.js.bin",
+        "tools_keyboard.js.bin",
+        "tools_shell.js.bin"
+      ],
+      "app_bridge_has": true,
+      "cvi_has": false,
+      "cvi_marker": [
+        "SpellBridge"
+      ]
+    },
+    "RimeIme": {
+      "bundles": 2,
+      "bundle_names": [
+        "apps_t2s_input.js.bin",
+        "apps_t2s_selfcheck.js.bin"
+      ],
+      "app_bridge_has": false,
+      "cvi_has": true,
+      "cvi_marker": [
+        "RimeImeBridge"
+      ]
+    },
+    "Camera": {
+      "bundles": 2,
+      "bundle_names": [
+        "global-runtime-d819ace8.js.bin",
+        "tools_camera.js.bin"
+      ],
+      "app_bridge_has": true,
+      "cvi_has": false,
+      "cvi_marker": [
+        "CameraBridge"
+      ]
+    },
+    "Chaty": {
+      "bundles": 4,
+      "bundle_names": [
+        "account-runtime-c22b7967.js.bin",
+        "apps_fusion.js.bin",
+        "global-runtime-d819ace8.js.bin",
+        "tools_account.js.bin"
+      ],
+      "app_bridge_has": true,
+      "cvi_has": false,
+      "cvi_marker": [
+        "ChatyBridge"
+      ]
+    },
+    "McFast": {
+      "bundles": 0,
+      "bundle_names": [],
+      "app_bridge_has": true,
+      "cvi_has": false,
+      "cvi_marker": [
+        "McFastBridge"
+      ]
+    },
+    "account_http": {
+      "bundles": 7,
+      "bundle_names": [
+        "apps_fusion.js.bin",
+        "apps_penchat.js.bin",
+        "apps_timetable.js.bin",
+        "desktop.js.bin",
+        "tools_account.js.bin",
+        "tools_donation.js.bin"
+      ],
+      "app_bridge_has": false,
+      "cvi_has": false,
+      "cvi_marker": [
+        "account_http"
+      ]
+    },
+    "pstore_license": {
+      "bundles": 3,
+      "bundle_names": [
+        "desktop.js.bin",
+        "tools_settings.js.bin",
+        "translation-service-d3d026bb.js.bin"
+      ],
+      "app_bridge_has": false,
+      "cvi_has": false,
+      "cvi_marker": [
+        "pstore_license"
+      ]
+    },
+    "Datas": {
+      "bundles": 27,
+      "bundle_names": [
+        "account-page-72f49f43.js.bin",
+        "account-runtime-c22b7967.js.bin",
+        "app.js.bin",
+        "apps_bilis.js.bin",
+        "apps_comic.js.bin",
+        "apps_music.js.bin"
+      ],
+      "app_bridge_has": true,
+      "cvi_has": true,
+      "cvi_marker": [
+        "DatasBridge"
+      ]
+    },
+    "Files": {
+      "bundles": 14,
+      "bundle_names": [
+        "Filer-ea79f18a.js.bin",
+        "account-runtime-c22b7967.js.bin",
+        "apps_bilis.js.bin",
+        "apps_fusion.js.bin",
+        "apps_penchat.js.bin",
+        "bridge-20b6ed55.js.bin"
+      ],
+      "app_bridge_has": true,
+      "cvi_has": true,
+      "cvi_marker": [
+        "FilesBridge"
+      ]
+    },
+    "Shell": {
+      "bundles": 29,
+      "bundle_names": [
+        "Filer-ea79f18a.js.bin",
+        "account-runtime-c22b7967.js.bin",
+        "app.js.bin",
+        "apps_bilis.js.bin",
+        "apps_comic.js.bin",
+        "apps_music.js.bin"
+      ],
+      "app_bridge_has": true,
+      "cvi_has": true,
+      "cvi_marker": [
+        "ShellBridge"
+      ]
+    },
+    "Fetch": {
+      "bundles": 24,
+      "bundle_names": [
+        "account-runtime-c22b7967.js.bin",
+        "ai-client-a52848d9.js.bin",
+        "app.js.bin",
+        "apps_bilis.js.bin",
+        "apps_comic.js.bin",
+        "apps_music.js.bin"
+      ],
+      "app_bridge_has": true,
+      "cvi_has": true,
+      "cvi_marker": [
+        "FetchBridge"
+      ]
+    },
+    "Video": {
+      "bundles": 10,
+      "bundle_names": [
+        "app.js.bin",
+        "apps_bilis.js.bin",
+        "apps_music.js.bin",
+        "apps_qqbot.js.bin",
+        "apps_tools.js.bin",
+        "desktop.js.bin"
+      ],
+      "app_bridge_has": true,
+      "cvi_has": true,
+      "cvi_marker": [
+        "VideoBridge"
+      ]
+    },
+    "Audio": {
+      "bundles": 1,
+      "bundle_names": [
+        "desktop.js.bin"
+      ],
+      "app_bridge_has": false,
+      "cvi_has": true,
+      "cvi_marker": [
+        "AudioBridge"
+      ]
+    },
+    "fs": {
+      "bundles": 4,
+      "bundle_names": [
+        "Filer-ea79f18a.js.bin",
+        "apps_t2s_input.js.bin",
+        "desktop.js.bin",
+        "tools_reader.js.bin"
+      ],
+      "app_bridge_has": false,
+      "cvi_has": false,
+      "cvi_marker": [
+        "[fs]",
+        "fsBridge"
+      ]
+    }
+  },
+  "bridge_classes": {
+    "app": [
+      "CameraBridge",
+      "ChatyBridge",
+      "DatasBridge",
+      "FilesBridge",
+      "HttpServerBridge",
+      "McFastBridge",
+      "ShellBridge",
+      "SpellBridge",
+      "VideoBridge"
+    ],
+    "cvi": [
+      "AudioBridge",
+      "DatasBridge",
+      "FilesBridge",
+      "RimeImeBridge",
+      "ShellBridge",
+      "VideoBridge"
+    ]
+  },
+  "bridge_class_diff": {
+    "only_app": [
+      "CameraBridge",
+      "ChatyBridge",
+      "HttpServerBridge",
+      "McFastBridge",
+      "SpellBridge"
+    ],
+    "only_cvi": [
+      "AudioBridge",
+      "RimeImeBridge"
+    ],
+    "shared": [
+      "DatasBridge",
+      "FilesBridge",
+      "ShellBridge",
+      "VideoBridge"
+    ]
+  },
+  "bridge_class_usage": {
+    "CameraBridge": 7,
+    "ChatyBridge": 7,
+    "HttpServerBridge": 4,
+    "McFastBridge": 0,
+    "SpellBridge": 7
+  },
+  "unused_bridge_classes": {
+    "McFastBridge": 0
+  },
+  "evidence_strings": [
+    {
+      "bundle": "adapter-12e7f30a.js.bin",
+      "text": "/userdisk/shota-offline/ocr/shota-tesseract-ocr"
+    },
+    {
+      "bundle": "adapter-12e7f30a.js.bin",
+      "text": "dictpen-fw/packs/x7pro/images/x7-system_a.img（YDPX7-2 / X7 Pro，936x280，版本 4.9.6）"
+    },
+    {
+      "bundle": "adapter-12e7f30a.js.bin",
+      "text": "目标 X7（960x266）的固件镜像不在工作区（dictpen-fw/packs/x7/images 为空）；以下结论来自 X7 Pro 镜像与既有文档，不等同 X7 实测。"
+    },
+    {
+      "bundle": "adapter-12e7f30a.js.bin",
+      "text": "dictpen-fw/docs/固件能力盘点.md 记载 VM 中 libyocr/libYoudaoStitch 已桩化，OCR 功能不可用，不能以 VM 结果代替真机。"
+    },
+    {
+      "bundle": "adapter-12e7f30a.js.bin",
+      "text": "dictpen-fw/packs/x7pro/images/x7-system_a.img"
+    },
+    {
+      "bundle": "adapter-12e7f30a.js.bin",
+      "text": "dictpen-fw/docs/固件能力盘点.md"
+    },
+    {
+      "bundle": "app.js.bin",
+      "text": " -C \"$stage\" || { rm -rf \"$stage\"; exit 4; }; test -x \"$stage/shota-offline/ocr/shota-tesseract-ocr\" && \"$stage/shota-offline/ocr/shota-tesseract-ocr\" --probe >/dev/null 2>&1 || { rm -rf \"$stage\"; echo OCR_BUNDLE_INVALID"
+    },
+    {
+      "bundle": "global-runtime-d819ace8.js.bin",
+      "text": "jsapi/src/Spell/Spell.h"
+    },
+    {
+      "bundle": "global-runtime-d819ace8.js.bin",
+      "text": "jsapi/src/Spell/DictData.h"
+    },
+    {
+      "bundle": "global-runtime-d819ace8.js.bin",
+      "text": "dictpen-fw/docs/疑难排查.md"
+    },
+    {
+      "bundle": "global-runtime-d819ace8.js.bin",
+      "text": "jsapi/src/bridge.cpp: 导出 Shell/Video/Files/Fetch/Spell/Dbase/Chaty/HttpServer/Camera，无词典/翻译/OCR/TTS"
+    },
+    {
+      "bundle": "global-runtime-d819ace8.js.bin",
+      "text": "jsapi/src/Spell/Spell.h: 仅输入法 search/searchT9/processKey，无词典释义/翻译接口"
+    },
+    {
+      "bundle": "global-runtime-d819ace8.js.bin",
+      "text": "shota-offline-dictionary"
+    }
+  ],
+  "api_diff": {
+    "unique_lost_identifiers": 98,
+    "method_like": [
+      "stopAudio",
+      "closePreview",
+      "setCrop",
+      "setStateCallback",
+      "dumpDict",
+      "getFrameSize",
+      "hasError",
+      "openPreview",
+      "setRect",
+      "updateActivityStatus"
+    ],
+    "top_bundles": [
+      {
+        "bundle": "account-runtime-c22b7967.js.bin",
+        "lost": 47,
+        "sample": [
+          "Chaty",
+          "Files",
+          "aborted",
+          "access_token",
+          "activity_status",
+          "auth",
+          "auth_password",
+          "batch_id",
+          "battery_status",
+          "busy"
+        ]
+      },
+      {
+        "bundle": "qqbot-08396e14.js.bin",
+        "lost": 30,
+        "sample": [
+          "batch_id",
+          "bg_login",
+          "connected",
+          "connecting",
+          "e_friends",
+          "e_groups",
+          "echo",
+          "enabled",
+          "get_friend_list",
+          "get_group_list"
+        ]
+      },
+      {
+        "bundle": "desktop.js.bin",
+        "lost": 27,
+        "sample": [
+          "HttpServer",
+          "aborted",
+          "auth",
+          "back",
+          "bt_drop",
+          "busy",
+          "capture",
+          "enabled",
+          "end_reason",
+          "init"
+        ]
+      },
+      {
+        "bundle": "apps_qqbot.js.bin",
+        "lost": 18,
+        "sample": [
+          "back",
+          "connecting",
+          "echo",
+          "left",
+          "messages",
+          "nickname",
+          "params",
+          "password",
+          "pendingRequests",
+          "property"
+        ]
+      },
+      {
+        "bundle": "tools_account.js.bin",
+        "lost": 18,
+        "sample": [
+          "Chaty",
+          "Files",
+          "back",
+          "busy",
+          "connecting",
+          "enabled",
+          "left",
+          "light",
+          "login",
+          "nickname"
+        ]
+      },
+      {
+        "bundle": "apps_fusion.js.bin",
+        "lost": 17,
+        "sample": [
+          "Chaty",
+          "Files",
+          "aborted",
+          "connected",
+          "connecting",
+          "enabled",
+          "left",
+          "messages",
+          "nickname",
+          "notice"
+        ]
+      },
+      {
+        "bundle": "tools_video.js.bin",
+        "lost": 16,
+        "sample": [
+          "audio_device",
+          "audio_only",
+          "back",
+          "bluealsa",
+          "getFrameSize",
+          "hasError",
+          "left",
+          "pause",
+          "resize",
+          "resume"
+        ]
+      },
+      {
+        "bundle": "apps_bilis.js.bin",
+        "lost": 13,
+        "sample": [
+          "Files",
+          "auth",
+          "json",
+          "left",
+          "level",
+          "messages",
+          "preview",
+          "property",
+          "resize",
+          "search"
+        ]
+      },
+      {
+        "bundle": "apps_penchat.js.bin",
+        "lost": 13,
+        "sample": [
+          "Files",
+          "aborted",
+          "back",
+          "busy",
+          "left",
+          "messages",
+          "notice",
+          "options",
+          "preview",
+          "resize"
+        ]
+      },
+      {
+        "bundle": "apps_rccws.js.bin",
+        "lost": 13,
+        "sample": [
+          "busy",
+          "channels",
+          "echo",
+          "init",
+          "left",
+          "messages",
+          "options",
+          "post_type",
+          "property",
+          "resize"
+        ]
+      },
+      {
+        "bundle": "tools_camera.js.bin",
+        "lost": 13,
+        "sample": [
+          "Camera",
+          "capture",
+          "channels",
+          "closePreview",
+          "left",
+          "openPreview",
+          "property",
+          "rate",
+          "recordElapsedMs",
+          "recordPath"
+        ]
+      },
+      {
+        "bundle": "apps_t2s_input.js.bin",
+        "lost": 13,
+        "sample": [
+          "back",
+          "chunk",
+          "connected",
+          "debug",
+          "dumpDict",
+          "init",
+          "options",
+          "preview",
+          "reload",
+          "rows"
+        ]
+      }
+    ]
+  },
+  "endpoints": {
+    "total_urls": 98,
+    "domains": {
+      "api.bilibili.com": {
+        "count": 25,
+        "sample": [
+          "https://api.bilibili.com",
+          "https://api.bilibili.com/bapis/bilibili.api.ticket.v1.Ticket/GenWebTicket?key_id=ec02&hexsign=",
+          "https://api.bilibili.com/x/click-interface/web/heartbeat",
+          "https://api.bilibili.com/x/dynamic/feed/draw/upload_bfs"
+        ]
+      },
+      "127.0.0.1": {
+        "count": 7,
+        "sample": [
+          "http://127.0.0.1:",
+          "http://127.0.0.1:18090/clip.tools_clipboard_history",
+          "http://127.0.0.1:18090/gl",
+          "http://127.0.0.1:18090/gl?glReq="
+        ]
+      },
+      "tokenrouter.best": {
+        "count": 6,
+        "sample": [
+          "https://tokenrouter.best",
+          "https://tokenrouter.best/",
+          "https://tokenrouter.best/api/log/self?p=1&page_size=20&request_id=",
+          "https://tokenrouter.best/api/token/"
+        ]
+      },
+      "music.163.com": {
+        "count": 4,
+        "sample": [
+          "https://music.163.com",
+          "https://music.163.com/",
+          "https://music.163.com/api/song/lyric?id=$&lv=-1&kv=-1&tv=-1",
+          "https://music.163.com/login?codekey="
+        ]
+      },
+      "www.bilibili.com": {
+        "count": 4,
+        "sample": [
+          "https://www.bilibili.com",
+          "https://www.bilibili.com/",
+          "https://www.bilibili.com/'",
+          "https://www.bilibili.com/video/"
+        ]
+      },
+      "39.105.231.60": {
+        "count": 3,
+        "sample": [
+          "https://39.105.231.60",
+          "https://39.105.231.60/healthz",
+          "https://39.105.231.60/v1/"
+        ]
+      },
+      "passport.bilibili.com": {
+        "count": 3,
+        "sample": [
+          "https://passport.bilibili.com",
+          "https://passport.bilibili.com/x/passport-login/web/qrcode/generate",
+          "https://passport.bilibili.com/x/passport-login/web/qrcode/poll?qrcode_key="
+        ]
+      },
+      "chat.1232rve.icu": {
+        "count": 2,
+        "sample": [
+          "https://chat.1232rve.icu",
+          "https://chat.1232rve.icu/api/"
+        ]
+      },
+      "images.unsplash.com": {
+        "count": 2,
+        "sample": [
+          "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=150&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?q=80&w=1000&auto=format&fit=cropXhttps://api.shotayc.com/blur?radiu"
+        ]
+      },
+      "img.icons8.com": {
+        "count": 2,
+        "sample": [
+          "https://img.icons8.com/color/96/bilibili.png",
+          "https://img.icons8.com/color/96/music-record.png$nowPlayingFallback"
+        ]
+      },
+      "music-api.gdstudio.xyz": {
+        "count": 2,
+        "sample": [
+          "https://music-api.gdstudio.xyz/api.php?",
+          "https://music-api.gdstudio.xyz/api.php?types=url&source=netease&id="
+        ]
+      },
+      "music.api.yezau.com": {
+        "count": 2,
+        "sample": [
+          "https://music.api.yezau.com",
+          "https://music.api.yezau.com/$38.76.172.57:45678,wyyyy_netease_api_base*wyyyy_netease_session"
+        ]
+      },
+      "sq.shotayc.com": {
+        "count": 2,
+        "sample": [
+          "https://sq.shotayc.com/a/posc/spell_dict.txt</userdisk/shota/spell_dict.txt",
+          "https://sq.shotayc.com/d/"
+        ]
+      },
+      "www.w3.org": {
+        "count": 1,
+        "sample": [
+          "http://www.w3.org/2000/svg\""
+        ]
+      },
+      "api-lf.fanqiesdk.com": {
+        "count": 1,
+        "sample": [
+          "https://api-lf.fanqiesdk.com/api/novel/channel/homepage/search/search/v1"
+        ]
+      },
+      "api.aquavie.top": {
+        "count": 1,
+        "sample": [
+          "https://api.aquavie.top/v1"
+        ]
+      },
+      "api.open-meteo.com": {
+        "count": 1,
+        "sample": [
+          "https://api.open-meteo.com/v1/forecast?latitude="
+        ]
+      },
+      "api.shotayc.com": {
+        "count": 1,
+        "sample": [
+          "https://api.shotayc.com"
+        ]
+      },
+      "api.vc.bilibili.com": {
+        "count": 1,
+        "sample": [
+          "https://api.vc.bilibili.com:https://message.bilibili.com/"
+        ]
+      },
+      "api.xcvts.cn": {
+        "count": 1,
+        "sample": [
+          "https://api.xcvts.cn/api/xiaoshuo/fanqie"
+        ]
+      },
+      "auth.shotayc.com": {
+        "count": 1,
+        "sample": [
+          "https://auth.shotayc.com/api:https://sq.shotayc.com/a/posc"
+        ]
+      },
+      "cdn-api.shotayc.com": {
+        "count": 1,
+        "sample": [
+          "https://cdn-api.shotayc.com"
+        ]
+      },
+      "comment.bilibili.com": {
+        "count": 1,
+        "sample": [
+          "https://comment.bilibili.com/"
+        ]
+      },
+      "edgeone.store.posc.net.https": {
+        "count": 1,
+        "sample": [
+          "https://edgeone.store.posc.net.https://pstore.posc.net"
+        ]
+      },
+      "fanqienovel.com": {
+        "count": 1,
+        "sample": [
+          "https://fanqienovel.com/api/reader/directory/detail"
+        ]
+      },
+      "github.com": {
+        "count": 1,
+        "sample": [
+          "https://github.com/ziglang/zig-bootstrap"
+        ]
+      },
+      "i0.hdslb.com": {
+        "count": 1,
+        "sample": [
+          "https://i0.hdslb.com/bfs/face/member/noface.jpg"
+        ]
+      },
+      "journal.local": {
+        "count": 1,
+        "sample": [
+          "https://journal.local:/userdata/zd-account/journal/$account.session.v1"
+        ]
+      },
+      "m.hipmh.com": {
+        "count": 1,
+        "sample": [
+          "https://m.hipmh.com/"
+        ]
+      },
+      "m701.music.126.net": {
+        "count": 1,
+        "sample": [
+          "https://m701.music.126.net"
+        ]
+      },
+      "novel.snssdk.com": {
+        "count": 1,
+        "sample": [
+          "https://novel.snssdk.com/api/novel/channel/homepage/search/search/v1"
+        ]
+      },
+      "p.qlogo.cn": {
+        "count": 1,
+        "sample": [
+          "https://p.qlogo.cn/gh/"
+        ]
+      },
+      "pay.shotayc.com": {
+        "count": 1,
+        "sample": [
+          "https://pay.shotayc.com/api"
+        ]
+      },
+      "q1.qlogo.cn": {
+        "count": 1,
+        "sample": [
+          "https://q1.qlogo.cn/g?b=qq&nk="
+        ]
+      },
+      "qq.tesbin.top": {
+        "count": 1,
+        "sample": [
+          "https://qq.tesbin.top:10002$ob_account_session"
+        ]
+      },
+      "reader.hipmh.top": {
+        "count": 1,
+        "sample": [
+          "https://reader.hipmh.top/chapter/"
+        ]
+      },
+      "space.bilibili.com": {
+        "count": 1,
+        "sample": [
+          "https://space.bilibili.com/&/x/space/arc/search>/x/web-interface/history/cursorD/x/polymer/web-dynamic/v1/feed/allB/x/v3/fav/fol"
+        ]
+      },
+      "store.posc.net": {
+        "count": 1,
+        "sample": [
+          "https://store.posc.net:/userdata/cfg/sys_config.conf"
+        ]
+      },
+      "v2.xxapi.cn": {
+        "count": 1,
+        "sample": [
+          "https://v2.xxapi.cn/api/ip"
+        ]
+      },
+      "wanhoo.duckdns.org": {
+        "count": 1,
+        "sample": [
+          "https://wanhoo.duckdns.org:10443/fanqie/api/content"
+        ]
+      }
+    }
+  },
+  "ocr_archive": {
+    "archive_bytes": 29785693,
+    "members": 198,
+    "uncompressed_bytes": 73499127,
+    "elf_count": 54,
+    "elf_arch": [
+      "AArch64 64-bit"
+    ],
+    "binaries": [
+      "shota-offline/ocr/tesseract-5/bin/ocr-watchdog",
+      "shota-offline/ocr/tesseract-5/bin/tesseract"
+    ],
+    "models": [
+      "shota-offline/ocr/tessdata/chi_sim.traineddata",
+      "shota-offline/ocr/tessdata/eng.traineddata"
+    ]
+  },
+  "plugins": {
+    "libs/libjsapi_account_http.so": {
+      "size": 16552,
+      "arch": "AArch64 64-bit",
+      "needed": [
+        "libcurl.so.4",
+        "libc.so.6"
+      ],
+      "exports": [
+        "custom_init_jsapis"
+      ]
+    },
+    "libs/libjsapi_pstore_license.so": {
+      "size": 537136,
+      "arch": "AArch64 64-bit",
+      "needed": [
+        "libpthread.so.0",
+        "libdl.so.2",
+        "libcurl.so.4",
+        "libstdc++.so.6",
+        "libm.so.6",
+        "libgcc_s.so.1",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "exports": [
+        "custom_init_jsapis"
+      ]
+    }
+  },
+  "native": {
+    "count": 5,
+    "items": [
+      {
+        "container": "package",
+        "name": "libs/libjsapi_bridge.so",
+        "size": 5854416,
+        "arch": "AArch64 64-bit",
+        "needed": [
+          "libcurl.so.4",
+          "libsqlite3.so.0",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ]
+      },
+      {
+        "container": "package",
+        "name": "libs/libjsapi_pstore_license.so",
+        "size": 537136,
+        "arch": "AArch64 64-bit",
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libcurl.so.4",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-aarch64.so.1"
+        ]
+      },
+      {
+        "container": "offline-ocr.tar.gz",
+        "name": "shota-offline/ocr/tesseract-5/bin/tesseract",
+        "size": 67768,
+        "arch": "AArch64 64-bit",
+        "needed": [
+          "libtesseract.so.5",
+          "liblept.so.5",
+          "libarchive.so.13",
+          "libcurl.so.4",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-aarch64.so.1"
+        ]
+      },
+      {
+        "container": "offline-ocr.tar.gz",
+        "name": "shota-offline/ocr/tesseract-5/bin/ocr-watchdog",
+        "size": 27736,
+        "arch": "AArch64 64-bit",
+        "needed": []
+      },
+      {
+        "container": "package",
+        "name": "libs/libjsapi_account_http.so",
+        "size": 16552,
+        "arch": "AArch64 64-bit",
+        "needed": [
+          "libcurl.so.4",
+          "libc.so.6"
+        ]
+      }
+    ]
+  }
+}

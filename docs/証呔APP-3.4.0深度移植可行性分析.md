@@ -1,0 +1,319 @@
+# 証呔APP 3.4.0（arm64）深度移植可行性分析
+
+> 2026-12-25 · 纯静态分析，未上机
+> 源包：`.uploads/5c7cf921-…_証呔APP-3.4.0-arm64.amr`（45,677,539 B，md5 `3258a216efaadf1f38687ac0ce128576`）
+> 分析器：`tools/analyze/zhengchi_deep_port.py` · 数据：`work/zhengchi_deep/analysis.json`
+> 对比基准：`libs/installed_cvi_spell.so`（9,477,652 B，md5 `55c1e593fa371ee4735d10facb917c56`，模块名已改为 `Spell`）
+
+---
+
+## 一、结论先行
+
+**换 CVI 库能启动、能进桌面，主体功能（文件、阅读器、音乐、视频、网络请求、计算器、设置、离线词典）可用；
+账号、商店授权/升级、AI 对话、相机、截屏 OCR 五块缺原生能力。其中前三块协议/方法表已知、可用 ARM32 桩补齐；
+相机取决于 S6 是否具备 `gst-launch-1.0` 与可用 `/dev/video*`；截屏 OCR 基本不可行。**
+
+三档一句话：
+
+| 档 | 内容 |
+|---|---|
+| 外壳 + 主体（A） | 94 个 bundle 全部是架构无关的 QuickJS v1 字节码；CVI 库具备 Shell / Files / Video / Audio / Datas / Fetch 六个模块 |
+| 主体可修（C） | 账号 `account_http`、商店授权 `pstore_license`、AI 对话 `Chaty`、输入法补方法、本地控制 HTTP |
+| 核心能力缺失（D/E） | 相机预览/拍照/录像、截屏 OCR（包内 tesseract 全是 AArch64） |
+
+两个反直觉的发现（与计划假设不同，已按证据修正）：
+
+1. **`McFast` 是死模块**：app 的 bridge 里有 `McFastBridge`（drawSprite/renderFrame/setTile…），但 94 个 bundle 里
+   `McFast`、`renderFrame`、`drawSprite`、`clearTiles` 等 atom **全部为 0**。不用补。
+2. **输入法不是「改名即用」**：CVI 库的 `RimeImeBridge` 只有 11 个方法，app 的 `SpellBridge` 有 18 个；
+   缺 `init`、`search`、`searchT9`、`setStateCallback`、`dumpDict`、`reload`、`debug`，而
+   `tools_keyboard` / `apps_t2s_input` 确实在用 `init`、`search`、`setStateCallback`、`dumpDict`。
+   改名后键盘能起，但搜索与状态回调会走兜底（app 自带「bridge.RimeIme / bridge.Spell 都不可用」等降级文案）。
+
+---
+
+## 二、分级标准
+
+| 档 | 定义 | 判定依据 |
+|---|---|---|
+| **A** | 换库即用 | CVI 库已有同名/同能力模块与方法 |
+| **B** | 纯 JS 可改 | 无原生依赖，或可用 A 档模块改写 |
+| **C** | 需 ARM32 原生桩 | 方法表/协议可从 `.so` 字符串还原，SDK + 交叉工具链具备 |
+| **D** | 需设备私有能力 | 依赖 SoC 外设/原厂固件，S6 缺失或形态不匹配 |
+| **E** | 不可行 | AArch64/glibc 二进制或硬件能力完全缺失 |
+
+---
+
+## 三、证据基础
+
+### 3.1 包体
+
+| 项 | 值 |
+|---|---|
+| 条目 / 大小 | 341 / 45,677,539 B（ZIP 完整，cert 340 项） |
+| manifest | 6 键：`appName`（计算器）、`appid`（8001687764241400）、`version`（3.4.0）、`icon`、`quickjs`、`cert` —— **无 `props`** |
+| JS | 94 个 `.js.bin`，全部 tag=0x01，atom 共 **46,574** 个（94/94 解析成功，无空表） |
+| 体积构成 | OCR tar 29,785,693 B · 离线词典 29,396,416 B · JS 3,053,002 B · 原生库 6,408,104 B · 其余 2,519,564 B |
+
+`props` 缺失对应已知的 S6「桌面点击黑屏」根因（见 `docs/桌面点击黑屏根因.md`），试移植包已补 `props: {}`。
+
+### 3.2 两套 bridge 的类差集（`_ZTI/_ZTV` 精确提取）
+
+| 类 | 証呔 app bridge | CVI 9.4MB 库 |
+|---|---|---|
+| ShellBridge | ✅ | ✅ |
+| FilesBridge | ✅ | ✅ |
+| VideoBridge | ✅ | ✅ |
+| DatasBridge | ✅ | ✅ |
+| FetchBridge | ✅ | ✅ |
+| AudioBridge | — | ✅（CVI 多出） |
+| SpellBridge | ✅（18 方法） | — |
+| RimeImeBridge | — | ✅（11 方法） |
+| **CameraBridge** | ✅ | ❌ |
+| **ChatyBridge** | ✅ | ❌ |
+| **HttpServerBridge** | ✅ | ❌ |
+| **McFastBridge** | ✅ | ❌ |
+| **SpellBridge（同名）** | ✅ | ❌ |
+
+app 自带 bridge 共 9 个类（Camera/Chaty/Datas/Files/HttpServer/McFast/Shell/Spell/Video）+ Fetch。
+CVI 库 6 个类（Audio/Datas/Files/RimeIme/Shell/Video）+ Fetch。
+
+### 3.3 缺失模块在 JS 中的使用面
+
+| 模块 | 出现 bundle 数 | 主要 bundle |
+|---|---|---|
+| Camera | 2 | `tools_camera`、`global-runtime` |
+| Chaty | 4 | `account-runtime`、`apps_fusion`、`global-runtime`、`tools_account` |
+| HttpServer | 2 | `desktop`、`global-runtime` |
+| McFast | **0** | —（死模块） |
+| Spell | 6 | `app.js`、`apps_t2s_input`、`tools_keyboard`、`global-runtime` 等 |
+| RimeIme | 2 | `apps_t2s_input`、`apps_t2s_selfcheck` |
+| account_http | 7 | `apps_fusion`、`apps_penchat`、`apps_timetable`、`desktop`、`tools_account`、`tools_donation`、`tools_settings` |
+| pstore_license | 3 | `desktop`、`tools_settings`、`translation-service` |
+
+### 3.4 方法表对照
+
+**SpellBridge（app）vs RimeImeBridge（CVI）**
+
+| app 有 | CVI 有 | CVI 缺 |
+|---|---|---|
+| init, start, reload, search, searchT9, processKey, changePage, selectCandidate, clearComposition, createSession, destroySession, syncUserData, clearLearning, importLegacyWords, setStateCallback, dumpDict, getStatus, debug | start, getStatus, createSession, processKey, selectCandidate, changePage, clearComposition, destroySession, syncUserData, importLegacyWords, clearLearning（11） | **init, reload, search, searchT9, setStateCallback, dumpDict, debug（7）** |
+
+**缺失模块的方法表（从 app bridge 符号提取）**
+
+| 模块 | 方法 |
+|---|---|
+| ChatyBridge | start, stop, send, request, getState, updateConfig, forceReconnect, sendHeartbeatNow, setEventCallback, updateActivityStatus |
+| CameraBridge | openPreview, closePreview, capture, setCrop, getState, startRecord, stopRecord, releaseAll, cleanupAll（内部：buildPreviewCmd/buildCaptureCmd/buildRecordCmd、isValidVideoDevice、shellQuote） |
+| HttpServerBridge | start, stop, respond, getState, setEventCallback |
+| McFastBridge | drawSprite, renderFrame, setTile, setColor, clearTiles, setSprite, getVersion（JS 未使用） |
+
+**CVI ShellBridge 已具备的本地 HTTP 能力**（可作为 HttpServerBridge 的替代基座）：
+`startLocalHttpServer`、`stopLocalHttpServer`、`getLocalHttpServerInfo`、`ensureHttpServer`、`onHttpClientStart/Finish`、`registerHttpProxyTarget`、`getHttpProxyTarget`、`getAbsoluteFileUrl`、`getLocalFileUrl`、`readFileChunkBase64Async`。
+
+### 3.5 两个插件库（独立 `.so`，不属于 bridge）
+
+| 库 | 大小/架构 | 导出 | 从字符串还原的接口 |
+|---|---|---|---|
+| `libjsapi_account_http.so` | 16,552 B / AArch64 | 仅 `custom_init_jsapis` | 模块名 `account_http`；端点 `/api/user/login`、`/api/user/register`、`/api/user/auth/logout`、`/api/user/self/groups`、`/api/token/auto-groups`、`/api/user/models`、`/v1/models`、`/api/status`；健康检查 `https://39.105.231.60/healthz`；主域 `https://chat.1232rve.icu`；头 `Authorization`、`X-Auth-Session`、`New-Api-User`、`Idempotency-Key`、`Origin: https://tokenrouter.best`；依赖仅 `libcurl.so.4` + `libc` |
+| `libjsapi_pstore_license.so` | 537,136 B / AArch64 | 仅 `custom_init_jsapis` | 方法 `checkUpdate`、`applyUpdate`、`decryptContent`、`clearCache`、`getSponsors`、`setSponsors`、`clearSponsors`；下载到 `/tmp/pstore_update_*.amr` 后 `popen("miniapp_cli install … 2>&1")` 并匹配 `"ret": 0`；含反调试字符串（`TracerPid`/`LD_PRELOAD`/`frida`/`xposed`/`strace`…） |
+
+### 3.6 端点（98 个 URL / 40 个域名，按域名聚合）
+
+| 域名 | 次数 | 用途 |
+|---|---|---|
+| api.bilibili.com | 25 | B 站 |
+| 127.0.0.1 | 7 | 本地控制面板（18090 `/mc` `/clip` `/gl`，18093 `/lmc`） |
+| tokenrouter.best | 6 | AI 网关 |
+| music.163.com | 4 | 网易云 |
+| www.bilibili.com | 4 | B 站 |
+| 39.105.231.60 | 3 | 账号服务健康检查 |
+| passport.bilibili.com | 3 | B 站登录 |
+| chat.1232rve.icu | 2 | AI/账号 API |
+| sq.shotayc.com | 2 | 词典/词库下载 |
+| 其余 | 1~2 | 音乐 API、天气、图标、小说源等 |
+
+### 3.7 原生资产
+
+| 资产 | 大小 | 架构 | 结论 |
+|---|---|---|---|
+| `libs/libjsapi_bridge.so` | 5,854,416 B | AArch64 | 换 CVI 版 |
+| `libs/libjsapi_pstore_license.so` | 537,136 B | AArch64 | 需 ARM32 重写 |
+| `libs/libjsapi_account_http.so` | 16,552 B | AArch64 | 需 ARM32 重写 |
+| `assets/offline-ocr.tar.gz` | 29,785,693 B（解压 73,499,127 B） | **54 个 ELF 全 AArch64** | S6 不可执行 |
+| `assets/offline-dictionary/` | 29,396,416 B | 纯 JSON | 架构无关 |
+
+OCR 包内容：`shota-tesseract-ocr`（sh 包装脚本，`--probe` / `<绝对路径图片>`）、
+`tesseract 5.3.0`（AArch64）、`ocr-watchdog`（静态 AArch64 musl）、52 个非 glibc 运行库、
+`tessdata/chi_sim.traineddata`（2,469,156 B）与 `eng.traineddata`（4,113,088 B）。
+包内 README 自述：Target X7（aarch64 Linux，glibc 2.36），默认路径 `/userdisk/shota-offline/ocr`。
+
+### 3.8 应用自描述字符串（来自 atom 表，可作为模块边界的直接证据）
+
+- `global-runtime`：`jsapi/src/bridge.cpp: 导出 Shell/Video/Files/Fetch/Spell/Dbase/Chaty/HttpServer/Camera，无词典/翻译/OCR/TTS`
+- `global-runtime`：`jsapi/src/Spell/Spell.h: 仅输入法 search/searchT9/processKey，无词典释义/翻译接口`
+- `adapter`：`dictpen-fw/docs/固件能力盘点.md 记载 VM 中 libyocr/libYoudaoStitch 已桩化，OCR 功能不可用，不能以 VM 结果代替真机`
+- `adapter`：`目标 X7（960x266）的固件镜像不在工作区…以下结论来自 X7 Pro 镜像与既有文档，不等同 X7 实测`
+- `app.js`：OCR 包解压后 `test -x "$stage/shota-offline/ocr/shota-tesseract-ocr" && … --probe … || echo OCR_BUNDLE_INVALID`
+
+---
+
+## 四、能力矩阵
+
+| # | 能力 | 承载 | 证据 | 档 | 补齐动作 |
+|---|---|---|---|---|---|
+| 1 | 桌面 / 计算器 / 设置 | 纯 JS + Shell/Datas | CVI 有 Shell/Datas；94 bundle 解析通过 | **A** | 换库 + 补 `props: {}` |
+| 2 | 文件管理 / 阅读器 | Files + Datas | CVI `FilesBridge`：listFiles/fsAction/readFile/readFileChunkBase64Async；`DatasBridge`：list/read/write/remove | **A** | 无 |
+| 3 | 音乐 / 视频 / B 站 | Video + Audio | CVI `VideoBridge` 含 play/seek/stop/pause/resume/setRenderRect/startAudioPlayer/stopAudio/setAudioVolume… | **A** | 见 #4 的两个方法差 |
+| 4 | 视频页细节 | Video | `tools_video` 用到 `getFrameSize`、`setRect`、`hasError`；CVI `VideoBridge` 无 `getFrameSize`（有 setRenderRect、getRenderGeometry） | **B/C** | JS 改字段名或补 2 个方法 |
+| 5 | 网络请求 | Fetch + 端点 | CVI 有 `FetchBridge`；98 个 URL 全走 HTTP(S) | **A** | 无 |
+| 6 | 离线词典 | 纯 JSON | `global-runtime` 读 `offline-dictionary` / `shota-offline-dictionary`；60 个 JSON 分片 | **A** | 无 |
+| 7 | 翻译 | translation-service | 纯 JS + 网络；`pstore_license` 只用于在线更新检查 | **A** | 无 |
+| 8 | 输入法 / 拼音 | Spell / RimeIme | app 18 方法 vs CVI 11 方法，缺 init/search/searchT9/setStateCallback/dumpDict/reload/debug；`tools_keyboard`、`apps_t2s_input` 在用 | **C** | 改名 + 补 3~7 个方法（或 JS 走内置拼音兜底） |
+| 9 | 账号登录 / 用户信息 | `account_http`（AArch64 插件） | 仅导出 `custom_init_jsapis`；端点/头字段已还原；7 个 bundle 使用 | **C** | 用 SDK 写 ARM32 `libjsapi_account_http.so` |
+| 10 | 商店授权 / 在线升级 | `pstore_license`（AArch64 插件） | 方法名 + `miniapp_cli install` 调用链已还原；3 个 bundle 使用 | **C** | 写 ARM32 版（只保留 7 个方法，去掉反调试） |
+| 11 | AI 对话（Chaty） | `ChatyBridge`（AArch64） | 10 个方法；端点 `chat.1232rve.icu` / `tokenrouter.best`；4 个 bundle 使用 | **C** | JS 侧 fetch 轮询/SSE 改写，或写 ARM32 WS 模块 |
+| 12 | 本地控制 HTTP（18090/18093） | `HttpServerBridge` | `desktop` 里 `startKbHttpServer`/`attachKbHttpServer`/`kbHttpRespond` 等；CVI `ShellBridge` 有 startLocalHttpServer 等能力 | **C** | 薄桩包装 Shell 的本地 HTTP，或 JS 改调 Shell |
+| 13 | 相机预览 / 拍照 / 录像 | `CameraBridge` + `gst-launch-1.0 v4l2src` | `tools_camera` 含 gst 命令、openPreview/closePreview/capture/startRecord；CVI 无 CameraBridge | **D** | 先探测 S6 的 gst 与 `/dev/video*`；有则可写 ARM32 相机模块，无则不可行 |
+| 14 | 截屏 OCR | `adapter` + `offline-ocr.tar.gz` | 54 个 ELF 全 AArch64；包装脚本硬编码 aarch64 watchdog；`OCR_BUNDLE_INVALID` 兜底 | **D/E** | 换 ARM32 tesseract 或接 PenChat 的笔尖 OCR（形态不匹配，见 §5.4） |
+| 15 | McFast（tile/sprite 渲染） | `McFastBridge` | JS atom 0 命中，7 个方法全未调用 | **无影响** | 忽略 |
+
+---
+
+## 五、逐项分析与替代方案
+
+### 5.1 账号 `account_http`（C，工作量 S）
+
+**现状**：AArch64 16 KB 插件，只导出 `custom_init_jsapis`；JS 通过 `require('account_http')` 使用（7 个 bundle）。
+
+**做法**：用 `vendor/penosext-miniapp/jsapi` 的 SDK（`JS_NewCModule`/`JS_AddModuleExport`/`JS_NewCFunction2` + libcurl）
+写 ARM32 版 `libjsapi_account_http.so`，注册模块名 `account_http`，实现 `AccountRequest` 与上述端点。
+依赖 `libcurl.so.4`（`vendor/penosext-versioninfo/extracted/lib/libcurl.so` 与设备 7.77.0 一致）。
+
+**风险**：登录态字段（`X-Auth-Session`、`New-Api-User`）的语义需从 JS 调用处反推；不改 JS 的前提下方法签名必须对齐。
+
+### 5.2 商店授权 / 在线升级 `pstore_license`（C，工作量 M）
+
+**现状**：537 KB AArch64，7 个方法；含反调试；升级走 `miniapp_cli install`。
+
+**做法**：ARM32 重写，只保留 `checkUpdate` / `applyUpdate` / `decryptContent` / `clearCache` /
+`getSponsors` / `setSponsors` / `clearSponsors`，反调试与反篡改全部去掉。
+更新协议与 `docs/PStore设备端接口逆向.md` 同源（`/api/device/software`、`/api/device/download/<token>`）。
+
+**风险**：`decryptContent` 的密钥/算法需从二进制提取或改为直通；授权校验（`license`）若服务端强校验，
+可能只能做到「在线升级可用、授权状态固定」。
+
+### 5.3 AI 对话 `Chaty`（C，工作量 M）
+
+**现状**：app bridge 的 `ChatyBridge` 10 个方法，含 `send`、`request`、`setEventCallback`、`updateActivityStatus`；
+CVI 库**没有**该类，但库内含 `WebSocketSession` 实现（35 处字符串）。
+
+**两条路**：
+1. **JS 侧改写（推荐先试）**：`account-runtime` / `apps_fusion` / `tools_account` 改用 `Fetch` 轮询或 SSE，
+   避开 WS；不动原生库。
+2. **ARM32 模块**：以 `WebSocketSession` 为基座补 `ChatyBridge`，工作量大于路线 1，但不用改 JS。
+
+**风险**：若 AI 接口强依赖 WS 推送，路线 1 可能只能做「非流式回复」。
+
+### 5.4 截屏 OCR（D/E，工作量 L 或不建议）
+
+**现状**：包内 tesseract 5.3.0 全家桶是 **AArch64 + Debian bookworm glibc 2.36**；
+S6 是 ARMv7 + Buildroot glibc 2.23，不能执行。包装脚本 `shota-tesseract-ocr` 硬编码
+`--probe`、25 秒 watchdog、`/userdisk/shota-offline/ocr` 路径。JS 侧 `adapter` 已写好降级：
+`native_ocr_unavailable`、`tesseract_bundle_missing`、`OCR_BUNDLE_INVALID`。
+
+**三条路**：
+1. **放弃**：删 `assets/offline-ocr.tar.gz`，包体从 45.7 MB 降到 ~15.9 MB（试移植包已验证可装）。
+2. **换 ARM32 tesseract**：需自行交叉编译 tesseract + leptonica + 依赖（工具链在，但依赖树大），
+   且 tesseract 在 960×400 截屏上的中文识别率与内存占用未知。
+3. **接 PenChat 的笔尖 OCR**：PenChat 在 S6 上跑通的是「320×240 灰度笔尖扫描 + 32 帧拼接 + CVI NPU 推理」
+   （`pintu_rgb32_int8` + `CVI_NN_*` + `/dev/video109`），**不是截屏 OCR**；输入域、分辨率、触发方式都不同，
+   不能直接复用，只能当自研 NPU 管线的参考。
+
+### 5.5 相机 `Camera`（D，待上机）
+
+**现状**：`CameraBridge` 10 个方法，内部拼 `gst-launch-1.0 v4l2src device=…`、`hflip,vflip,setsar=1`、
+`capture` 写文件、`startRecord`/`stopRecord` 录像；JS `tools_camera` 直接依赖这些。
+
+**关键问题**：S6 有没有 `gst-launch-1.0`、`/dev/video*`、v4l2 驱动。有 → 可写 ARM32 相机模块（M/L）；
+无 → 直接不可行。附录 A 的第 1、2 条命令用于确认。
+
+### 5.6 输入法（C，工作量 S~M）
+
+**现状**：CVI `RimeImeBridge` 11 方法，缺 7 个。`tools_keyboard` 需要 `init`、`search`、`setStateCallback`；
+`apps_t2s_input` 需要 `init`、`searchT9`、`dumpDict`、`setStateCallback`。app 自带降级文案。
+
+**做法**：改 7 字节把模块名 `RimeIme`→`Spell`（`docs/输入法修复说明.md`），先跑起来看哪些调用落到兜底；
+再按需补 `init`（空实现或 `start` 别名）、`search`（`searchT9` 同族）、`setStateCallback`（保存回调并在
+`processKey` 结果后触发）。`dumpDict`/`reload`/`debug` 可空实现。
+
+**风险**：`setStateCallback` 若未触发，键盘候选栏不刷新；需真机确认降级文案是否可接受。
+
+### 5.7 本地控制 HTTP（C，工作量 S）
+
+**现状**：`desktop` 起 `127.0.0.1:18090`（`/mc` `/clip` `/gl`）与 `18093`（`/lmc`），
+通过 `HttpServer.start/stop/respond/setEventCallback` 与外部（控制面板、键盘）通信。
+
+**做法**：CVI `ShellBridge` 已有 `startLocalHttpServer`/`stopLocalHttpServer`/`getLocalHttpServerInfo`/
+`onHttpClientStart`/`onHttpClientFinish`/`readFileChunkBase64Async`，可写一个薄 ARM32 桩把
+`HttpServerBridge` 的 5 个方法映射到 Shell 的本地 HTTP；或 JS 改调 Shell 接口（B）。
+
+**风险**：`respond` 的异步回包语义需对齐。
+
+---
+
+## 六、决策建议（三条路线）
+
+| 路线 | 内容 | 能恢复的功能 | 工作量 |
+|---|---|---|---|
+| **路线 1：最小可用** | 换 CVI 库 + 补 `props: {}` + 删 OCR 包 + 改名 `Spell`（先不补方法） | 桌面、计算器、设置、文件、阅读器、音乐、视频、B 站、小说、离线词典、网络请求；输入法/账号/商店/AI/相机/OCR 降级 | **S** |
+| **路线 2：主体完整** | 路线 1 + 补 `account_http`、`pstore_license`、Spell 缺方法、HttpServer 薄桩 | 加上账号登录、在线升级/赞助、完整键盘、本地控制面板 | **M** |
+| **路线 3：追核心能力** | 路线 2 + Chaty（JS 改写或 WS 模块）+ 相机（需 S6 有 gst/v4l2）+ OCR（不建议） | 接近原版；OCR 仍需自研 | **L** |
+
+建议先走 **路线 1** 上机拿到真实启动日志，再按报错决定路线 2 的优先级。
+
+---
+
+## 七、待上机确认清单（静态推断项）
+
+| 项 | 静态结论 | 上机怎么确认 |
+|---|---|---|
+| 换库后能否启动 | 预期可以（结构校验通过） | 安装 + `miniapp_cli start`，看 `miniapp` 日志 |
+| 缺 `account_http`/`pstore_license` 是启动即崩还是仅对应页面失败 | 静态无法判断 | 观察桌面能否进入、设置页是否报错 |
+| 输入法降级程度 | 缺 7 方法，会走兜底 | 打开键盘看候选栏、`console.warn` |
+| 相机可行性 | 取决于 gst/v4l2 | 附录 A 命令 1、2 |
+| OCR | AArch64 不可执行 | 确认 `OCR_BUNDLE_INVALID` 是否被吞掉 |
+| HttpServer 替代 | Shell 有本地 HTTP 能力，但未验证可替代 | 看 `18090/18093` 是否被占用、控制面板是否可用 |
+| 视频 `getFrameSize` | CVI 库无此方法 | 打开视频页看是否报错 |
+
+---
+
+## 附录 A：设备侧只读取证命令（在 Windows 侧执行）
+
+```bash
+# 1. 相机相关：有没有 gst-launch / v4l2 工具
+adb shell "ls /usr/bin | grep -E 'gst-launch|tesseract|ffmpeg|v4l2'"
+
+# 2. 有没有 video 节点
+adb shell "ls /dev/video* /dev/video-* 2>/dev/null"
+
+# 3. 设备输出目录里的库（对照 CVI 库名/版本）
+adb shell "ls -l /oem/YoudaoDictPen/output/libs | head -50"
+
+# 4. 系统库版本（glibc / libstdc++ / curl / sqlite / cviruntime）
+adb shell "ls /usr/lib | grep -E 'libstdc|libcurl|libsqlite|libcviruntime'"
+
+# 5. 设备 glibc 版本（判断 tesseract 依赖可行性）
+adb shell "/lib/libc.so.6 2>/dev/null | head -2"
+```
+
+## 附录 B：复现分析
+
+```bash
+python3 tools/analyze/zhengchi_deep_port.py \
+  ".uploads/5c7cf921-e264-485e-8842-571d775ce4e6_証呔APP-3.4.0-arm64.amr"
+# 输出：work/zhengchi_deep/analysis.json + 终端摘要
+# 可加 --cvi <其他库> 对比不同 CVI 库；--json <路径> 改输出位置
+```
+
+分析器只读源包，不写包、不落盘解包。
