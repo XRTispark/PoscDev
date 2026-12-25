@@ -191,6 +191,30 @@ OCR 包内容：`shota-tesseract-ocr`（sh 包装脚本，`--probe` / `<绝对�
 产物：`releases/cvi/証呔APP-3.4.0_cvi_v2.amr`（16,440,068 B，md5 `d0e5f3050456bace364cca4a71e3412f`）。
 预期：桌面可渲染；账号/商店/AI/相机/OCR 走降级文案。仍需上机验证桌面与设置页。
 
+### 3.11 S6P 虚拟机联调结果（2026-12-25，dictpen-vm / s6pro）
+
+用 `dictpen-vm` 的 s6pro QEMU 虚拟机（armhf 用户态，与真机同构）装包实测：
+
+| 步骤 | 结果 |
+|---|---|
+| `miniapp_cli install` / `start` | `{"appid":"8001687764241400","ret":0}` |
+| 引导页 → 计算器 | 正常；输 `1999` 按 `=` |
+| 隐藏桌面 | **正常渲染**（証呔APP 3.4.0 预览 + 浏览器 / PStore / 笔上QQ / 証呔 Chat / 証呔AI 卡片），无 `could not load module` |
+| 账号页 | 显示「账号服务尚未就绪，可继续使用访客模式」→ `account_http` 占位库降级正常 |
+| 设置页（`tools_settings`，顶部 import 两个插件） | 正常渲染；账号 tab 同上降级 |
+| 証呔 Chat / 証呔AI 工作台 | 正常打开；AI 页提示「先选择 AI 服务」 |
+| 点「检查更新」 | v2 报 `TypeError: not a function at execPstoreUpdateCheck`；v3 已无该异常 |
+
+**v2 的遗留问题（VM 发现）**：pstore-glibc-S 的 ARM32 真实现是**旧版同步 API**——
+`checkUpdate(appid)` 直接返回 `{ok, reason, has_update, version, force_update, …}`，没有 `.then`；
+而 証呔 的 JS 按新版异步 API 调用 `.then(...)` → TypeError。
+
+**v3 修复**：`libjsapi_pstore_license.so` 改为纯 C 占位库（12,308 B，仅 libc），
+`checkUpdate` 返回 Promise 并 resolve `{ok:true, hasUpdate:false, has_update:false, …}`（同时给两种字段命名），
+其余 7 个方法返回 resolved Promise / 空值；不再有 JS 异常，代价是「检查更新」恒为无更新、不执行在线升级。
+
+产物：`releases/cvi/証呔APP-3.4.0_cvi_v3.amr`（16,162,653 B，md5 `fe3fad4d8bc5533f4ca0d4eba17d94b3`）。
+
 ---
 
 ## 四、能力矩阵
