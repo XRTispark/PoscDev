@@ -1,6 +1,6 @@
 # 証呔APP 3.4.0（arm64）深度移植可行性分析
 
-> 2026-12-25 · 纯静态分析，未上机
+> 2026-12-25 · 静态分析 + 设备侧只读取证回填（§3.9、§七）
 > 源包：`.uploads/5c7cf921-…_証呔APP-3.4.0-arm64.amr`（45,677,539 B，md5 `3258a216efaadf1f38687ac0ce128576`）
 > 分析器：`tools/analyze/zhengchi_deep_port.py` · 数据：`work/zhengchi_deep/analysis.json`
 > 对比基准：`libs/installed_cvi_spell.so`（9,477,652 B，md5 `55c1e593fa371ee4735d10facb917c56`，模块名已改为 `Spell`）
@@ -11,7 +11,9 @@
 
 **换 CVI 库能启动、能进桌面，主体功能（文件、阅读器、音乐、视频、网络请求、计算器、设置、离线词典）可用；
 账号、商店授权/升级、AI 对话、相机、截屏 OCR 五块缺原生能力。其中前三块协议/方法表已知、可用 ARM32 桩补齐；
-相机取决于 S6 是否具备 `gst-launch-1.0` 与可用 `/dev/video*`；截屏 OCR 基本不可行。**
+相机在 S6 上**没有 `gst-launch-1.0`**（只有 ffmpeg 4.4 + 8 个 `/dev/video*`），CameraBridge 的 gst 管线直接不可用；
+截屏 OCR 包内 tesseract 是 AArch64 + glibc 2.36，而 S6 是 glibc 2.23，**不能直接执行**；但 S6 自带原厂
+`libyocr.so` / `libYoudaoStitch.so` / `libcapt.so`，存在「写 ARM32 wrapper 调原厂 OCR」的替代路径（需逆向接口）。**
 
 三档一句话：
 
@@ -19,7 +21,7 @@
 |---|---|
 | 外壳 + 主体（A） | 94 个 bundle 全部是架构无关的 QuickJS v1 字节码；CVI 库具备 Shell / Files / Video / Audio / Datas / Fetch 六个模块 |
 | 主体可修（C） | 账号 `account_http`、商店授权 `pstore_license`、AI 对话 `Chaty`、输入法补方法、本地控制 HTTP |
-| 核心能力缺失（D/E） | 相机预览/拍照/录像、截屏 OCR（包内 tesseract 全是 AArch64） |
+| 核心能力缺失（D） | 相机（无 gst，只有 ffmpeg + video 节点）、截屏 OCR（包内 tesseract 为 AArch64/glibc 2.36；设备有原厂 `libyocr.so` 可作替代但需逆向） |
 
 两个反直觉的发现（与计划假设不同，已按证据修正）：
 
@@ -156,6 +158,16 @@ OCR 包内容：`shota-tesseract-ocr`（sh 包装脚本，`--probe` / `<绝对�
 - `adapter`：`目标 X7（960x266）的固件镜像不在工作区…以下结论来自 X7 Pro 镜像与既有文档，不等同 X7 实测`
 - `app.js`：OCR 包解压后 `test -x "$stage/shota-offline/ocr/shota-tesseract-ocr" && … --probe … || echo OCR_BUNDLE_INVALID`
 
+### 3.9 设备侧只读取证结果（S6P，2026-12-25 用户执行）
+
+| 检查 | 结果 | 对分析的影响 |
+|---|---|---|
+| `/usr/bin` 里的 gst/tesseract/ffmpeg/v4l2 | **只有 `ffmpeg`**（无 `gst-launch-1.0`、无 `tesseract`、无 `v4l2-ctl`） | `CameraBridge` 内部拼的 `gst-launch-1.0 v4l2src` 无法执行 → 相机不能换库即得 |
+| `/dev/video*` | `video100,102,103,104,105,106,107,109`（8 个） | 有采集节点；`video109` 是 PenChat 用的笔尖扫描节点，其余节点用途待确认 |
+| `/oem/YoudaoDictPen/output/libs` | `libyocr.so`（2,745,132 B）、`libYoudaoStitch.so`（523,024 B）、`libcapt.so`（8,941,004 B）、`libmini-nmt.so`（2,470,396 B）、`libytts.so`（4,451,580 B）、`libcviruntime.so`（592,976 B）、`libcvikernel.so`（589,608 B）、`libopencv_ml/objdetect 3.2`、`libyddal_*` 全家桶、`libopencc`、`libfuzzy_search`、`libbf`、`libcpr`、`libpcre`、`libyoudao_afe_lim`、`libyoudao_player_lim` | **S6 有原厂 OCR/拼接/翻译/TTS/NPU 库**（ARM32）；但都是自有 C/C++ API，不是 tesseract CLI，也不是 `libjsapi_*.so` |
+| `/usr/lib` | `libcurl.so.4.7.0`（7.77.0）、`libcviruntime.so`、`libsqlite3.so.0.8.6`；**未见 libstdc++**（可能在别处，CVI bridge 依赖它） | 账号/授权桩可链接设备 curl 7.77；C++ 桩需注意 libstdc++ 来源 |
+| `/lib/libc.so.6` | **glibc 2.23**（Buildroot） | 包内 tesseract 要求 glibc 2.36 → 确认不可执行；本机交叉工具链 sysroot 是 glibc 2.27，桩需用 `readelf -V` 核对符号版本（只用老符号即可） |
+
 ---
 
 ## 四、能力矩阵
@@ -164,7 +176,7 @@ OCR 包内容：`shota-tesseract-ocr`（sh 包装脚本，`--probe` / `<绝对�
 |---|---|---|---|---|---|
 | 1 | 桌面 / 计算器 / 设置 | 纯 JS + Shell/Datas | CVI 有 Shell/Datas；94 bundle 解析通过 | **A** | 换库 + 补 `props: {}` |
 | 2 | 文件管理 / 阅读器 | Files + Datas | CVI `FilesBridge`：listFiles/fsAction/readFile/readFileChunkBase64Async；`DatasBridge`：list/read/write/remove | **A** | 无 |
-| 3 | 音乐 / 视频 / B 站 | Video + Audio | CVI `VideoBridge` 含 play/seek/stop/pause/resume/setRenderRect/startAudioPlayer/stopAudio/setAudioVolume… | **A** | 见 #4 的两个方法差 |
+| 3 | 音乐 / 视频 / B 站 | Video + Audio | CVI `VideoBridge` 含 play/seek/stop/pause/resume/setRenderRect/startAudioPlayer/stopAudio/setAudioVolume… | **A** | 见 #4 的方法差 |
 | 4 | 视频页细节 | Video | `tools_video` 用到 `getFrameSize`、`setRect`、`hasError`；CVI `VideoBridge` 无 `getFrameSize`（有 setRenderRect、getRenderGeometry） | **B/C** | JS 改字段名或补 2 个方法 |
 | 5 | 网络请求 | Fetch + 端点 | CVI 有 `FetchBridge`；98 个 URL 全走 HTTP(S) | **A** | 无 |
 | 6 | 离线词典 | 纯 JSON | `global-runtime` 读 `offline-dictionary` / `shota-offline-dictionary`；60 个 JSON 分片 | **A** | 无 |
@@ -174,8 +186,8 @@ OCR 包内容：`shota-tesseract-ocr`（sh 包装脚本，`--probe` / `<绝对�
 | 10 | 商店授权 / 在线升级 | `pstore_license`（AArch64 插件） | 方法名 + `miniapp_cli install` 调用链已还原；3 个 bundle 使用 | **C** | 写 ARM32 版（只保留 7 个方法，去掉反调试） |
 | 11 | AI 对话（Chaty） | `ChatyBridge`（AArch64） | 10 个方法；端点 `chat.1232rve.icu` / `tokenrouter.best`；4 个 bundle 使用 | **C** | JS 侧 fetch 轮询/SSE 改写，或写 ARM32 WS 模块 |
 | 12 | 本地控制 HTTP（18090/18093） | `HttpServerBridge` | `desktop` 里 `startKbHttpServer`/`attachKbHttpServer`/`kbHttpRespond` 等；CVI `ShellBridge` 有 startLocalHttpServer 等能力 | **C** | 薄桩包装 Shell 的本地 HTTP，或 JS 改调 Shell |
-| 13 | 相机预览 / 拍照 / 录像 | `CameraBridge` + `gst-launch-1.0 v4l2src` | `tools_camera` 含 gst 命令、openPreview/closePreview/capture/startRecord；CVI 无 CameraBridge | **D** | 先探测 S6 的 gst 与 `/dev/video*`；有则可写 ARM32 相机模块，无则不可行 |
-| 14 | 截屏 OCR | `adapter` + `offline-ocr.tar.gz` | 54 个 ELF 全 AArch64；包装脚本硬编码 aarch64 watchdog；`OCR_BUNDLE_INVALID` 兜底 | **D/E** | 换 ARM32 tesseract 或接 PenChat 的笔尖 OCR（形态不匹配，见 §5.4） |
+| 13 | 相机预览 / 拍照 / 录像 | `CameraBridge` + `gst-launch-1.0 v4l2src` | `tools_camera` 含 gst 命令、openPreview/closePreview/capture/startRecord；CVI 无 CameraBridge；**上机：无 gst-launch，有 ffmpeg 4.4 与 8 个 `/dev/video*`** | **D** | CameraBridge 的 gst 管线不可用；只能重写 ARM32 相机模块改用 ffmpeg（先确认哪个 `/dev/video*` 是摄像头，见 §5.5） |
+| 14 | 截屏 OCR | `adapter` + `offline-ocr.tar.gz` | 54 个 ELF 全 AArch64；包装脚本硬编码 aarch64 watchdog；`OCR_BUNDLE_INVALID` 兜底；**上机：glibc 2.23，tesseract 需 2.36；但设备有 `libyocr.so` 2.7MB + `libYoudaoStitch.so` + `libcapt.so`** | **D** | 包内 tesseract 不可用；可选写 ARM32 wrapper 调 `libyocr.so`（需逆向接口，L）或放弃（见 §5.4） |
 | 15 | McFast（tile/sprite 渲染） | `McFastBridge` | JS atom 0 命中，7 个方法全未调用 | **无影响** | 忽略 |
 
 ---
@@ -215,28 +227,38 @@ CVI 库**没有**该类，但库内含 `WebSocketSession` 实现（35 处字符�
 
 **风险**：若 AI 接口强依赖 WS 推送，路线 1 可能只能做「非流式回复」。
 
-### 5.4 截屏 OCR（D/E，工作量 L 或不建议）
+### 5.4 截屏 OCR（D，工作量 L 或不建议）
 
-**现状**：包内 tesseract 5.3.0 全家桶是 **AArch64 + Debian bookworm glibc 2.36**；
-S6 是 ARMv7 + Buildroot glibc 2.23，不能执行。包装脚本 `shota-tesseract-ocr` 硬编码
-`--probe`、25 秒 watchdog、`/userdisk/shota-offline/ocr` 路径。JS 侧 `adapter` 已写好降级：
-`native_ocr_unavailable`、`tesseract_bundle_missing`、`OCR_BUNDLE_INVALID`。
+**现状（上机已确认）**：包内 tesseract 5.3.0 全家桶是 **AArch64 + Debian bookworm glibc 2.36**；
+S6 实测 **glibc 2.23**，`/usr/bin` 没有 tesseract，`libstdc++` 也不在 `/usr/lib` → **包内 OCR 不能执行**。
+包装脚本 `shota-tesseract-ocr` 硬编码 `--probe`、25 秒 watchdog、`/userdisk/shota-offline/ocr` 路径。
+JS 侧 `adapter` 已写好降级：`native_ocr_unavailable`、`tesseract_bundle_missing`、`OCR_BUNDLE_INVALID`。
+
+**但 S6 不是「没有 OCR」**：`/oem/YoudaoDictPen/output/libs` 实测有原厂 ARM32 库
+`libyocr.so`（2,745,132 B）、`libYoudaoStitch.so`（523,024 B）、`libcapt.so`（8,941,004 B），
+以及 `libcviruntime.so` / `libcvikernel.so`、`libopencv_ml/objdetect 3.2`。这些是原厂自有 API，
+不是 tesseract CLI，也不是 `libjsapi_*.so`；app 自描述字符串也提到 `libyocr/libYoudaoStitch`（在 VM 里被桩化）。
 
 **三条路**：
-1. **放弃**：删 `assets/offline-ocr.tar.gz`，包体从 45.7 MB 降到 ~15.9 MB（试移植包已验证可装）。
-2. **换 ARM32 tesseract**：需自行交叉编译 tesseract + leptonica + 依赖（工具链在，但依赖树大），
-   且 tesseract 在 960×400 截屏上的中文识别率与内存占用未知。
-3. **接 PenChat 的笔尖 OCR**：PenChat 在 S6 上跑通的是「320×240 灰度笔尖扫描 + 32 帧拼接 + CVI NPU 推理」
-   （`pintu_rgb32_int8` + `CVI_NN_*` + `/dev/video109`），**不是截屏 OCR**；输入域、分辨率、触发方式都不同，
-   不能直接复用，只能当自研 NPU 管线的参考。
+1. **放弃（推荐）**：删 `assets/offline-ocr.tar.gz`，包体从 45.7 MB 降到 ~15.9 MB（试移植包已验证可装）。
+2. **写 ARM32 wrapper 调 `libyocr.so`**：把 `shota-tesseract-ocr` 的契约（`--probe` / `<图片路径>` → TSV）
+   用 `libyocr` 重新实现；需逆向 `libyocr` 的调用约定（符号/参数/返回值）与模型加载方式，工作量 L，
+   且输出格式要与 `adapter` 的 TSV 解析对齐。
+3. **换 ARM32 tesseract**：自行交叉编译 tesseract + leptonica + 依赖（工具链在，但依赖树大，且设备无 libstdc++），
+   不如路线 2 现实。
 
-### 5.5 相机 `Camera`（D，待上机）
+### 5.5 相机 `Camera`（D，上机已确认缺 gst）
 
 **现状**：`CameraBridge` 10 个方法，内部拼 `gst-launch-1.0 v4l2src device=…`、`hflip,vflip,setsar=1`、
 `capture` 写文件、`startRecord`/`stopRecord` 录像；JS `tools_camera` 直接依赖这些。
 
-**关键问题**：S6 有没有 `gst-launch-1.0`、`/dev/video*`、v4l2 驱动。有 → 可写 ARM32 相机模块（M/L）；
-无 → 直接不可行。附录 A 的第 1、2 条命令用于确认。
+**上机结果**：`/usr/bin` **没有 `gst-launch-1.0`、没有 `v4l2-ctl`**，只有 `ffmpeg`（4.4，已知 `--disable-outdevs`，
+无 fbdev 输出，见 `docs/PenBili播放失败诊断与方案.md`）；`/dev/video100,102,103,104,105,106,107,109` 共 8 个节点，
+其中 `video109` 是 PenChat 的笔尖扫描节点。
+
+**结论**：`CameraBridge` 的 gst 管线在 S6 上**直接不可用**；想恢复相机只能重写 ARM32 模块改用 ffmpeg
+（抓帧写文件可行；预览需另找渲染路径，因为 ffmpeg 无 fbdev 输出），且要先确认 8 个节点里哪个是摄像头。
+工作量 M/L，建议放到路线 3 最后。
 
 ### 5.6 输入法（C，工作量 S~M）
 
@@ -268,27 +290,38 @@ S6 是 ARMv7 + Buildroot glibc 2.23，不能执行。包装脚本 `shota-tessera
 |---|---|---|---|
 | **路线 1：最小可用** | 换 CVI 库 + 补 `props: {}` + 删 OCR 包 + 改名 `Spell`（先不补方法） | 桌面、计算器、设置、文件、阅读器、音乐、视频、B 站、小说、离线词典、网络请求；输入法/账号/商店/AI/相机/OCR 降级 | **S** |
 | **路线 2：主体完整** | 路线 1 + 补 `account_http`、`pstore_license`、Spell 缺方法、HttpServer 薄桩 | 加上账号登录、在线升级/赞助、完整键盘、本地控制面板 | **M** |
-| **路线 3：追核心能力** | 路线 2 + Chaty（JS 改写或 WS 模块）+ 相机（需 S6 有 gst/v4l2）+ OCR（不建议） | 接近原版；OCR 仍需自研 | **L** |
+| **路线 3：追核心能力** | 路线 2 + Chaty（JS 改写或 WS 模块）+ 相机（改用 ffmpeg 重写）+ OCR（写 wrapper 调 `libyocr` 或放弃） | 接近原版；相机/OCR 需自研 | **L** |
 
 建议先走 **路线 1** 上机拿到真实启动日志，再按报错决定路线 2 的优先级。
 
 ---
 
-## 七、待上机确认清单（静态推断项）
+## 七、上机确认状态
+
+已由附录 A 回填的项：
+
+| 项 | 结果 |
+|---|---|
+| 相机 gst/v4l2 | **已确认：无 gst-launch、无 v4l2-ctl，只有 ffmpeg 4.4；有 8 个 `/dev/video*`** → CameraBridge 直接不可用（§5.5） |
+| OCR | **已确认：设备 glibc 2.23，无 tesseract；但设备有 `libyocr.so` 等原厂库** → 包内 OCR 不可执行，可改写 wrapper（§5.4） |
+| 依赖库 | **已确认：`/usr/lib` 有 libcurl 7.77.0、libsqlite3、libcviruntime；未见 libstdc++** |
+
+仍需上机确认的项：
 
 | 项 | 静态结论 | 上机怎么确认 |
 |---|---|---|
 | 换库后能否启动 | 预期可以（结构校验通过） | 安装 + `miniapp_cli start`，看 `miniapp` 日志 |
 | 缺 `account_http`/`pstore_license` 是启动即崩还是仅对应页面失败 | 静态无法判断 | 观察桌面能否进入、设置页是否报错 |
 | 输入法降级程度 | 缺 7 方法，会走兜底 | 打开键盘看候选栏、`console.warn` |
-| 相机可行性 | 取决于 gst/v4l2 | 附录 A 命令 1、2 |
-| OCR | AArch64 不可执行 | 确认 `OCR_BUNDLE_INVALID` 是否被吞掉 |
 | HttpServer 替代 | Shell 有本地 HTTP 能力，但未验证可替代 | 看 `18090/18093` 是否被占用、控制面板是否可用 |
 | 视频 `getFrameSize` | CVI 库无此方法 | 打开视频页看是否报错 |
+| 相机节点识别 | 8 个 `/dev/video*` 中哪个是摄像头未知 | 附录 A 追加命令 6 |
 
 ---
 
 ## 附录 A：设备侧只读取证命令（在 Windows 侧执行）
+
+前 5 条已于 2026-12-25 执行，结果见 §3.9；第 6 条为后续可选。
 
 ```bash
 # 1. 相机相关：有没有 gst-launch / v4l2 工具
@@ -305,6 +338,9 @@ adb shell "ls /usr/lib | grep -E 'libstdc|libcurl|libsqlite|libcviruntime'"
 
 # 5. 设备 glibc 版本（判断 tesseract 依赖可行性）
 adb shell "/lib/libc.so.6 2>/dev/null | head -2"
+
+# 6. 可选：识别摄像头节点（只读，不改设备）
+adb shell "for d in /dev/video1*; do echo == \$d; ffmpeg -f v4l2 -list_formats all -i \$d 2>&1 | head -3; done"
 ```
 
 ## 附录 B：复现分析
