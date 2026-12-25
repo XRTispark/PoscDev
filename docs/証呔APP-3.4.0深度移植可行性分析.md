@@ -168,6 +168,29 @@ OCR 包内容：`shota-tesseract-ocr`（sh 包装脚本，`--probe` / `<绝对�
 | `/usr/lib` | `libcurl.so.4.7.0`（7.77.0）、`libcviruntime.so`、`libsqlite3.so.0.8.6`；**未见 libstdc++**（可能在别处，CVI bridge 依赖它） | 账号/授权桩可链接设备 curl 7.77；C++ 桩需注意 libstdc++ 来源 |
 | `/lib/libc.so.6` | **glibc 2.23**（Buildroot） | 包内 tesseract 要求 glibc 2.36 → 确认不可执行；本机交叉工具链 sysroot 是 glibc 2.27，桩需用 `readelf -V` 核对符号版本（只用老符号即可） |
 
+### 3.10 上机反馈（2026-12-25）：计算器可进、桌面黑屏 → 根因与 v2 修复
+
+**现象**：v1 试移植包（换 CVI 库 + `props: {}` + 删 OCR 包）装到 S6 后，计算器界面可进，桌面黑屏。
+
+**根因（静态证据）**：
+
+- `desktop.js.bin` 顶部 import 列表：`bridge`、`account_http`、`pstore_license`、若干本地 JS 模块。
+- 同样顶部 import `account_http` 的还有 `tools_settings`、`apps_fusion`、`apps_penchat`、`apps_timetable`、`tools_account`、`tools_donation`；`tools_settings` 同时 import `pstore_license`。
+- v1 包里这两个插件仍是 **AArch64** `.so`，S6 无法 `dlopen` → `custom_init_jsapis` 不会被调用 → QuickJS 找不到模块加载器 → 模块链接抛错 → 整页创建失败 → 黑屏。
+- 计算器页（`index.js.bin`）只 import `bridge` 与本地模块，不依赖这两个插件，所以能正常进入。
+
+**v2 修复**（`tools/rebuild/build_zhengchi_cvi_v2.py`）：
+
+| 项 | v1 | v2 |
+|---|---|---|
+| `libs/libjsapi_account_http.so` | 16,552 B AArch64 | **11,964 B ARM32 占位库**（纯 C，仅需 libc GLIBC_2.4；导出 `default`/`AccountRequest`/`AccountHTTP`/`begin`/`poll`/`cancel`/错误常量；所有请求返回 `NETWORK` 降级） |
+| `libs/libjsapi_pstore_license.so` | 537,136 B AArch64 | **576,120 B ARM32 真实现**（取自 `releases/cvi/pstore-glibc-S.amr`；方法表与 AArch64 版一致，最高 GLIBC 2.7 / GLIBCXX 3.4.21，设备可满足） |
+| `props` | `{}` | **完整 `addDesktop` 32 平台表**（设备桌面图标与启动链路需要） |
+| `assets/offline-ocr.tar.gz` | 已删 | 仍删 |
+
+产物：`releases/cvi/証呔APP-3.4.0_cvi_v2.amr`（16,440,068 B，md5 `d0e5f3050456bace364cca4a71e3412f`）。
+预期：桌面可渲染；账号/商店/AI/相机/OCR 走降级文案。仍需上机验证桌面与设置页。
+
 ---
 
 ## 四、能力矩阵
@@ -310,8 +333,8 @@ JS 侧 `adapter` 已写好降级：`native_ocr_unavailable`、`tesseract_bundle_
 
 | 项 | 静态结论 | 上机怎么确认 |
 |---|---|---|
-| 换库后能否启动 | 预期可以（结构校验通过） | 安装 + `miniapp_cli start`，看 `miniapp` 日志 |
-| 缺 `account_http`/`pstore_license` 是启动即崩还是仅对应页面失败 | 静态无法判断 | 观察桌面能否进入、设置页是否报错 |
+| 换库后能否启动 | **已确认：计算器页可进**（v1）；桌面黑屏已定位为 `account_http`/`pstore_license` 顶部 import 失败，v2 已补 ARM32 库（待验） | 装 v2 后看桌面是否渲染、设置页是否可进 |
+| 缺 `account_http`/`pstore_license` 的影响 | **已确认：不是启动崩，而是「顶部 import 的页面整页黑屏」**（desktop / tools_settings / apps_fusion / apps_penchat / apps_timetable / tools_account / tools_donation）；v2 已用 ARM32 库替换 | 装 v2 后确认桌面可进 |
 | 输入法降级程度 | 缺 7 方法，会走兜底 | 打开键盘看候选栏、`console.warn` |
 | HttpServer 替代 | Shell 有本地 HTTP 能力，但未验证可替代 | 看 `18090/18093` 是否被占用、控制面板是否可用 |
 | 视频 `getFrameSize` | CVI 库无此方法 | 打开视频页看是否报错 |
