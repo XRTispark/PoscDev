@@ -99,3 +99,10 @@
 
 - 仅使用用户本人账号与官方公开接口；不绕过登录校验、不抓取他人数据。
 - 登录凭据仅保存在设备本地存储，退出登录清除 `wb_` 前缀数据。
+
+## 9. 发布（v0.2.0）
+
+- 发布包：`releases/apps/workbuddy.0.2.0.amr`（19817 B，本地保留，按仓库约定不入库）。
+- 校验：`appid=8001793430497131`，`version=0.2.0`，包含 `app.js.bin`（35631 B，tag `0x01`，md5 `d6b95fee352c5f7063a8f4e4e0557814`）与 `app_icon.png`，`cert` 一致。
+- 安装：`miniapp_cli install workbuddy.0.2.0.amr` 或 adb 推送后安装；桌面图标名「笔上WorkBuddy」。
+- Git：源码、文档与 amr 产物随 `feat(workbuddy-pen)` 提交；发布标签 `workbuddy-0.2.0-cvi`。
