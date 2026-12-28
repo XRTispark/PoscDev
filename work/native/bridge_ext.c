@@ -53,6 +53,19 @@ static void be_log(const char *fmt, ...) {
 #endif
 }
 
+// 供 JS 侧调试输出（仅 BE_DEBUG 生效）
+static JSValue js_be_log_fn(JSContext *ctx, JSValueConst this_val, int argc, JSValueConst *argv) {
+    (void)this_val;
+    if (argc > 0) {
+        const char *s = JS_ToCString(ctx, argv[0]);
+        if (s) {
+            be_log("js: %s", s);
+            JS_FreeCString(ctx, s);
+        }
+    }
+    return JS_UNDEFINED;
+}
+
 // ===================== 通用工具 =====================
 
 static char *js_str_dup(JSContext *ctx, JSValueConst v, int optional) {
@@ -1578,6 +1591,97 @@ static int bridge_init(JSContext *ctx, JSModuleDef *m) {
         if (!JS_IsUndefined(db)) {
             JS_SetPropertyStr(ctx, cvi, "Datas", JS_DupValue(ctx, db));
         }
+        JS_FreeValue(ctx, db);
+    }
+
+    // 包装 Dbase/Datas：S6P 缺 Rime 数据时默认启用系统软键盘（nativeSoftKeyboard/useSysKb）。
+    // 仅当存储中未显式配置该字段时注入 true，尊重用户在设置中的显式开关。
+    // 注意：lolib 的 DatasBridge 是构造器类，应用会 new 出实例再调用 read；
+    // 这里统一实例化并同时包装原型与实例方法，且把实例挂到 Datas/Dbase 导出。
+    {
+        JSValue db = JS_GetPropertyStr(ctx, cvi, "Datas");
+        if (JS_IsUndefined(db) || JS_IsNull(db)) {
+            JS_FreeValue(ctx, db);
+            db = JS_GetPropertyStr(ctx, cvi, "Dbase");
+        }
+        JSValue g = JS_GetGlobalObject(ctx);
+        JS_SetPropertyStr(ctx, g, "__shotaDbRaw", JS_DupValue(ctx, db));
+        JS_SetPropertyStr(ctx, g, "__shotaCvi", JS_DupValue(ctx, cvi));
+        JS_SetPropertyStr(ctx, g, "__shotaBeLog",
+                          JS_NewCFunction(ctx, js_be_log_fn, "__shotaBeLog", 1));
+        static const char *k_dbase_wrap =
+            "(function(){try{"
+            "var raw=globalThis.__shotaDbRaw;"
+            "var cvi=globalThis.__shotaCvi;"
+            "function dbg(m){try{if(typeof globalThis.__shotaBeLog==='function')globalThis.__shotaBeLog(m);}catch(e){}}"
+            "function inject(name,r){"
+            "try{"
+            "if(name==='shota_adaptation_configs'){if(!r||typeof r!=='object')r={};"
+            "if(r.nativeSoftKeyboard===undefined||r.nativeSoftKeyboard===null)r.nativeSoftKeyboard=true;}"
+            "else if(name==='tools_keyboard_preferences_v1'){if(!r||typeof r!=='object')r={};"
+            "if(r.useSysKb===undefined||r.useSysKb===null)r.useSysKb=true;}"
+            "}catch(e){}return r;}"
+            "function wrapRead(obj,label){"
+            "try{"
+            "if(!obj)return label+':none';"
+            "var t=typeof obj;"
+            "if(t!=='object'&&t!=='function')return label+':'+t;"
+            "var proto=(t==='function')?obj.prototype:null;"
+            "if(proto&&typeof proto.read==='function'&&!proto.__shotaReadWrapped){"
+            "var orig=proto.read;"
+            "proto.read=function(name){var res=orig.apply(this,arguments);"
+            "try{dbg('proto read '+name+' -> '+JSON.stringify(res));}catch(e){}"
+            "return inject(name,res);};"
+            "proto.__shotaReadWrapped=1;}"
+            "if(typeof obj.read==='function'&&!obj.__shotaReadWrapped){"
+            "var orig2=obj.read;"
+            "obj.read=function(name){var res=orig2.apply(this,arguments);"
+            "try{dbg('inst read '+name+' -> '+JSON.stringify(res));}catch(e){}"
+            "return inject(name,res);};"
+            "obj.__shotaReadWrapped=1;}"
+            "return label+':'+t+',read='+typeof obj.read;"
+            "}catch(e){return label+':err:'+e;}}"
+            "var cls=raw;var diag=[];var inst=cls;"
+            "if(typeof cls==='function'){"
+            "diag.push(wrapRead(cls,'ctor'));"
+            "try{inst=new cls();diag.push(wrapRead(inst,'inst'));"
+            "}catch(e){diag.push('newerr:'+e);inst=cls;}"
+            "}else{diag.push(wrapRead(cls,'obj'));}"
+            "var fj=null;try{fj=globalThis.$falcon&&globalThis.$falcon.jsapi;}catch(e){}"
+            "diag.push('gbr='+typeof globalThis.bridge);"
+            "diag.push('fj='+(fj?('keys='+Object.keys(fj).filter(function(k){return /Shell|Files|Fetch|Data|Dbase/i.test(k);}).join('/')+',D='+typeof fj.Dbase+',Ds='+typeof fj.Datas):'none'));"
+            "try{if(cvi){cvi.Datas=inst;cvi.Dbase=inst;}}catch(e){diag.push('cvierr:'+e);}"
+            "try{if(typeof globalThis.bridge==='undefined'||!globalThis.bridge){globalThis.bridge=cvi;diag.push('setgbr');}"
+            "else if(globalThis.bridge!==cvi){try{if(!globalThis.bridge.Datas)globalThis.bridge.Datas=inst;if(!globalThis.bridge.Dbase)globalThis.bridge.Dbase=inst;diag.push('patchgbr');}catch(e){}}}catch(e){diag.push('gbrerr:'+e);}"
+            "try{if(fj){"
+            "try{if(fj.Datas)diag.push(wrapRead(fj.Datas,'fjDs'));else fj.Datas=inst;}catch(e){}"
+            "try{if(fj.Dbase)diag.push(wrapRead(fj.Dbase,'fjD'));else fj.Dbase=inst;}catch(e){}"
+            "diag.push('fjw='+typeof fj.Dbase+'/'+typeof fj.Datas);}}catch(e){}"
+            "globalThis.__shotaDbInst=inst;"
+            "return diag.join('|');"
+            "}catch(e){return 'err:'+e;}})()";
+        JSValue r = JS_Eval(ctx, k_dbase_wrap, strlen(k_dbase_wrap), "<dbase-wrap>", JS_EVAL_TYPE_GLOBAL);
+        if (JS_IsException(r)) {
+            JSValue exc = JS_GetException(ctx);
+            JS_FreeValue(ctx, exc);
+            be_log("dbase wrap exception");
+        } else {
+            const char *s = JS_ToCString(ctx, r);
+            be_log("dbase wrap: %s", s ? s : "?");
+            if (s) JS_FreeCString(ctx, s);
+        }
+        JS_FreeValue(ctx, r);
+        JSValue inst = JS_GetPropertyStr(ctx, g, "__shotaDbInst");
+        if (JS_IsObject(inst)) {
+            JS_SetPropertyStr(ctx, cvi, "Datas", JS_DupValue(ctx, inst));
+            JS_SetPropertyStr(ctx, cvi, "Dbase", JS_DupValue(ctx, inst));
+        }
+        JS_SetPropertyStr(ctx, g, "__shotaDbInst", JS_UNDEFINED);
+        JS_SetPropertyStr(ctx, g, "__shotaDbRaw", JS_UNDEFINED);
+        JS_SetPropertyStr(ctx, g, "__shotaCvi", JS_UNDEFINED);
+        JS_SetPropertyStr(ctx, g, "__shotaBeLog", JS_UNDEFINED);
+        JS_FreeValue(ctx, inst);
+        JS_FreeValue(ctx, g);
         JS_FreeValue(ctx, db);
     }
 
